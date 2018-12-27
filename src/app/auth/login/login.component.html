@@ -1,0 +1,36 @@
+<div class="login__container">
+  <div class="login__background">
+
+  </div>
+
+  <div class="login__form-bg">
+
+    <div class="login__logo">
+      <!-- <img src="/assets/img/cow-silhouette.png" alt="Logo" class="login__logo-img"> -->
+      <svg class="login__logo-img">
+        <use xlink:href="/assets/svg/sprites.svg#icon-logo-angus"></use>
+      </svg>
+      <span class="login__logo-text"><b>Gado</b>Admin</span>
+    </div>
+    <form class="form login__form" [formGroup]="loginForm" (ngSubmit)="auth()">
+      <div class="form__group">
+        <input type="text" class="form__input" placeholder="Email" id="email" formControlName="email">
+        <label for="email" class="form__label">Email</label>
+      </div>
+
+      <div class="form__group">
+        <input type="password" class="form__input" placeholder="Senha" id="password" formControlName="password">
+        <label for="password" class="form__label">Senha</label>
+      </div>
+
+      <div class="form__group">
+        <button class="btn login__btn" type="submit">Entrar</button>
+      </div>
+    </form>
+  </div>
+
+  <p class="login__copyright">
+    GadoAdmin &copy;2018
+  </p>
+
+</div>

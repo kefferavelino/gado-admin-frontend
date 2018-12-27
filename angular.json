@@ -7,7 +7,7 @@
       "root": "",
       "sourceRoot": "src",
       "projectType": "application",
-      "prefix": "app",
+      "prefix": "gadm",
       "schematics": {
         "@schematics/angular:component": {
           "styleext": "scss"
@@ -29,6 +29,14 @@
             "styles": [
               "src/styles.scss"
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src/sass/abstracts",
+                "src/sass/base",
+                "src/sass/components",
+                "src/sass/layout",
+              ]
+            },
             "scripts": []
           },
           "configurations": {

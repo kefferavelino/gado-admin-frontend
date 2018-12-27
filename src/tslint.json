@@ -4,13 +4,13 @@
         "directive-selector": [
             true,
             "attribute",
-            "app",
+            "gadm",
             "camelCase"
         ],
         "component-selector": [
             true,
             "element",
-            "app",
+            "gadm",
             "kebab-case"
         ]
     }
