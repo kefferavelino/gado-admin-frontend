@@ -8,6 +8,7 @@ import { HomeLayoutComponent } from './home-layout/home-layout.component';
 import { HeaderComponent } from './header/header.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { FooterComponent } from './footer/footer.component';
+import { UserNavComponent } from './user-nav/user-nav.component';
 
 @NgModule({
   imports: [
@@ -17,6 +18,6 @@ import { FooterComponent } from './footer/footer.component';
   exports: [
     RoutingModule
   ],
-  declarations: [LoginLayoutComponent, HomeLayoutComponent, HeaderComponent, SidebarComponent, FooterComponent]
+  declarations: [LoginLayoutComponent, HomeLayoutComponent, HeaderComponent, SidebarComponent, FooterComponent, UserNavComponent]
 })
 export class CoreModule { }

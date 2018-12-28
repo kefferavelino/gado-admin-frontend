@@ -1,0 +1,32 @@
+
+<!-- MESSAGES -->
+<div class="user-nav__icon-box">
+  <svg class="user-nav__icon">
+    <use xlink:href="/assets/svg/sprites.svg#icon-chat_bubble_outline"></use>
+  </svg>
+  <span class="user-nav__notification">5</span>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="user-nav__icon-box">
+  <svg class="user-nav__icon">
+    <use xlink:href="/assets/svg/sprites.svg#icon-notifications_none"></use>
+  </svg>
+  <span class="user-nav__notification">3</span>
+</div>
+
+<!-- USER MENU -->
+
+<div class="user-nav__user">
+  <img [src]="currentUser?.photoURL || 'assets/images/avatars/noavatar.png'" alt="User photo" class="user-nav__user-photo">
+  <span class="user-nav__user-name">{{currentUser?.name || Hari}}</span>
+</div>
+
+
+<!-- <div class="user-nav__user-menu">
+  <img [src]="currentUser?.photoURL || 'assets/images/avatars/noavatar.png'" alt="User picture" class="user-nav__user-menu--img">
+  <span class="user-nav__user-menu--name">{{currentUser?.name || Hari}}</span>
+  <svg class="user-nav__user-menu--arr">
+    <use xlink:href="/assets/svg/sprites.svg#icon-chevron-down"></use>
+  </svg>
+</div> -->
