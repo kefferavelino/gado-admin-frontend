@@ -1,0 +1,66 @@
+@import 'variables';
+@import 'mixins';
+
+.home {
+  min-height: 100vh;
+  width: 100vw;
+
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  grid-template-rows: 7rem 1fr 3rem;
+  grid-template-areas: "side head"
+                       "side main"
+                       "side foot";
+
+  @media only screen and (max-width: $bp-4){
+   grid-template-columns: minmax(30rem,min-content) 1fr;
+   grid-template-rows: 5rem 5rem 1fr 3rem;
+   grid-template-areas: "head head"
+                        "head head"
+                        "main main"
+                        "foot foot";
+  }
+
+  &__header {
+    grid-area: head;
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    align-items: center;
+    background-color: $color-white;
+    justify-items: end;
+    box-shadow: $shadow-elevation-4;
+    z-index: 2;
+
+    //border-bottom: 1px solid $color-grey-light-2;
+
+    @media only screen and (max-width: $bp-4){
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+      justify-items: stretch;
+    }
+  }
+
+  &__sidebar {
+    grid-area: side;
+    position: relative;
+
+    @media only screen and (max-width: $bp-4){
+      grid-row: 3 / 5;
+      grid-column: 1 / 2;
+      //transform: translateX(-100%);
+    }
+  }
+
+  &__main {
+    grid-area: main;
+
+    background-color: $color-5;
+  }
+
+  &__footer {
+    grid-area: foot;
+    background-color: $color-grey-light-2;
+  }
+}

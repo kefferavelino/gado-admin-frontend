@@ -3,8 +3,11 @@ import { CommonModule } from '@angular/common';
 
 import { RoutingModule } from 'src/app/routing/routing.module';
 
-import { LoginLayoutComponent } from './layouts/login-layout/login-layout.component';
-import { HomeLayoutComponent } from './layouts/home-layout/home-layout.component';
+import { LoginLayoutComponent } from './login-layout/login-layout.component';
+import { HomeLayoutComponent } from './home-layout/home-layout.component';
+import { HeaderComponent } from './header/header.component';
+import { SidebarComponent } from './sidebar/sidebar.component';
+import { FooterComponent } from './footer/footer.component';
 
 @NgModule({
   imports: [
@@ -14,6 +17,6 @@ import { HomeLayoutComponent } from './layouts/home-layout/home-layout.component
   exports: [
     RoutingModule
   ],
-  declarations: [LoginLayoutComponent, HomeLayoutComponent]
+  declarations: [LoginLayoutComponent, HomeLayoutComponent, HeaderComponent, SidebarComponent, FooterComponent]
 })
 export class CoreModule { }

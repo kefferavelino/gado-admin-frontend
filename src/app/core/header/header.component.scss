@@ -1,0 +1,58 @@
+@import 'variables';
+@import 'mixins';
+
+.header{
+
+
+  &__logo{
+    height: 5rem;
+    justify-content: center;
+    display: none;
+    @media only screen and (max-width: $bp-4){
+      display: flex;
+      background-color: $color-grey-dark-1;
+    }
+  }
+
+  &__logo-img{
+    padding: 3px;
+    height: 5rem;
+    width: 8rem;
+    @media only screen and (max-width: $bp-4){
+      fill: $color-white;
+    }
+  }
+
+  &__logo-text{
+    font-size: 3rem;
+    font-weight: 500;
+    color: $color-black;
+    display: none;
+
+    @media only screen and (max-width: $bp-4){
+      display: flex;
+      color: $color-white;
+    }
+  }
+
+  &__nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 2 / 3;
+
+    @media only screen and (max-width: $bp-4){
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      justify-self: end;
+    }
+  }
+
+  &__user-nav{
+
+    margin-right: 1rem;
+    @media only screen and (max-width: $bp-4){
+
+    }
+  }
+}

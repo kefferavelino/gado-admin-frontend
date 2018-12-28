@@ -1,0 +1,50 @@
+@import 'variables';
+@import 'mixins';
+
+.sidebar {
+
+  &__logo {
+    width: 100%;
+    height: 7rem;
+    padding: 1rem;
+    background-color: $color-grey-dark-1;
+    z-index: 10;
+    box-shadow: $shadow-dark;
+
+    @media only screen and (max-width: $bp-4){
+      display: none;
+    }
+  }
+
+  &__logo-img {
+    height: 100%;
+    width: 100%;
+    fill: $color-white;
+  }
+
+  &__toggle {
+    position: absolute;
+    top: -5rem;
+    z-index: 20;
+  }
+
+  &__toggle-cb:checked ~ &__nav {
+    transform: translateX(0);
+  }
+
+  &__nav {
+    background-color: $color-0;
+    transition: all .2s;
+    z-index: 10;
+    height: 100%;
+    width: 100%;
+    transition: all .2s;
+
+    @media only screen and (max-width: $bp-4){
+      transform: translateX(-100%);
+    }
+  }
+
+
+
+}

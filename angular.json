@@ -34,7 +34,7 @@
                 "src/sass/abstracts",
                 "src/sass/base",
                 "src/sass/components",
-                "src/sass/layout",
+                "src/sass/layout"
               ]
             },
             "scripts": []

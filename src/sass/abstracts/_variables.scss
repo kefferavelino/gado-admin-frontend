@@ -5,18 +5,20 @@ $font-display: 'Poppins', sans-serif;
 $default-font-size: 1rem;
 
 //COLORS
+$color-0: #222d32;
 $color-1: #114B5F;
 $color-2: #1A936F;
 $color-3: #88D498;
 $color-4: #C6DABF;
 $color-5: #F3E9D2;
 
-$color-grey-light-1: #f9f7f6;
+$color-grey-light-1: #f5f5f5;
 $color-grey-light-2: #d5d5d5;
-$color-grey-light-3: #aaa;
+$color-grey-light-3: #AAAAAA;
 
-$color-grey-dark-1: #54483A;
-$color-grey-dark-2: #6D5D4B;
+$color-grey-dark-1: #0D0D0D;
+$color-grey-dark-2: #1D1D1D;
+$color-grey-dark-3: #2D2D2D;
 
 $color-black: #000;
 $color-white: #fff;
@@ -26,3 +28,11 @@ $bp-1: 75em; //1200px
 $bp-2: 56.25em; //900px
 $bp-3: 50em; //800px
 $bp-4: 37.5em; //600px
+
+//Shadows
+$shadow-dark: 0 1rem 1rem rgba($color-black,.5);
+$shadow-light: 0 .5rem .5rem rgba($color-black,.06);
+
+$shadow-elevation-4:  0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+                      0px 4px 5px 0px rgba(0, 0, 0, 0.14),
+                      0px 1px 10px 0px rgba(0, 0, 0, 0.12);
