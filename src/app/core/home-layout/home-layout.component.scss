@@ -8,15 +8,15 @@
   overflow: hidden;
 
   display: grid;
-  grid-template-columns: 10rem 1fr;
-  grid-template-rows: 7rem 1fr 3rem;
+  grid-template-columns: $sidebar-w 1fr;
+  grid-template-rows: $header-h 1fr $footer-h;
   grid-template-areas: "side head"
                        "side main"
                        "side foot";
 
   @media only screen and (max-width: $bp-4){
-   grid-template-columns: minmax(30rem,min-content) 1fr;
-   grid-template-rows: 5rem 5rem 1fr 3rem;
+   grid-template-columns: minmax($sidebar-phone-w ,min-content) 1fr;
+   grid-template-rows: $header-phone-h $header-phone-h 1fr $footer-h;
    grid-template-areas: "head head"
                         "head head"
                         "main main"

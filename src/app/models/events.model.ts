@@ -1,0 +1,25 @@
+export interface Birth{
+  id: string
+  damId: string
+  sireId: string
+  date: string
+  mountId: string
+  bornId: string
+  obs?: string
+}
+
+export interface Mount{
+  id: string
+  damId: string
+  sireId: string
+  date: string
+  type: string
+  confirmed?: boolean
+  obs?: string
+}
+
+export interface Event{
+  id: string
+  date: string
+  type: string
+}

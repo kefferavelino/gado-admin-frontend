@@ -1,7 +1,9 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { userFake } from './user-fake'
+import { Component, OnInit, Input, HostListener, ElementRef } from '@angular/core';
 
 import { AuthService } from '../../auth/auth.service'
+
+import { ToolbarHelpers } from './toolbar.helpers';
+
 
 @Component({
   selector: 'gadm-user-nav',
@@ -10,16 +12,28 @@ import { AuthService } from '../../auth/auth.service'
 })
 export class UserNavComponent implements OnInit {
 
-  @Input() currentUser = null;
+  isOpen: boolean = false;
+  toolbarHelpers = ToolbarHelpers;
 
-  constructor(private authService: AuthService) { }
+  @Input() currentUser = null;
+  @HostListener('document:click', ['$event', '$event.target'])
+  onClick(event: MouseEvent, targetElement: HTMLElement) {
+    if (!targetElement) {
+      return;
+    }
+
+    const clickedInside = this.elementRef.nativeElement.contains(targetElement);
+    if (!clickedInside) {
+        this.isOpen = false;
+    }
+  }
+
+  constructor(private elementRef: ElementRef,
+              private authService: AuthService) {}
 
   ngOnInit() {
-    this.currentUser = userFake
   }
 
-  logout(){
-    this.authService.logout()
-  }
+
 
 }

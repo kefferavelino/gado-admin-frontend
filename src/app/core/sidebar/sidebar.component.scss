@@ -4,12 +4,15 @@
 .sidebar {
 
   &__logo {
-    width: 100%;
-    height: 7rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(#{$sidebar-w} + 0rem);
+    height: calc(#{$sidebar-w} + 0rem);
     padding: 1rem;
     background-color: $color-grey-dark-1;
     z-index: 10;
-    box-shadow: $shadow-dark;
+    box-shadow: $shadow-elevation-8;
 
     @media only screen and (max-width: $bp-4){
       display: none;
@@ -38,7 +41,7 @@
     z-index: 10;
     height: 100%;
     width: 100%;
-    transition: all .5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all .4s $aceleration-1;
 
     @media only screen and (max-width: $bp-4){
       transform: translateX(-100%);

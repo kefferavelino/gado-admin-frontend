@@ -1,0 +1,31 @@
+export interface Animal {
+  id: string
+  handlingId: string
+  birth?: string
+  age?: string
+  breed?: string
+  category?: string
+  class?: string
+  sex: string
+  lot?: string
+  name?: string
+  dam?: string
+  sire?: string
+  obs?: string
+  active: boolean
+  in?: string
+  inType?: string
+  out?: string
+  outType?: string
+}
+
+export interface Sire {
+  id: string
+  breederId?: string
+  name: string
+  birth?: string
+  breeder?: string
+  source?: string
+  breed: string
+  obs: string
+}
