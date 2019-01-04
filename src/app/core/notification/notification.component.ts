@@ -20,11 +20,17 @@ export class NotificationComponent implements OnInit {
   @HostListener('document:click', ['$event', '$event.target'])
   onClick(event: MouseEvent, targetElement: HTMLElement) {
     if (!targetElement) {
+      console.log(targetElement);
       return;
+
     }
 
     const clickedInside = this.elementRef.nativeElement.contains(targetElement);
+    console.log(this.elementRef.nativeElement);
+    console.log(targetElement);
     if (!clickedInside) {
+      console.log(this.elementRef.nativeElement);
+        console.log(targetElement);
         this.isOpen = false;
     }
   }
