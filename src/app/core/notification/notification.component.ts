@@ -33,9 +33,16 @@ export class NotificationComponent implements OnInit {
   constructor(private elementRef: ElementRef) {}
 
   ngOnInit() {
-
     this.notificationType = notificationTypes[this.notificationOption]
     this.notificationValue = this.notificationList.length;
+  }
+
+  toogleRead(notification: any){
+    notification.read = !notification.read;
+  }
+
+  toogleReadAll() {
+    this.notificationList.map(notification => notification.read = true)
   }
 
 }

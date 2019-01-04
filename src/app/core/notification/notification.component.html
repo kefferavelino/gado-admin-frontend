@@ -1,5 +1,5 @@
 <a class="user-nav__icon-box" [class.open]="isOpen" (click)="isOpen = !isOpen">
-  <svg class="user-nav__icon svg">
+  <svg class="user-nav__icon icon">
     <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + notificationType.iconName"></use>
   </svg>
   <span class="user-nav__notification">{{ notificationValue }}</span>
@@ -19,7 +19,7 @@
   <div *ngIf="notifications?.length !== 0; then thenBlock else elseBlock;"></div>
 
   <div class="notification__footer">
-    <button class="btn" (click)="console.log(isOpen)">Marcar todas como lidas</button>
+    <button class="btn" (click)="toogleReadAll()">Marcar todas como lidas</button>
   </div>
 
 </div>
@@ -38,9 +38,10 @@
           <div class="notification__time">{{ notification.lastTime }}</div>
         </div>
 
-        <button class="btn notification__btn" type="button" (click)="delete(notification)">
+        <button class="btn notification__btn" type="button" (click)="toogleRead(notification)">
           <svg class="icon">
-            <use xlink:href="/assets/svg/sprites.svg#icon-close"></use>
+            <use xlink:href="/assets/svg/sprites.svg#icon-check_box_outline_blank" *ngIf="!notification.read"></use>
+            <use xlink:href="/assets/svg/sprites.svg#icon-check_box" *ngIf="notification.read"></use>
           </svg>
         </button>
 

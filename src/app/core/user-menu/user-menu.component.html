@@ -1,7 +1,41 @@
 <a class="user-nav__user" [class.open]="isOpen" (click)="isOpen = !isOpen">
   <img [src]="currentUser?.photoURL || 'assets/images/avatars/noavatar.png'" alt="User photo" class="user-nav__user-photo">
   <span class="user-nav__user-name">{{currentUser?.name || Hari}}</span>
-  <svg class="user-nav__user-arr" [class.user-nav__user-arr--open]="isOpen">
+  <svg class="user-nav__user-arr icon" [class.open]="isOpen">
     <use xlink:href="/assets/svg/sprites.svg#icon-chevron-down"></use>
   </svg>
 </a>
+
+<div class="user-menu__dropdown" [class.open]="isOpen">
+
+<ul class="user-menu__options">
+  <li class="user-menu__option">
+    <a href="#" class="user-menu__name">
+      Perfil
+    </a>
+    <svg class="icon user-menu__icon">
+      <use xlink:href="/assets/svg/sprites.svg#icon-person"></use>
+    </svg>
+  </li>
+
+  <li class="user-menu__option">
+    <a href="#" class="user-menu__name">
+      Configurações
+    </a>
+    <svg class="icon user-menu__icon">
+      <use xlink:href="/assets/svg/sprites.svg#icon-settings"></use>
+    </svg>
+  </li>
+
+  <li class="user-menu__option user-menu__option-logout" (click)="logout()">
+    <a href="#" class="user-menu__name">
+      Sair
+    </a>
+    <svg class="icon user-menu__icon">
+      <use xlink:href="/assets/svg/sprites.svg#icon-exit_to_app"></use>
+    </svg>
+  </li>
+
+</ul>
+
+</div>
