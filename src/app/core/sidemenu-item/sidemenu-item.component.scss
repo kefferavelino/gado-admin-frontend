@@ -1,0 +1,74 @@
+@import 'variables';
+@import 'mixins';
+
+.sidemenu {
+  user-select: none;
+  padding: 1rem;
+
+  .secondary {
+    //display: none;
+    background-color: lighten($color-0, 5);
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: all .1s;
+
+    @media only screen and (max-width: $bp-4){
+      flex-direction: row;
+    }
+
+    &--icon {
+      height: calc(#{$sidebar-w} - 4rem);
+      width: calc(#{$sidebar-w} - 4rem);
+      fill: $color-grey-light-2;
+
+      @media only screen and (max-width: $bp-4){
+        height: 4rem;
+        width: 4rem;
+      }
+    }
+
+    &--description {
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: $color-grey-light-2;
+
+      @media only screen and (max-width: $bp-4){
+        font-size: 1.6rem;
+        margin-left: 1rem;
+        flex:1;
+        font-weight: 500;
+      }
+    }
+
+    &--icon-toggle {
+      fill: $color-grey-light-2;
+      height: 2rem;
+      width: 2rem;
+      transition: all .2s;
+
+      &.open {
+        transform: rotate(180deg);
+      }
+
+    }
+    @media (hover:hover){
+      &:hover {
+        transform: scale(1.1);
+      }
+
+      &:hover *{
+        fill: $color-white;
+        color: $color-white;
+      }
+    }
+
+  }
+
+
+}

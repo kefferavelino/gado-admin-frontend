@@ -14,5 +14,7 @@
 
 
 <nav class="sidebar__nav">
-  SIDEBAR
+  <div class="sidebar__nav--container">
+      <gadm-sidemenu-item class="sidebar__nav--menu" *ngFor="let menu of sideMenu" [menu]="menu"> </gadm-sidemenu-item>
+  </div>
 </nav>

@@ -15,6 +15,7 @@ import { FooterComponent } from './footer/footer.component';
 import { UserNavComponent } from './user-nav/user-nav.component';
 import { UserMenuComponent } from './user-menu/user-menu.component';
 import { NotificationComponent } from './notification/notification.component';
+import { SidemenuItemComponent } from './sidemenu-item/sidemenu-item.component';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     suppressScrollX: true
@@ -38,7 +39,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     FooterComponent,
     UserNavComponent,
     UserMenuComponent,
-    NotificationComponent
+    NotificationComponent,
+    SidemenuItemComponent
   ],
   providers: [
     {

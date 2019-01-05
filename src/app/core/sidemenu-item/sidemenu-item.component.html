@@ -1,0 +1,26 @@
+<div class="sidemenu" [ngClass]="{'secondary': secondaryMenu, 'primary': !secondaryMenu}">
+  <div class="sidemenu__link" *ngIf = "menu.sub !== undefined" (click)="menu.open = !menu.open" [class.open]="menu.open">
+    <svg class="sidemenu__link--icon icon">
+      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + menu.icon"></svg:use>
+    </svg>
+    <h3 class="sidemenu__link--description">
+      {{menu.name}}
+    </h3>
+    <svg class="sidemenu__link--icon-toggle icon" [class.open]="menu.open">
+      <svg:use xlink:href="/assets/svg/sprites.svg#icon-chevron-down"></svg:use>
+    </svg>
+  </div>
+
+  <div class="sidemenu__link" *ngIf = "menu.sub === undefined">
+    <svg class="sidemenu__link--icon icon">
+      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + menu.icon"></svg:use>
+    </svg>
+    <h3 class="sidemenu__link--description">
+      {{menu.name}}
+    </h3>
+  </div>
+
+  <div class="sidemenu__submenu" *ngIf="menu.open">
+    <gadm-sidemenu-item *ngFor="let submenu of menu?.sub" [menu]="submenu" [secondaryMenu]="true" > </gadm-sidemenu-item>
+  </div>
+</div>

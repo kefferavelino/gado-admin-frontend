@@ -1,8 +1,8 @@
 <a class="user-nav__icon-box" [class.open]="isOpen" (click)="isOpen = !isOpen">
   <svg class="user-nav__icon icon">
-    <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + notificationType.iconName"></use>
+    <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + notificationType.iconName"></svg:use>
   </svg>
-  <span class="user-nav__notification">{{ notificationValue }}</span>
+  <span class="user-nav__notification" *ngIf="notificationValue > 0">{{ notificationValue }}</span>
 </a>
 
 <div class="notification__dropdown" [class.open]="isOpen">
@@ -27,10 +27,10 @@
 <ng-template #thenBlock>
   <perfect-scrollbar class="notification__content">
 
-    <div *ngFor="let notification of notificationList; last as isLast" class="notification__row">
+    <div *ngFor="let notification of notificationList; last as isLast" class="notification__row" (click)="toogleRead(notification)">
 
         <svg class="icon notification__icon">
-          <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + notification.icon"></use>
+          <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + notification.icon"></svg:use>
         </svg>
 
         <div class="notification__description">
@@ -38,10 +38,10 @@
           <div class="notification__time">{{ notification.lastTime }}</div>
         </div>
 
-        <button class="btn notification__btn" type="button" (click)="toogleRead(notification)">
+        <button class="btn notification__btn" type="button" >
           <svg class="icon">
-            <use xlink:href="/assets/svg/sprites.svg#icon-check_box_outline_blank" *ngIf="!notification.read"></use>
-            <use xlink:href="/assets/svg/sprites.svg#icon-check_box" *ngIf="notification.read"></use>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-check_box_outline_blank" *ngIf="!notification.read"></svg:use>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-check_box" *ngIf="notification.read"></svg:use>
           </svg>
         </button>
 

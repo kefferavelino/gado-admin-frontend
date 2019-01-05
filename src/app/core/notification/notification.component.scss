@@ -84,9 +84,14 @@
   }
 
   &__row {
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: flex-start;
+
+    &:hover {
+      filter: brightness(.8);
+    }
   }
 
   &__icon {
@@ -109,8 +114,8 @@
   }
 
   &__btn {
-    height: 4rem;
-    width: 4rem;
+    height: 3rem;
+    width: 3rem;
     padding: .5rem;
     margin: .5rem;
     background-color: $color-white;

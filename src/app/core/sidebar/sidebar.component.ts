@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
+import { sideMenu } from './menu-element'
 
 @Component({
   selector: 'gadm-sidebar',
@@ -6,6 +7,9 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./sidebar.component.scss']
 })
 export class SidebarComponent implements OnInit {
+
+  @Input() iconOnly:boolean = false;
+  public sideMenu = sideMenu;
 
   constructor() { }
 
