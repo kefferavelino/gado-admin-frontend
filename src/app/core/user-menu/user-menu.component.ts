@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, HostListener, ElementRef } from '@angular/core';
-import { userFake } from './user-fake'
+import { userFake } from '../services/user-fake'
 
 import { AuthService } from '../../auth/auth.service'
 

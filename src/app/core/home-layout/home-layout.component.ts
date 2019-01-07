@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 
 import { CattleService } from 'src/app/core/services/cattle.service';
 
+import { PageTitles } from '../services/feature-page-titles'
 
 @Component({
   selector: 'gadm-home-layout',
@@ -10,10 +11,13 @@ import { CattleService } from 'src/app/core/services/cattle.service';
 })
 export class HomeLayoutComponent implements OnInit {
 
+  pageTitles = PageTitles
+
   constructor(private cattleService: CattleService) { }
 
   ngOnInit() {
     this.cattleService.initGlobaVariables()
+    console.log(this.pageTitles['dashboard'])
   }
 
   ngOnDestroy() {

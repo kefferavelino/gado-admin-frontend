@@ -64,3 +64,27 @@
     background-color: $color-grey-light-2;
   }
 }
+
+.main {
+
+  &__header {
+    background-color: $color-grey-light-2;
+    box-shadow: $shadow-elevation-4;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+  }
+
+  &__page-title {
+    display: inline-block;
+    font-size: 2rem;
+    margin: 0 1rem;
+  }
+
+  &__page-subtitle {
+    display: inline-block;
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin: 0 1rem;
+  }
+}

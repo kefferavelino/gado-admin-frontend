@@ -2,7 +2,7 @@ export const sideMenu = [
     {
         'name': 'Painel',
         'icon': 'icon-line-chart',
-        'link': false,
+        'link': '/dashboard',
         'open': false,
         'chip': false,
     },
@@ -14,21 +14,21 @@ export const sideMenu = [
         'sub': [
             {
                 'name': 'Ativo',
-                'link': '.',
+                'link': '/cattle-active',
                 'icon': 'icon-cattle-list',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Inativo',
-                'link': '.',
+                'link': '/cattle-inactive',
                 'icon': 'icon-cattle-arq',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Reprodutores',
-                'link': '.',
+                'link': '/sires',
                 'icon': 'icon-cattle-rep',
                 'chip': false,
                 'open': false,

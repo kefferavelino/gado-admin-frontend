@@ -12,6 +12,8 @@ import { RoutingModule } from 'src/app/routing/routing.module';
 import { CoreModule } from 'src/app/core/core.module';
 import { AuthModule } from 'src/app/auth/auth.module';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { CattleModule } from 'src/app/cattle/cattle.module';
+import { DashboardModule } from 'src/app/dashboard/dashboard.module';
 
 import { AppComponent } from './app.component';
 
@@ -31,6 +33,8 @@ import { AuthGuardService } from './auth/auth-guard.service';
     CoreModule,
     RoutingModule,
     SharedModule,
+    CattleModule,
+    DashboardModule,
     AuthModule,
     AngularFireModule.initializeApp(environment.firebase),
     AngularFirestoreModule,

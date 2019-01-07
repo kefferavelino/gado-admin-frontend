@@ -2,7 +2,7 @@ import { Component, OnInit, Input, HostListener, ElementRef } from '@angular/cor
 
 import { AuthService } from '../../auth/auth.service'
 
-import { ToolbarHelpers } from './toolbar.helpers';
+import { ToolbarHelpers } from '../services/toolbar.helpers';
 
 
 @Component({

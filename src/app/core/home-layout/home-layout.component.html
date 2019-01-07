@@ -4,7 +4,11 @@
   <gadm-sidebar class="home__sidebar"></gadm-sidebar>
 
   <main class="home__main">
-    MAIN - TESTE
+    <section class="main__header">
+      <h1 class="main__page-title">{{pageTitles['dashboard'].title}}</h1>
+      <h2 class="main__page-subtitle">{{pageTitles['dashboard'].subtitle}}</h2>
+    </section>
+    <router-outlet></router-outlet>
   </main>
 
   <gadm-footer class="home__footer"></gadm-footer>
