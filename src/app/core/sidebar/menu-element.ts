@@ -8,28 +8,28 @@ export const sideMenu = [
     },
     {
         'name': 'Rebanho',
-        'icon': 'icon-logo-angus',
+        'icon': 'icon-cattle',
         'link': false,
         'open': false,
         'sub': [
             {
                 'name': 'Ativo',
                 'link': '.',
-                'icon': 'icon-assignment',
+                'icon': 'icon-cattle-list',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Inativo',
                 'link': '.',
-                'icon': 'icon-archive',
+                'icon': 'icon-cattle-arq',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Reprodutores',
                 'link': '.',
-                'icon': 'icon-logo-angus',
+                'icon': 'icon-cattle-rep',
                 'chip': false,
                 'open': false,
             }

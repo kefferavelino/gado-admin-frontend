@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
 import { HomeLayoutComponent } from 'src/app/core/home-layout/home-layout.component'
-import { LoginLayoutComponent } from 'src/app/core/login-layout/login-layout.component'
+import { LoginLayoutComponent } from 'src/app/auth/login-layout/login-layout.component'
 
 import { LoginComponent } from 'src/app/auth/login/login.component'
 

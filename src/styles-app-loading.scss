@@ -1,0 +1,40 @@
+@import 'sass/abstracts/variables';
+
+.loading {
+
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  height: 100vh;
+  width: 100vw;
+  z-index: 2000;
+
+  &__logo{
+    height: 5rem;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+  }
+
+  &__logo-img{
+    padding: 3px;
+    width: 8rem;
+  }
+
+  &__logo-text{
+    font-size: 3rem;
+    font-weight: 500;
+    color: $color-black;
+  }
+
+  &__loader {
+    width: 10rem;
+    height: 1rem;
+    border-radius: .5rem;
+    background-color: $color-black;
+  }
+}

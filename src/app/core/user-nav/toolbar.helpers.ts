@@ -9,7 +9,7 @@ export const ToolbarHelpers = {
 	    },
 	    {
 	        id: 'id',
-					icon: 'icon-logo-angus',
+					icon: 'icon-logo',
 	        title: 'Notificação 2',
 	        lastTime: 'Há 30 min',
 	        read: false
@@ -30,7 +30,7 @@ export const ToolbarHelpers = {
 	    },
 	    {
 	        id: 'id',
-					icon: 'icon-logo-angus',
+					icon: 'icon-logo',
 	        title: 'Notificação 2',
 	        lastTime: 'Há 30 min',
 	        read: true
@@ -51,7 +51,7 @@ export const ToolbarHelpers = {
 	    },
 	    {
 	        id: 'id',
-					icon: 'icon-logo-angus',
+					icon: 'icon-logo',
 	        title: 'Notificação 2',
 	        lastTime: 'Há 30 min',
 	        read: true
