@@ -1,6 +1,8 @@
 import { Component, OnInit, Input } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 import { ContentHeader } from '../../core/models/content-header.model'
+import { PageTitles } from '../../core/config/page-titles'
 
 @Component({
   selector: 'gadm-content-header',
@@ -9,11 +11,16 @@ import { ContentHeader } from '../../core/models/content-header.model'
 })
 export class ContentHeaderComponent implements OnInit {
 
-  @Input() contentHeader: ContentHeader
+  contentHeader: ContentHeader
+  currentPage: string
 
-  constructor() { }
+  constructor(private route: ActivatedRoute) { }
 
   ngOnInit() {
+    this.route.url.subscribe(url => {
+      this.currentPage = url.toString()
+      this.contentHeader = PageTitles[this.currentPage]
+    })
   }
 
 }

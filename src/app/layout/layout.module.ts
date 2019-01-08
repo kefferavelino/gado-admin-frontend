@@ -2,6 +2,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RoutingModule } from 'src/app/routing/routing.module';
 
+import { SharedModule } from 'src/app/shared/shared.module';
+
+
 import { LayoutComponent } from './layout/layout.component';
 import { HeaderComponent } from './header/header.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
@@ -24,7 +27,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   imports: [
     CommonModule,
     RoutingModule,
-    PerfectScrollbarModule
+    PerfectScrollbarModule,
+    SharedModule
   ],
   declarations: [
     LayoutComponent,

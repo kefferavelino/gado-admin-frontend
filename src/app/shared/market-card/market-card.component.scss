@@ -1,0 +1,59 @@
+@import 'variables';
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  position: relative;
+  align-content: center;
+  justify-content: center;
+
+  background-color: $color-1;
+  color: $color-white;
+  box-shadow: $shadow-elevation-4;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: darken($color-1,5);
+  }
+
+  &__icon-svg {
+    fill: $color-white;
+    height: 5rem;
+    width: 5rem;
+
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    padding: .5rem;
+
+  }
+
+  &__title {
+    text-transform: uppercase;
+  }
+
+  &__value {
+    border-bottom: solid 1px $color-white;
+    padding-bottom: .5rem;
+    font-weight: 600;
+  }
+
+  &__info-source {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+  }
+
+  &__value-trend {
+    fill: $color-white;
+    height: 2rem;
+    width: 2rem;
+
+    position: absolute;
+    right: 1rem;
+    bottom: 50%;
+  }
+}
