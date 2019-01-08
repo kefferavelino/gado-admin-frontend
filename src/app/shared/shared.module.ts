@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { ContentHeaderComponent } from './content-header/content-header.component';
 import { MarketCardComponent } from './market-card/market-card.component';
 
+
+
 @NgModule({
   imports: [
     CommonModule
@@ -14,6 +16,8 @@ import { MarketCardComponent } from './market-card/market-card.component';
   exports: [
     ContentHeaderComponent,
     MarketCardComponent
+  ],
+  providers: [
   ]
 })
 export class SharedModule { }

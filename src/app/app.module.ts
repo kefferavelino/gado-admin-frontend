@@ -22,6 +22,12 @@ import { environment } from '../environments/environment';
 import { AuthService } from './core/auth.service'
 import { AuthGuardService } from './core/auth-guard.service';
 
+import {LOCALE_ID} from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localePt from '@angular/common/locales/pt';
+
+registerLocaleData(localePt, 'pt');
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -43,8 +49,9 @@ import { AuthGuardService } from './core/auth-guard.service';
   ],
   providers: [
     AuthService,
-    AuthGuardService
-    ],
+    AuthGuardService,
+    { provide: LOCALE_ID, useValue: 'pt' }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

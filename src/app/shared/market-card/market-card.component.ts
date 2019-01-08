@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
   selector: 'gadm-market-card',
@@ -6,6 +6,22 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./market-card.component.scss']
 })
 export class MarketCardComponent implements OnInit {
+
+/*
+$color-0: #222d32;
+$color-1: #114B5F;
+$color-2: #1A936F;
+$color-3: #88D498;
+$color-4: #C6DABF;
+$color-5: #F3E9D2;
+*/
+
+  @Input()icon: string;
+  @Input()title: string;
+  @Input()value: string;
+  @Input()source: string;
+  @Input()trend: "up" | "down" |"flat";
+  @Input()color: 0 | 1 | 2 | 3 | 4 | 5;
 
   constructor() { }
 

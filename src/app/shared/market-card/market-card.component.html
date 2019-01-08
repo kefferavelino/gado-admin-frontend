@@ -1,16 +1,16 @@
 <div class="card">
   <div class="card__icon">
     <svg class="card__icon-svg icon">
-      <svg:use xlink:href="/assets/svg/sprites.svg#icon-calf"></svg:use>
+      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + icon"></svg:use>
     </svg>
   </div>
 
   <div class="card__info">
-    <div class="card__title">Bezerro</div>
-    <div class="card__value">1200,00</div>
+    <div class="card__title">{{title || 'title'}}</div>
+    <div class="card__value">{{(value || 0 )| currency : 'BRL' }}</div>
     <svg class="card__value-trend icon">
-      <svg:use xlink:href="/assets/svg/sprites.svg#icon-chevron-down"></svg:use>
+      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-trending_' + trend"></svg:use>
     </svg>
-    <div class="card__info-source">Fonte: Cpea/ESALQ-USP</div>
+    <div class="card__info-source">Fonte: {{ source }}</div>
   </div>
 </div>
