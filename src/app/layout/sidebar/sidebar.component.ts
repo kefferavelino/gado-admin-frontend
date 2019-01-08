@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { sideMenu } from '../../core/services/menu-element'
+import { sideMenu } from '../../core/config/menu-elements'
 
 @Component({
   selector: 'gadm-sidebar',

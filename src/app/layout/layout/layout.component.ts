@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 
 import { CattleService } from 'src/app/core/services/cattle.service';
 
-import { PageTitles } from '../../core/services/feature-page-titles'
+import { PageTitles } from '../../core/config/feature-page-titles'
 
 @Component({
   selector: 'gadm-layout',

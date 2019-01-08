@@ -1,6 +1,6 @@
 import { Component, OnInit, OnChanges, Input, HostListener, ElementRef } from '@angular/core';
 
-import { notificationTypes } from '../../core/services/notification-types'
+import { notificationTypes } from '../../core/config/notification-types'
 
 @Component({
   selector: 'gadm-notification',
