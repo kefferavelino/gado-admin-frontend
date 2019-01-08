@@ -3,13 +3,13 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms'
 import { HttpClientModule } from "@angular/common/http";
 
-
 import { AngularFireModule } from '@angular/fire';
 import { AngularFirestoreModule } from '@angular/fire/firestore';
 import { AngularFireDatabaseModule } from '@angular/fire/database';
 
 import { RoutingModule } from 'src/app/routing/routing.module';
 import { CoreModule } from 'src/app/core/core.module';
+import { LayoutModule } from 'src/app/layout/layout.module';
 import { AuthModule } from 'src/app/auth/auth.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { CattleModule } from 'src/app/cattle/cattle.module';
@@ -31,6 +31,7 @@ import { AuthGuardService } from './auth/auth-guard.service';
     ReactiveFormsModule,
     HttpClientModule,
     CoreModule,
+    LayoutModule,
     RoutingModule,
     SharedModule,
     CattleModule,

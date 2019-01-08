@@ -1,16 +1,19 @@
 import { Component, OnInit, Input, HostListener, ElementRef } from '@angular/core';
-import { userFake } from '../services/user-fake'
 
 import { AuthService } from '../../auth/auth.service'
 
+import { ToolbarHelpers } from '../../core/services/toolbar.helpers';
+
+
 @Component({
-  selector: 'gadm-user-menu',
-  templateUrl: './user-menu.component.html',
-  styleUrls: ['./user-menu.component.scss']
+  selector: 'gadm-user-nav',
+  templateUrl: './user-nav.component.html',
+  styleUrls: ['./user-nav.component.scss']
 })
-export class UserMenuComponent implements OnInit {
+export class UserNavComponent implements OnInit {
 
   isOpen: boolean = false;
+  toolbarHelpers = ToolbarHelpers;
 
   @Input() currentUser = null;
   @HostListener('document:click', ['$event', '$event.target'])
@@ -29,11 +32,8 @@ export class UserMenuComponent implements OnInit {
               private authService: AuthService) {}
 
   ngOnInit() {
-    this.currentUser = userFake;
   }
 
-  logout(){
-    this.authService.logout()
-  }
+
 
 }
