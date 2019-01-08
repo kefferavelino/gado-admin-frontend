@@ -20,7 +20,7 @@
     </h3>
   </div>
 
-  <div class="sidemenu__submenu" *ngIf="menu.open">
+  <div class="sidemenu__submenu" [style.max-height.px]="calcMaxHeight()">
     <gadm-sidemenu-item *ngFor="let submenu of menu?.sub" [menu]="submenu" [secondaryMenu]="true" > </gadm-sidemenu-item>
   </div>
 </div>

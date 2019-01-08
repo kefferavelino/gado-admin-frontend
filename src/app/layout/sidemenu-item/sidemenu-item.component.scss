@@ -57,6 +57,7 @@
       }
 
     }
+
     @media (hover:hover){
       &:hover {
         transform: scale(1.1) translateX(.5rem);
@@ -70,6 +71,19 @@
     }
 
   }
+
+  &__submenu {
+    transform-origin: top center;
+    max-height: 0;
+    transition: max-height .3s ease-out;
+    overflow: hidden;
+  }
+
+  &__link.open ~ &__submenu{
+    // max-height: 30rem;
+  }
+
+
 
 
 }

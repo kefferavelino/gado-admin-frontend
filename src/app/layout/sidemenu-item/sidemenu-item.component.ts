@@ -16,4 +16,13 @@ export class SidemenuItemComponent implements OnInit {
   ngOnInit() {
   }
 
+  calcMaxHeight() {
+    if(this.menu.open) {
+      return 96 * this.menu.sub.length;
+    } else {
+      return 0;
+    }
+
+  }
+
 }
