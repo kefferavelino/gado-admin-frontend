@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CattleComponent } from './cattle.component';
+import { CattleComponent } from './cattle/cattle.component';
 
 @NgModule({
   imports: [

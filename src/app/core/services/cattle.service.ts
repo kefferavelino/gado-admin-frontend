@@ -6,8 +6,8 @@ import { AngularFireDatabase } from '@angular/fire/database';
 import { Observable, Subscription } from 'rxjs'
 import { HttpClient  } from '@angular/common/http';
 
-import { Animal, Sire } from '../../shared/models/animal.model'
-import { Birth, Mount } from '../../shared/models/events.model'
+import { Animal, Sire } from '../models/animal.model'
+import { Birth, Mount } from '../models/events.model'
 
 @Injectable({
   providedIn: 'root'

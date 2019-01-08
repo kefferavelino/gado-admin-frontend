@@ -1,10 +1,16 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ContentHeaderComponent } from './content-header/content-header.component';
 
 @NgModule({
   imports: [
     CommonModule
   ],
-  declarations: []
+  declarations: [
+    ContentHeaderComponent
+  ],
+  exports: [
+    ContentHeaderComponent
+  ]
 })
 export class SharedModule { }

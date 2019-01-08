@@ -1,23 +1,23 @@
 export const PageTitles = {
-  'dashboard' : {
+  dashboard : {
     title: 'Painel',
     subtitle: 'Indicadores Principais',
     icon: 'icon-line-chart'
   },
 
-  'cattle-active' : {
+  cattleActive : {
     title: 'Gestão de Rebanho',
     subtitle: 'Ativos',
     icon: 'icon-cattle-list'
   },
 
-  'cattle-inactive' : {
+  cattleInactive : {
     title: 'Gestão de Rebanho',
     subtitle: 'Histórico',
     icon: 'icon-cattle-arq'
   },
 
-  'sires' : {
+  sires : {
     title: 'Gestão de Rebanho',
     subtitle: 'Reprodutores Externos',
     icon: 'icon-cattle-rep'

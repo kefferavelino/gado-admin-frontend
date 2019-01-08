@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { Animal, Sire } from '../../shared/models/animal.model'
+import { Animal, Sire } from '../models/animal.model'
 import { AngularFirestore } from '@angular/fire/firestore';
 import { Observable, Subscription } from 'rxjs'
 

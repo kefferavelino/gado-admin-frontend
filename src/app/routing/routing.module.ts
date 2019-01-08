@@ -4,8 +4,8 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { LayoutComponent } from 'src/app/layout/layout/layout.component'
 import { LandingPageComponent } from 'src/app/unguarded/landing-page/landing-page.component'
-import { CattleComponent } from 'src/app/cattle/cattle.component';
-import { DashboardComponent } from 'src/app/dashboard/dashboard.component';
+import { CattleComponent } from 'src/app/cattle/cattle/cattle.component';
+import { DashboardComponent } from 'src/app/dashboard/dashboard/dashboard.component';
 
 import { LoginComponent } from 'src/app/unguarded/login/login.component'
 
