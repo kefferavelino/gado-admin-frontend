@@ -3,13 +3,13 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
 import { LayoutComponent } from 'src/app/layout/layout/layout.component'
-import { LoginLayoutComponent } from 'src/app/auth/login-layout/login-layout.component'
+import { LandingPageComponent } from 'src/app/unguarded/landing-page/landing-page.component'
 import { CattleComponent } from 'src/app/cattle/cattle.component';
 import { DashboardComponent } from 'src/app/dashboard/dashboard.component';
 
-import { LoginComponent } from 'src/app/auth/login/login.component'
+import { LoginComponent } from 'src/app/unguarded/login/login.component'
 
-import { AuthGuardService } from 'src/app/auth/auth-guard.service';
+import { AuthGuardService } from 'src/app/core/auth-guard.service';
 
 const routes: Routes = [
   {
@@ -28,7 +28,7 @@ const routes: Routes = [
   },
   {
     path: '',
-    component: LoginLayoutComponent,
+    component: LandingPageComponent,
     children: [
       {path:'', redirectTo: 'login', pathMatch: 'full'},
       {path:'login', component: LoginComponent}

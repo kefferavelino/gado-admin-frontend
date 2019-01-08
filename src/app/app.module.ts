@@ -10,7 +10,7 @@ import { AngularFireDatabaseModule } from '@angular/fire/database';
 import { RoutingModule } from 'src/app/routing/routing.module';
 import { CoreModule } from 'src/app/core/core.module';
 import { LayoutModule } from 'src/app/layout/layout.module';
-import { AuthModule } from 'src/app/auth/auth.module';
+import { UnguardedModule } from 'src/app/unguarded/unguarded.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { CattleModule } from 'src/app/cattle/cattle.module';
 import { DashboardModule } from 'src/app/dashboard/dashboard.module';
@@ -19,24 +19,24 @@ import { AppComponent } from './app.component';
 
 import { environment } from '../environments/environment';
 
-import { AuthService } from './auth/auth.service'
-import { AuthGuardService } from './auth/auth-guard.service';
+import { AuthService } from './core/auth.service'
+import { AuthGuardService } from './core/auth-guard.service';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
   ],
   imports: [
     BrowserAnimationsModule,
     ReactiveFormsModule,
     HttpClientModule,
     CoreModule,
+    UnguardedModule,
     LayoutModule,
     RoutingModule,
     SharedModule,
     CattleModule,
     DashboardModule,
-    AuthModule,
     AngularFireModule.initializeApp(environment.firebase),
     AngularFirestoreModule,
     AngularFireDatabaseModule

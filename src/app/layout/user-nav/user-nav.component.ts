@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, HostListener, ElementRef } from '@angular/core';
 
-import { AuthService } from '../../auth/auth.service'
+import { AuthService } from '../../core/auth.service'
 
 import { ToolbarHelpers } from '../../core/services/toolbar.helpers';
 

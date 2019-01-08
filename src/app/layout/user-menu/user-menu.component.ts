@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, HostListener, ElementRef } from '@angular/core';
 import { userFake } from '../../core/services/user-fake'
 
-import { AuthService } from '../../auth/auth.service'
+import { AuthService } from '../../core/auth.service'
 
 @Component({
   selector: 'gadm-user-menu',
