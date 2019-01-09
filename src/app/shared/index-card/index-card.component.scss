@@ -1,0 +1,86 @@
+@import 'variables';
+
+.card {
+  display: grid;
+  position: relative;
+  align-content: center;
+  //justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+
+  color: $color-white;
+  box-shadow: $shadow-elevation-4;
+  transition: all .2s;
+
+  &.color0 {
+    background-color: $color-0;
+    .card__icon-svg {
+      fill: darken($color-0,5);
+    }
+  }
+  &.color1 {
+    background-color: $color-1;
+    .card__icon-svg {
+      fill: darken($color-1,5);
+    }
+  }
+  &.color2 {
+    background-color: $color-2;
+    .card__icon-svg {
+      fill: darken($color-2,5);
+    }
+  }
+  &.color3 {
+    background-color: $color-3;
+    .card__icon-svg {
+      fill: darken($color-3,5);
+    }
+  }
+
+  &.color4 {
+    background-color: $color-4;
+    .card__icon-svg {
+      fill: darken($color-4, 5);
+    }
+  }
+
+  &:hover &__icon-svg{
+    transform: scale(1.8);
+  }
+
+
+  &__icon {
+    position: absolute;
+    right: 2rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+  }
+
+  &__icon-svg {
+    fill: $color-white;
+    height: 6rem;
+    width: 6rem;
+    transition: all 1s;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    padding: .5rem;
+    z-index: 2;
+  }
+
+  &__title {
+    text-transform: uppercase;
+    font-size: 1.2rem;
+  }
+
+  &__value {
+    padding-bottom: .5rem;
+    font-size: 4rem;
+    font-weight: 700;
+  }
+
+}
