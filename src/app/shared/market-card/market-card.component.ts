@@ -21,7 +21,7 @@ $color-5: #F3E9D2;
   @Input()value: string;
   @Input()source: string;
   @Input()trend: "up" | "down" |"flat";
-  @Input()color: 0 | 1 | 2 | 3 | 4 | 5;
+  @Input()color: 'color0' | 'color1' | 'color2' | 'color3' | 'color4';
 
   constructor() { }
 
