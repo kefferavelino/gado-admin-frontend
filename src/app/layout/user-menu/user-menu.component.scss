@@ -28,7 +28,7 @@
     margin-right: 0.5rem;
 
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       display: none;
     }
   }
@@ -42,7 +42,7 @@
       transform: rotate(180deg);
     }
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       display: none;
     }
   }

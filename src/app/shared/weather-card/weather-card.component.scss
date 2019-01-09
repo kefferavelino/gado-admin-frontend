@@ -1,0 +1,73 @@
+@import 'variables';
+
+.card {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  position: relative;
+  align-content: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: right;
+
+  color: $color-black;
+  background-color: $color-white;
+  box-shadow: $shadow-elevation-4;
+  transition: all .2s;
+
+
+  &:hover {
+    transform: translateY(-.5rem) scale(1.03);
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: darken($color-white,5);
+  }
+
+  &__icon-svg {
+    fill: $color-black;
+    height: 5rem;
+    width: 5rem;
+
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    padding: .5rem;
+
+  }
+
+  &__title {
+    text-transform: uppercase;
+    font-size: 1.2rem;
+  }
+
+  &__values {
+    border-bottom: solid 1px $color-black;
+    padding-bottom: .5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  &__info-source {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  &__termo-icon{
+    fill: $color-black;
+    height: 1.5rem;
+    width: 1.5rem;
+    transform: translateX(.5rem);
+  }
+  &__rain-icon {
+    fill: $color-black;
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+}

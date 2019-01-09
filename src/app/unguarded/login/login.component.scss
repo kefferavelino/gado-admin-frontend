@@ -37,7 +37,7 @@
     background-color: $color-grey-light-2;
     border-radius: 3px;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       //filter: opacity(.8);
       background-color: transparent;
       max-height: 100%;
@@ -68,7 +68,7 @@
     fill: $color-black;
     width: 9rem;
     margin-right: 1rem;
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       height: 7rem;
       width: 13rem;
       fill: $color-white;
@@ -80,7 +80,7 @@
     font-weight: 500;
     color: $color-black;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       color: $color-white;
       font-size: 4rem;
     }
@@ -96,7 +96,7 @@
     text-transform: uppercase;
     padding: 1.8rem 3rem;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       color: $color-white;
       margin: 0 auto;
       display: block;

@@ -18,7 +18,7 @@
     cursor: pointer;
     transition: all .2s;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       flex-direction: row;
     }
 
@@ -27,7 +27,7 @@
       width: calc(#{$sidebar-w} - 4rem);
       fill: $color-grey-light-2;
 
-      @media only screen and (max-width: $bp-4){
+      @media only screen and (max-width: $bp-5){
         height: 4rem;
         width: 4rem;
       }
@@ -38,7 +38,7 @@
       text-transform: uppercase;
       color: $color-grey-light-2;
 
-      @media only screen and (max-width: $bp-4){
+      @media only screen and (max-width: $bp-5){
         font-size: 1.6rem;
         margin-left: 1rem;
         flex:1;
@@ -60,7 +60,7 @@
 
     @media (hover:hover){
       &:hover {
-        transform: scale(1.1) translateX(.5rem);
+        transform: scale(1.05) translateX(.5rem);
 
       }
 

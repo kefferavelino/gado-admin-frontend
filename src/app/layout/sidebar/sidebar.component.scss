@@ -14,7 +14,7 @@
     z-index: 10;
     box-shadow: $shadow-elevation-8;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       display: none;
     }
   }
@@ -44,7 +44,7 @@
     transition: all .4s $aceleration-1;
     margin-top: calc(#{$sidebar-w} + 0rem);
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       transform: translateX(-100%);
       margin-top: 0;
     }

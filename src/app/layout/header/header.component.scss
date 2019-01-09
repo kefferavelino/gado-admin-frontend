@@ -8,7 +8,7 @@
     height: 5rem;
     justify-content: center;
     display: none;
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       display: flex;
       background-color: $color-grey-dark-1;
     }
@@ -18,7 +18,7 @@
     padding: 3px;
     height: 5rem;
     width: 8rem;
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       fill: $color-white;
     }
   }
@@ -29,7 +29,7 @@
     color: $color-black;
     display: none;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       display: flex;
       color: $color-white;
     }
@@ -42,7 +42,7 @@
     align-self: stretch;
     grid-column: 2 / 3;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       grid-column: 1 / 2;
       grid-row: 2 / 3;
       justify-self: end;

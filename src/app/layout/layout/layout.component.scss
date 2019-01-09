@@ -14,7 +14,7 @@
                        "side main"
                        "side foot";
 
-  @media only screen and (max-width: $bp-4){
+  @media only screen and (max-width: $bp-5){
    grid-template-columns: minmax($sidebar-phone-w ,min-content) 1fr;
    grid-template-rows: $header-phone-h $header-phone-h 1fr $footer-h;
    grid-template-areas: "head head"
@@ -35,7 +35,7 @@
 
     //border-bottom: 1px solid $color-grey-light-2;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       grid-template-columns: 1fr;
       grid-template-rows: 1fr 1fr;
       justify-items: stretch;
@@ -46,7 +46,7 @@
     grid-area: side;
     position: relative;
 
-    @media only screen and (max-width: $bp-4){
+    @media only screen and (max-width: $bp-5){
       grid-row: 3 / 5;
       grid-column: 1 / 2;
       //transform: translateX(-100%);

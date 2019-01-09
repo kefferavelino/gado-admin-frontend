@@ -1,0 +1,27 @@
+<div class="card" [ngClass]="color">
+  <div class="card__info">
+    <div class="card__title">{{title || 'title'}}</div>
+
+    <div class="card__values">
+      <svg class="card__rain-icon icon">
+        <svg:use xlink:href="/assets/svg/sprites.svg#icon-rainy"></svg:use>
+      </svg>
+      <div class="card__value">{{ (rainValue || 0 )}} mm</div>
+
+      <svg class="card__termo-icon icon">
+        <svg:use xlink:href="/assets/svg/sprites.svg#icon-thermometer"></svg:use>
+      </svg>
+      <div class="card__value">{{ (tempValue || 30 )}} &deg;C</div>
+
+    </div>
+
+
+    <div class="card__info-source">{{ source }}</div>
+  </div>
+
+  <div class="card__icon">
+    <svg class="card__icon-svg icon">
+      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + icon"></svg:use>
+    </svg>
+  </div>
+</div>
