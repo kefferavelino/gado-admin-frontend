@@ -18,6 +18,14 @@ export interface Mount{
   obs?: string
 }
 
+export interface Death{
+  id: string
+  animalId: string
+  date: string
+  cause: string
+  obs?: string
+}
+
 export interface Event{
   id: string
   date: string

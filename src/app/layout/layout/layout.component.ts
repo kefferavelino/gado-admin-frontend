@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 
-import { CattleService } from 'src/app/core/services/cattle.service';
+import { DbService } from 'src/app/core/services/db.service';
 
 @Component({
   selector: 'gadm-layout',
@@ -9,14 +9,14 @@ import { CattleService } from 'src/app/core/services/cattle.service';
 })
 export class LayoutComponent implements OnInit {
 
-  constructor(private cattleService: CattleService) { }
+  constructor(private dbService: DbService) { }
 
   ngOnInit() {
-    this.cattleService.initGlobaVariables()
+    this.dbService.initGlobaVariables()
   }
 
   ngOnDestroy() {
-    this.cattleService.destroyGlobaVariables()
+    this.dbService.destroyGlobaVariables()
   }
 
 }

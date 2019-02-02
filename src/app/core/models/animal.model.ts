@@ -17,6 +17,8 @@ export interface Animal {
   inType?: string
   out?: string
   outType?: string
+  weaning?: string
+  firstMount?: string
 }
 
 export interface Sire {

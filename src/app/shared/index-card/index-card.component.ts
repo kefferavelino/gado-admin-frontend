@@ -1,5 +1,7 @@
 import { Component, OnInit, Input } from '@angular/core';
 
+import { CattleInfoIndexData } from  '../../core/models/cattle-info.model';
+
 @Component({
   selector: 'gadm-index-card',
   templateUrl: './index-card.component.html',
@@ -7,10 +9,7 @@ import { Component, OnInit, Input } from '@angular/core';
 })
 export class IndexCardComponent implements OnInit {
 
-  @Input()icon: string;
-  @Input()title: string;
-  @Input()value: string;
-  @Input()color: 'color0' | 'color1' | 'color2' | 'color3' | 'color4';
+  @Input() data: CattleInfoIndexData;
 
   constructor() { }
 

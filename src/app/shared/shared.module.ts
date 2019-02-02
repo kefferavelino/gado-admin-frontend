@@ -4,6 +4,7 @@ import { ContentHeaderComponent } from './content-header/content-header.componen
 import { MarketCardComponent } from './market-card/market-card.component';
 import { WeatherCardComponent } from './weather-card/weather-card.component';
 import { IndexCardComponent } from './index-card/index-card.component';
+import { BoxCollapsibleComponent } from './box-collapsible/box-collapsible.component';
 
 
 
@@ -15,13 +16,15 @@ import { IndexCardComponent } from './index-card/index-card.component';
     ContentHeaderComponent,
     MarketCardComponent,
     WeatherCardComponent,
-    IndexCardComponent
+    IndexCardComponent,
+    BoxCollapsibleComponent
   ],
   exports: [
     ContentHeaderComponent,
     MarketCardComponent,
     WeatherCardComponent,
-    IndexCardComponent
+    IndexCardComponent,
+    BoxCollapsibleComponent
   ],
   providers: [
   ]
