@@ -19,6 +19,9 @@ export interface Animal {
   outType?: string
   weaning?: string
   firstMount?: string
+  firstBirth?:string
+  countBirth?:number
+  calvingInterval?:number
 }
 
 export interface Sire {

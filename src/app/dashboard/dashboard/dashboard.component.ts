@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnChanges } from '@angular/core';
 
 import { dashboardItems } from '../../core/config/dashboard-items'
+import { DashboardService } from '../../core/services/dashboard.service'
 
 import { CattleInfoData } from '../../core/models/cattle-info.model'
 
@@ -9,14 +10,18 @@ import { CattleInfoData } from '../../core/models/cattle-info.model'
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, OnChanges {
 
-  public dashboardItems:CattleInfoData[] = <CattleInfoData[]>dashboardItems;
+  public dashboardItems:CattleInfoData[]
 
-  constructor() { }
+  constructor(private dashboard: DashboardService) { }
 
   ngOnInit() {
-    console.log(dashboardItems)
+    this.dashboardItems= this.dashboard.updatedDahsboard()
+  }
+
+  ngOnChanges() {
+    this.dashboardItems= this.dashboard.updatedDahsboard()
   }
 
 }

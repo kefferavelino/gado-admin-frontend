@@ -1,14 +1,17 @@
+import { Observable } from 'rxjs'
+
 export interface CattleInfoData {
   title: string
+  color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4'
   indexes: CattleInfoIndexData[]
   charts: CattleInfoChartData[]
 }
 
 export interface CattleInfoIndexData {
   title: string
-  value: number
+  value: Observable<number> | number
   icon: string
-  color: 'color0' | 'color1' | 'color2' | 'color3'
+  color: 'color0' | 'color1' | 'color2' | 'color3' | 'color4'
 }
 
 export interface CattleInfoChartData {

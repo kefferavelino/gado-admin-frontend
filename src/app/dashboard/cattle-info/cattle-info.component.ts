@@ -28,6 +28,8 @@ export class CattleInfoComponent implements OnInit {
 
     let date:string = '2018-06-01'
 
+    console.log(this.cattleIndexes)
+
     // this.cattle.cattle$(date).subscribe(cattle => {
     //   console.log('rebanho total: '+ cattle.length + ' OBSERVABLE')
     // })

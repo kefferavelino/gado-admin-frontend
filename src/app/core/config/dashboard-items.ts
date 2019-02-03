@@ -1,10 +1,11 @@
 export const dashboardItems = [
   {
     title: 'Plantel',
+    color: 'color0',
     indexes: [
       {
         title: 'Rebanho Total',
-        value: 485,
+        value: 490,
         icon: 'icon-cattle',
         color: 'color2'
       },
@@ -33,11 +34,12 @@ export const dashboardItems = [
   },
   {
     title: 'Matrizes',
+    color: 'color1',
     indexes: [
       {
-        title: 'Matrizes',
-        value: 254,
-        icon: 'icon-venus',
+        title: 'Int. entre Partos',
+        value: 1.4,
+        icon: 'icon-code',
         color: 'color2'
       },
       {
@@ -65,6 +67,7 @@ export const dashboardItems = [
   },
   {
     title: 'Bezerros',
+    color: 'color2',
     indexes: [
       {
         title: 'Bezerros',
@@ -97,6 +100,7 @@ export const dashboardItems = [
   },
   {
     title: 'Inseminações',
+    color: 'color3',
     indexes: [
       {
         title: 'Matrizes Inseminadas',
