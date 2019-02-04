@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 
-import { Observable, ReplaySubject } from 'rxjs'
+import { Observable } from 'rxjs'
+import { shareReplay, map } from 'rxjs/operators';
 import { HttpClient  } from '@angular/common/http';
 
 import { Animal, Sire } from '../models/animal.model'
@@ -10,60 +11,109 @@ import { Birth, Mount, Death } from '../models/events.model'
   providedIn: 'root'
 })
 export class DbService {
-  private cattleSubject$:ReplaySubject<Animal[]> = new ReplaySubject<Animal[]>(1)
-  private siresSubject$:ReplaySubject<Sire[]> =  new ReplaySubject<Sire[]>(1)
-  private birthsSubject$:ReplaySubject<Birth[]> = new ReplaySubject<Birth[]>(1)
-  private mountsSubject$:ReplaySubject<Mount[]> = new ReplaySubject<Mount[]>(1)
-  private deathsSubject$:ReplaySubject<Death[]> = new ReplaySubject<Death[]>(1)
 
   //cattle global variables
-  cattle$: Observable<Animal[]> = this.cattleSubject$.asObservable()
-  sires$: Observable<Sire[]> = this.siresSubject$.asObservable()
-  births$: Observable<Birth[]> = this.birthsSubject$.asObservable()
-  mounts$: Observable<Mount[]> = this.mountsSubject$.asObservable()
-  deaths$: Observable<Death[]> = this.deathsSubject$.asObservable()
-
+  private cattle: Observable<Animal[]>
+  private sires: Observable<Sire[]>
+  private births: Observable<Birth[]>
+  private mounts: Observable<Mount[]>
+  private deaths: Observable<Death[]>
 
   constructor (private http: HttpClient) { }
 
+  get cattle$(): Observable<Animal[]> {
+    if(!this.cattle) {
+      this.cattle = this.requestCattle().pipe(
+        shareReplay(1)
+      )
+    }
+    return this.cattle
+  }
+
+  get sires$(): Observable<Sire[]> {
+    if(!this.sires) {
+      this.sires = this.requestSires().pipe(
+        shareReplay(1)
+      )
+    }
+    return this.sires
+  }
+
+  get births$(): Observable<Birth[]> {
+    if(!this.births) {
+      this.births = this.requestBirths().pipe(
+        shareReplay(1)
+      )
+    }
+    return this.births
+  }
+
+  get mounts$(): Observable<Mount[]> {
+    if(!this.mounts) {
+      this.mounts = this.requestMounts().pipe(
+        shareReplay(1)
+      )
+    }
+    return this.mounts
+  }
+
+  get deaths$(): Observable<Death[]> {
+    if(!this.deaths) {
+      this.deaths = this.requestDeaths().pipe(
+        shareReplay(1)
+      )
+    }
+    return this.deaths
+  }
+
   initGlobaVariables():void{
-    this.getCattleAll().subscribe(res => this.cattleSubject$.next(res))
-    this.getSireAll().subscribe(res => this.siresSubject$.next(res))
-    this.getBirthsAll().subscribe(res => this.birthsSubject$.next(res))
-    this.getMountsAll().subscribe(res => this.mountsSubject$.next(res))
-    this.getDeathsAll().subscribe(res => this.deathsSubject$.next(res))
+    this.cattle = this.requestCattle().pipe(
+      shareReplay(1)
+    )
+    this.sires = this.requestSires().pipe(
+      shareReplay(1)
+    )
+    this.births = this.requestBirths().pipe(
+      shareReplay(1)
+    )
+    this.mounts = this.requestMounts().pipe(
+      shareReplay(1)
+    )
+    this.deaths = this.requestDeaths().pipe(
+      shareReplay(1)
+    )
   }
 
   destroyGlobaVariables():void{
-    this.cattle$ = undefined
-    this.sires$ = undefined
-    this.births$ = undefined
-    this.mounts$ = undefined
-    this.deaths$ = undefined
+    this.cattle = null
+    this.sires = null
+    this.births = null
+    this.mounts = null
+    this.deaths = null
   }
 
 
-  getCattleAll():Observable<Animal[]>{
+  requestCattle():Observable<Animal[]>{
     return this.http.get<Animal[]>('http://localhost:3000/cattle')
   }
 
-  getCattleActive():Observable<Animal[]>{
+  requestCattleActive():Observable<Animal[]>{
     return this.http.get<Animal[]>('http://localhost:3000/cattle?active=true')
   }
 
-  getSireAll(): Observable<Sire[]>{
+  requestSires(): Observable<Sire[]>{
     return this.http.get<Sire[]>('http://localhost:3000/sires')
   }
 
-  getBirthsAll(): Observable<Birth[]>{
+  requestBirths(): Observable<Birth[]>{
     return this.http.get<Birth[]>('http://localhost:3000/births')
   }
 
-  getMountsAll(): Observable<Mount[]>{
+  requestMounts(): Observable<Mount[]>{
     return this.http.get<Mount[]>('http://localhost:3000/mounts')
   }
 
-  getDeathsAll(): Observable<Death[]>{
+  requestDeaths(): Observable<Death[]>{
     return this.http.get<Death[]>('http://localhost:3000/deaths')
   }
 
