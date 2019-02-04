@@ -24,10 +24,18 @@ export class CattleService {
     )
   }
 
+  cattle(cattle: Animal[], date: string): Animal[] {
+    return cattle.filter(animal => moment(animal.in).isBefore(date) && (moment(animal.out).isAfter(date) || animal.out == null))
+  }
+
   adultCattle$(date: string): Observable<Animal[]> {
     return this.cattle$(date).pipe(
       map(cattle => cattle.filter(animal => moment(animal.weaning).isBefore(date) && animal.weaning !== null))
     )
+  }
+
+  adultCattle(cattle: Animal[], date: string): Animal[] {
+    return this.cattle(cattle, date).filter(animal => moment(animal.weaning).isBefore(date) && animal.weaning !== null)
   }
 
   calves$(date: string): Observable<Animal[]> {
@@ -36,10 +44,18 @@ export class CattleService {
     )
   }
 
+  calves(cattle: Animal[], date: string): Animal[] {
+    return this.cattle(cattle, date).filter(animal => moment(animal.weaning).isAfter(date) || animal.weaning == null)
+  }
+
   dams$(date: string): Observable<Animal[]> {
     return this.cattle$(date).pipe(
       map(cattle => cattle.filter(animal => animal.sex === 'F' && animal.firstMount !== null && moment(animal.firstMount).isBefore(date)))
     )
+  }
+
+  dams(cattle: Animal[], date: string): Animal[] {
+    return this.cattle(cattle, date).filter(animal => animal.sex === 'F' && animal.firstMount !== null && moment(animal.firstMount).isBefore(date))
   }
 
   damsCalved$(date: string): Observable<Animal[]> {
@@ -48,10 +64,19 @@ export class CattleService {
     )
   }
 
+  damsCalved(cattle: Animal[], date: string): Animal[] {
+    return this.damsCalved(cattle, date).filter(animal => animal.countBirth > 0)
+  }
+
+
   ableDams$(date: string, age:number): Observable<Animal[]> {
     return this.cattle$(date).pipe(
       map(cattle => cattle.filter(animal => animal.sex === 'F' && moment().diff(animal.birth, 'months', true) >= age))
     )
+  }
+
+  ableDams(cattle: Animal[], date: string, age:number): Animal[] {
+    return this.cattle(cattle, date).filter(animal => animal.sex === 'F' && moment().diff(animal.birth, 'months', true) >= age)
   }
 
 
@@ -64,6 +89,14 @@ export class CattleService {
     )
   }
 
+  inseminations (mounts: Mount[], finalDate:string, initialDate?:string):Mount[] {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+
+    return mounts.filter(mount => {
+      return moment(mount.date).isBetween(initialDate, finalDate) && mount.type == 'INS'
+    })
+  }
+
 
   inseminationsEffective$ (finalDate:string, initialDate?:string):Observable<Mount[]> {
     if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
@@ -73,9 +106,16 @@ export class CattleService {
     )
   }
 
-  inseminatedCows$ (finalDate:string, initialDate?:string):Observable<Animal[]> {
+  inseminationsEffective(mounts: Mount[], finalDate:string, initialDate?:string):Mount[] {
     if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
 
+    return this.inseminations(mounts, finalDate, initialDate).filter(mount => {
+      return mount.confirmed == true
+    })
+  }
+
+  inseminatedCows$ (finalDate:string, initialDate?:string):Observable<Animal[]> {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
 
     return this.db.cattle$.pipe(
       combineLatest(this.inseminations$(finalDate, initialDate)),
@@ -85,12 +125,29 @@ export class CattleService {
     )
   }
 
+  inseminatedCows (cattle:Animal[], mounts: Mount[], finalDate:string, initialDate?:string) {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+    let inseminations = this.inseminations(mounts, finalDate, initialDate)
+
+    return cattle.filter(animal => {
+      return inseminations.find(({damId}) => animal.id === damId) && true
+    })
+  }
+
   births$ (finalDate:string, initialDate?:string): Observable<Birth[]> {
     if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
 
     return this.db.births$.pipe(
       map(births => births.filter(birth => moment(birth.date).isBetween(initialDate, finalDate)))
     )
+  }
+
+  births (births: Birth[], finalDate:string, initialDate?:string):Birth[] {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+
+    return births.filter(birth => {
+      return moment(birth.date).isBetween(initialDate, finalDate)
+    })
   }
 
   birthsByDam$(dam: Animal, date: string): Observable<Birth[]>{
@@ -105,12 +162,28 @@ export class CattleService {
     )
   }
 
+  birthsByDam(dam: Animal, births: Birth[], date: string): Birth[] {
+    return births.filter(birth => {
+      return birth.damId == dam.id && moment(birth.date).isBefore(date)
+    }).sort((birth1, birth2) => {
+      return moment(birth1.date).isBefore(birth2.date) ? 1 : -1
+    })
+  }
+
   deaths$ (finalDate:string, initialDate?:string): Observable<Death[]> {
     if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
 
     return this.db.deaths$.pipe(
       map(deaths => deaths.filter(death => moment(death.date).isBetween(initialDate, finalDate)))
     )
+  }
+
+  deaths (deaths: Death[], finalDate:string, initialDate?:string):Death[] {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+
+    return deaths.filter(death => {
+      return moment(death.date).isBetween(initialDate, finalDate)
+    })
   }
 
   deathsCalves$ (finalDate:string, initialDate?:string): Observable<Animal[]> {
@@ -124,6 +197,14 @@ export class CattleService {
     )
   }
 
+  deathsCalves (deaths: Death[], cattle: Animal[], finalDate:string, initialDate?:string): Death[] {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+
+    return this.deaths(deaths, finalDate, initialDate).filter(death => {
+      return this.calves(cattle, death.date).find(({id}) => id === death.animalId)
+    })
+  }
+
   deathsAdults$ (finalDate:string, initialDate?:string): Observable<Animal[]> {
     if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
 
@@ -133,6 +214,14 @@ export class CattleService {
         return cattle.filter(animal => mounts.find(({animalId}) => animal.id === animalId) && animal.weaning!==null)
       })
     )
+  }
+
+  deathsAdults (deaths: Death[], cattle: Animal[], finalDate:string, initialDate?:string): Death[] {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+
+    return this.deaths(deaths, finalDate, initialDate).filter(death => {
+      return this.adultCattle(cattle, death.date).find(({id}) => id === death.animalId)
+    })
   }
 
   //indicators
@@ -147,6 +236,11 @@ export class CattleService {
     )
   }
 
+  inseminationEffectivenessRate(mounts: Mount[], finalDate: string, initialDate?: string): number {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+    return this.inseminationsEffective(mounts, finalDate, initialDate).length/this.inseminations(mounts, finalDate, initialDate).length
+  }
+
   pregnancyEffectivenessRate$ (finalDate: string, initialDate?: string): Observable<number> {
     if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
 
@@ -156,6 +250,11 @@ export class CattleService {
         return insEff.length/dams.length
       })
     )
+  }
+
+  pregnancyEffectivenessRate(mounts: Mount[], cattle: Animal[], finalDate: string, initialDate?: string): number {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+    return this.inseminationsEffective(mounts, finalDate, initialDate).length/this.dams(cattle, initialDate).length
   }
 
   serviceRate$ (finalDate: string, initialDate?: string): Observable<number> {
@@ -169,6 +268,11 @@ export class CattleService {
     )
   }
 
+  serviceRate(mounts: Mount[], cattle: Animal[], finalDate: string, initialDate?: string): number {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+    return this.inseminatedCows(cattle, mounts, finalDate, initialDate).length/this.dams(cattle, initialDate).length
+  }
+
   shotPerDam$ (finalDate: string, initialDate?: string): Observable<number> {
     if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
 
@@ -178,6 +282,11 @@ export class CattleService {
         return ins.length/dams.length
       })
     )
+  }
+
+  shotPerDam(mounts: Mount[], cattle: Animal[], finalDate: string, initialDate?: string): number {
+    if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
+    return this.inseminations(mounts, finalDate, initialDate).length/this.inseminatedCows(cattle, mounts, finalDate, initialDate).length
   }
 
   calvingRate$ (finalDate: string, initialDate?: string): Observable<number> {
@@ -193,6 +302,8 @@ export class CattleService {
       })
     )
   }
+
+  //TODO *******
 
   deathRate$(finalDate: string, initialDate?: string): Observable<number> {
     if (!initialDate) initialDate = moment(finalDate).subtract(1, 'year').format('YYYY-MM-DD')
@@ -217,14 +328,6 @@ export class CattleService {
   }
 
   //dams performance
-  birthsByDam(dam: Animal, births: Birth[], date: string): Birth[] {
-    return births.filter(birth => {
-      return birth.damId == dam.id && moment(birth.date).isBefore(date)
-    }).sort((birth1, birth2) => {
-      return moment(birth1.date).isBefore(birth2.date) ? 1 : -1
-    })
-  }
-
   lastBirth(dam: Animal, births: Birth[], date: string): string {
     return this.birthsByDam(dam, births, date)[0].date
   }
@@ -262,36 +365,6 @@ export class CattleService {
 
 
 /*
-  getActive(): Observable<Animal[]> {
-    return this.db.cattle$.pipe(
-      map(cattle => cattle.filter(animal => animal.active))
-    )
-  }
-  (moment(animal.weaning).isBefore(date) && animal.weaning !== null)
-  birthsLastYear(date: string) {
-    return this.db.births$.pipe(
-      map(births => births.filter(birth => {
-        return moment(birth.date).isBetween(moment(date).subtract(1, 'years'), moment(date))
-      }))
-    )
-  }
-
-  deathsLastYear(date: string) {
-    return this.db.deaths$.pipe(
-      map(deaths => deaths.filter(death => {
-        return moment(death.date).isBetween(moment(date).subtract(1, 'years'), moment(date))
-      }))
-    )
-  }
-
-  totalCattleAtDate(date: string) {
-    return this.db.cattle$.pipe(
-      map(cattle => cattle.filter(animal => {
-        return moment(animal.in).isBefore(date) && (moment(animal.out).isAfter(date) || animal.out == null)
-      }))
-    )
-  }
-
   calculateAge(birth:string, active:boolean, outDate?:string){
     if (active) {
       return moment().diff(birth, 'years', true).toFixed(1)

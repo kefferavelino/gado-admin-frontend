@@ -28,4 +28,5 @@ export class CattleComponent implements OnInit {
     })
   }
 
+
 }
