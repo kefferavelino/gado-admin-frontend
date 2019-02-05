@@ -3,7 +3,7 @@ import { Observable } from 'rxjs'
 export interface CattleInfoData {
   title: string
   color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4'
-  indexes: CattleInfoIndexData[]
+  indexes: Observable<CattleInfoIndexData[]>
   charts: CattleInfoChartData[]
 }
 

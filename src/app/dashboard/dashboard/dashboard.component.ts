@@ -21,7 +21,7 @@ export class DashboardComponent implements OnInit, OnChanges {
               private cattle: CattleService) { }
 
   ngOnInit() {
-    this.dashboardItems= this.dashboard.updatedDahsboard()
+    this.dashboardItems= this.dashboard.updatedDashboard
     this.cattle.shotPerDam$('2018-01-01').subscribe(
       value => {
         this.test=value
@@ -31,7 +31,7 @@ export class DashboardComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    this.dashboardItems= this.dashboard.updatedDahsboard()
+    this.dashboardItems= this.dashboard.updatedDashboard
   }
 
 }
