@@ -26,6 +26,14 @@ import {LOCALE_ID} from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 
+import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+
+const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
+    suppressScrollX: true
+};
+
 registerLocaleData(localePt, 'pt');
 
 @NgModule({
@@ -37,6 +45,7 @@ registerLocaleData(localePt, 'pt');
     ReactiveFormsModule,
     HttpClientModule,
     CoreModule,
+    PerfectScrollbarModule,
     UnguardedModule,
     LayoutModule,
     RoutingModule,
@@ -50,7 +59,11 @@ registerLocaleData(localePt, 'pt');
   providers: [
     AuthService,
     AuthGuardService,
-    { provide: LOCALE_ID, useValue: 'pt' }
+    { provide: LOCALE_ID, useValue: 'pt' },
+    {
+      provide: PERFECT_SCROLLBAR_CONFIG,
+      useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG
+    }
   ],
   bootstrap: [AppComponent]
 })
