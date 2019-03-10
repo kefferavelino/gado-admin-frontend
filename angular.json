@@ -38,7 +38,9 @@
                 "src/sass/layout"
               ]
             },
-            "scripts": []
+            "scripts": [
+              "node_modules/chart.js/src/chart.js"
+            ]
           },
           "configurations": {
             "production": {

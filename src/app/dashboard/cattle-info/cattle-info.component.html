@@ -4,8 +4,27 @@
     <gadm-index-card class="cattle-info__index" *ngFor="let index of indexes" [data]="index"></gadm-index-card>
   </div>
   <div *ngIf="!(cattleIndexes|async)">Loading...</div>
-  
-  <div class="cattle-info__charts">
 
+  <div class="cattle-info__charts">
+    <div style="display: block">
+      <canvas baseChart
+              [datasets]="barChartData"
+              [labels]="barChartLabels"
+              [options]="barChartOptions"
+              [legend]="false"
+              [chartType]="barChartType"
+              (chartHover)="chartHovered($event)"
+              (chartClick)="chartClicked($event)"></canvas>
+    </div>
+    <div style="display: block">
+      <canvas baseChart
+              [datasets]="barChartData"
+              [labels]="barChartLabels"
+              [options]="barChartOptions"
+              [legend]="barChartLegend"
+              [chartType]="barChartType"
+              (chartHover)="chartHovered($event)"
+              (chartClick)="chartClicked($event)"></canvas>
+    </div>
   </div>
 </div>

@@ -19,14 +19,14 @@ export class CattleService {
 
   //cattle data
   cattle$(date: string): Observable<Animal[]> {
-    console.log('cattle$')
+    // console.log('cattle$')
     return this.db.cattle$.pipe(
       map(cattle => cattle.filter(animal => (animal.out == null || moment(animal.out).isAfter(date)) && moment(animal.in).isBefore(date)))
     )
   }
 
   adultCattle$(date: string): Observable<Animal[]> {
-    console.log('adultCattle$')
+    // console.log('adultCattle$')
     return this.cattle$(date).pipe(
       map(cattle => cattle.filter(animal => moment(animal.weaning).isBefore(date) && animal.weaning !== null))
     )
@@ -34,7 +34,7 @@ export class CattleService {
 
 
   calves$(date: string): Observable<Animal[]> {
-    console.log('calves$')
+    // console.log('calves$')
     return this.cattle$(date).pipe(
       map(cattle => cattle.filter(animal => moment(animal.weaning).isAfter(date) || animal.weaning == null))
     )
@@ -42,7 +42,7 @@ export class CattleService {
 
 
   dams$(date: string): Observable<Animal[]> {
-    console.log('dams$')
+    // console.log('dams$')
     return this.cattle$(date).pipe(
       map(cattle => cattle.filter(animal => animal.sex === 'F' && animal.firstMount !== null && moment(animal.firstMount).isBefore(date)))
     )
@@ -50,14 +50,14 @@ export class CattleService {
 
 
   damsCalved$(date: string): Observable<Animal[]> {
-    console.log('damsCalved$')
+    // console.log('damsCalved$')
     return this.cattle$(date).pipe(
       map(cattle => cattle.filter(animal => animal.sex === 'F' && animal.countBirth > 0 && moment(animal.firstMount).isBefore(date)))
     )
   }
 
   ableDams$(date: string, age:number): Observable<Animal[]> {
-    console.log('ableDams$')
+    // console.log('ableDams$')
     return this.cattle$(date).pipe(
       map(cattle => cattle.filter(animal => animal.sex === 'F' && moment().diff(animal.birth, 'months', true) >= age))
     )

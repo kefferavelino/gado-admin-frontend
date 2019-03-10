@@ -10,6 +10,7 @@ import { CattleService } from '../../core/services/cattle.service'
 import { Animal } from '../../core/models/animal.model'
 import { CattleInfoIndexData } from '../../core/models/cattle-info.model'
 
+import { GoogleChartInterface } from 'ng2-google-charts/google-charts-interfaces';
 
 @Component({
   selector: 'gadm-cattle-info',
@@ -21,79 +22,47 @@ export class CattleInfoComponent implements OnInit {
   //currentNow: string = '2018-01-12'
   @Input() cattleIndexes: Observable<CattleInfoIndexData[]>
 
+  public barChartOptions:any = {
+    scaleShowVerticalLines: false,
+    responsive: true
+  };
+  public barChartLabels:string[] = ['2006', '2007', '2008', '2009', '2010', '2011', '2012'];
+  public barChartType:string = 'bar';
+  public barChartLegend:boolean = true;
+
+  public barChartData:any[] = [
+    {data: [65, 59, 80, 81, 56, 55, 40], label: 'Series A'},
+    {data: [28, 48, 40, 19, 86, 27, 90], label: 'Series B'}
+  ];
+
+  // events
+  public chartClicked(e:any):void {
+    console.log(e);
+  }
+
+  public chartHovered(e:any):void {
+    console.log(e);
+  }
+
+  public randomize():void {
+    // Only Change 3 values
+    let data = [
+      Math.round(Math.random() * 100),
+      59,
+      80,
+      (Math.random() * 100),
+      56,
+      (Math.random() * 100),
+      40];
+    let clone = JSON.parse(JSON.stringify(this.barChartData));
+    clone[0].data = data;
+    this.barChartData = clone;
+  }
 
   constructor(private cattle: CattleService) { }
 
   ngOnInit() {
-
-    let date:string = '2018-06-01'
-
-    // this.cattle.cattle$(date).subscribe(cattle => {
-    //   console.log('rebanho total: '+ cattle.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.adultCattle$(date).subscribe(cattle =>{
-    //   console.log('rebanho adulto: '+ cattle.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.dams$(date).subscribe(cattle =>{
-    //   console.log('matrizes: '+ cattle.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.ableDams$(date, 2).subscribe(cattle =>{
-    //   console.log('aptas: '+ cattle.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.inseminations$(date).subscribe(mounts =>{
-    //   console.log('inseminações: '+ mounts.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.inseminationsEffective$(date).subscribe(mounts =>{
-    //   console.log('inseminações efetivas: '+ mounts.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.inseminatedCows$(date).subscribe(cattle =>{
-    //   console.log('vacas inseminadas: '+ cattle.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.births$(date).subscribe(births =>{
-    //   console.log('nascimentos: '+ births.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.deaths$(date).subscribe(deaths =>{
-    //   console.log('mortes: '+ deaths.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.deathsCalves$(date).subscribe(deaths =>{
-    //   console.log('mortes bezerros: '+ deaths.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.deathsAdults$(date).subscribe(deaths =>{
-    //   console.log('mortes adultos: '+ deaths.length + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.inseminationEffectivenessRate$(date).subscribe(rate =>{
-    //   console.log('Taxa Aproveitamento: '+ rate + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.pregnancyEffectivenessRate$(date).subscribe(rate =>{
-    //   console.log('Taxa Prenhez: '+ rate + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.serviceRate$(date).subscribe(rate =>{
-    //   console.log('Taxa Serviço: '+ rate + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.shotPerDam$(date).subscribe(rate =>{
-    //   console.log('Doses por Vaca: '+ rate + ' OBSERVABLE')
-    // })
-    //
-    // this.cattle.calvingRate$(date).subscribe(rate =>{
-    //   console.log('Natalidade: '+ rate + ' OBSERVABLE')
-    // })
-
   }
-
 
 
 }
