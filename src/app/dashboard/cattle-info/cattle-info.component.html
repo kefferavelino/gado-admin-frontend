@@ -5,26 +5,8 @@
   </div>
   <div *ngIf="!(cattleIndexes|async)">Loading...</div>
 
-  <div class="cattle-info__charts">
-    <div style="display: block">
-      <canvas baseChart
-              [datasets]="barChartData"
-              [labels]="barChartLabels"
-              [options]="barChartOptions"
-              [legend]="false"
-              [chartType]="barChartType"
-              (chartHover)="chartHovered($event)"
-              (chartClick)="chartClicked($event)"></canvas>
-    </div>
-    <div style="display: block">
-      <canvas baseChart
-              [datasets]="barChartData"
-              [labels]="barChartLabels"
-              [options]="barChartOptions"
-              [legend]="barChartLegend"
-              [chartType]="barChartType"
-              (chartHover)="chartHovered($event)"
-              (chartClick)="chartClicked($event)"></canvas>
-    </div>
+  <div class="cattle-info__charts" *ngIf="(cattleCharts|async) as charts">
+    <gadm-chart-card class="cattle-chart" *ngFor="let chart of charts" [data]="chart"></gadm-chart-card>
   </div>
+  <div *ngIf="!(cattleCharts|async)">Loading...</div>
 </div>

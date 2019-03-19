@@ -26,8 +26,8 @@
     display: grid;
     grid-gap: 1rem;
     grid-template-columns: 1fr 1fr;
-    align-items: center;
-    align-content: center;
+    align-items: stretch;
+    align-content: stretch;
 
     @media only screen and (max-width: $bp-4){
       grid-template-columns: 1fr;

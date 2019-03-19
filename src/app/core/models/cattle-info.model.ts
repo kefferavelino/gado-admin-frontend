@@ -1,10 +1,12 @@
 import { Observable } from 'rxjs'
+import { ChartType, ChartDataSets } from 'chart.js'
+import { Label } from 'ng2-charts';
 
 export interface CattleInfoData {
   title: string
   color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4'
   indexes: Observable<CattleInfoIndexData[]>
-  charts: CattleInfoChartData[]
+  charts: Observable<CattleInfoChartData[]>
 }
 
 export interface CattleInfoIndexData {
@@ -15,5 +17,8 @@ export interface CattleInfoIndexData {
 }
 
 export interface CattleInfoChartData {
-
+  title: string
+  chartType: ChartType
+  chartLabels: Label[]
+  chartDataSets: ChartDataSets[] 
 }

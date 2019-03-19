@@ -1,0 +1,17 @@
+<div class="chart">
+
+  <h4 class='chart__title'>{{data.title}}</h4>
+
+  <div class='chart__container'>
+    <canvas class='chart__canvas'
+            baseChart
+            [datasets]="chartData"
+            [labels]="chartLabels"
+            [options]="chartOptions"
+            [legend]="false"
+            [chartType]="chartType"
+            [colors] = "colors"
+            (chartHover)="chartHovered($event)"
+            (chartClick)="chartClicked($event)"></canvas>
+  </div>
+</div>

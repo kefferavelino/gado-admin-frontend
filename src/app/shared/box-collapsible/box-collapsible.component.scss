@@ -48,6 +48,10 @@
     overflow: hidden;
     max-height: 50rem;
 
+    @media only screen and (max-width: $bp-4){
+      max-height: 100rem;
+    }
+
     &.hidden{
       max-height: 0;
       transition: max-height .4s;

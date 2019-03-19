@@ -1,0 +1,24 @@
+.chart{
+
+  height: 100%;
+  width: 100%;
+  padding: 2rem;
+
+  display: grid;
+  grid-gap: 2rem;
+
+  &__container{
+    position: relative;
+    min-width: 0;
+    display: grid;
+  }
+
+
+  &__title {
+    min-width: 0;
+  }
+
+  &__canvas{
+    display: block;
+  }
+}
