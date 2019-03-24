@@ -1,4 +1,33 @@
 <gadm-content-header></gadm-content-header>
-<p>
-  cattle works!
-</p>
+
+
+<div class="cattle">
+  <gadm-box-collapsible class="cattle__box" collapsible="false" >
+
+    <div class="cattle__toolbar">
+      <button class="btn btn-rnd cattle__toolbar-btn">
+        <svg class="icon cattle__toolbar-icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-plus"></use>
+        </svg>
+      </button>
+      <button class="btn btn-rnd cattle__toolbar-btn">
+        <svg class="icon cattle__toolbar-icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-mode_edit"></use>
+        </svg>
+      </button>
+      <button class="btn btn-rnd cattle__toolbar-btn">
+        <svg class="icon cattle__toolbar-icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-delete"></use>
+        </svg>
+      </button>
+      <button class="btn btn-rnd cattle__toolbar-btn">
+        <svg class="icon cattle__toolbar-icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-cloud_download"></use>
+        </svg>
+      </button>
+    </div>
+
+    <gadm-cattle-list *ngIf="cattle$ | async" [cattle]="cattle$ | async"></gadm-cattle-list>
+
+  </gadm-box-collapsible>
+</div>

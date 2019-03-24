@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs'
+import { map } from 'rxjs/operators';
+
+import { ActivatedRoute } from '@angular/router';
 
 import { Animal } from '../../core/models/animal.model'
 import { CattleService } from '../../core/services/cattle.service'
@@ -12,20 +15,26 @@ import { DbService } from '../../core/services/db.service'
 })
 export class CattleComponent implements OnInit {
 
-  constructor(private cattle: CattleService,
-              private db: DbService) { }
+  constructor(private db: DbService,
+              private route: ActivatedRoute) { }
 
   cattle$: Observable<Animal[]>
 
   ngOnInit() {
-
-    this.cattle.cattle$('2018-01-01').subscribe(cattle => {
-      cattle.filter(animal => animal.id === 'F0601-002405').forEach(animal => {
-        this.db.births$.subscribe(
-          births => console.log(this.cattle.lastBirth(animal, births, '2019-01-01'))
+    this.route.url.subscribe(url => {
+      let curUrl = url.toString()
+      if( curUrl == 'cattle-active') {
+        this.cattle$ = this.db.cattle$.pipe(
+          map(cattle => cattle.filter(
+            animal => animal.active === true
+          ))
         )
-      })
+      }
+      else {
+        this.cattle$ = this.db.cattle$
+      }
     })
+
   }
 
 

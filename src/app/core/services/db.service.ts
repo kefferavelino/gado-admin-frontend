@@ -7,6 +7,8 @@ import { HttpClient  } from '@angular/common/http';
 import { Animal, Sire } from '../models/animal.model'
 import { Birth, Mount, Death } from '../models/events.model'
 
+import * as moment from 'moment';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -94,7 +96,13 @@ export class DbService {
 
 
   requestCattle():Observable<Animal[]>{
-    return this.http.get<Animal[]>('http://localhost:3000/cattle')
+    return this.http.get<Animal[]>('http://localhost:3000/cattle').pipe(
+      map(cattle => {
+        const cattleM = cattle
+        cattleM.map(animal => animal.age = this.calculateAge(animal.birth, animal.out))
+        return cattleM
+      })
+    )
   }
 
   requestCattleActive():Observable<Animal[]>{
@@ -115,6 +123,14 @@ export class DbService {
 
   requestDeaths(): Observable<Death[]>{
     return this.http.get<Death[]>('http://localhost:3000/deaths')
+  }
+
+  calculateAge(birth:string, outDate?:string){
+    if (!outDate) {
+      return moment().diff(birth, 'years', true).toFixed(1)
+    } else {
+      return moment(outDate).diff(birth, 'years', true).toFixed(1)
+    }
   }
 
 

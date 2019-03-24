@@ -1,0 +1,15 @@
+.cattle-table {
+
+  &__row{
+    cursor: pointer;
+  }
+
+  &__cell{
+    text-align: center;
+  }
+
+  &__icon{
+    height: 3rem;
+    width: 3rem;
+  }
+}

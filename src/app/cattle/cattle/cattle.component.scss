@@ -1,0 +1,28 @@
+@import 'variables';
+
+.cattle {
+  padding: 2rem;
+
+  &__box{
+    display: grid
+  }
+
+  &__toolbar{
+    display: grid;
+    grid-gap: .7rem;
+    grid-template-columns: auto auto auto 1fr;
+  }
+
+  &__toolbar-btn{
+    background-color: lighten($color-5, 10);
+
+    padding: .5rem;
+    height: 3rem;
+    width: 3rem;
+  }
+
+  &__toolbar-icon{
+    fill: $color-1;
+  }
+
+}

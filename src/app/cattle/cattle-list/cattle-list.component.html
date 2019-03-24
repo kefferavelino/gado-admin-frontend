@@ -1,0 +1,39 @@
+<table datatable [dtOptions]="dtOptions" class="cattle-table">
+
+  <thead>
+    <tr>
+      <th></th>
+      <th>Manejo</th>
+      <th>Sexo</th>
+      <th>Nascimento</th>
+      <th>Idade</th>
+      <th>Raça</th>
+      <th>Classe</th>
+      <th>Lote</th>
+    </tr>
+  </thead>
+
+  <tbody *ngIf="cattle?.length != 0">
+      <tr class="cattle-table__row" *ngFor="let animal of cattle" (click)="exConsole(animal)">
+          <td class="cattle-table__cell">
+            <svg class="cattle-table__icon icon">
+              <use xlink:href="/assets/svg/sprites.svg#icon-logo"></use>
+            </svg>
+          </td>
+          <td class="cattle-table__cell">{{ animal.handlingId }}</td>
+          <td class="cattle-table__cell">{{ animal.sex }}</td>
+          <td class="cattle-table__cell">{{ animal.birth }}</td>
+          <td class="cattle-table__cell">{{ animal.age }}</td>
+          <td class="cattle-table__cell">{{ animal.breed }}</td>
+          <td class="cattle-table__cell">{{ animal.class }}</td>
+          <td class="cattle-table__cell">{{ animal.lot }}</td>
+      </tr>
+  </tbody>
+
+  <tbody *ngIf="cattle?.length == 0">
+    <tr>
+      <td colspan="7" class="no-data-available">No data!</td>
+    </tr>
+  <tbody>
+
+</table>

@@ -10,10 +10,12 @@ export class BoxCollapsibleComponent implements OnInit {
   constructor() { }
 
   isVisible: boolean = true;
+  @Input() collapsible?: boolean = true;
   @Input() title: string;
   @Input() color: 'color0' | 'color1' | 'color2' | 'color3' | 'color4';
 
   ngOnInit() {
+    console.log(this.collapsible)
   }
 
 }

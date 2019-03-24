@@ -4,7 +4,7 @@
       {{title}}
     </div>
 
-    <button class="box__header--btn btn" (click)="isVisible= !isVisible">
+    <button *ngIf="collapsible === true" class="box__header--btn btn" (click)="isVisible= !isVisible">
       <svg class="icon">
         <svg:use xlink:href="/assets/svg/sprites.svg#icon-add" *ngIf="!isVisible"></svg:use>
         <svg:use xlink:href="/assets/svg/sprites.svg#icon-remove" *ngIf="isVisible" ></svg:use>
