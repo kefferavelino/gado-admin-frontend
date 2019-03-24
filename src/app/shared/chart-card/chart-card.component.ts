@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { ChartType,ChartDataSets } from 'chart.js'
+import { ChartType, ChartDataSets, ChartOptions } from 'chart.js'
 import { Label, Color } from 'ng2-charts';
 
 import { CattleInfoChartData } from  '../../core/models/cattle-info.model';
@@ -13,17 +13,18 @@ export class ChartCardComponent implements OnInit {
 
   @Input() data: CattleInfoChartData;
 
-  public chartOptions:any = {
+  public chartOptions: ChartOptions = <ChartOptions>{
     scaleShowVerticalLines: false,
     responsive: true,
     maintainAspectRatio: false
   };
 
-  public chartLegend:boolean = true;
-  public chartLabels:Label[] = [];
   public chartType:ChartType = 'bar'
-  public chartData: ChartDataSets[] = [{ data: [] }]
-  public colors: Color[] = [{backgroundColor:['#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF', '#F3E9D2','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF', '#F3E9D2']}]
+  public chartDataSets: ChartDataSets[] = [{ data: [] }]
+  public chartLabels:Label[] = [];
+  public chartColors: Color[] = [{backgroundColor:['#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF']}]
+  public chartLegend:boolean = false;
+
   // events
   public chartClicked(e:any):void {
     // console.log(e);
@@ -40,9 +41,17 @@ export class ChartCardComponent implements OnInit {
   ngOnInit() {
     //console.log(this.data)
 
-    this.chartLabels = this.data.chartLabels;
     this.chartType = this.data.chartType;
-    this.chartData = this.data.chartDataSets;
+    this.chartDataSets = this.data.chartDataSets;
+    if(this.data.chartLabels) this.chartLabels = this.data.chartLabels;
+
+    if(this.data.chartColors) this.chartColors = this.data.chartColors;
+    if(this.data.chartLegend) this.chartLegend = this.data.chartLegend;
+
+    if(this.data.chartOptions) {
+      this.chartOptions = Object.assign(this.chartOptions, this.data.chartOptions)
+      //console.log(this.chartOptions)
+    };
 
   }
 

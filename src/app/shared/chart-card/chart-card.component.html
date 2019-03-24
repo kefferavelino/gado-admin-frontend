@@ -5,12 +5,12 @@
   <div class='chart__container'>
     <canvas class='chart__canvas'
             baseChart
-            [datasets]="chartData"
+            [datasets]="chartDataSets"
             [labels]="chartLabels"
             [options]="chartOptions"
-            [legend]="false"
+            [legend]="chartLegend"
             [chartType]="chartType"
-            [colors] = "colors"
+            [colors] = "chartColors"
             (chartHover)="chartHovered($event)"
             (chartClick)="chartClicked($event)"></canvas>
   </div>
