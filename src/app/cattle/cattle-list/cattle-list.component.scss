@@ -1,5 +1,9 @@
-.cattle-table {
+.table-container{
+  padding: 1rem;
+  font-size: 1.5rem;
+}
 
+.cattle-table {
   &__row{
     cursor: pointer;
   }

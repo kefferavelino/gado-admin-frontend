@@ -1,0 +1,111 @@
+export const cattleToolbarButtons = [
+  {
+    'name': 'add',
+    'icon': 'icon-plus',
+    'action': '',
+    'tooltip': 'Adicionar'
+  },
+  {
+    'name': 'edit',
+    'icon': 'icon-mode_edit',
+    'action': '',
+    'tooltip': 'Editar'
+  },
+  {
+    'name': 'delete',
+    'icon': 'icon-delete',
+    'action': '',
+    'tooltip': 'Deletar'
+  },
+  {
+    'name': 'download',
+    'icon': 'icon-cloud_download',
+    'action': '',
+    'tooltip': 'Exportar para Excel'
+  }
+]
+
+export const siresToolbarButtons = [
+  {
+    'name': 'add',
+    'icon': 'icon-plus',
+    'action': '',
+    'tooltip': 'Adicionar'
+  },
+  {
+    'name': 'edit',
+    'icon': 'icon-mode_edit',
+    'action': '',
+    'tooltip': 'Editar'
+  },
+  {
+    'name': 'delete',
+    'icon': 'icon-delete',
+    'action': '',
+    'tooltip': 'Deletar'
+  },
+  {
+    'name': 'download',
+    'icon': 'icon-cloud_download',
+    'action': '',
+    'tooltip': 'Exportar para Excel'
+  }
+]
+
+export const cattleColumns = [
+  {
+    'header': 'Manejo',
+    'value': 'handlingId'
+  },
+  {
+    'header': 'Sexo',
+    'value': 'sex'
+  },
+  {
+    'header': 'Nascimento',
+    'value': 'birth'
+  },
+  {
+    'header': 'Idade',
+    'value': 'age'
+  },
+  {
+    'header': 'Raça',
+    'value': 'breed'
+  },
+  {
+    'header': 'Classe',
+    'value': 'class'
+  },
+  {
+    'header': 'Lote',
+    'value': 'lot'
+  },
+]
+
+export const siresColumns = [
+  // {
+  //   'header': '#',
+  //   'value': 'id'
+  // },
+  {
+    'header': 'Nome',
+    'value': 'name'
+  },
+  {
+    'header': 'Nascimento',
+    'value': 'birth'
+  },
+  {
+    'header': 'Raça',
+    'value': 'breed'
+  },
+  {
+    'header': 'Criador',
+    'value': 'breeder'
+  },
+  {
+    'header': 'Observações',
+    'value': 'obs'
+  }
+]

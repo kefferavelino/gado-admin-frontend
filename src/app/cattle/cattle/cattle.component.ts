@@ -4,9 +4,11 @@ import { map } from 'rxjs/operators';
 
 import { ActivatedRoute } from '@angular/router';
 
-import { Animal } from '../../core/models/animal.model'
-import { CattleService } from '../../core/services/cattle.service'
+import { Animal, Sire } from '../../core/models/animal.model'
+// import { CattleService } from '../../core/services/cattle.service'
 import { DbService } from '../../core/services/db.service'
+
+import { cattleToolbarButtons, siresToolbarButtons } from '../../core/config/cattle-lists-config'
 
 @Component({
   selector: 'gadm-cattle',
@@ -18,20 +20,34 @@ export class CattleComponent implements OnInit {
   constructor(private db: DbService,
               private route: ActivatedRoute) { }
 
-  cattle$: Observable<Animal[]>
+  list$: Observable<Animal[]> | Observable<Sire[]>
+  buttons: any[]
+  tableType: 'cattle' | 'sires'
 
   ngOnInit() {
     this.route.url.subscribe(url => {
       let curUrl = url.toString()
-      if( curUrl == 'cattle-active') {
-        this.cattle$ = this.db.cattle$.pipe(
+
+      if(curUrl == 'cattle-active') {
+        this.tableType = 'cattle'
+        this.buttons = cattleToolbarButtons
+        this.list$ = this.db.cattle$.pipe(
           map(cattle => cattle.filter(
             animal => animal.active === true
           ))
         )
       }
+
+      else if (curUrl == 'cattle-inactive') {
+        this.tableType = 'cattle'
+        this.buttons = cattleToolbarButtons
+        this.list$ = this.db.cattle$
+      }
+
       else {
-        this.cattle$ = this.db.cattle$
+        this.tableType = 'sires'
+        this.buttons = siresToolbarButtons
+        this.list$ = this.db.sires$
       }
     })
 
