@@ -93,12 +93,12 @@ export const siresColumns = [
     'value': 'name'
   },
   {
-    'header': 'Nascimento',
-    'value': 'birth'
-  },
-  {
     'header': 'Raça',
     'value': 'breed'
+  },
+  {
+    'header': 'Nascimento',
+    'value': 'birth'
   },
   {
     'header': 'Criador',
