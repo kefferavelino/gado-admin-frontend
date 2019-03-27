@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-
+import { Router } from '@angular/router'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -13,7 +13,7 @@ import { cattleColumns, siresColumns } from '../../core/config/cattle-lists-conf
 })
 export class CattleListComponent implements OnInit {
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   columns: any[]
   dtOptions: DataTables.Settings = {};
@@ -59,6 +59,14 @@ export class CattleListComponent implements OnInit {
   exConsole(text:string) :void {
     console.log(text)
   }
+
+  openDetail(element: Animal | Sire){
+  if(this.tableType === 'sires'){
+    this.router.navigate(['/sire-detail/',element.id])
+  } else {
+    this.router.navigate(['/animal-detail/',element.id])
+  }
+}
 
 
 

@@ -9,7 +9,7 @@
     </thead>
 
     <tbody *ngIf="cattle?.length != 0">
-        <tr class="cattle-table__row" *ngFor="let animal of cattle" (click)="exConsole(animal)">
+        <tr class="cattle-table__row" *ngFor="let animal of cattle" (click)="openDetail(animal)">
 
             <td class="cattle-table__cell">
               <svg class="cattle-table__icon icon">

@@ -6,7 +6,9 @@ import { SharedModule } from '../shared/shared.module';
 
 import { DataTablesModule } from 'angular-datatables';
 
-import { CattleListComponent } from './cattle-list/cattle-list.component'
+import { CattleListComponent } from './cattle-list/cattle-list.component';
+import { AnimalDetailComponent } from './animal-detail/animal-detail.component';
+import { SireDetailComponent } from './sire-detail/sire-detail.component'
 
 
 @NgModule({
@@ -15,6 +17,6 @@ import { CattleListComponent } from './cattle-list/cattle-list.component'
     DataTablesModule,
     SharedModule
   ],
-  declarations: [CattleComponent, CattleListComponent]
+  declarations: [CattleComponent, CattleListComponent, AnimalDetailComponent, SireDetailComponent]
 })
 export class CattleModule { }

@@ -21,5 +21,17 @@ export const PageTitles = {
     title: 'Gestão de Rebanho',
     subtitle: 'Reprodutores Externos',
     icon: 'icon-cattle-rep'
+  },
+
+  'sire-detail' : {
+    title: 'Detalhe do Reprodutor',
+    subtitle: ' ',
+    icon: 'icon-cattle-rep'
+  },
+
+  'animal-detail' : {
+    title: 'Detalhe do Animal',
+    subtitle: ' ',
+    icon: 'icon-logo'
   }
 }

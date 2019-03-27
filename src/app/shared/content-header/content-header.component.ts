@@ -18,7 +18,7 @@ export class ContentHeaderComponent implements OnInit {
 
   ngOnInit() {
     this.route.url.subscribe(url => {
-      this.currentPage = url.toString()
+      this.currentPage = url.toString().split(',')[0]
       this.contentHeader = PageTitles[this.currentPage]
     })
   }
