@@ -1,11 +1,18 @@
-<div class="home">
-  <gadm-header class="home__header"></gadm-header>
+<div class="container">
+  <perfect-scrollbar>
+    <div class="home">
 
-  <gadm-sidebar class="home__sidebar"></gadm-sidebar>
+      <gadm-header class="home__header"></gadm-header>
 
-  <main class="home__main">
-    <router-outlet class="home__main-content"></router-outlet>
-  </main>
+      <gadm-sidebar class="home__sidebar"></gadm-sidebar>
 
-  <gadm-footer class="home__footer"></gadm-footer>
+
+      <main class="home__main">
+          <router-outlet class="home__main-content"></router-outlet>
+      </main>
+
+      <gadm-footer class="home__footer"></gadm-footer>
+
+    </div>
+  </perfect-scrollbar>
 </div>

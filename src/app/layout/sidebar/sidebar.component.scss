@@ -39,7 +39,7 @@
     background-color: $color-0;
     transition: all .2s;
     z-index: 10;
-    height: 100%;
+    height: calc(100% - #{$sidebar-w});
     width: 100%;
     transition: all .4s $aceleration-1;
     margin-top: calc(#{$sidebar-w} + 0rem);
