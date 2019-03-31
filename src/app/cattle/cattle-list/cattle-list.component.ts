@@ -1,4 +1,6 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input,ViewChild, ElementRef } from '@angular/core';
+import { MatPaginator, MatTableDataSource, MatSort  } from '@angular/material';
+import { SelectionModel } from '@angular/cdk/collections';
 import { Router } from '@angular/router'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
@@ -16,7 +18,15 @@ export class CattleListComponent implements OnInit {
   constructor(private router: Router) { }
 
   columns: any[]
-  dtOptions: DataTables.Settings = {};
+  columnHeaders: string[]
+  columnValues: string[]
+  dataSource = new MatTableDataSource<Animal|Sire>()
+  selection = new SelectionModel<Animal|Sire>(true, []);
+
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
+  @ViewChild('TABLE',{ read: ElementRef }) table: ElementRef;
+
   @Input() cattle: Animal[] | Sire[]
   @Input() tableType: 'cattle'| 'sires' = 'cattle'
 
@@ -28,46 +38,48 @@ export class CattleListComponent implements OnInit {
       this.columns = cattleColumns
     }
 
-    this.dtOptions = {
-      pagingType: 'full_numbers',
-      pageLength: 25,
-      serverSide: false,
-      processing: true,
-      language: {
-        processing:     "Processando...",
-        search:         "Procurar:",
-        lengthMenu:    "Exibir _MENU_ linhas",
-        info:           "Exibindo linhas _START_ a _END_ de _TOTAL_ registros",
-        infoEmpty:      "Exibindo linhas  0 a 0 de 0 registros",
-        infoFiltered:   "(filtrado de _MAX_ linhas no total)",
-        infoPostFix:    "",
-        loadingRecords: "Carregando...",
-        zeroRecords:    "Sem linhas para exibir",
-        emptyTable:     "Tabela vazia",
-        paginate: {
-          first:      "Primeira",
-          previous:   "Anterior",
-          next:       "Seguinte",
-          last:       "Última"
-        },
-      },
-    };
+    this.dataSource.data = this.cattle
+    this.dataSource.paginator = this.paginator
+    this.dataSource.sort = this.sort
 
-
+    this.columnHeaders = this.columns.map(column => column.header)
+    this.columnValues = this.columns.map(column => column.value)
+    this.columnValues.unshift('actions')
   }
 
-  exConsole(text:string) :void {
-    console.log(text)
+  ngOnChange(){
+    this.ngOnInit()
+  }
+
+  /** Whether the number of selected elements matches the total number of rows. */
+isAllSelected() {
+  const numSelected = this.selection.selected.length;
+  const numRows = this.dataSource.data.length;
+  return numSelected === numRows;
+}
+
+  /** Selects all rows if they are not all selected; otherwise clear selection. */
+  masterToggle() {
+    this.isAllSelected() ?
+        this.selection.clear() :
+        this.dataSource.filteredData.forEach(row => this.selection.select(row));
+  }
+
+
+  exConsole():void {
+    console.log(this.selection.selected)
   }
 
   openDetail(element: Animal | Sire){
-  if(this.tableType === 'sires'){
-    this.router.navigate(['/sire-detail/',element.id])
-  } else {
-    this.router.navigate(['/animal-detail/',element.id])
+    if(this.tableType === 'sires'){
+      this.router.navigate(['/sire-detail/',element.id])
+    } else {
+      this.router.navigate(['/animal-detail/',element.id])
+    }
   }
-}
 
-
+  applyFilter(filterValue: string) {
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+  }
 
 }

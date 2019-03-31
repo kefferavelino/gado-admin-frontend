@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Observable } from 'rxjs'
 import { map } from 'rxjs/operators';
-
 import { ActivatedRoute } from '@angular/router';
 
+import * as XLSX from 'xlsx';
+
+import { CattleListComponent } from '../cattle-list/cattle-list.component'
+
 import { Animal, Sire } from '../../core/models/animal.model'
-// import { CattleService } from '../../core/services/cattle.service'
 import { DbService } from '../../core/services/db.service'
 
 import { cattleToolbarButtons, siresToolbarButtons } from '../../core/config/cattle-lists-config'
@@ -23,6 +25,8 @@ export class CattleComponent implements OnInit {
   list$: Observable<Animal[]> | Observable<Sire[]>
   buttons: any[]
   tableType: 'cattle' | 'sires'
+
+  @ViewChild(CattleListComponent) cattleList: CattleListComponent
 
   ngOnInit() {
     this.route.url.subscribe(url => {
@@ -51,6 +55,19 @@ export class CattleComponent implements OnInit {
       }
     })
 
+  }
+
+  logSelection(){
+    console.log(this.cattleList.selection.selected)
+  }
+
+  exportAsExcel(){
+    console.log('excel')
+    const ws: XLSX.WorkSheet=XLSX.utils.json_to_sheet (this.cattleList.selection.selected);
+    const wb: XLSX.WorkBook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Gado');
+    /* save to file */
+    XLSX.writeFile(wb, 'Gado.xlsx');
   }
 
 

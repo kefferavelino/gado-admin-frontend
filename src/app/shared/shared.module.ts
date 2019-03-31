@@ -1,7 +1,21 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
 import { ChartsModule } from 'ng2-charts';
 
+//angular-material imports
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material';
+import { MatNativeDateModule } from '@angular/material';
+import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+
+//shared components
 import { ContentHeaderComponent } from './content-header/content-header.component';
 import { MarketCardComponent } from './market-card/market-card.component';
 import { WeatherCardComponent } from './weather-card/weather-card.component';
@@ -15,7 +29,17 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
 @NgModule({
   imports: [
     CommonModule,
-    ChartsModule
+    ChartsModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatNativeDateModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatTabsModule,
+    MatCheckboxModule
   ],
   declarations: [
     ContentHeaderComponent,
@@ -27,12 +51,22 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
   ],
   exports: [
     ChartsModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatNativeDateModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatTabsModule,
     ContentHeaderComponent,
     MarketCardComponent,
     WeatherCardComponent,
     IndexCardComponent,
     BoxCollapsibleComponent,
-    ChartCardComponent
+    ChartCardComponent,
+    MatCheckboxModule
   ],
   providers: [
   ]

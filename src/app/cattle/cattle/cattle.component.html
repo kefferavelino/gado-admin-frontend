@@ -7,7 +7,7 @@
     <div class="cattle__header">
       <div class="cattle__toolbar">
 
-        <button *ngFor="let button of buttons" class="btn btn-rnd cattle__toolbar-btn">
+        <button *ngFor="let button of buttons" class="btn btn-rnd cattle__toolbar-btn" (click)="this[button.action]()">
           <svg class="icon cattle__toolbar-icon">
             <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + button.icon"></use>
           </svg>

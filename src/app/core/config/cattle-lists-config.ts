@@ -2,25 +2,25 @@ export const cattleToolbarButtons = [
   {
     'name': 'add',
     'icon': 'icon-plus',
-    'action': '',
+    'action': 'logSelection',
     'tooltip': 'Adicionar'
   },
   {
     'name': 'edit',
     'icon': 'icon-mode_edit',
-    'action': '',
+    'action': 'logSelection',
     'tooltip': 'Editar'
   },
   {
     'name': 'delete',
     'icon': 'icon-delete',
-    'action': '',
+    'action': 'logSelection',
     'tooltip': 'Deletar'
   },
   {
     'name': 'download',
     'icon': 'icon-cloud_download',
-    'action': '',
+    'action': 'exportAsExcel',
     'tooltip': 'Exportar para Excel'
   }
 ]

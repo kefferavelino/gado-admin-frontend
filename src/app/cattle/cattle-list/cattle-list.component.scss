@@ -1,19 +1,47 @@
+@import 'variables';
+
 .table-container{
-  padding: 1rem;
-  font-size: 1.5rem;
+  padding: 2rem;
 }
 
 .cattle-table {
+
+  width: 100%;
+  font-family: $font-primary;
+  box-shadow: $shadow-elevation-8;
+
+  &__header {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: $color-white;
+  }
+
+  &__header-row {
+    background-color: $color-1;
+  }
+
   &__row{
     cursor: pointer;
+
+    &:hover {
+      filter: brightness(.87);
+    }
+
   }
 
   &__cell{
-    text-align: center;
+    font-size: 1.4rem;
   }
 
   &__icon{
     height: 3rem;
     width: 3rem;
   }
+}
+
+::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+  background-color: $color-2 !important;
+}
+::ng-deep .mat-checkbox-indeterminate .mat-checkbox-background {
+  background-color: $color-2 !important;
 }

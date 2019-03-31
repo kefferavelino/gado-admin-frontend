@@ -1,32 +1,41 @@
-<div class="table-container">
-  <table datatable [dtOptions]="dtOptions" class="cattle-table">
+<div class="table-container" #TABLE>
 
-    <thead>
-      <tr>
-        <th></th>
-        <th *ngFor="let column of columns">{{column.header}}</th>
-      </tr>
-    </thead>
+  <mat-form-field>
+    <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filtro">
+  </mat-form-field>
 
-    <tbody *ngIf="cattle?.length != 0">
-        <tr class="cattle-table__row" *ngFor="let animal of cattle" (click)="openDetail(animal)">
+  <table mat-table matSort [dataSource]="dataSource" class="cattle-table" >
 
-            <td class="cattle-table__cell">
-              <svg class="cattle-table__icon icon">
-                <use xlink:href="/assets/svg/sprites.svg#icon-logo"></use>
-              </svg>
-            </td>
+    <!-- checkbox column -->
+    <ng-container matColumnDef="actions" >
+      <th mat-header-cell *matHeaderCellDef class="cattle-table__header">
+        <mat-checkbox (change)="$event ? masterToggle() : null"
+                      [checked]="selection.hasValue() && isAllSelected()"
+                      [indeterminate]="selection.hasValue() && !isAllSelected()"
+                      >
+        </mat-checkbox>
 
-            <td class="cattle-table__cell" *ngFor="let column of columns">{{ animal[column.value] }}</td>
-        </tr>
-    </tbody>
+      </th>
+      <td mat-cell *matCellDef="let row" class="cattle-table__cell">
+        <mat-checkbox (click)="$event.stopPropagation()"
+                      (change)="$event ? selection.toggle(row) : null"
+                      [checked]="selection.isSelected(row)"
+                      >
+        </mat-checkbox>
+      </td>
+    </ng-container>
 
-    <tbody *ngIf="cattle?.length == 0">
-      <tr>
-        <td colspan="7" class="no-data-available">No data!</td>
-      </tr>
-    <tbody>
 
+    <!-- general columns based on type of page  -->
+    <ng-container *ngFor="let column of columns" [matColumnDef]="column.value" class="cattle-table__header-row">
+      <th mat-header-cell *matHeaderCellDef class="cattle-table__header" mat-sort-header>
+        {{column.header}}
+      </th>
+      <td mat-cell *matCellDef="let element" class="cattle-table__cell" (click)="openDetail(element)"> {{element[column.value]}} </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columnValues" class="cattle-table__header-row"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnValues;" class="cattle-table__row"></tr>
   </table>
+  <mat-paginator [pageSizeOptions]="[20,50,100]" showFirstLastButtons></mat-paginator>
 
 </div>
