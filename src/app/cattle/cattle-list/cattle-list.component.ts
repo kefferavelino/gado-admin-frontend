@@ -31,7 +31,7 @@ export class CattleListComponent implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
-  @ViewChild('TABLE',{ read: ElementRef }) table: ElementRef;
+  //@ViewChild('TABLE',{ read: ElementRef }) table: ElementRef;
 
   @Input() cattle: Animal[] | Sire[]
   @Input() tableType: 'cattle'| 'sires' = 'cattle'
@@ -84,11 +84,7 @@ export class CattleListComponent implements OnInit {
     this.dataSource.filteredData.forEach(row => this.selection.select(row));
   }
 
-
-  exConsole():void {
-    console.log(this.selection.selected)
-  }
-
+  // opens animal detail page
   openDetail(element: Animal | Sire){
     if(this.tableType === 'sires'){
       this.router.navigate(['/sire-detail/',element.id])
@@ -97,19 +93,21 @@ export class CattleListComponent implements OnInit {
     }
   }
 
-  applyFilter(filterValue: string) {
-    this.dataSource.filter = filterValue.trim().toLowerCase();
-  }
-
   tableFilter(): (data: any, filtersJson: string) => boolean {
     let filterFunction = function(data: any, filtersJson: string): boolean {
       const matchFilter = [];
+      var matchColFilter = [];
       const filters = JSON.parse(filtersJson);
 
       Object.keys(filters).map((key) => {
         // check for null values!
+        matchColFilter=[]
         const val = data[key] === null ? '' : data[key];
-        matchFilter.push(val.toLowerCase().includes(filters[key].toLowerCase()));
+        // check all values comma-separated
+        filters[key].trim().toLowerCase().split(',').forEach((filter: string) => {
+          matchColFilter.push(val.toLowerCase().includes(filter.trim()));
+        })
+        matchFilter.push(matchColFilter.some(Boolean));
       });
 
       // Choose one
