@@ -1,5 +1,8 @@
 import { Component, OnInit, Input,ViewChild, ElementRef } from '@angular/core';
-import { MatPaginator, MatTableDataSource, MatSort  } from '@angular/material';
+import { FormControl } from '@angular/forms';
+import { debounceTime } from 'rxjs/operators';
+
+import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import { SelectionModel } from '@angular/cdk/collections';
 import { Router } from '@angular/router'
 
@@ -18,10 +21,13 @@ export class CattleListComponent implements OnInit {
   constructor(private router: Router) { }
 
   columns: any[]
-  columnHeaders: string[]
   columnValues: string[]
   dataSource = new MatTableDataSource<Animal|Sire>()
   selection = new SelectionModel<Animal|Sire>(true, []);
+
+  filterForm: any = {}
+  filterValues: any = {}
+
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
@@ -39,11 +45,24 @@ export class CattleListComponent implements OnInit {
     }
 
     this.dataSource.data = this.cattle
+    this.dataSource.filterPredicate = this.tableFilter();
     this.dataSource.paginator = this.paginator
     this.dataSource.sort = this.sort
 
-    this.columnHeaders = this.columns.map(column => column.header)
     this.columnValues = this.columns.map(column => column.value)
+
+    //
+    this.columns.map(column => {
+      this.filterValues[column.value] = ''
+      this.filterForm[column.value] = new FormControl('')
+      this.filterForm[column.value].valueChanges.pipe(debounceTime(300)).subscribe(
+        (value: string) => {
+          this.filterValues[column.value] = value;
+          this.dataSource.filter = JSON.stringify(this.filterValues)
+        }
+      )
+    })
+
     this.columnValues.unshift('actions')
   }
 
@@ -52,17 +71,17 @@ export class CattleListComponent implements OnInit {
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
-isAllSelected() {
-  const numSelected = this.selection.selected.length;
-  const numRows = this.dataSource.data.length;
-  return numSelected === numRows;
-}
+  isAllSelected() {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
 
   /** Selects all rows if they are not all selected; otherwise clear selection. */
   masterToggle() {
     this.isAllSelected() ?
-        this.selection.clear() :
-        this.dataSource.filteredData.forEach(row => this.selection.select(row));
+    this.selection.clear() :
+    this.dataSource.filteredData.forEach(row => this.selection.select(row));
   }
 
 
@@ -82,4 +101,21 @@ isAllSelected() {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
+  tableFilter(): (data: any, filtersJson: string) => boolean {
+    let filterFunction = function(data: any, filtersJson: string): boolean {
+      const matchFilter = [];
+      const filters = JSON.parse(filtersJson);
+
+      Object.keys(filters).map((key) => {
+        // check for null values!
+        const val = data[key] === null ? '' : data[key];
+        matchFilter.push(val.toLowerCase().includes(filters[key].toLowerCase()));
+      });
+
+      // Choose one
+      return matchFilter.every(Boolean); // AND condition
+      // return matchFilter.some(Boolean); // OR condition
+    }
+    return filterFunction;
+  }
 }

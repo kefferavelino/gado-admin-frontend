@@ -16,7 +16,6 @@ export class SireDetailComponent implements OnInit {
 
   currentID: string
   curAnimal: Sire
-  curAnimalstring: string
 
   constructor(private db: DbService,
               private router: Router,
@@ -31,8 +30,6 @@ export class SireDetailComponent implements OnInit {
       })
     ).subscribe(animal => {
       this.curAnimal = animal[0]
-      this.curAnimalstring = JSON.stringify(this.curAnimal, null, 4)
-      console.log(animal[0])
     })
   }
 

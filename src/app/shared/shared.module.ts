@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms'
 
 import { ChartsModule } from 'ng2-charts';
 
@@ -29,6 +30,7 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
 @NgModule({
   imports: [
     CommonModule,
+    ReactiveFormsModule,
     ChartsModule,
     MatTableModule,
     MatPaginatorModule,
@@ -51,6 +53,7 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
   ],
   exports: [
     ChartsModule,
+    ReactiveFormsModule,
     MatTableModule,
     MatPaginatorModule,
     MatSortModule,
