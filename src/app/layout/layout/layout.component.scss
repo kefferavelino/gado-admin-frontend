@@ -6,6 +6,10 @@
   position: relative;
   display: block;
   overflow: hidden;
+
+  &__scrollbar{
+    z-index: 10;
+  }
 }
 
 .home {
@@ -55,7 +59,7 @@
       grid-column: 1 / 2;
       //transform: translateX(-100%);
       &.open {
-        z-index: 10;
+        z-index: 5;
       }
     }
   }
@@ -71,3 +75,6 @@
     background-color: $color-grey-light-2;
   }
 }
+
+::ng-deep .ps__rail-y { z-index:999999; }
+::ng-deep .ps__rail-x { z-index:999999; }
