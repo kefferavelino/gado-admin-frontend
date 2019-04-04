@@ -84,10 +84,7 @@ export const cattleColumns = [
 ]
 
 export const siresColumns = [
-  // {
-  //   'header': '#',
-  //   'value': 'id'
-  // },
+
   {
     'header': 'Nome',
     'value': 'name'

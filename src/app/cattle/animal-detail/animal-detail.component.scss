@@ -1,0 +1,69 @@
+@import 'variables';
+
+.animal {
+  padding: 2rem;
+  font-family: $font-primary;
+
+  &__box{
+    display: grid;
+  }
+
+  // HEADER ITEMS
+  &__header{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    padding-bottom: 1rem;
+    border-bottom: $border-light
+  }
+
+  &__toolbar{
+    display: flex;
+
+  }
+
+  &__toolbar-btn{
+    background-color: lighten($color-5, 10);
+    margin: 0 .5rem;
+    padding: .5rem;
+    height: 3.5rem;
+    width: 3.5rem;
+
+    &:last-of-type{
+      margin-right: auto;
+    }
+  }
+
+  &__toolbar-icon{
+    fill: $color-1;
+  }
+
+
+  // TABS ITEMS
+  &__tab-group{
+
+  }
+
+  &__tab{
+
+  }
+
+  &__tab-label{
+
+  }
+
+  &__tab-icon{
+    height: 2rem;
+    width: 2rem;
+  }
+
+  &__tab-title{
+    margin-left: .5rem;
+    @media only screen and (max-width: $bp-4){
+      display: none;
+    }
+  }
+
+
+
+}

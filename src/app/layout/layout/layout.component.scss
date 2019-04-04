@@ -48,18 +48,22 @@
   &__sidebar {
     grid-area: side;
     position: relative;
-    z-index: 10;
+    z-index: 3;
 
     @media only screen and (max-width: $bp-5){
       grid-row: 3 / 5;
       grid-column: 1 / 2;
       //transform: translateX(-100%);
+      &.open {
+        z-index: 10;
+      }
     }
   }
 
   &__main {
     grid-area: main;
     background-color: $color-5;
+    z-index: 4;
   }
 
   &__footer {

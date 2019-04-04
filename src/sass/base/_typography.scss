@@ -1,5 +1,9 @@
-body {
+* {
   font-family: $font-primary;
+}
+
+body {
+
   color: $color-grey-dark-2;
   font-size: $default-font-size;
   font-weight: 400;

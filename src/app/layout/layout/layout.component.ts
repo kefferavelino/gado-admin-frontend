@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { SidebarComponent } from '../sidebar/sidebar.component'
 
 import { DbService } from 'src/app/core/services/db.service';
 
@@ -10,6 +11,7 @@ import { DbService } from 'src/app/core/services/db.service';
 export class LayoutComponent implements OnInit {
 
   constructor(private dbService: DbService) { }
+  @ViewChild(SidebarComponent) sidebar: SidebarComponent
 
   ngOnInit() {
     this.dbService.initGlobaVariables()

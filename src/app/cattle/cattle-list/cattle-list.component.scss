@@ -31,7 +31,6 @@
     margin-left: 1rem;
     margin-right: 1rem;
     width: 100%;
-    min-width: 10px;
   }
 
   &__header-row {
@@ -73,4 +72,8 @@
 ::ng-deep .mat-form-field-underline {
     width: 80% !important;
     border-top: 0;
+}
+
+::ng-deep .mat-sort-header-arrow {
+    color: $color-white;
 }

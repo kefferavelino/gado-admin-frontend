@@ -20,18 +20,19 @@ export class CattleListComponent implements OnInit {
 
   constructor(private router: Router) { }
 
+  //data table variables
   columns: any[]
   columnValues: string[]
   dataSource = new MatTableDataSource<Animal|Sire>()
   selection = new SelectionModel<Animal|Sire>(true, []);
 
+  //filter variables for filter function
   filterForm: any = {}
   filterValues: any = {}
 
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
-  //@ViewChild('TABLE',{ read: ElementRef }) table: ElementRef;
 
   @Input() cattle: Animal[] | Sire[]
   @Input() tableType: 'cattle'| 'sires' = 'cattle'
@@ -73,7 +74,7 @@ export class CattleListComponent implements OnInit {
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource.filteredData.length;
     return numSelected === numRows;
   }
 

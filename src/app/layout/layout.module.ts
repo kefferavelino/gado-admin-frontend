@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RoutingModule } from 'src/app/routing/routing.module';
 
@@ -22,7 +23,8 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
     CommonModule,
     RoutingModule,
     PerfectScrollbarModule,
-    SharedModule
+    SharedModule,
+    FormsModule
   ],
   declarations: [
     LayoutComponent,

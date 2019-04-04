@@ -10,10 +10,12 @@ export class SidebarComponent implements OnInit {
 
   @Input() iconOnly:boolean = false;
   public sideMenu = sideMenu;
+  public sidebarShown: boolean = false;
 
   constructor() { }
 
   ngOnInit() {
   }
+
 
 }

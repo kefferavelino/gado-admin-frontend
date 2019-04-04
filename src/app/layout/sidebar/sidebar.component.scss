@@ -26,9 +26,15 @@
   }
 
   &__toggle {
-    position: absolute;
-    top: -5rem;
+    position: fixed;
+    top: 40px;;
+    left: 0;
     z-index: 20;
+    display: none;
+
+    @media only screen and (max-width: $bp-5){
+      display: block;
+    }
   }
 
   &__toggle-cb:checked ~ &__nav {
