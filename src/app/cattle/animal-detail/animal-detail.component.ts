@@ -16,6 +16,7 @@ export class AnimalDetailComponent implements OnInit {
 
   currentID: string
   curAnimal: Animal
+  cattle: Animal[]
 
   constructor(private db: DbService,
               private router: Router,
@@ -31,6 +32,29 @@ export class AnimalDetailComponent implements OnInit {
     ).subscribe(animal => {
       this.curAnimal = animal[0]
     })
+
+    this.db.cattle$.subscribe(cattle => this.cattle = cattle)
+  }
+
+  nav_before():void{
+    var nextId: string
+
+     nextId = this.cattle[this.cattle.indexOf(this.curAnimal) - 1].id
+     this.router.navigate(['/animal-detail/', nextId])
+  }
+
+  nav_next():void{
+    var nextId: string
+    nextId = this.cattle[this.cattle.indexOf(this.curAnimal) + 1].id
+    this.router.navigate(['/animal-detail/', nextId])
+  }
+
+  navExit(): void{
+    if(this.curAnimal.active){
+      this.router.navigate(['/cattle-active'])
+    } else {
+      this.router.navigate(['/cattle-inactive'])
+    }
   }
 
 }

@@ -38,6 +38,7 @@ export class GlobalService {
     {value: 'TOR'},
     {value: 'VPA'},
     {value: 'VSO'},
+    {value: 'PSO'},
     {value: 'NA'},
     {value: 'GAR'},
     {value: 'BO'},

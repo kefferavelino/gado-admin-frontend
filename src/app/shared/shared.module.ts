@@ -16,6 +16,9 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from "@angular/material/icon";
+import { MatButtonModule } from '@angular/material/button';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+
 
 
 //shared components
@@ -44,7 +47,9 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
     MatDatepickerModule,
     MatTabsModule,
     MatCheckboxModule,
-    MatIconModule
+    MatIconModule,
+    MatButtonModule,
+    MatAutocompleteModule
   ],
   declarations: [
     ContentHeaderComponent,
@@ -73,7 +78,9 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
     BoxCollapsibleComponent,
     ChartCardComponent,
     MatCheckboxModule,
-    MatIconModule
+    MatIconModule,
+    MatButtonModule,
+    MatAutocompleteModule
   ],
   providers: [
   ]

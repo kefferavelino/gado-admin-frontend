@@ -38,7 +38,7 @@
     background-color: $color-white;
     justify-items: end;
     box-shadow: $shadow-elevation-4;
-    z-index: 2;
+    z-index: 5;
 
     //border-bottom: 1px solid $color-grey-light-2;
 
@@ -46,6 +46,10 @@
       grid-template-columns: 1fr;
       grid-template-rows: 1fr 1fr;
       justify-items: stretch;
+      z-index: 2;
+      &.open {
+        z-index: 6;
+      }
     }
   }
 
@@ -59,7 +63,7 @@
       grid-column: 1 / 2;
       //transform: translateX(-100%);
       &.open {
-        z-index: 5;
+        z-index: 6;
       }
     }
   }

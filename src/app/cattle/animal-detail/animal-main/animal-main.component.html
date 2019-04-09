@@ -1,0 +1,88 @@
+<!-- <pre>
+{{ animal | json }}
+</pre> -->
+
+<div class="main" *ngIf="cattle && dams && sires">
+
+  <div class="main__img-container">
+    <img class="main__img" [src]="defineImg(curAnimal.breed)" >
+  </div>
+
+  <div class="main__data">
+
+    <mat-form-field class="main__data--name">
+      <input matInput placeholder="Nome" [value]="curAnimal.name">
+    </mat-form-field>
+
+    <mat-form-field class="main__data--lot">
+      <input matInput placeholder="Lote" [value]="curAnimal.lot">
+    </mat-form-field>
+
+    <mat-form-field class="main__data--sex">
+      <mat-select placeholder="Sexo" [(value)]="curAnimal.sex">
+        <mat-option *ngFor="let sex of sexOptions" [value]="sex.value">
+          {{sex.value}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--breed">
+      <mat-select placeholder="Raça" [value]="curAnimal.breed">
+        <mat-option *ngFor="let breed of breedOptions" [value]="breed.value">
+          {{breed.value}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--class">
+      <mat-select placeholder="Classe" [value]="curAnimal.class">
+        <mat-option *ngFor="let class of classOptions" [value]="class.value">
+          {{class.value}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--category">
+      <mat-select placeholder="Categoria" [value]="curAnimal.category">
+        <mat-option *ngFor="let category of categoryOptions" [value]="category.value">
+          {{category.value}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--birth">
+      <input matInput [matDatepicker]="picker1" placeholder="Nascimento" [value]="curAnimal.birth">
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--age">
+      <input matInput placeholder="Idade" [value]="curAnimal.age" disabled>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--sire">
+      <input matInput placeholder="Pai" [value]="parentDisplay(curAnimal.sire)">
+      <a mat-button matSuffix mat-icon-button [routerLink]="navToParent(curAnimal.sire)" [disabled]="!curAnimal.sire">
+        <mat-icon>open_in_new</mat-icon>
+      </a>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--dam">
+      <input matInput placeholder="Mãe" [value]="parentDisplay(curAnimal.dam)" [matAutocomplete]="auto">
+      <!-- <mat-autocomplete #auto="matAutocomplete">
+        <mat-option *ngFor="let dam of dams" [value]="parentDisplay(dam.id)">
+          {{dam.name}}
+        </mat-option>
+      </mat-autocomplete> -->
+      <a mat-button matSuffix mat-icon-button [routerLink]="navToParent(curAnimal.dam)" [disabled]="!curAnimal.dam">
+        <mat-icon>open_in_new</mat-icon>
+      </a>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--obs">
+      <textarea matInput placeholder="Observação" [value]="curAnimal.obs" rows="5"></textarea>
+    </mat-form-field>
+
+
+  </div>
+</div>

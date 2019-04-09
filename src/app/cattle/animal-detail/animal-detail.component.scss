@@ -3,28 +3,41 @@
 .animal {
   padding: 2rem;
   font-family: $font-primary;
+  display: grid;
+  width: 100%;
+  //justify-items: center;
 
   &__box{
     display: grid;
+    //max-width: 75rem;
   }
 
   // HEADER ITEMS
   &__header{
     width: 100%;
     display: flex;
+    align-items: center;
     justify-content: flex-start;
     padding-bottom: 1rem;
     border-bottom: $border-light
   }
 
-  &__toolbar{
-    display: flex;
+  &__id{
 
   }
 
-  &__toolbar-btn{
+  &__inactive{
+    color: $color-grey-light-3;
+    margin-left: auto;
+  }
+
+  &__toolbar{
+    display: flex;
+    margin-left: 1rem;
+  }
+
+  &__nav-btn{
     background-color: lighten($color-5, 10);
-    margin: 0 .5rem;
     padding: .5rem;
     height: 3.5rem;
     width: 3.5rem;
@@ -64,6 +77,28 @@
     }
   }
 
+  &__footer-buttons{
+    display: flex;
+    justify-content: flex-end;
+  }
 
+  &__footer-btn{
+    margin: 0 .5rem;
+    border-radius: 0;
+    color: $color-white;
 
+    &--refresh{
+      background-color: $color-2;
+    }
+    &--save{
+      background-color: $color-1;
+    }
+    &--exit{
+      background-color: $color-0;
+    }
+  }
+}
+
+::ng-deep .mat-tab-label {
+  min-width: 72px !important;
 }
