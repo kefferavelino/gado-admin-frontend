@@ -21,7 +21,35 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   curAnimal: Animal
   cattle: Animal[]
   sires: Sire[]
-  animalForm: FormGroup
+  // animalForm: FormGroup
+  //initialize forms
+  animalForm = new FormGroup({
+    id: new FormControl(''),
+    handlingId: new FormControl(''),
+    birth: new FormControl(''),
+    birthId: new FormControl(''),
+    age: new FormControl(''),
+    breed: new FormControl(''),
+    category: new FormControl(''),
+    class: new FormControl(''),
+    sex: new FormControl(''),
+    lot: new FormControl(''),
+    name: new FormControl(''),
+    sire: new FormControl(''),
+    dam: new FormControl(''),
+    active: new FormControl(''),
+    in: new FormControl(''),
+    inType: new FormControl(''),
+    inId: new FormControl(''),
+    out: new FormControl(''),
+    outType: new FormControl(''),
+    outId: new FormControl(''),
+    obs: new FormControl(''),
+    firstBirth: new FormControl(''),
+    countBirth: new FormControl(''),
+    weaning: new FormControl(''),
+    firstMount: new FormControl('')
+  })
 
   constructor(private cattleService: CattleService,
               private router: Router,
@@ -39,21 +67,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
       })
     ).subscribe(animal => {
       this.curAnimal = animal[0]
-
-      //initialize forms
-      this.animalForm = new FormGroup({
-        name : new FormControl(this.curAnimal.name),
-        lot : new FormControl(this.curAnimal.lot),
-        sex : new FormControl(this.curAnimal.sex),
-        breed : new FormControl(this.curAnimal.breed),
-        class : new FormControl(this.curAnimal.class),
-        category : new FormControl(this.curAnimal.category),
-        birth : new FormControl(this.curAnimal.birth),
-        age : new FormControl(this.curAnimal.age),
-        sire : new FormControl(this._getParentById(this.curAnimal.sire)),
-        dam : new FormControl(this._getParentById(this.curAnimal.dam)),
-        obs : new FormControl(this.curAnimal.obs),
-      })
+      this.refresh()
     })
   }
 
@@ -83,7 +97,13 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   refresh(): void{
-
+    this.animalForm.setValue(this.curAnimal)
+    this.animalForm.patchValue(
+      {
+        sire: this._getParentById(this.animalForm.value.sire),
+        dam: this._getParentById(this.animalForm.value.dam) 
+      }
+    )
   }
 
   save(): void{

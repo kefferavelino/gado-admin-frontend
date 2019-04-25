@@ -21,7 +21,17 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   curAnimal: Sire
 
   sires: Sire[]
-  animalForm: FormGroup
+  //initialize forms
+  animalForm = new FormGroup({
+    id : new FormControl(''),
+    breederId : new FormControl(''),
+    name : new FormControl(''),
+    breed : new FormControl(''),
+    breeder : new FormControl(''),
+    source : new FormControl(''),
+    birth : new FormControl(''),
+    obs : new FormControl('')
+  })
 
   constructor(private cattleService: CattleService,
               private router: Router,
@@ -38,18 +48,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
       })
     ).subscribe(animal => {
       this.curAnimal = animal[0]
-
-      //initialize forms
-      this.animalForm = new FormGroup({
-        id : new FormControl(this.curAnimal.id),
-        breederId : new FormControl(this.curAnimal.breederId),
-        name : new FormControl(this.curAnimal.name),
-        breed : new FormControl(this.curAnimal.breed),
-        breeder : new FormControl(this.curAnimal.breeder),
-        source : new FormControl(this.curAnimal.source),
-        birth : new FormControl(this.curAnimal.birth),
-        obs : new FormControl(this.curAnimal.obs)
-      })
+      this.refresh()
     })
   }
 
@@ -75,7 +74,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   refresh(): void{
-
+    this.animalForm.setValue(this.curAnimal)
   }
 
   save(): void{

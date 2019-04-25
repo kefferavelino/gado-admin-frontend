@@ -22,6 +22,7 @@ export class GlobalService {
     {value: 'LM', img: 'angus.png'},
     {value: 'RED', img: 'angus.png'},
     {value: 'LIM', img: 'angus.png'},
+    {value: 'SIM', img: 'angus.png'},
     {value: 'CI', img: 'angus.png'},
     {value: 'OC', img: 'holandes.png'},
     {value: 'XXX', img: 'angus.png'},
