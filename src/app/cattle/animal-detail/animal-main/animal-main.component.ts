@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 
 import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
@@ -7,7 +7,6 @@ import { map, startWith } from 'rxjs/operators';
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { GlobalService } from 'src/app/core/services/global.service';
-import { DbService } from 'src/app/core/services/db.service'
 import { CattleService } from 'src/app/core/services/cattle.service'
 
 @Component({
@@ -33,8 +32,7 @@ export class AnimalMainComponent implements OnInit {
   filteredSireOptions: Observable<Animal[] | Sire[]>;
 
   constructor(private global: GlobalService,
-              private cattleService: CattleService,
-              private db: DbService) { }
+              private cattleService: CattleService) { }
 
   ngOnInit() {
 
@@ -47,7 +45,7 @@ export class AnimalMainComponent implements OnInit {
 
     this.filteredSireOptions = this.animalForm.get('sire').valueChanges
     .pipe(
-      startWith<string | Animal>(''),
+      startWith<string | Animal | Sire>(''),
       map(value => typeof value === 'string' ? value : value.name),
       map(name => name ? this._filterSire(name) : this.sires.slice())
     );

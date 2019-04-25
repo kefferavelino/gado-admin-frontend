@@ -14,7 +14,8 @@ import { SireDetailComponent } from './sire-detail/sire-detail.component';
 import { AnimalMainComponent } from './animal-detail/animal-main/animal-main.component';
 import { AnimalTimelineComponent } from './animal-detail/animal-timeline/animal-timeline.component';
 import { AnimalGeneticsComponent } from './animal-detail/animal-genetics/animal-genetics.component';
-import { AnimalDamHabilityComponent } from './animal-detail/animal-dam-hability/animal-dam-hability.component'
+import { AnimalDamHabilityComponent } from './animal-detail/animal-dam-hability/animal-dam-hability.component';
+import { SireMainComponent } from './sire-detail/sire-main/sire-main.component'
 
 
 @NgModule({
@@ -32,7 +33,8 @@ import { AnimalDamHabilityComponent } from './animal-detail/animal-dam-hability/
     AnimalMainComponent,
     AnimalTimelineComponent,
     AnimalGeneticsComponent,
-    AnimalDamHabilityComponent
+    AnimalDamHabilityComponent,
+    SireMainComponent
   ]
 })
 export class CattleModule { }

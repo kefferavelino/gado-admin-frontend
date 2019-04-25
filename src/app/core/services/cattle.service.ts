@@ -51,7 +51,6 @@ export class CattleService {
   }
 
   get siresAll$(): Observable<Sire[]> {
-    console.log('siresAll$ call')
     return forkJoin(this.siresHome$, this.siresExternal$).pipe(
       map(([siresHome$, siresExternal$]) => <Sire[]>[...siresHome$, ...siresExternal$])
     )
@@ -69,13 +68,5 @@ export class CattleService {
       map(cattle => cattle.filter(animal => animal.id == id))
     )[0]
   }
-
-
-
-
-
-
-
-
 
 }

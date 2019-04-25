@@ -8,7 +8,6 @@ import { Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { CattleService } from '../../core/services/cattle.service'
 
-
 @Component({
   selector: 'gadm-animal-detail',
   templateUrl: './animal-detail.component.html',

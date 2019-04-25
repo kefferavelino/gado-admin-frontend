@@ -1,0 +1,45 @@
+<!-- <pre>
+{{ animal | json }}
+</pre> -->
+
+<div class="main">
+
+  <div class="main__img-container">
+    <img class="main__img" [src]="defineImg(curAnimal.breed)" >
+  </div>
+
+  <form class="main__data" [formGroup]="animalForm" *ngIf="curAnimal">
+
+    <mat-form-field class="main__data--name">
+      <input matInput placeholder="Nome" formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field class="main__data--breederId">
+      <input matInput placeholder="Id" formControlName="breederId">
+    </mat-form-field>
+
+    <mat-form-field class="main__data--breeder">
+      <input matInput placeholder="Criador" formControlName="breeder">
+    </mat-form-field>
+
+    <mat-form-field class="main__data--breed">
+      <mat-select placeholder="Raça" formControlName="breed">
+        <mat-option *ngFor="let breed of breedOptions" [value]="breed.value">
+          {{breed.value}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--birth">
+      <input matInput [matDatepicker]="picker1" placeholder="Nascimento" [value]="curAnimal.birth" formControlName="birth">
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field class="main__data--obs">
+      <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
+    </mat-form-field>
+
+
+  </form>
+</div>
