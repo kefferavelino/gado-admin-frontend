@@ -6843,9 +6843,9 @@
    "class": null,
    "sex": "M",
    "lot": null,
-   "name": "Bai�o Da Yb",
+   "name": "Baião Da YB",
    "sire": "S000003",
-   "dam": "NOT�CIA DA YB",
+   "dam": "Notícia Da YB",
    "active": false,
    "in": "1999-04-01",
    "inType": "I",
@@ -113734,126 +113734,6 @@
    "breeder": "Casa Branca Agropastoril",
    "source": "CRV - Lagoa da Serra",
    "breed": "AA",
-   "obs": null
- },
- {
-   "id": "M0494-T5021",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M0292-T4499",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M0192-T4338",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M1287-T0972",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M0188-T0987",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M1094-T5824",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M1002-T38590",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M0802-T38589",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M1002-T38588",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M0906-T466905",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "CR",
-   "obs": null
- },
- {
-   "id": "M0906-T466907",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "NE",
-   "obs": null
- },
- {
-   "id": "M0913-T3408",
-   "breederId": null,
-   "name": null,
-   "birth": null,
-   "breeder": null,
-   "source": null,
-   "breed": "XX",
    "obs": null
  }
 ]

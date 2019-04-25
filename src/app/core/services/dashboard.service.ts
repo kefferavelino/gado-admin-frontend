@@ -3,7 +3,7 @@ import { combineLatest, map, shareReplay } from 'rxjs/operators';
 import { of } from 'rxjs'
 
 import { dashboardItems } from '../../core/config/dashboard-items'
-import { CattleService } from './cattle.service'
+import { CattleStatsService } from './cattle-stats.service'
 
 import { CattleInfoData, CattleInfoIndexData } from '../../core/models/cattle-info.model'
 
@@ -55,7 +55,7 @@ export class DashboardService {
   ]
 
 
-  constructor(private cattle: CattleService) { }
+  constructor(private cattle: CattleStatsService) { }
 
 get updatedDashboard(): CattleInfoData[] {
   return dashboardItems
