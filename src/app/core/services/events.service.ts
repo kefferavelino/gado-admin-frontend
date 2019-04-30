@@ -1,0 +1,62 @@
+import { Injectable } from '@angular/core';
+
+import { Observable, forkJoin } from 'rxjs'
+import { map } from 'rxjs/operators';
+
+import { Birth, Mount, Death } from '../models/events.model'
+
+import { DbService } from './db.service'
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EventsService {
+
+  constructor (private db: DbService) {  }
+
+  get births$(): Observable<Birth[]>{
+    return this.db.births$
+  }
+
+  birthsByDam$(damId: string): Observable<Birth[]>{
+    return this.births$.pipe(
+      map(births => births.filter(birth => birth.damId == damId))
+    )
+  }
+
+  birthsById$(id: string): Observable<Birth[]>{
+    return this.births$.pipe(
+      map(births => births.filter(birth => birth.bornId == id))
+    )
+  }
+
+  get mounts$(): Observable<Mount[]>{
+    return this.db.mounts$
+  }
+
+  eventsByDam$(damId: string): Observable<(Mount|Birth)[]>{
+    return forkJoin(this.mountsByDam$(damId), this.birthsByDam$(damId)).pipe(
+      map(([mountsByDam$, birthsByDam$]) => [...mountsByDam$, ...birthsByDam$])
+    )
+  }
+
+  mountsByDam$(damId: string): Observable<Mount[]>{
+    return this.mounts$.pipe(
+      map(mounts => mounts.filter(mount => mount.damId == damId))
+    )
+  }
+
+
+
+  get deaths$(): Observable<Death[]>{
+    return this.db.deaths$
+  }
+
+  deathsById$(id: string): Observable<Death[]>{
+    return this.deaths$.pipe(
+      map(deaths => deaths.filter(death => death.animalId == id))
+    )
+  }
+
+}

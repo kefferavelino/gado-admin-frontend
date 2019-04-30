@@ -20,7 +20,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   currentID: string
   curAnimal: Animal
   cattle: Animal[]
-  sires: Sire[]
+  sires: (Sire|Animal)[]
   // animalForm: FormGroup
   //initialize forms
   animalForm = new FormGroup({
@@ -101,7 +101,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     this.animalForm.patchValue(
       {
         sire: this._getParentById(this.animalForm.value.sire),
-        dam: this._getParentById(this.animalForm.value.dam) 
+        dam: this._getParentById(this.animalForm.value.dam)
       }
     )
   }

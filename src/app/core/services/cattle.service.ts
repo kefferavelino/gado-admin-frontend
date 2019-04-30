@@ -1,12 +1,9 @@
 import { Injectable } from '@angular/core';
 
-import * as moment from 'moment';
-
 import { Observable, forkJoin } from 'rxjs'
 import { map } from 'rxjs/operators';
 
 import { Animal, Sire } from '../models/animal.model'
-import { Birth, Mount, Death } from '../models/events.model'
 
 import { DbService } from './db.service'
 
@@ -50,9 +47,9 @@ export class CattleService {
     )
   }
 
-  get siresAll$(): Observable<Sire[]> {
+  get siresAll$(): Observable<(Sire|Animal)[]> {
     return forkJoin(this.siresHome$, this.siresExternal$).pipe(
-      map(([siresHome$, siresExternal$]) => <Sire[]>[...siresHome$, ...siresExternal$])
+      map(([siresHome$, siresExternal$]) => [...siresHome$, ...siresExternal$])
     )
   }
 

@@ -2,6 +2,7 @@ export interface Animal {
   id: string
   handlingId: string
   birth?: string
+  birthId?: string
   age?: string
   breed?: string
   category?: string
@@ -15,8 +16,10 @@ export interface Animal {
   active: boolean
   in?: string
   inType?: string
+  inId?: string
   out?: string
   outType?: string
+  outId?: string
   weaning?: string
   firstMount?: string
   firstBirth?:string

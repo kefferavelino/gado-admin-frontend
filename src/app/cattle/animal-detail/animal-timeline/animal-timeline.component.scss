@@ -1,0 +1,57 @@
+@import 'variables';
+
+.timeline{
+  height: 100%;
+  position: relative;
+  padding: 3rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background-color: $color-1;
+    top: 0;
+    bottom: 0;
+    left: 20%;
+    margin-left: -3px;
+  }
+
+  &__event{
+    padding: .7rem 0;
+    display: flex;
+    align-items: center;
+    margin-left: calc(20% - 3.5rem - 3px);
+    margin-bottom: .5rem;
+  }
+
+  &__icon-container{
+    width: 4rem;
+    height: 4rem;
+    cursor: pointer;
+    transition: all .4s;
+    z-index: 1;
+    &:hover{
+      transform: scale(1.1);
+    }
+  }
+
+  &__icon{
+    padding: .5rem;
+    width: 4rem;
+    height: 4rem;
+    background-color: $color-white;
+    border-radius: 50%;
+    border: 3px solid $color-0;
+  }
+
+  &__date{
+    margin-left: 1rem;
+
+  }
+
+  &__type{
+    margin-left: 1rem;
+  }
+
+
+}

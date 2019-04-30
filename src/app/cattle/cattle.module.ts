@@ -17,17 +17,20 @@ import { AnimalGeneticsComponent } from './animal-detail/animal-genetics/animal-
 import { AnimalDamHabilityComponent } from './animal-detail/animal-dam-hability/animal-dam-hability.component';
 import { SireMainComponent } from './sire-detail/sire-main/sire-main.component'
 
+import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+
 
 @NgModule({
   imports: [
     CommonModule,
     DataTablesModule,
     SharedModule,
-    RoutingModule
+    RoutingModule,
+    PerfectScrollbarModule
   ],
   declarations: [
     CattleComponent,
-    CattleListComponent, 
+    CattleListComponent,
     AnimalDetailComponent,
     SireDetailComponent,
     AnimalMainComponent,

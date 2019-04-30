@@ -18,9 +18,9 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   cattleSubscription: Subscription
 
   currentID: string
-  curAnimal: Sire
+  curAnimal: Animal|Sire
 
-  sires: Sire[]
+  sires: (Sire|Animal)[]
   //initialize forms
   animalForm = new FormGroup({
     id : new FormControl(''),

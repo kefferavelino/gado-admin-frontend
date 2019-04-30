@@ -1,3 +1,67 @@
-<p>
-  animal-timeline works!
-</p>
+<!-- <pre>
+{{this.timeline}}
+</pre> -->
+
+<div class="timeline">
+
+  <li class="timeline__list" *ngFor="let event of timeline">
+
+    <div class="timeline__event" *ngIf="event.id[0]==='T'">
+      <div class="timeline__icon-container">
+        <svg class="icon timeline__icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-star-o"></use>
+        </svg>
+      </div>
+      <div class="timeline__date">
+        {{dateFormat(event.date)}}
+      </div>
+      <div class="timeline__type">
+        Nascimento
+      </div>
+    </div>
+
+    <div class="timeline__event" *ngIf="event.id[0]==='W'">
+      <div class="timeline__icon-container">
+        <svg class="icon timeline__icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-call_split"></use>
+        </svg>
+      </div>
+      <div class="timeline__date">
+        {{dateFormat(event.date)}}
+      </div>
+      <div class="timeline__type">
+        Desmama
+      </div>
+    </div>
+
+    <div class="timeline__event" *ngIf="event.id[0]==='I'">
+      <div class="timeline__icon-container">
+        <svg class="icon timeline__icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-venus-mars"></use>
+        </svg>
+      </div>
+      <div class="timeline__date">
+        {{dateFormat(event.date)}}
+      </div>
+      <div class="timeline__type">
+        Monta
+      </div>
+    </div>
+
+    <div class="timeline__event" *ngIf="event.id[0]==='B'">
+      <div class="timeline__icon-container">
+        <svg class="icon timeline__icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-calf"></use>
+        </svg>
+      </div>
+      <div class="timeline__date">
+        {{dateFormat(event.date)}}
+      </div>
+      <div class="timeline__type">
+        Parto
+      </div>
+    </div>
+
+  </li>
+
+</div>

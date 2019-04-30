@@ -22,14 +22,14 @@ export class AnimalMainComponent implements OnInit {
   curParent: Sire|Animal
   cattle: Animal[]
   dams: Animal[]
-  sires: Sire[]
+  sires: (Sire|Animal)[]
 
   sexOptions = this.global.sexOptions
   breedOptions = this.global.breedOptions
   classOptions = this.global.classOptions
   categoryOptions = this.global.categoryOptions
-  filteredDamOptions: Observable<Animal[] | Sire[]>;
-  filteredSireOptions: Observable<Animal[] | Sire[]>;
+  filteredDamOptions: Observable<Animal[]>;
+  filteredSireOptions: Observable<(Animal|Sire)[]>;
 
   constructor(private global: GlobalService,
               private cattleService: CattleService) { }
@@ -82,14 +82,14 @@ export class AnimalMainComponent implements OnInit {
 
 
   //filters for autocomplete
-  private _filterDam(name: string): Animal[] | Sire[] {
+  private _filterDam(name: string): Animal[] {
     const filterValue = name.toLowerCase();
     return this.dams.filter(option => {
       return (option.handlingId.indexOf(filterValue) != -1) || (option.name.toLowerCase().indexOf(filterValue) != -1)
     });
   }
 
-  private _filterSire(name: string): Animal[] | Sire[] {
+  private _filterSire(name: string): (Animal|Sire)[] {
     const filterValue = name.toLowerCase();
     return this.sires.filter(option => {
       let nameOption = option.name === null ? '' : option.name.toLowerCase()
