@@ -33,5 +33,29 @@ export const PageTitles = {
     title: 'Detalhe do Animal',
     subtitle: ' ',
     icon: 'icon-logo'
-  }
+  },
+
+  'mounts' : {
+    title: 'Montas',
+    subtitle: ' ',
+    icon: 'icon-logo'
+  },
+
+  'calvings' : {
+    title: 'Partos',
+    subtitle: ' ',
+    icon: 'icon-logo'
+  },
+
+  'vaccinations' : {
+    title: 'Lista de Vacinação',
+    subtitle: ' ',
+    icon: 'icon-logo'
+  },
+
+  'weanings' : {
+    title: 'Lista de Desmame',
+    subtitle: ' ',
+    icon: 'icon-logo'
+  },
 }

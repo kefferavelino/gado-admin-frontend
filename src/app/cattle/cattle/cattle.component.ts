@@ -8,9 +8,10 @@ import * as XLSX from 'xlsx';
 import { CattleListComponent } from '../cattle-list/cattle-list.component'
 
 import { Animal, Sire } from '../../core/models/animal.model'
-import { DbService } from '../../core/services/db.service'
+import { CattleService } from '../../core/services/cattle.service'
 
 import { cattleToolbarButtons, siresToolbarButtons } from '../../core/config/cattle-lists-config'
+
 
 @Component({
   selector: 'gadm-cattle',
@@ -19,7 +20,7 @@ import { cattleToolbarButtons, siresToolbarButtons } from '../../core/config/cat
 })
 export class CattleComponent implements OnInit {
 
-  constructor(private db: DbService,
+  constructor(private cattleService: CattleService,
               private route: ActivatedRoute) { }
 
   list$: Observable<Animal[]> | Observable<Sire[]>
@@ -35,23 +36,19 @@ export class CattleComponent implements OnInit {
       if(curUrl == 'cattle-active') {
         this.tableType = 'cattle'
         this.buttons = cattleToolbarButtons
-        this.list$ = this.db.cattle$.pipe(
-          map(cattle => cattle.filter(
-            animal => animal.active === true
-          ))
-        )
+        this.list$ = this.cattleService.cattleActive$
       }
 
       else if (curUrl == 'cattle-inactive') {
         this.tableType = 'cattle'
         this.buttons = cattleToolbarButtons
-        this.list$ = this.db.cattle$
+        this.list$ = this.cattleService.cattleAll$
       }
 
       else {
         this.tableType = 'sires'
         this.buttons = siresToolbarButtons
-        this.list$ = this.db.sires$
+        this.list$ = this.cattleService.siresExternal$
       }
     })
 

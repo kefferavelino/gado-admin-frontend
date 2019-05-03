@@ -12,4 +12,5 @@ export class AnimalGeneticsComponent implements OnInit {
   ngOnInit() {
   }
 
+
 }

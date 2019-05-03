@@ -2,12 +2,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RoutingModule } from 'src/app/routing/routing.module';
 
-import { CattleComponent } from './cattle/cattle.component';
-
 import { SharedModule } from '../shared/shared.module';
 
-import { DataTablesModule } from 'angular-datatables';
-
+import { CattleComponent } from './cattle/cattle.component';
 import { CattleListComponent } from './cattle-list/cattle-list.component';
 import { AnimalDetailComponent } from './animal-detail/animal-detail.component';
 import { SireDetailComponent } from './sire-detail/sire-detail.component';
@@ -23,7 +20,6 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 @NgModule({
   imports: [
     CommonModule,
-    DataTablesModule,
     SharedModule,
     RoutingModule,
     PerfectScrollbarModule

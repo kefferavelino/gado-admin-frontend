@@ -30,7 +30,6 @@ export class CattleListComponent implements OnInit {
   filterForm: any = {}
   filterValues: any = {}
 
-
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 

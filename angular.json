@@ -27,7 +27,6 @@
               "src/assets"
             ],
             "styles": [
-              "node_modules/datatables.net-dt/css/jquery.dataTables.css",
               "src/styles-app-loading.scss",
               "src/styles.scss"
             ],

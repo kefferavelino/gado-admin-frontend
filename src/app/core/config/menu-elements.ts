@@ -43,29 +43,36 @@ export const sideMenu = [
         'sub': [
             {
                 'name': 'Monta',
-                'link': '.',
-                'icon': 'icon-add_circle',
+                'link': '/mounts',
+                'icon': 'icon-venus-mars',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Toque',
                 'link': '.',
-                'icon': 'icon-add_circle',
+                'icon': 'icon-medicine',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Parto',
-                'link': '.',
-                'icon': 'icon-add_circle',
+                'link': '/calvings',
+                'icon': 'icon-calf',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Vacinação',
-                'link': '.',
-                'icon': 'icon-add_circle',
+                'link': '/vaccinations',
+                'icon': 'icon-injection',
+                'chip': false,
+                'open': false,
+            },
+            {
+                'name': 'Desmame',
+                'link': '/weanings',
+                'icon': 'icon-call_split',
                 'chip': false,
                 'open': false,
             }

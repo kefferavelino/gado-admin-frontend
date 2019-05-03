@@ -8,6 +8,8 @@ import { CattleComponent } from 'src/app/cattle/cattle/cattle.component';
 import { AnimalDetailComponent } from 'src/app/cattle/animal-detail/animal-detail.component';
 import { SireDetailComponent } from 'src/app/cattle/sire-detail/sire-detail.component';
 import { DashboardComponent } from 'src/app/dashboard/dashboard/dashboard.component';
+import { HandlingComponent } from 'src/app/handling/handling/handling.component';
+
 
 import { LoginComponent } from 'src/app/unguarded/login/login.component'
 
@@ -25,7 +27,11 @@ const routes: Routes = [
       {path:'cattle-inactive', component: CattleComponent},
       {path:'sires', component: CattleComponent},
       {path:'animal-detail/:id', component: AnimalDetailComponent},
-      {path:'sire-detail/:id', component: SireDetailComponent}
+      {path:'sire-detail/:id', component: SireDetailComponent},
+      {path:'mounts', component: HandlingComponent},
+      {path:'calvings', component: HandlingComponent},
+      {path:'vaccinations', component: HandlingComponent},
+      {path:'weanings', component: HandlingComponent},
     ]
   },
   {

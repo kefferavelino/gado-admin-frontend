@@ -1,0 +1,40 @@
+<div class="table-container" #TABLE>
+
+  <table mat-table matSort [dataSource]="dataSource" class="handling-table" >
+
+    <!-- checkbox column -->
+    <ng-container matColumnDef="actions" >
+      <th mat-header-cell *matHeaderCellDef class="handling-table__header">
+        <mat-checkbox (change)="$event ? masterToggle() : null"
+                      [checked]="selection.hasValue() && isAllSelected()"
+                      [indeterminate]="selection.hasValue() && !isAllSelected()"
+                      >
+        </mat-checkbox>
+
+      </th>
+      <td mat-cell *matCellDef="let row" class="handling-table__cell">
+        <mat-checkbox (click)="$event.stopPropagation()"
+                      (change)="$event ? selection.toggle(row) : null"
+                      [checked]="selection.isSelected(row)"
+                      >
+        </mat-checkbox>
+      </td>
+    </ng-container>
+
+
+    <!-- general columns based on type of page  -->
+    <ng-container *ngFor="let column of columns" [matColumnDef]="column.value" class="handling-table__header-row">
+      <th mat-header-cell *matHeaderCellDef >
+        <div mat-sort-header class="handling-table__header">{{column.header}}</div>
+        <mat-form-field class="handling-table__filter">
+          <input matInput [formControl]="filterForm[column.value]">
+        </mat-form-field>
+      </th>
+      <td mat-cell *matCellDef="let element" class="handling-table__cell" (click)="openDetail(element)"> {{element[column.value]}} </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columnValues" class="handling-table__header-row"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnValues;" class="handling-table__row"></tr>
+  </table>
+  <mat-paginator [pageSizeOptions]="[20,50,100]" showFirstLastButtons></mat-paginator>
+
+</div>
