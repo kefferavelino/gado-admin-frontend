@@ -13,6 +13,7 @@ export class NotificationComponent implements OnInit, OnChanges {
 
   notificationValue: number = 0;
   notificationType: any;
+  notifications: any;
 
   @Input() notificationOption: string;
   @Input() notificationList: any[];
