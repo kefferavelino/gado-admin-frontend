@@ -39,6 +39,7 @@ export class AnimalMainComponent implements OnInit {
     this.filteredDamOptions = this.animalForm.get('dam').valueChanges
     .pipe(
       startWith<string | Animal>(''),
+      map(value => value ? value : ''),
       map(value => typeof value === 'string' ? value : value.name),
       map(name => name ? this._filterDam(name) : this.dams.slice())
     );
@@ -46,6 +47,7 @@ export class AnimalMainComponent implements OnInit {
     this.filteredSireOptions = this.animalForm.get('sire').valueChanges
     .pipe(
       startWith<string | Animal | Sire>(''),
+      map(value => value ? value : ''),
       map(value => typeof value === 'string' ? value : value.name),
       map(name => name ? this._filterSire(name) : this.sires.slice())
     );

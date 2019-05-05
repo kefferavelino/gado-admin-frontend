@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { Observable, forkJoin } from 'rxjs'
+import { Observable, combineLatest } from 'rxjs'
 import { map } from 'rxjs/operators';
 
 import { Animal, Sire } from '../models/animal.model'
@@ -48,7 +48,7 @@ export class CattleService {
   }
 
   get siresAll$(): Observable<(Sire|Animal)[]> {
-    return forkJoin(this.siresHome$, this.siresExternal$).pipe(
+    return combineLatest(this.siresHome$, this.siresExternal$).pipe(
       map(([siresHome$, siresExternal$]) => [...siresHome$, ...siresExternal$])
     )
   }

@@ -74,7 +74,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   refresh(): void{
-    this.animalForm.setValue(this.curAnimal)
+    this.animalForm.patchValue(this.curAnimal)
   }
 
   save(): void{

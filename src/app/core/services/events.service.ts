@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { Observable, forkJoin } from 'rxjs'
+import { Observable, combineLatest } from 'rxjs'
 import { map } from 'rxjs/operators';
 
 import { Birth, Mount, Death } from '../models/events.model'
@@ -36,7 +36,7 @@ export class EventsService {
   }
 
   eventsByDam$(damId: string): Observable<(Mount|Birth)[]>{
-    return forkJoin(this.mountsByDam$(damId), this.birthsByDam$(damId)).pipe(
+    return combineLatest(this.mountsByDam$(damId), this.birthsByDam$(damId)).pipe(
       map(([mountsByDam$, birthsByDam$]) => [...mountsByDam$, ...birthsByDam$])
     )
   }

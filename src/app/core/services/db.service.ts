@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
+import { AngularFireDatabase } from '@angular/fire/database';
 
 import { Observable } from 'rxjs'
 import { shareReplay, map } from 'rxjs/operators';
-import { HttpClient  } from '@angular/common/http';
 
 import { Animal, Sire } from '../models/animal.model'
 import { Birth, Mount, Death } from '../models/events.model'
@@ -21,7 +21,7 @@ export class DbService {
   private mounts: Observable<Mount[]>
   private deaths: Observable<Death[]>
 
-  constructor (private http: HttpClient) { }
+  constructor (private db: AngularFireDatabase) {  }
 
   get cattle$(): Observable<Animal[]> {
     if(!this.cattle) {
@@ -96,7 +96,7 @@ export class DbService {
 
 
   requestCattle():Observable<Animal[]>{
-    return this.http.get<Animal[]>('http://localhost:3000/cattle').pipe(
+    return this.db.list<Animal>('cattle').valueChanges().pipe(
       map(cattle => {
         const cattleM = cattle
         cattleM.map(animal => animal.age = this.calculateAge(animal.birth, animal.out))
@@ -105,24 +105,20 @@ export class DbService {
     )
   }
 
-  requestCattleActive():Observable<Animal[]>{
-    return this.http.get<Animal[]>('http://localhost:3000/cattle?active=true')
-  }
-
   requestSires(): Observable<Sire[]>{
-    return this.http.get<Sire[]>('http://localhost:3000/sires')
+    return this.db.list<Sire>('sires').valueChanges()
   }
 
   requestBirths(): Observable<Birth[]>{
-    return this.http.get<Birth[]>('http://localhost:3000/births')
+    return this.db.list<Birth>('births').valueChanges()
   }
 
   requestMounts(): Observable<Mount[]>{
-    return this.http.get<Mount[]>('http://localhost:3000/mounts')
+    return this.db.list<Mount>('mounts').valueChanges()
   }
 
   requestDeaths(): Observable<Death[]>{
-    return this.http.get<Death[]>('http://localhost:3000/deaths')
+    return this.db.list<Death>('deaths').valueChanges()
   }
 
   calculateAge(birth:string, outDate?:string){
@@ -134,4 +130,26 @@ export class DbService {
   }
 
 
+  //
+  // initGlobaVariables():void{
+  //
+  //   if(this.cattleSubscription !== undefined) this.cattleSubscription.unsubscribe()
+  //
+  //   this.cattle$ = this.getCattleActive()
+  //   this.cattleSubscription = this.cattle$.subscribe(cattle => this.cattle = cattle)
+  // }
+  //
+  // destroyGlobaVariables():void{
+  //   this.cattle$ = undefined
+  //   this.cattleSubscription.unsubscribe()
+  // }
+  //
+  // getCattleAll():Observable<Animal[]>{
+  //   return this.db.list<Animal>('cattle').valueChanges()
+  // }
+  //
+  // getCattleActive():Observable<Animal[]>{
+  //   return this.db.list<Animal>('cattle', ref => ref.orderByChild('active').equalTo(true))
+  //     .valueChanges()
+  // }
 }

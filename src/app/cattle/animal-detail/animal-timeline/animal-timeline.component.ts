@@ -24,7 +24,6 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
   constructor (private eventsService: EventsService) {  }
 
   ngOnInit() {
-
   }
 
   ngOnChanges(){
@@ -32,6 +31,7 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
         this.timeline = events.sort(
           ((a,b) => moment(a.date).toDate().getTime() - moment(b.date).toDate().getTime())
         )
+        console.log(this.timeline)
         if(this.curAnimal.weaning) this.timeline.unshift({id:'W', date:this.curAnimal.weaning})
         if(this.curAnimal.birth) this.timeline.unshift({id:'T', date:this.curAnimal.birth})
     })

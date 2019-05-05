@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
-import { Subscription } from 'rxjs'
-import { combineLatest, map } from 'rxjs/operators';
+import { Observable, Subscription, combineLatest } from 'rxjs'
+import { map } from 'rxjs/operators';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -57,8 +57,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     // gets current animal info by url-param
-    this.cattleSubscription = this.route.params.pipe(
-      combineLatest(this.cattleService.cattleAll$, this.cattleService.siresAll$),
+    this.cattleSubscription = combineLatest(this.route.params, this.cattleService.cattleAll$, this.cattleService.siresAll$).pipe(
       map(([params, cattle, sires])=>{
         this.currentID = params.id
         this.cattle = cattle
@@ -69,10 +68,28 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
       this.curAnimal = animal[0]
       this.refresh()
     })
+
+    // combineLatest(this.route.params, this.cattleService.cattleAll$, this.cattleService.siresAll$).subscribe(
+    //   ([cattle, params]) => console.log('ok')
+    // )
+
+    // forkJoin(this.route.params,this.cattleService.cattleAll$, this.cattleService.siresAll$).pipe(
+    //   map(([params, cattle, sires])=>{
+    //     console.log(params.id)
+    //     this.currentID = params.id
+    //     this.cattle = cattle
+    //     this.sires = sires
+    //     return cattle.filter(animal => animal.id === params.id)
+    //   })
+    // ).subscribe(animal => {
+    //   this.curAnimal = animal[0]
+    //   this.refresh()
+    // })
+
   }
 
   ngOnDestroy(){
-    this.cattleSubscription.unsubscribe
+    // this.cattleSubscription.unsubscribe
   }
 
   nav_before():void{
@@ -97,7 +114,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   refresh(): void{
-    this.animalForm.setValue(this.curAnimal)
+    this.animalForm.patchValue(this.curAnimal)
     this.animalForm.patchValue(
       {
         sire: this._getParentById(this.animalForm.value.sire),
