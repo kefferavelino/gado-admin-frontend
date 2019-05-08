@@ -87,7 +87,6 @@ export class HandlingListComponent implements OnInit {
   // opens animal detail page
   openDetail(element: Mount | Birth){
     if(this.tableType === 'mount'){
-      console.log(element.id)
       // this.router.navigate(['/sire-detail/',element.id])
     } else {
       console.log(element.id)
@@ -104,7 +103,7 @@ export class HandlingListComponent implements OnInit {
       Object.keys(filters).map((key) => {
         // check for null values!
         matchColFilter=[]
-        const val = data[key] === null ? '' : data[key];
+        let val = data[key] === null || data[key] === undefined ? '' : String(data[key]);
         // check all values comma-separated
         filters[key].trim().toLowerCase().split(',').forEach((filter: string) => {
           matchColFilter.push(val.toLowerCase().includes(filter.trim()));

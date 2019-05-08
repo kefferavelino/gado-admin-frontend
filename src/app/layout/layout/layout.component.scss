@@ -46,25 +46,25 @@
       grid-template-columns: 1fr;
       grid-template-rows: 1fr 1fr;
       justify-items: stretch;
-      z-index: 2;
-      &.open {
-        z-index: 6;
-      }
+      z-index: 5;
+      // &.open {
+      //   z-index: 6;
+      // }
     }
   }
 
   &__sidebar {
     grid-area: side;
     position: relative;
-    z-index: 3;
+    z-index: 6;
 
     @media only screen and (max-width: $bp-5){
       grid-row: 3 / 5;
       grid-column: 1 / 2;
       //transform: translateX(-100%);
-      &.open {
-        z-index: 6;
-      }
+      // &.open {
+      //   z-index: 6;
+      // }
     }
   }
 

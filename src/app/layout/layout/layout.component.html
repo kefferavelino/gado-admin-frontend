@@ -2,7 +2,7 @@
   <perfect-scrollbar class="constainer__scrollbar">
     <div class="home">
 
-      <gadm-header class="home__header"></gadm-header>
+      <gadm-header class="home__header" [class.open]="sidebar.sidebarShown"></gadm-header>
 
       <gadm-sidebar class="home__sidebar" [class.open]="sidebar.sidebarShown"></gadm-sidebar>
 

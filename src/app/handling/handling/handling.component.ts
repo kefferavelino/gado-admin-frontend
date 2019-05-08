@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Observable } from 'rxjs'
-import { map } from 'rxjs/operators';
+import { Observable  } from 'rxjs'
+import { map, combineLatest } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 
 import * as XLSX from 'xlsx';
@@ -8,7 +8,9 @@ import * as XLSX from 'xlsx';
 import { HandlingListComponent } from '../handling-list/handling-list.component'
 
 import { Mount, Birth } from '../../core/models/events.model'
+import { Animal, Sire } from '../../core/models/animal.model'
 import { EventsService } from '../../core/services/events.service'
+import { CattleService } from '../../core/services/cattle.service'
 
 import { handlingToolbarButtons } from '../../core/config/handling-lists-config'
 
@@ -21,6 +23,7 @@ import { handlingToolbarButtons } from '../../core/config/handling-lists-config'
 export class HandlingComponent implements OnInit {
 
   constructor(private eventsService: EventsService,
+              private cattleService: CattleService,
               private route: ActivatedRoute) { }
 
   list$: Observable<Mount[]> | Observable<Birth[]>
@@ -61,5 +64,6 @@ export class HandlingComponent implements OnInit {
     /* save to file */
     XLSX.writeFile(wb, 'Gado.xlsx');
   }
+
 
 }

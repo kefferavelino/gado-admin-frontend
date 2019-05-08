@@ -102,7 +102,7 @@ export class CattleListComponent implements OnInit {
       Object.keys(filters).map((key) => {
         // check for null values!
         matchColFilter=[]
-        const val = data[key] === null ? '' : data[key];
+        const val = data[key] === null || !data[key] ? '' : data[key];
         // check all values comma-separated
         filters[key].trim().toLowerCase().split(',').forEach((filter: string) => {
           matchColFilter.push(val.toLowerCase().includes(filter.trim()));

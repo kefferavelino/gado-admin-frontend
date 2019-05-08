@@ -27,6 +27,10 @@ export const handlingToolbarButtons = [
 
 export const mountColumns = [
   {
+    'header': '#',
+    'value': 'id'
+  },
+  {
     'header': 'Data',
     'value': 'date'
   },
@@ -54,6 +58,10 @@ export const mountColumns = [
 
 export const birthColumns = [
 
+  {
+    'header': '#',
+    'value': 'id'
+  },
   {
     'header': 'Data',
     'value': 'date'

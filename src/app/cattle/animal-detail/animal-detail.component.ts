@@ -69,27 +69,10 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
       this.refresh()
     })
 
-    // combineLatest(this.route.params, this.cattleService.cattleAll$, this.cattleService.siresAll$).subscribe(
-    //   ([cattle, params]) => console.log('ok')
-    // )
-
-    // forkJoin(this.route.params,this.cattleService.cattleAll$, this.cattleService.siresAll$).pipe(
-    //   map(([params, cattle, sires])=>{
-    //     console.log(params.id)
-    //     this.currentID = params.id
-    //     this.cattle = cattle
-    //     this.sires = sires
-    //     return cattle.filter(animal => animal.id === params.id)
-    //   })
-    // ).subscribe(animal => {
-    //   this.curAnimal = animal[0]
-    //   this.refresh()
-    // })
-
   }
 
   ngOnDestroy(){
-    // this.cattleSubscription.unsubscribe
+    this.cattleSubscription.unsubscribe
   }
 
   nav_before():void{

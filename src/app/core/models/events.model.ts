@@ -1,7 +1,12 @@
+import { Animal, Sire } from '../../core/models/animal.model'
+
+
 export interface Birth{
   id: string
   damId: string
+  dam?: string
   sireId: string
+  sire?: string
   date: string
   mountId: string
   bornId: string
@@ -11,7 +16,9 @@ export interface Birth{
 export interface Mount{
   id: string
   damId: string
+  dam?: string
   sireId: string
+  sire?: string
   date: string
   type: string
   confirmed?: boolean
