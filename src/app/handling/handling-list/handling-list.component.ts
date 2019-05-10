@@ -33,7 +33,7 @@ export class HandlingListComponent implements OnInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
-  @Input() handlings: Mount[] | Birth[]
+  @Input() handlings: any[]
   @Input() tableType: 'mount'| 'birth'
 
   ngOnInit() {
@@ -43,6 +43,14 @@ export class HandlingListComponent implements OnInit {
     } else {
       this.columns = mountColumns
     }
+
+    this.handlings.map(
+      handling => {
+        if(handling.sire) handling.sireName = handling.sire.name
+        if(handling.dam) handling.damName = handling.dam.name
+        if(handling.calf) handling.calfName = handling.calf.name
+      }
+    )
 
     this.dataSource.data = this.handlings
     this.dataSource.filterPredicate = this.tableFilter();

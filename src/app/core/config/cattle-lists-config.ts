@@ -63,11 +63,11 @@ export const cattleColumns = [
   },
   {
     'header': 'Nascimento',
-    'value': 'birth'
+    'value': 'birthDate'
   },
   {
     'header': 'Idade',
-    'value': 'age'
+    'value': 'ageString'
   },
   {
     'header': 'Raça',

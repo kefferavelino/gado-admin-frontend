@@ -20,6 +20,8 @@ export class CattleListComponent implements OnInit {
 
   constructor(private router: Router) { }
 
+
+
   //data table variables
   columns: any[]
   columnValues: string[]
@@ -33,8 +35,10 @@ export class CattleListComponent implements OnInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
-  @Input() cattle: Animal[] | Sire[]
+  @Input() cattle: any[]
   @Input() tableType: 'cattle'| 'sires' = 'cattle'
+
+
 
   ngOnInit() {
 
@@ -43,6 +47,13 @@ export class CattleListComponent implements OnInit {
     } else {
       this.columns = cattleColumns
     }
+
+    this.cattle.map(
+      animal => {
+        if(animal.age) animal.ageString = animal.age.toFixed(1)
+        if(animal.birth) animal.birthDate = animal.birth.date
+      }
+    )
 
     this.dataSource.data = this.cattle
     this.dataSource.filterPredicate = this.tableFilter();
@@ -94,11 +105,12 @@ export class CattleListComponent implements OnInit {
   }
 
   tableFilter(): (data: any, filtersJson: string) => boolean {
+
     let filterFunction = function(data: any, filtersJson: string): boolean {
+
       const matchFilter = [];
       var matchColFilter = [];
       const filters = JSON.parse(filtersJson);
-
       Object.keys(filters).map((key) => {
         // check for null values!
         matchColFilter=[]
@@ -116,4 +128,6 @@ export class CattleListComponent implements OnInit {
     }
     return filterFunction;
   }
+
+
 }

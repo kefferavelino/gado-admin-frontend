@@ -13,6 +13,7 @@ import { MatInputModule } from '@angular/material';
 import { MatNativeDateModule } from '@angular/material';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatMomentDateModule, MAT_MOMENT_DATE_ADAPTER_OPTIONS } from '@angular/material-moment-adapter';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from "@angular/material/icon";
@@ -45,6 +46,7 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
     MatNativeDateModule,
     MatSelectModule,
     MatDatepickerModule,
+    MatMomentDateModule,
     MatTabsModule,
     MatCheckboxModule,
     MatIconModule,
@@ -70,6 +72,7 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
     MatNativeDateModule,
     MatSelectModule,
     MatDatepickerModule,
+    MatMomentDateModule,
     MatTabsModule,
     ContentHeaderComponent,
     MarketCardComponent,
@@ -83,6 +86,7 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
     MatAutocompleteModule
   ],
   providers: [
+    { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }
   ]
 })
 export class SharedModule { }

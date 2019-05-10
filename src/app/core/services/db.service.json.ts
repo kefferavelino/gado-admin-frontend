@@ -99,7 +99,7 @@ export class DbService {
     return this.http.get<Animal[]>('http://localhost:3000/cattle').pipe(
       map(cattle => {
         const cattleM = cattle
-        cattleM.map(animal => animal.age = this.calculateAge(animal.birth, animal.out))
+        cattleM.map(animal => animal.age = this.calculateAge(animal.birth.id, animal.exit.id))
         return cattleM
       })
     )
@@ -123,9 +123,9 @@ export class DbService {
 
   calculateAge(birth:string, outDate?:string){
     if (!outDate) {
-      return moment().diff(birth, 'years', true).toFixed(1)
+      return moment().diff(birth, 'years', true)
     } else {
-      return moment(outDate).diff(birth, 'years', true).toFixed(1)
+      return moment(outDate).diff(birth, 'years', true)
     }
   }
 

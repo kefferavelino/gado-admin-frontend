@@ -21,13 +21,13 @@ export class EventsService {
 
   birthsByDam$(damId: string): Observable<Birth[]>{
     return this.births$.pipe(
-      map(births => births.filter(birth => birth.damId == damId))
+      map(births => births.filter(birth => birth.dam && birth.dam.id == damId))
     )
   }
 
   birthsById$(id: string): Observable<Birth[]>{
     return this.births$.pipe(
-      map(births => births.filter(birth => birth.bornId == id))
+      map(births => births.filter(birth => birth.calf && birth.calf.id == id))
     )
   }
 
@@ -43,7 +43,7 @@ export class EventsService {
 
   mountsByDam$(damId: string): Observable<Mount[]>{
     return this.mounts$.pipe(
-      map(mounts => mounts.filter(mount => mount.damId == damId))
+      map(mounts => mounts.filter(mount => mount.dam && mount.dam.id == damId))
     )
   }
 
@@ -55,7 +55,7 @@ export class EventsService {
 
   deathsById$(id: string): Observable<Death[]>{
     return this.deaths$.pipe(
-      map(deaths => deaths.filter(death => death.animalId == id))
+      map(deaths => deaths.filter(death => death.dead.id == id))
     )
   }
 

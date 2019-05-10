@@ -32,7 +32,7 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
           ((a,b) => moment(a.date).toDate().getTime() - moment(b.date).toDate().getTime())
         )
         if(this.curAnimal.weaning) this.timeline.unshift({id:'W', date:this.curAnimal.weaning})
-        if(this.curAnimal.birth) this.timeline.unshift({id:'T', date:this.curAnimal.birth})
+        if(this.curAnimal.birth.date) this.timeline.unshift({id:'T', date:this.curAnimal.birth.date})
     })
   }
 

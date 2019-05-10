@@ -24,31 +24,26 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   // animalForm: FormGroup
   //initialize forms
   animalForm = new FormGroup({
-    id: new FormControl(''),
-    handlingId: new FormControl(''),
-    birth: new FormControl(''),
-    birthId: new FormControl(''),
-    age: new FormControl(''),
-    breed: new FormControl(''),
-    category: new FormControl(''),
-    class: new FormControl(''),
-    sex: new FormControl(''),
-    lot: new FormControl(''),
-    name: new FormControl(''),
-    sire: new FormControl(''),
-    dam: new FormControl(''),
-    active: new FormControl(''),
-    in: new FormControl(''),
-    inType: new FormControl(''),
-    inId: new FormControl(''),
-    out: new FormControl(''),
-    outType: new FormControl(''),
-    outId: new FormControl(''),
-    obs: new FormControl(''),
-    firstBirth: new FormControl(''),
-    countBirth: new FormControl(''),
-    weaning: new FormControl(''),
-    firstMount: new FormControl('')
+    id: new FormControl(null),
+    handlingId: new FormControl(null),
+    birth: new FormControl(null),
+    age: new FormControl(null),
+    breed: new FormControl(null),
+    category: new FormControl(null),
+    class: new FormControl(null),
+    sex: new FormControl(null),
+    lot: new FormControl(null),
+    name: new FormControl(null),
+    sire: new FormControl(null),
+    dam: new FormControl(null),
+    active: new FormControl(null),
+    entry: new FormControl(null),
+    exit: new FormControl(null),
+    obs: new FormControl(null),
+    firstBirth: new FormControl(null),
+    countBirth: new FormControl(null),
+    weaning: new FormControl(null),
+    firstMount: new FormControl(null)
   })
 
   constructor(private cattleService: CattleService,
@@ -98,30 +93,10 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   refresh(): void{
     this.animalForm.patchValue(this.curAnimal)
-    this.animalForm.patchValue(
-      {
-        sire: this._getParentById(this.animalForm.value.sire),
-        dam: this._getParentById(this.animalForm.value.dam)
-      }
-    )
   }
 
   save(): void{
     console.log(this.animalForm.value)
   }
-
-  private _getParentById(id: string): Sire | Animal {
-
-    if(id == null){
-      return undefined
-    }
-    if (id[0] == 'S'){
-      return this.sires.filter(sire => sire.id == id)[0]
-    }
-    else {
-      return this.cattle.filter(animal => animal.id == id)[0]
-    }
-  }
-
 
 }

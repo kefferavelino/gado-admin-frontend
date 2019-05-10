@@ -5,7 +5,7 @@ import * as moment from 'moment';
 import { Observable } from 'rxjs'
 import { combineLatest, map, shareReplay } from 'rxjs/operators';
 
-import { Animal, Sire } from '../models/animal.model'
+import { Animal, Dam, Sire } from '../models/animal.model'
 import { Birth, Mount, Death } from '../models/events.model'
 
 import { DbService } from './db.service'
@@ -21,7 +21,7 @@ export class CattleStatsService {
   cattle$(date: string): Observable<Animal[]> {
     // console.log('cattle$')
     return this.db.cattle$.pipe(
-      map(cattle => cattle.filter(animal => (animal.out == null || moment(animal.out).isAfter(date)) && moment(animal.in).isBefore(date)))
+      map(cattle => cattle.filter(animal => (animal.exit == null || moment(animal.exit.date).isAfter(date)) && moment(animal.entry.date).isBefore(date)))
     )
   }
 
@@ -52,14 +52,14 @@ export class CattleStatsService {
   damsCalved$(date: string): Observable<Animal[]> {
     // console.log('damsCalved$')
     return this.cattle$(date).pipe(
-      map(cattle => cattle.filter(animal => animal.sex === 'F' && animal.countBirth > 0 && moment(animal.firstMount).isBefore(date)))
+      map(cattle => cattle.filter((animal) => animal.sex === 'F' && animal.countBirth > 0 && moment(animal.firstMount).isBefore(date)))
     )
   }
 
   ableDams$(date: string, age:number): Observable<Animal[]> {
     // console.log('ableDams$')
     return this.cattle$(date).pipe(
-      map(cattle => cattle.filter(animal => animal.sex === 'F' && moment().diff(animal.birth, 'months', true) >= age))
+      map(cattle => cattle.filter(animal => animal.sex === 'F' && moment().diff(animal.birth.date, 'months', true) >= age))
     )
   }
 
@@ -86,7 +86,7 @@ export class CattleStatsService {
     return this.db.cattle$.pipe(
       combineLatest(this.inseminations$(finalDate, initialDate)),
       map(([cattle, mounts]) => {
-        return cattle.filter(animal => mounts.find(({damId}) => animal.id === damId) && true)
+        return cattle.filter(animal => mounts.find(({dam}) => animal.id === dam.id) && true)
       })
     )
   }
@@ -104,7 +104,7 @@ export class CattleStatsService {
     return this.db.births$.pipe(
       map(births => {
         return births.filter(birth => {
-          return (birth.damId == dam.id && moment(birth.date).isBefore(date))
+          return (birth.dam.id == dam.id && moment(birth.date).isBefore(date))
         }).sort((birth1, birth2) => {
           return moment(birth1.date).isBefore(birth2.date) ? 1 : -1
         })
@@ -126,8 +126,8 @@ export class CattleStatsService {
 
     return this.db.cattle$.pipe(
       combineLatest(this.deaths$(finalDate, initialDate)),
-      map(([cattle, mounts]) => {
-        return cattle.filter(animal => mounts.find(({animalId}) => animal.id === animalId) && animal.weaning==null)
+      map(([cattle, deaths]) => {
+        return cattle.filter(animal => deaths.find(({dead}) => animal.id === dead.id) && animal.weaning==null)
       })
     )
   }
@@ -137,8 +137,8 @@ export class CattleStatsService {
 
     return this.db.cattle$.pipe(
       combineLatest(this.deaths$(finalDate, initialDate)),
-      map(([cattle, mounts]) => {
-        return cattle.filter(animal => mounts.find(({animalId}) => animal.id === animalId) && animal.weaning!==null)
+      map(([cattle, deaths]) => {
+        return cattle.filter(animal => deaths.find(({dead}) => animal.id === dead.id) && animal.weaning!==null)
       })
     )
   }
@@ -245,12 +245,12 @@ export class CattleStatsService {
 
   //helpers
   firstCalvingAge(dam: Animal): number {
-    return (moment(dam.firstBirth).diff(dam.birth, "years"))
+    return (moment(dam.firstBirth).diff(dam.birth.date, "years"))
   }
 
   birthsByDamArray(dam: Animal, births: Birth[], date: string): Birth[] {
     return births.filter(birth => {
-      return birth.damId == dam.id && moment(birth.date).isBefore(date)
+      return birth.dam.id == dam.id && moment(birth.date).isBefore(date)
     }).sort((birth1, birth2) => {
       return moment(birth1.date).isBefore(birth2.date) ? 1 : -1
     })

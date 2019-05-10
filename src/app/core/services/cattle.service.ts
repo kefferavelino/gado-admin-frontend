@@ -41,9 +41,9 @@ export class CattleService {
     return this.db.sires$
   }
 
-  get siresHome$(): Observable<Sire[]> {
+  get siresHome$(): Observable<Animal[]> {
     return this.cattleAll$.pipe(
-      map(cattle => <Sire[]>cattle.filter(animal => animal.sex === 'M' && animal.category === 'REP'))
+      map(cattle => cattle.filter(animal => animal.sex === 'M' && animal.category === 'REP'))
     )
   }
 

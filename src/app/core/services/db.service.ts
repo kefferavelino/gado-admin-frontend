@@ -99,33 +99,82 @@ export class DbService {
     return this.db.list<Animal>('cattle').valueChanges().pipe(
       map(cattle => {
         const cattleM = cattle
-        cattleM.map(animal => animal.age = this.calculateAge(animal.birth, animal.out))
+        cattleM.sort(
+          (a,b) => {
+            if(a.birth.date > b.birth.date) return 1;
+            if(b.birth.date > a.birth.date) return -1;
+          }
+        ).map(animal => {
+          let exitDate: undefined|string
+          if(!animal.exit) exitDate=undefined
+          return animal.age = this.calculateAge(animal.birth.date, exitDate)
+        })
         return cattleM
       })
     )
   }
 
   requestSires(): Observable<Sire[]>{
-    return this.db.list<Sire>('sires').valueChanges()
+    return this.db.list<Sire>('sires').valueChanges().pipe(
+      map(
+      sires => {
+        return sires.sort(
+          (a,b) => {
+            if(a.id < b.id) return 1;
+            if(b.id < a.id) return -1;
+          }
+        )}
+      )
+    )
   }
 
   requestBirths(): Observable<Birth[]>{
-    return this.db.list<Birth>('births').valueChanges()
+    return this.db.list<Birth>('births').valueChanges().pipe(
+      map(
+      sires => {
+        return sires.sort(
+          (a,b) => {
+            if(a.id < b.id) return 1;
+            if(b.id < a.id) return -1;
+          }
+        )}
+      )
+    )
   }
 
   requestMounts(): Observable<Mount[]>{
-    return this.db.list<Mount>('mounts').valueChanges()
+    return this.db.list<Mount>('mounts').valueChanges().pipe(
+      map(
+      sires => {
+        return sires.sort(
+          (a,b) => {
+            if(a.id < b.id) return 1;
+            if(b.id < a.id) return -1;
+          }
+        )}
+      )
+    )
   }
 
   requestDeaths(): Observable<Death[]>{
-    return this.db.list<Death>('deaths').valueChanges()
+    return this.db.list<Death>('deaths').valueChanges().pipe(
+      map(
+      sires => {
+        return sires.sort(
+          (a,b) => {
+            if(a.id < b.id) return 1;
+            if(b.id < a.id) return -1;
+          }
+        )}
+      )
+    )
   }
 
   calculateAge(birth:string, outDate?:string){
     if (!outDate) {
-      return moment().diff(birth, 'years', true).toFixed(1)
+      return Math.round(moment().diff(birth, 'years', true)*100)/100
     } else {
-      return moment(outDate).diff(birth, 'years', true).toFixed(1)
+      return Math.round(moment(outDate).diff(birth, 'years', true)*100)/100
     }
   }
 

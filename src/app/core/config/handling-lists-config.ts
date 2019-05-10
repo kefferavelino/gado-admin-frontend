@@ -36,11 +36,11 @@ export const mountColumns = [
   },
   {
     'header': 'Matriz',
-    'value': 'damId'
+    'value': 'damName'
   },
   {
     'header': 'Reprodutor',
-    'value': 'sireId'
+    'value': 'sireName'
   },
   {
     'header': 'Hora',
@@ -68,14 +68,14 @@ export const birthColumns = [
   },
   {
     'header': 'Matriz',
-    'value': 'damId'
+    'value': 'damName'
   },
   {
     'header': 'Reprodutor',
-    'value': 'sireId'
+    'value': 'sireName'
   },
   {
     'header': 'Bezerro',
-    'value': 'bornId'
+    'value': 'calfName'
   }
 ]

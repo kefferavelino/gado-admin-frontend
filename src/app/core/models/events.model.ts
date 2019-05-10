@@ -1,40 +1,95 @@
-import { Animal, Sire } from '../../core/models/animal.model'
+import { BasicAnimal } from '../../core/models/animal.model'
 
-
-export interface Birth{
+export interface BasicEvent{
   id: string
-  damId: string
-  dam?: string
-  sireId: string
-  sire?: string
   date: string
-  mountId: string
-  bornId: string
+}
+
+export interface Birth extends BasicEvent{
+  dam?: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  sire?: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  mountId?: string
+  calf: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  weigth?: number
   obs?: string
 }
 
-export interface Mount{
-  id: string
-  damId: string
-  dam?: string
-  sireId: string
-  sire?: string
-  date: string
+export interface Mount extends BasicEvent{
+  dam?: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  sire?: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
   type: string
   confirmed?: boolean
   obs?: string
 }
 
-export interface Death{
-  id: string
-  animalId: string
-  date: string
+export interface Death extends BasicEvent{
+  dead: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  age: number
   cause: string
   obs?: string
 }
 
-export interface Event{
-  id: string
-  date: string
-  type: string
+export interface Vaccination extends BasicEvent{
+  animalId: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  vaccine: string
+  weigth?: number
+  obs?: string
+}
+
+export interface Weaning extends BasicEvent{
+  animalId: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  weigth?: number
+  obs?: string
+}
+
+export interface MedicalHandling extends BasicEvent{
+  animalId: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  medicalHandling: string
+  weigth?: number
+  obs?: string
 }

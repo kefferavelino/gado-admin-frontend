@@ -1,39 +1,73 @@
-export interface Animal {
+import { BasicEvent } from '../../core/models/events.model'
+
+export interface BasicAnimal {
   id: string
   handlingId: string
-  birth?: string
-  birthId?: string
-  age?: string
-  breed?: string
+  name: string
+  breed: string
+  sex: 'M'|'F'
+}
+
+export interface Animal extends BasicAnimal{
+  active: boolean
+  birth?: {
+    id: string
+    date: string
+  }
+  age?: number
+  breeder?: string
   category?: string
   class?: string
-  sex: string
   lot?: string
-  name?: string
-  dam?: string
-  sire?: string
-  obs?: string
-  active: boolean
-  in?: string
-  inType?: string
-  inId?: string
-  out?: string
-  outType?: string
-  outId?: string
+  dam?: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  sire?: {
+    id: string
+    handlingId: string
+    name: string
+    breed: string
+  }
+  entry?: {
+    id: string
+    date: string
+    type: 'N'|'C'|'I'
+  }
+  exit?:  {
+    id: string
+    date: string
+    type: 'P'|'V'
+  }
+  weigthHistory: {
+    date: string
+    weigth: number
+  }[]
   weaning?: string
   firstMount?: string
+  obs?: string
   firstBirth?:string
   countBirth?:number
   calvingInterval?:number
 }
 
-export interface Sire {
-  id: string
-  breederId?: string
-  name: string
+export interface Dam extends Animal {
+  firstBirth?:string
+  countBirth?:number
+  calvingInterval?:number
+}
+
+
+export interface ParentExternal extends BasicAnimal{
   birth?: string
   breeder?: string
   source?: string
   breed: string
-  obs: string
+  obs?: string
+}
+
+export interface Sire extends ParentExternal{
+
 }

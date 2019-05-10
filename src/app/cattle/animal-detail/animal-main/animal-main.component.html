@@ -51,7 +51,7 @@
     </mat-form-field>
 
     <mat-form-field class="main__data--birth">
-      <input matInput [matDatepicker]="picker1" placeholder="Nascimento" [value]="curAnimal.birth" formControlName="birth">
+      <input matInput [matDatepicker]="picker1" placeholder="Nascimento" [value]="curAnimal.birth.date" formControlName="birth">
       <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
       <mat-datepicker #picker1></mat-datepicker>
     </mat-form-field>
@@ -65,7 +65,7 @@
       <mat-autocomplete #sireAuto="matAutocomplete" [displayWith]="displayFn">
         <mat-option *ngFor="let sire of filteredSireOptions | async" [value]="sire">
           <!-- {{sire.name}} ({{sire.breed}}) -->
-          {{displayFn(sire)}}
+          {{sire.name}} ({{sire.breed}})
         </mat-option>
       </mat-autocomplete>
       <a mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('sire').value)" [disabled]="!curAnimal.sire && curAnimal.sire !== null">
@@ -78,10 +78,10 @@
       <mat-autocomplete #damAuto="matAutocomplete" [displayWith]="displayFn">
         <mat-option *ngFor="let dam of filteredDamOptions | async" [value]="dam">
           <!-- {{dam.name}} ({{dam.breed}}) -->
-          {{displayFn(dam)}}
+          {{dam.name}} ({{dam.breed}})
         </mat-option>
       </mat-autocomplete>
-      <a mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('dam').value)" [disabled]="!curAnimal.dam && curAnimal.dam !== null">
+      <a mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('dam').value)" [disabled]="!curAnimal.dam && curAnimal.dam === null">
         <mat-icon>open_in_new</mat-icon>
       </a>
     </mat-form-field>
