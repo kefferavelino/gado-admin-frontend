@@ -24,7 +24,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   //initialize forms
   animalForm = new FormGroup({
     id : new FormControl(''),
-    breederId : new FormControl(''),
+    handlingId : new FormControl(''),
     name : new FormControl(''),
     breed : new FormControl(''),
     breeder : new FormControl(''),

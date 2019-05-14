@@ -29,7 +29,7 @@
     </div>
 
 <!-- tabs -->
-    <mat-tab-group class="animal__tab-group" mat-align-tabs="start" *ngIf="animalForm">
+    <mat-tab-group dynamicHeight class="animal__tab-group" mat-align-tabs="start" *ngIf="animalForm">
 
 
       <!-- main data tab -->
@@ -59,7 +59,7 @@
           <svg class="animal__tab-icon icon">
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-tree"></svg:use>
           </svg>
-          <div class="animal__tab-title">Genética</div>
+          <div class="animal__tab-title">Pedigree</div>
         </ng-template>
         <gadm-animal-genetics></gadm-animal-genetics>
       </mat-tab>
@@ -69,7 +69,7 @@
           <svg class="animal__tab-icon icon">
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-calf"></svg:use>
           </svg>
-          <div class="animal__tab-title">Habilidade Materna</div>
+          <div class="animal__tab-title">Hab. Materna</div>
         </ng-template>
         <gadm-animal-dam-hability></gadm-animal-dam-hability>
       </mat-tab>
