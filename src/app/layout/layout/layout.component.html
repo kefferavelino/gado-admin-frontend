@@ -7,7 +7,7 @@
       <gadm-sidebar class="home__sidebar" [class.open]="sidebar.sidebarShown"></gadm-sidebar>
 
 
-      <main class="home__main">
+      <main class="home__main" [class.open]="sidebar.sidebarShown">
           <router-outlet class="home__main-content"></router-outlet>
       </main>
 

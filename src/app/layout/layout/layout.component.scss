@@ -33,45 +33,35 @@
   &__header {
     grid-area: head;
     display: grid;
+    position: relative;
     grid-template-columns: 10rem 1fr;
     align-items: center;
     background-color: $color-white;
     justify-items: end;
     box-shadow: $shadow-elevation-4;
-    z-index: 5;
-
-    //border-bottom: 1px solid $color-grey-light-2;
+    border-bottom: 1px solid $color-grey-light-2;
 
     @media only screen and (max-width: $bp-5){
       grid-template-columns: 1fr;
       grid-template-rows: 1fr 1fr;
       justify-items: stretch;
-      z-index: 5;
-      // &.open {
-      //   z-index: 6;
-      // }
     }
   }
 
   &__sidebar {
     grid-area: side;
     position: relative;
-    z-index: 6;
 
     @media only screen and (max-width: $bp-5){
       grid-row: 3 / 5;
       grid-column: 1 / 2;
-      //transform: translateX(-100%);
-      // &.open {
-      //   z-index: 6;
-      // }
     }
   }
 
   &__main {
     grid-area: main;
+    position: relative;
     background-color: $color-5;
-    z-index: 4;
   }
 
   &__footer {

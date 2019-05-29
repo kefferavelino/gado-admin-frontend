@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { Observable, Subscription, combineLatest } from 'rxjs'
@@ -15,7 +15,7 @@ import { DbService } from '../../core/services/db.service'
   templateUrl: './animal-detail.component.html',
   styleUrls: ['./animal-detail.component.scss']
 })
-export class AnimalDetailComponent implements OnInit, OnDestroy {
+export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
 
   cattleSubscription: Subscription
 
@@ -64,9 +64,11 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
               private route: ActivatedRoute) { }
 
   ngOnInit() {
+
     // gets current animal info by url-param
     this.cattleSubscription = combineLatest(this.route.params, this.cattleService.cattleAll$, this.cattleService.siresAllBasic$).pipe(
       map(([params, cattle, sires])=>{
+        console.log(this.curAnimal)
         this.currentID = params.id
         this.cattle = cattle
         this.sires = sires
@@ -81,6 +83,10 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(){
     this.cattleSubscription.unsubscribe
+    this.curAnimal = undefined
+  }
+
+  ngOnChanges(){
   }
 
   nav_before():void{

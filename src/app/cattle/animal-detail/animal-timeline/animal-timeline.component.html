@@ -1,8 +1,9 @@
 <!-- <pre>
 {{this.timeline}}
 </pre> -->
+<gadm-loading-screen *ngIf="!timeline"></gadm-loading-screen>
 
-<div class="timeline">
+<div class="timeline" *ngIf="timeline">
 
   <li class="timeline__list" *ngFor="let event of timeline">
 

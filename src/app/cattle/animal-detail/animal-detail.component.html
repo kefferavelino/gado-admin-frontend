@@ -1,5 +1,6 @@
 <gadm-content-header></gadm-content-header>
 
+<gadm-loading-screen *ngIf="!curAnimal"></gadm-loading-screen>
 <div class="animal" *ngIf="curAnimal">
   <gadm-box-collapsible class="animal__box" collapsible="false" >
 
