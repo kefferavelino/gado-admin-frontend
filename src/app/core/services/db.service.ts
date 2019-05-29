@@ -5,7 +5,7 @@ import { Observable } from 'rxjs'
 import { shareReplay, map } from 'rxjs/operators';
 
 import { Animal, Sire } from '../models/animal.model'
-import { Birth, Mount, Death } from '../models/events.model'
+import { Birth, Mount, Death, Weaning } from '../models/events.model'
 
 import * as moment from 'moment';
 
@@ -20,6 +20,7 @@ export class DbService {
   private births: Observable<Birth[]>
   private mounts: Observable<Mount[]>
   private deaths: Observable<Death[]>
+  private weanings: Observable<Weaning[]>
 
   constructor (private db: AngularFireDatabase) {  }
 
@@ -68,6 +69,15 @@ export class DbService {
     return this.deaths
   }
 
+  get weanings$(): Observable<Weaning[]> {
+    if(!this.weanings) {
+      this.weanings = this.requestWeanings().pipe(
+        shareReplay(1)
+      )
+    }
+    return this.weanings
+  }
+
   initGlobaVariables():void{
     this.cattle = this.requestCattle().pipe(
       shareReplay(1)
@@ -84,6 +94,9 @@ export class DbService {
     this.deaths = this.requestDeaths().pipe(
       shareReplay(1)
     )
+    this.weanings = this.requestWeanings().pipe(
+      shareReplay(1)
+    )
   }
 
   destroyGlobaVariables():void{
@@ -92,6 +105,7 @@ export class DbService {
     this.births = null
     this.mounts = null
     this.deaths = null
+    this.weanings = null
   }
 
 
@@ -106,7 +120,7 @@ export class DbService {
           }
         ).map(animal => {
           let exitDate: undefined|string
-          if(!animal.exit) exitDate=undefined
+          !animal.exit ? exitDate=undefined : exitDate=animal.exit.date
           return animal.age = this.calculateAge(animal.birth.date, exitDate)
         })
         return cattleM
@@ -170,6 +184,37 @@ export class DbService {
     )
   }
 
+  requestWeanings(): Observable<Weaning[]>{
+    return this.db.list<Weaning>('weanings').valueChanges().pipe(
+      map(
+      sires => {
+        return sires.sort(
+          (a,b) => {
+            if(a.id < b.id) return 1;
+            if(b.id < a.id) return -1;
+          }
+        )}
+      )
+    )
+  }
+
+  //UPDATE
+  updateAnimalById(id: string, value: Animal){
+    this.db.list<Animal>('cattle').update(id, value)
+  }
+
+  updateDbByObject(obj: any){
+    this.db.object("/").update(obj).then(
+      res => console.log(res)
+    ).catch(
+      res => console.log(res)
+    )
+  }
+
+
+  // UTILS
+
+
   calculateAge(birth:string, outDate?:string){
     if (!outDate) {
       return Math.round(moment().diff(birth, 'years', true)*100)/100
@@ -178,27 +223,4 @@ export class DbService {
     }
   }
 
-
-  //
-  // initGlobaVariables():void{
-  //
-  //   if(this.cattleSubscription !== undefined) this.cattleSubscription.unsubscribe()
-  //
-  //   this.cattle$ = this.getCattleActive()
-  //   this.cattleSubscription = this.cattle$.subscribe(cattle => this.cattle = cattle)
-  // }
-  //
-  // destroyGlobaVariables():void{
-  //   this.cattle$ = undefined
-  //   this.cattleSubscription.unsubscribe()
-  // }
-  //
-  // getCattleAll():Observable<Animal[]>{
-  //   return this.db.list<Animal>('cattle').valueChanges()
-  // }
-  //
-  // getCattleActive():Observable<Animal[]>{
-  //   return this.db.list<Animal>('cattle', ref => ref.orderByChild('active').equalTo(true))
-  //     .valueChanges()
-  // }
 }

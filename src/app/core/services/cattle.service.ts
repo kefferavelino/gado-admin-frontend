@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, combineLatest } from 'rxjs'
 import { map } from 'rxjs/operators';
 
-import { Animal, Sire } from '../models/animal.model'
+import { BasicAnimal, Animal, Sire } from '../models/animal.model'
 
 import { DbService } from './db.service'
 
@@ -18,6 +18,16 @@ export class CattleService {
   get cattleActive$(): Observable<Animal[]> {
     return this.db.cattle$.pipe(
       map(cattle => cattle.filter(animal => animal.active == true))
+    )
+  }
+
+  get cattleAllBasic$(): Observable<Animal[]> {
+    return this.db.sires$.pipe(
+      map(animal => {
+        return animal.map(({id, handlingId, breed, name}) => {
+          return <Animal>{id, handlingId, breed, name}
+        })
+      })
     )
   }
 
@@ -53,17 +63,28 @@ export class CattleService {
     )
   }
 
+  get siresAllBasic$(): Observable<(Sire)[]> {
+    return combineLatest(this.siresHome$, this.siresExternal$).pipe(
+      map(([siresHome$, siresExternal$]) => {
+        return [...siresHome$, ...siresExternal$].map(
+          ({id, handlingId, breed, name}) => {
+            return <Sire>{id, handlingId, breed, name}
+          })
+        })
+      )
+    }
 
-  getSireById$(id: string): Observable<Sire> {
-    return this.siresAll$.pipe(
-      map(sires => sires.filter(sire => sire.id == id))
-    )[0]
+
+    getSireById$(id: string): Observable<Sire> {
+      return this.siresAll$.pipe(
+        map(sires => sires.filter(sire => sire.id == id))
+      )[0]
+    }
+
+    getAnimalById$(id: string): Observable<Animal> {
+      return this.cattleAll$.pipe(
+        map(cattle => cattle.filter(animal => animal.id == id))
+      )[0]
+    }
+
   }
-
-  getAnimalById$(id: string): Observable<Animal> {
-    return this.cattleAll$.pipe(
-      map(cattle => cattle.filter(animal => animal.id == id))
-    )[0]
-  }
-
-}

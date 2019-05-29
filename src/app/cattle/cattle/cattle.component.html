@@ -14,6 +14,8 @@
       </div>
     </div>
 
+    <gadm-loading-screen *ngIf="!(list$ | async)"></gadm-loading-screen>
+
     <gadm-cattle-list *ngIf="list$ | async" [cattle]="list$ | async" [tableType]="tableType"></gadm-cattle-list>
 
   </gadm-box-collapsible>

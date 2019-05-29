@@ -1,7 +1,3 @@
-<!-- <pre>
-{{ animal | json }}
-</pre> -->
-
 <div class="main" *ngIf="cattle && dams && sires">
 
   <div class="main__img-container">
@@ -10,86 +6,170 @@
 
   <form class="main__data" [formGroup]="animalForm" *ngIf="curAnimal">
 
-    <mat-form-field class="main__data--name">
-      <input matInput placeholder="Nome" formControlName="name">
-    </mat-form-field>
 
-    <mat-form-field class="main__data--lot">
-      <input matInput placeholder="Lote" formControlName="lot">
-    </mat-form-field>
+      <div class="main__data--row">
+        <mat-form-field class="main__data--id">
+          <input matInput placeholder="No. Manejo" formControlName="handlingId">
+          <span matSuffix>
+            <svg class="main__data--icon icon" matSuffix>
+              <svg:use xlink:href="/assets/svg/sprites.svg#icon-price-tag"></svg:use>
+            </svg>
+          </span>
+        </mat-form-field>
 
-    <mat-form-field class="main__data--sex">
-      <mat-select placeholder="Sexo" formControlName="sex">
-        <mat-option *ngFor="let sex of sexOptions" [value]="sex.value">
-          {{sex.value}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+        <mat-form-field class="main__data--sex">
+          <mat-select placeholder="Sexo" formControlName="sex">
+            <mat-option *ngFor="let sex of sexOptions" [value]="sex.value">
+              {{sex.value}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
 
-    <mat-form-field class="main__data--breed">
-      <mat-select placeholder="Raça" formControlName="breed">
-        <mat-option *ngFor="let breed of breedOptions" [value]="breed.value">
-          {{breed.value}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+        <mat-form-field class="main__data--breed">
+          <mat-select placeholder="Raça" formControlName="breed">
+            <mat-option *ngFor="let breed of breedOptions" [value]="breed.value">
+              {{breed.value}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
 
-    <mat-form-field class="main__data--class">
-      <mat-select placeholder="Classe" formControlName="class">
-        <mat-option *ngFor="let class of classOptions" [value]="class.value">
-          {{class.value}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+        <mat-form-field class="main__data--color">
+          <input matInput placeholder="Cor" formControlName="color">
+        </mat-form-field>
 
-    <mat-form-field class="main__data--category">
-      <mat-select placeholder="Categoria" formControlName="category">
-        <mat-option *ngFor="let category of categoryOptions" [value]="category.value">
-          {{category.value}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+        <mat-form-field class="main__data--name">
+          <input matInput placeholder="Nome" formControlName="name">
+        </mat-form-field>
+      </div>
 
-    <mat-form-field class="main__data--birth">
-      <input matInput [matDatepicker]="picker1" placeholder="Nascimento" [value]="curAnimal.birth.date" formControlName="birth">
-      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-      <mat-datepicker #picker1></mat-datepicker>
-    </mat-form-field>
+      <div class="main__data--row">
+        <mat-form-field class="main__data--brand">
+          <input matInput placeholder="Marca" formControlName="brand">
+        </mat-form-field>
 
-    <mat-form-field class="main__data--age">
-      <input matInput placeholder="Idade" [value]="curAnimal.age" disabled>
-    </mat-form-field>
+        <mat-form-field class="main__data--breeder">
+          <input matInput placeholder="Criador" formControlName="breeder">
+        </mat-form-field>
 
-    <mat-form-field class="main__data--sire">
-      <input matInput placeholder="Pai" formControlName="sire" [matAutocomplete]="sireAuto">
-      <mat-autocomplete #sireAuto="matAutocomplete" [displayWith]="displayFn">
-        <mat-option *ngFor="let sire of filteredSireOptions | async" [value]="sire">
-          <!-- {{sire.name}} ({{sire.breed}}) -->
-          {{sire.name}} ({{sire.breed}})
-        </mat-option>
-      </mat-autocomplete>
-      <a mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('sire').value)" [disabled]="!curAnimal.sire && curAnimal.sire !== null">
-        <mat-icon>open_in_new</mat-icon>
-      </a>
-    </mat-form-field>
+        <mat-form-field class="main__data--class">
+          <mat-select placeholder="Classe" formControlName="class">
+            <mat-option *ngFor="let class of classOptions" [value]="class.value">
+              {{class.value}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
 
-    <mat-form-field class="main__data--dam">
-      <input matInput placeholder="Mãe" formControlName="dam" [matAutocomplete]="damAuto">
-      <mat-autocomplete #damAuto="matAutocomplete" [displayWith]="displayFn">
-        <mat-option *ngFor="let dam of filteredDamOptions | async" [value]="dam">
-          <!-- {{dam.name}} ({{dam.breed}}) -->
-          {{dam.name}} ({{dam.breed}})
-        </mat-option>
-      </mat-autocomplete>
-      <a mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('dam').value)" [disabled]="!curAnimal.dam && curAnimal.dam === null">
-        <mat-icon>open_in_new</mat-icon>
-      </a>
-    </mat-form-field>
+        <mat-form-field class="main__data--lot">
+          <input matInput placeholder="Lote" formControlName="lot">
+        </mat-form-field>
+      </div>
 
-    <mat-form-field class="main__data--obs">
-      <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
-    </mat-form-field>
+      <div class="main__data--row">
+        <mat-form-field class="main__data--weight">
+          <input matInput placeholder="Peso" >
+          <span matSuffix>
+            <svg class="main__data--icon icon" matSuffix>
+              <svg:use xlink:href="/assets/svg/sprites.svg#icon-weight"></svg:use>
+            </svg>
+          </span>
+        </mat-form-field>
 
+        <mat-form-field class="main__data--weight-rate" readonly>
+          <input matInput placeholder="GMD" >
+          <span matSuffix class="main__unit">
+            Kg/dia
+          </span>
+        </mat-form-field>
+      </div>
+
+      <div class="main__data--row">
+        <mat-form-field class="main__data--sire">
+          <input matInput placeholder="Pai" formControlName="sire" [matAutocomplete]="sireAuto">
+          <mat-autocomplete #sireAuto="matAutocomplete" [displayWith]="displayFn">
+            <mat-option *ngFor="let sire of filteredSireOptions | async" [value]="sire">
+              {{sire.name}} ({{sire.breed}})
+            </mat-option>
+          </mat-autocomplete>
+          <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('sire').value)" [disabled]="!curAnimal.sire && curAnimal.sire !== null">
+            <mat-icon>open_in_new</mat-icon>
+          </a>
+        </mat-form-field>
+
+        <mat-form-field class="main__data--dam">
+          <input matInput placeholder="Mãe" formControlName="dam" [matAutocomplete]="damAuto">
+          <mat-autocomplete #damAuto="matAutocomplete" [displayWith]="displayFn">
+            <mat-option *ngFor="let dam of filteredDamOptions | async" [value]="dam">
+              {{dam.name}} ({{dam.breed}})
+            </mat-option>
+          </mat-autocomplete>
+          <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('dam').value)" [disabled]="!curAnimal.dam && curAnimal.dam !== null">
+            <mat-icon>open_in_new</mat-icon>
+          </a>
+        </mat-form-field>
+      </div>
+
+      <div class="main__data--row first-row" formGroupName="sisbov">
+        <mat-form-field class="main__data--sisbov">
+          <input matInput placeholder="Sisbov" formControlName="id">
+        </mat-form-field>
+
+        <mat-form-field class="main__data--sisbovDate">
+          <input matInput [matDatepicker]="sisbovDate" placeholder="Data Registro" formControlName="date">
+          <mat-datepicker-toggle matSuffix [for]="sisbovDate"></mat-datepicker-toggle>
+          <mat-datepicker #sisbovDate></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="main__data--row first-row" >
+        <mat-form-field class="main__data--birth" formGroupName="birth">
+          <input matInput [matDatepicker]="birthForm" placeholder="Nascimento" formControlName="date">
+          <mat-datepicker-toggle matSuffix [for]="birthForm"></mat-datepicker-toggle>
+          <mat-datepicker #birthForm></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="main__data--age">
+          <input matInput placeholder="Idade" formControlName="age" readonly>
+        </mat-form-field>
+
+        <mat-form-field class="main__data--weight">
+          <input matInput placeholder="Peso">
+          <span matSuffix>
+            <svg class="main__data--icon icon" matSuffix>
+              <svg:use xlink:href="/assets/svg/sprites.svg#icon-weight"></svg:use>
+            </svg>
+          </span>
+        </mat-form-field>
+      </div>
+      <div class="main__data--row">
+
+      </div>
+
+      <div class="main__data--row first-row">
+        <mat-form-field class="main__data--weaning">
+          <input matInput [matDatepicker]="weaning" placeholder="Desmama" formControlName="weaning">
+          <mat-datepicker-toggle matSuffix [for]="weaning"></mat-datepicker-toggle>
+          <mat-datepicker #weaning></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="main__data--age">
+          <input matInput placeholder="Idade" readonly>
+        </mat-form-field>
+
+        <mat-form-field class="main__data--weight">
+          <input matInput placeholder="Peso">
+          <span matSuffix>
+            <svg class="main__data--icon icon" matSuffix>
+              <svg:use xlink:href="/assets/svg/sprites.svg#icon-weight"></svg:use>
+            </svg>
+          </span>
+        </mat-form-field>
+      </div>
+
+      <div class="main__data--row">
+        <mat-form-field class="main__data--obs">
+          <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
+        </mat-form-field>
+      </div>
 
   </form>
 </div>

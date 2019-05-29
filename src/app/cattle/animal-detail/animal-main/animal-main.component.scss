@@ -5,7 +5,8 @@
   padding: 3rem;
   display: grid;
   grid-gap: 1rem;
-  grid-template-columns: 1fr 3fr;
+  grid-template-columns: 1fr 2fr;
+  // font-size: 1.4rem;
 
   @media only screen and (max-width: $bp-5){
     grid-template-columns: 1fr;
@@ -20,65 +21,183 @@
     width: 100%;
   }
 
+  &__btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover{
+      background-color: $color-grey-light-1;
+    }
+  }
+
+  &__unit{
+    font-size: 1.2rem;
+  }
+
   &__data{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    grid-gap: 1rem;
-    grid-template-areas: "name name lot lot"
-    "sex breed class category"
-    "birth birth age age"
-    "sire sire dam dam"
-    "obs obs obs obs";
+
+    &--row{
+      display: flex;
+      flex-flow: row;
+      // justify-content: space-between;
+      & > * {
+        margin: 0 1rem;
+      }
+
+    }
+
+    &--id{
+      flex: 1;
+    }
+
+    &--sex{
+      flex: 0 0 4rem;
+    }
+
+    &--breed{
+      flex: 0 0 4rem;
+    }
+
+    &--color{
+      flex: 1;
+    }
 
     &--name{
-      grid-area: name;
+      flex: 1;
     }
-    &--lot{
-      grid-area: lot;
+
+    &--brand{
+      flex: 0 0 4rem;
     }
-    &--sex{
-      grid-area: sex;
+
+    &--breeder{
+      flex: 1;
     }
-    &--breed{
-      grid-area: breed;
-    }
+
     &--class{
-      grid-area: class;
+      flex: 0 0 6rem;
     }
-    &--category{
-      grid-area: category;
+
+    &--lot{
+      flex: 1;
     }
-    &--birth{
-      grid-area: birth;
-    }
-    &--age{
-      grid-area: age;
-    }
+
     &--sire{
-      grid-area: sire;
-      display: flex;
-      justify-content: space-between;
+      flex: 1 6rem;
     }
+
     &--dam{
-      grid-area: dam;
-      display: flex;
-      justify-content: space-between;
+      flex: 1 6rem;
     }
+
+    &--sisbov{
+      flex: 0 0 20rem;
+
+    }
+
+    &--sisbovDate{
+      flex: 0 0 11rem;
+
+    }
+
+    &--birth{
+      flex: 0 0 11rem;
+    }
+
+    &--age{
+      flex: 0 5rem;
+    }
+    &--weight{
+      flex: 0 5rem;
+    }
+
+    &--weight-rate{
+      flex: 0 10rem;
+    }
+
+    &--icon{
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+
+
+
+    &--weaning{
+      flex: 0 0 11rem;
+    }
+
     &--obs{
-      grid-area: obs;
+      flex: 1 6rem;
     }
-  }
-
-  &__nav-btn{
-    height: 3.5rem;
-    width: 3.5rem;
-  }
-
-  &__nav-icon{
 
   }
+
+  // &__data{
+  //   display: grid;
+  //   grid-template-columns: 1fr 1fr 1fr 1fr;
+  //   grid-gap: 1rem;
+  //   grid-template-areas: "name name lot lot"
+  //   "sex breed class category"
+  //   "birth birth age age"
+  //   "sire sire dam dam"
+  //   "obs obs obs obs";
+  //
+  //   &--name{
+  //     grid-area: name;
+  //   }
+  //   &--lot{
+  //     grid-area: lot;
+  //   }
+  //   &--sex{
+  //     grid-area: sex;
+  //   }
+  //   &--breed{
+  //     grid-area: breed;
+  //   }
+  //   &--class{
+  //     grid-area: class;
+  //   }
+  //   &--category{
+  //     grid-area: category;
+  //   }
+  //   &--birth{
+  //     grid-area: birth;
+  //   }
+  //   &--age{
+  //     grid-area: age;
+  //   }
+  //   &--sire{
+  //     grid-area: sire;
+  //     display: flex;
+  //     justify-content: space-between;
+  //   }
+  //   &--dam{
+  //     grid-area: dam;
+  //     display: flex;
+  //     justify-content: space-between;
+  //   }
+  //   &--obs{
+  //     grid-area: obs;
+  //   }
+  // }
+  //
+  // &__nav-btn{
+  //   height: 3.5rem;
+  //   width: 3.5rem;
+  // }
+  //
+  // &__nav-icon{
+  //
+  // }
 
 }
+
+.first-row{
+  margin-top: 3rem;
+}
+
+
 
 ::ng-deep .mat-form-field-infix {
   width: 100% !important;

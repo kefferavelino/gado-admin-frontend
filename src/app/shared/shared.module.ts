@@ -29,6 +29,7 @@ import { WeatherCardComponent } from './weather-card/weather-card.component';
 import { IndexCardComponent } from './index-card/index-card.component';
 import { BoxCollapsibleComponent } from './box-collapsible/box-collapsible.component';
 import { ChartCardComponent } from './chart-card/chart-card.component';
+import { LoadingScreenComponent } from './loading-screen/loading-screen.component';
 
 
 
@@ -59,7 +60,8 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
     WeatherCardComponent,
     IndexCardComponent,
     BoxCollapsibleComponent,
-    ChartCardComponent
+    ChartCardComponent,
+    LoadingScreenComponent
   ],
   exports: [
     ChartsModule,
@@ -80,6 +82,7 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
     IndexCardComponent,
     BoxCollapsibleComponent,
     ChartCardComponent,
+    LoadingScreenComponent,
     MatCheckboxModule,
     MatIconModule,
     MatButtonModule,

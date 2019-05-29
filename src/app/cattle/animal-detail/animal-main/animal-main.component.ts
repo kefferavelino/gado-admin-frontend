@@ -4,7 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
-import { Animal, Sire } from 'src/app/core/models/animal.model'
+import { BasicAnimal, Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { GlobalService } from 'src/app/core/services/global.service';
 import { CattleService } from 'src/app/core/services/cattle.service'
@@ -19,7 +19,6 @@ export class AnimalMainComponent implements OnInit {
   @Input() curAnimal: Animal
   @Input() animalForm: FormGroup
 
-  curParent: Sire|Animal
   cattle: Animal[]
   dams: Animal[]
   sires: (Sire|Animal)[]
@@ -55,9 +54,12 @@ export class AnimalMainComponent implements OnInit {
     //initialize cattle lists
     this.cattleService.cattleAll$.subscribe(cattle => {
       this.cattle = cattle
-      this.dams = cattle.filter(animal => animal.category == 'REP' && animal.sex =='F')
+      this.dams = cattle.filter(animal => animal.category == 'REP' && animal.sex =='F').map(
+        ({id, handlingId, breed, name}) => {
+          return <Animal>{id, handlingId, breed, name}
+        })
     })
-    this.cattleService.siresAll$.subscribe(sires => this.sires = sires)
+    this.cattleService.siresAllBasic$.subscribe(sires => this.sires = sires)
 
   }
 

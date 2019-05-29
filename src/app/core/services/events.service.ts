@@ -3,9 +3,11 @@ import { Injectable } from '@angular/core';
 import { Observable, combineLatest } from 'rxjs'
 import { map } from 'rxjs/operators';
 
-import { Birth, Mount, Death } from '../models/events.model'
+import { Birth, Mount, Death, Weaning } from '../models/events.model'
 
 import { DbService } from './db.service'
+
+import * as moment from 'moment'
 
 
 @Injectable({
@@ -56,6 +58,36 @@ export class EventsService {
   deathsById$(id: string): Observable<Death[]>{
     return this.deaths$.pipe(
       map(deaths => deaths.filter(death => death.dead.id == id))
+    )
+  }
+
+  get weanings$(): Observable<Weaning[]>{
+    return this.db.weanings$
+  }
+
+  weaningsById$(id: string): Observable<Weaning[]>{
+    return this.weanings$.pipe(
+      map(weanings => weanings.filter(weaning => weaning.calf.id == id))
+    )
+  }
+
+  get allEvents$(): Observable<any[]>{
+    return combineLatest(this.births$, this.mounts$, this.deaths$, this.weanings$).pipe(
+      map(([births, mounts, deaths, weanings]) => [...births, ...mounts, ...deaths, ...weanings].sort(
+        ((a,b) => moment(a.date).toDate().getTime() - moment(b.date).toDate().getTime())
+      ))
+    )
+  }
+
+  eventsByChildId$(id: string): Observable<any[]>{
+    return this.allEvents$.pipe(
+      map(events => events.filter(event => {
+        let included = false
+        for(let key in event){
+          if (event[key].id && event[key].id === id) included = true
+        }
+        return included
+      }))
     )
   }
 

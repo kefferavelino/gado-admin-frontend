@@ -27,12 +27,16 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnChanges(){
-    this.eventsService.eventsByDam$(this.curAnimal.id).subscribe(events => {
-        this.timeline = events.sort(
-          ((a,b) => moment(a.date).toDate().getTime() - moment(b.date).toDate().getTime())
-        )
-        if(this.curAnimal.weaning) this.timeline.unshift({id:'W', date:this.curAnimal.weaning})
-        if(this.curAnimal.birth.date) this.timeline.unshift({id:'T', date:this.curAnimal.birth.date})
+    // this.eventsService.eventsByDam$(this.curAnimal.id).subscribe(events => {
+    //     this.timeline = events.sort(
+    //       ((a,b) => moment(a.date).toDate().getTime() - moment(b.date).toDate().getTime())
+    //     )
+    //     if(this.curAnimal.weaning) this.timeline.unshift({id:'W', date:this.curAnimal.weaning})
+    //     if(this.curAnimal.birth.date) this.timeline.unshift({id:'T', date:this.curAnimal.birth.date})
+    // })
+
+    this.eventsService.eventsByChildId$(this.curAnimal.id).subscribe(events => {
+      this.timeline = events
     })
   }
 

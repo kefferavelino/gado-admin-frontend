@@ -34,7 +34,7 @@
       </div>
     </div>
 
-    <div class="timeline__event" *ngIf="event.id[0]==='I'">
+    <div class="timeline__event" *ngIf="event.id[0]==='M'">
       <div class="timeline__icon-container">
         <svg class="icon timeline__icon">
           <use xlink:href="/assets/svg/sprites.svg#icon-venus-mars"></use>
@@ -59,6 +59,20 @@
       </div>
       <div class="timeline__type">
         Parto
+      </div>
+    </div>
+
+    <div class="timeline__event" *ngIf="event.id[0]==='D'">
+      <div class="timeline__icon-container">
+        <svg class="icon timeline__icon">
+          <use xlink:href="/assets/svg/sprites.svg#icon-add"></use>
+        </svg>
+      </div>
+      <div class="timeline__date">
+        {{dateFormat(event.date)}}
+      </div>
+      <div class="timeline__type">
+        Morte
       </div>
     </div>
 

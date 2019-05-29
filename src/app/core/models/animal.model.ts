@@ -15,7 +15,9 @@ export interface Animal extends BasicAnimal{
     date: string
   }
   age?: number
+  color?: string
   breeder?: string
+  brand?: string
   category?: string
   class?: string
   lot?: string
@@ -46,6 +48,10 @@ export interface Animal extends BasicAnimal{
     weigth: number
   }[]
   weaning?: string
+  sisbov?:{
+    id: string
+    date: string
+  }
   firstMount?: string
   obs?: string
   firstBirth?:string

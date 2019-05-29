@@ -1,0 +1,64 @@
+@import 'variables';
+
+.loading {
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  height: 100vh;
+  width: 100%;
+  z-index: 2000;
+
+  &__logo{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+  }
+
+  &__logo-img{
+    padding: 3px;
+    width: 15rem;
+  }
+
+  &__logo-text{
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: #000;
+  }
+
+  &__loader {
+    margin-top: 1.2rem;
+    height: .5rem;
+    border-radius: .25rem;
+    width: 200%;
+    position: relative;
+    overflow: hidden;
+    background-color: #ddd;
+
+  }
+
+  &__loader:before{
+    display: block;
+    position: absolute;
+    content: "";
+    left: -200px;
+    width: 200px;
+    height: 4px;
+    background-color: #1A936F;
+    animation: loading 2s linear infinite;
+  }
+}
+
+
+
+@keyframes loading {
+  from {left: -200px; width: 30%;}
+  50% {width: 30%;}
+  70% {width: 70%;}
+  80% { left: 50%;}
+  95% {left: 120%;}
+  to {left: 100%;}
+}

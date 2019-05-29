@@ -24,15 +24,15 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
     grid-gap: 1rem;
-    grid-template-areas: "name name breederId breederId"
+    grid-template-areas: "name name handlingId handlingId"
     "breeder breeder breed birth"
     "obs obs obs obs";
 
     &--name{
       grid-area: name;
     }
-    &--breederId{
-      grid-area: breederId;
+    &--handlingId{
+      grid-area: handlingId;
     }
     &--breed{
       grid-area: breed;

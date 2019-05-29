@@ -86,6 +86,10 @@ export const cattleColumns = [
 export const siresColumns = [
 
   {
+    'header': 'Manejo',
+    'value': 'handlingId'
+  },
+  {
     'header': 'Nome',
     'value': 'name'
   },

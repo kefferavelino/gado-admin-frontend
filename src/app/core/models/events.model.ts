@@ -60,7 +60,7 @@ export interface Death extends BasicEvent{
 }
 
 export interface Vaccination extends BasicEvent{
-  animalId: {
+  animal: {
     id: string
     handlingId: string
     name: string
@@ -72,7 +72,7 @@ export interface Vaccination extends BasicEvent{
 }
 
 export interface Weaning extends BasicEvent{
-  animalId: {
+  calf: {
     id: string
     handlingId: string
     name: string
