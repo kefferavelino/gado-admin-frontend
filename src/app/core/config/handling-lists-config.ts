@@ -28,7 +28,8 @@ export const handlingToolbarButtons = [
 export const mountColumns = [
   {
     'header': '#',
-    'value': 'id'
+    'value': 'id',
+    'small-hide': true
   },
   {
     'header': 'Data',
@@ -44,15 +45,18 @@ export const mountColumns = [
   },
   {
     'header': 'Hora',
-    'value': 'hour'
+    'value': 'hour',
+    'small-hide': true
   },
   {
     'header': 'Tipo',
-    'value': 'type'
+    'value': 'type',
+    'small-hide': true
   },
   {
     'header': 'Prenha?',
-    'value': 'confirmed'
+    'value': 'confirmed',
+    'small-hide': true
   },
 ]
 
@@ -60,7 +64,8 @@ export const birthColumns = [
 
   {
     'header': '#',
-    'value': 'id'
+    'value': 'id',
+    'small-hide': true
   },
   {
     'header': 'Data',
@@ -72,7 +77,8 @@ export const birthColumns = [
   },
   {
     'header': 'Reprodutor',
-    'value': 'sireName'
+    'value': 'sireName',
+    'small-hide': true
   },
   {
     'header': 'Bezerro',

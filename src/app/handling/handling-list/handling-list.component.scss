@@ -1,9 +1,19 @@
 @import 'variables';
 
-
+.small-hide{
+  //background-color: orangered;
+  //display: none
+  @media only screen and (max-width: $bp-3){
+    display:none;
+  }
+}
 
 .table-container{
   padding: 2rem;
+
+  @media only screen and (max-width: $bp-3){
+    padding: 0;
+  }
 }
 
 .handling-table {

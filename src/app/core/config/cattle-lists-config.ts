@@ -55,11 +55,13 @@ export const siresToolbarButtons = [
 export const cattleColumns = [
   {
     'header': 'Manejo',
-    'value': 'handlingId'
+    'value': 'handlingId',
+
   },
   {
     'header': 'Sexo',
-    'value': 'sex'
+    'value': 'sex',
+    'small-hide': true
   },
   {
     'header': 'Nascimento',
@@ -67,7 +69,8 @@ export const cattleColumns = [
   },
   {
     'header': 'Idade',
-    'value': 'ageString'
+    'value': 'ageString',
+    'small-hide': true
   },
   {
     'header': 'Raça',
@@ -75,11 +78,13 @@ export const cattleColumns = [
   },
   {
     'header': 'Classe',
-    'value': 'class'
+    'value': 'class',
+    'small-hide': true
   },
   {
     'header': 'Lote',
-    'value': 'lot'
+    'value': 'lot',
+    'small-hide': true
   },
 ]
 
@@ -99,14 +104,17 @@ export const siresColumns = [
   },
   {
     'header': 'Nascimento',
-    'value': 'birth'
+    'value': 'birth',
+    'small-hide': true
   },
   {
     'header': 'Criador',
-    'value': 'breeder'
+    'value': 'breeder',
+    'small-hide': true
   },
   {
     'header': 'Observações',
-    'value': 'obs'
+    'value': 'obs',
+    'small-hide': true
   }
 ]

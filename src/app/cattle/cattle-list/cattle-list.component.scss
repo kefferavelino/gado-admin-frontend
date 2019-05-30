@@ -1,9 +1,20 @@
 @import 'variables';
 
-
+.small-hide{
+  //background-color: orangered;
+  //display: none
+  @media only screen and (max-width: $bp-3){
+    display:none;
+  }
+}
 
 .table-container{
   padding: 2rem;
+
+  @media only screen and (max-width: $bp-3){
+    padding: 0;
+  }
+
 }
 
 .cattle-table {
@@ -16,7 +27,7 @@
     margin-top: .7rem;
     margin-left: 1rem;
     margin-right: 2rem;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     font-weight: bold;
     color: $color-white;
   }

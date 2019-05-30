@@ -46,6 +46,7 @@ export class CattleListComponent implements OnInit {
       this.columns = siresColumns
     } else {
       this.columns = cattleColumns
+      console.log(this.columns)
     }
 
     this.cattle.map(
@@ -128,6 +129,5 @@ export class CattleListComponent implements OnInit {
     }
     return filterFunction;
   }
-
 
 }

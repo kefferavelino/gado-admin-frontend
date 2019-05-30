@@ -9,6 +9,10 @@
   border-radius: 2px;
   border-top: 3px solid $color-1;
 
+  @media only screen and (max-width: $bp-3){
+    padding: 0 0.5rem 1rem 0.5rem;
+  }
+
   &.color0 {
     border-color: $color-0;
   }
