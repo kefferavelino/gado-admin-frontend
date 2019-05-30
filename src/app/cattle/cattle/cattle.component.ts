@@ -32,7 +32,6 @@ export class CattleComponent implements OnInit {
   ngOnInit() {
     this.route.url.subscribe(url => {
       let curUrl = url.toString()
-
       if(curUrl == 'cattle-active') {
         this.tableType = 'cattle'
         this.buttons = cattleToolbarButtons

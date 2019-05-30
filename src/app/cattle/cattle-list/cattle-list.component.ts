@@ -98,9 +98,9 @@ export class CattleListComponent implements OnInit {
   // opens animal detail page
   openDetail(element: Animal | Sire){
     if(this.tableType === 'sires'){
-      this.router.navigate(['/sire-detail/',element.id])
+      this.router.navigate(['/cattle/sire-detail/',element.id])
     } else {
-      this.router.navigate(['/animal-detail/',element.id])
+      this.router.navigate(['/cattle/animal-detail/',element.id])
     }
   }
 

@@ -60,17 +60,17 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     var nextId: string
 
      nextId = this.sires[this.sires.indexOf(this.curAnimal) - 1].id
-     this.router.navigate(['/sire-detail/', nextId])
+     this.router.navigate(['/cattle/sire-detail/', nextId])
   }
 
   nav_next():void{
     var nextId: string
     nextId = this.sires[this.sires.indexOf(this.curAnimal) + 1].id
-    this.router.navigate(['/sire-detail/', nextId])
+    this.router.navigate(['/cattle/sire-detail/', nextId])
   }
 
   navExit(): void{
-    this.router.navigate(['/sires'])
+    this.router.navigate(['cattle/sires'])
   }
 
   refresh(): void{

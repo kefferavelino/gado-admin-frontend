@@ -35,9 +35,9 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
     //     if(this.curAnimal.birth.date) this.timeline.unshift({id:'T', date:this.curAnimal.birth.date})
     // })
 
-    this.eventsService.eventsByChildId$(this.curAnimal.id).subscribe(events => {
-      this.timeline = events
-    })
+    // this.eventsService.eventsByChildId$(this.curAnimal.id).subscribe(events => {
+    //   this.timeline = events
+    // })
   }
 
   ngOnDestroy(){

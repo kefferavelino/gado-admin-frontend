@@ -72,9 +72,9 @@ export class AnimalMainComponent implements OnInit {
       return ['.']
     }
     if (parent.id[0] === 'S'){
-      return ['/sire-detail/', parent.id]
+      return ['/cattle/sire-detail/', parent.id]
     } else if (parent.id[0]==='M' || parent.id[0]==='F') {
-      return ['/animal-detail/', parent.id]
+      return ['/cattle/animal-detail/', parent.id]
     } else {
       return ['.']
     }

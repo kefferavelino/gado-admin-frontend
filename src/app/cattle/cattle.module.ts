@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RoutingModule } from 'src/app/routing/routing.module';
+
+import { CattleRoutingModule } from 'src/app/cattle/cattle-routing.module';
 
 import { SharedModule } from '../shared/shared.module';
 
@@ -20,8 +21,8 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 @NgModule({
   imports: [
     CommonModule,
+    CattleRoutingModule,
     SharedModule,
-    RoutingModule,
     PerfectScrollbarModule
   ],
   declarations: [

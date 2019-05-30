@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RoutingModule } from 'src/app/routing/routing.module';
+
+import { HandlingRoutingModule } from 'src/app/handling/handling-routing.module';
 
 import { SharedModule } from '../shared/shared.module';
 
@@ -11,8 +12,8 @@ import { HandlingComponent } from './handling/handling.component';
   declarations: [HandlingListComponent, HandlingComponent],
   imports: [
     CommonModule,
+    HandlingRoutingModule,
     SharedModule,
-    RoutingModule
   ]
 })
 export class HandlingModule { }

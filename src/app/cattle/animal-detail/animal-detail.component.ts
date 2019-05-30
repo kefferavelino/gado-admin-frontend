@@ -68,7 +68,6 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     // gets current animal info by url-param
     this.cattleSubscription = combineLatest(this.route.params, this.cattleService.cattleAll$, this.cattleService.siresAllBasic$).pipe(
       map(([params, cattle, sires])=>{
-        console.log(this.curAnimal)
         this.currentID = params.id
         this.cattle = cattle
         this.sires = sires
@@ -93,20 +92,20 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     var nextId: string
 
      nextId = this.cattle[this.cattle.indexOf(this.curAnimal) - 1].id
-     this.router.navigate(['/animal-detail/', nextId])
+     this.router.navigate(['/cattle/animal-detail/', nextId])
   }
 
   nav_next():void{
     var nextId: string
     nextId = this.cattle[this.cattle.indexOf(this.curAnimal) + 1].id
-    this.router.navigate(['/animal-detail/', nextId])
+    this.router.navigate(['/cattle/animal-detail/', nextId])
   }
 
   navExit(): void{
     if(this.curAnimal.active){
-      this.router.navigate(['/cattle-active'])
+      this.router.navigate(['/cattle/cattle-active'])
     } else {
-      this.router.navigate(['/cattle-inactive'])
+      this.router.navigate(['/cattle/cattle-inactive'])
     }
   }
 

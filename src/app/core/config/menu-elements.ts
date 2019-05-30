@@ -14,21 +14,21 @@ export const sideMenu = [
         'sub': [
             {
                 'name': 'Ativo',
-                'link': '/cattle-active',
+                'link': '/cattle/cattle-active',
                 'icon': 'icon-cattle-list',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Inativo',
-                'link': '/cattle-inactive',
+                'link': '/cattle/cattle-inactive',
                 'icon': 'icon-cattle-arq',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Reprodutores',
-                'link': '/sires',
+                'link': '/cattle/sires',
                 'icon': 'icon-cattle-rep',
                 'chip': false,
                 'open': false,
@@ -43,7 +43,7 @@ export const sideMenu = [
         'sub': [
             {
                 'name': 'Monta',
-                'link': '/mounts',
+                'link': '/handling/mounts',
                 'icon': 'icon-venus-mars',
                 'chip': false,
                 'open': false,
@@ -57,21 +57,21 @@ export const sideMenu = [
             },
             {
                 'name': 'Parto',
-                'link': '/calvings',
+                'link': '/handling/calvings',
                 'icon': 'icon-calf',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Vacinação',
-                'link': '/vaccinations',
+                'link': '/handling/vaccinations',
                 'icon': 'icon-injection',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Desmame',
-                'link': '/weanings',
+                'link': '/handling/weanings',
                 'icon': 'icon-call_split',
                 'chip': false,
                 'open': false,
