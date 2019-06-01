@@ -2,7 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 import { Observable } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
+import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { BasicAnimal, Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -37,18 +37,22 @@ export class AnimalMainComponent implements OnInit {
 
     this.filteredDamOptions = this.animalForm.get('dam').valueChanges
     .pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
       startWith<string | Animal>(''),
       map(value => value ? value : ''),
       map(value => typeof value === 'string' ? value : value.name),
-      map(name => name ? this._filterDam(name) : this.dams.slice())
+      map(name => name ? this._filterDam(name) : [])
     );
 
     this.filteredSireOptions = this.animalForm.get('sire').valueChanges
     .pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
       startWith<string | Animal | Sire>(''),
       map(value => value ? value : ''),
       map(value => typeof value === 'string' ? value : value.name),
-      map(name => name ? this._filterSire(name) : this.sires.slice())
+      map(name => name ? this._filterSire(name) : [])
     );
 
     //initialize cattle lists

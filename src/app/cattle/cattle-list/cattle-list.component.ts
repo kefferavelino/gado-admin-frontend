@@ -1,6 +1,6 @@
 import { Component, OnInit, Input,ViewChild, ElementRef } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { debounceTime } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -67,7 +67,10 @@ export class CattleListComponent implements OnInit {
     this.columns.map(column => {
       this.filterValues[column.value] = ''
       this.filterForm[column.value] = new FormControl('')
-      this.filterForm[column.value].valueChanges.pipe(debounceTime(300)).subscribe(
+      this.filterForm[column.value].valueChanges.pipe(
+          debounceTime(500),
+          distinctUntilChanged()
+        ).subscribe(
         (value: string) => {
           this.filterValues[column.value] = value;
           this.dataSource.filter = JSON.stringify(this.filterValues)
