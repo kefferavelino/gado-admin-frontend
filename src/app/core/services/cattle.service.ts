@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, combineLatest } from 'rxjs'
 import { map } from 'rxjs/operators';
 
-import { BasicAnimal, Animal, Sire } from '../models/animal.model'
+import { Animal, Sire } from '../models/animal.model'
 
 import { DbService } from './db.service'
 
