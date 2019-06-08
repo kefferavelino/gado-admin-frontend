@@ -7,7 +7,7 @@ import { map, startWith } from 'rxjs/operators';
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { GlobalService } from 'src/app/core/services/global.service';
-import { CattleService } from 'src/app/core/services/cattle.service'
+import { CattleServiceOld } from 'src/app/core/services/cattle.service'
 
 @Component({
   selector: 'gadm-sire-main',
@@ -22,7 +22,7 @@ export class SireMainComponent implements OnInit {
   breedOptions = this.global.breedOptions
 
   constructor(private global: GlobalService,
-              private cattleService: CattleService) { }
+              private cattleService: CattleServiceOld) { }
 
   ngOnInit() {
   }

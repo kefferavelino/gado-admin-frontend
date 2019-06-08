@@ -7,9 +7,9 @@ import { SireDetailComponent } from 'src/app/cattle/sire-detail/sire-detail.comp
 
 
 const routes: Routes = [
-  {path: '', redirectTo: 'cattle-active', pathMatch: 'full'},
-  {path:'cattle-active', component: CattleComponent},
-  {path:'cattle-inactive', component: CattleComponent},
+  {path: '', redirectTo: 'active', pathMatch: 'full'},
+  {path:'active', component: CattleComponent},
+  {path:'inactive', component: CattleComponent},
   {path:'sires', component: CattleComponent},
   {path:'animal-detail/:id', component: AnimalDetailComponent},
   {path:'sire-detail/:id', component: SireDetailComponent},

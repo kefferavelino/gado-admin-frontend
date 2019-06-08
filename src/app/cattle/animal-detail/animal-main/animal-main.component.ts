@@ -7,7 +7,7 @@ import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operato
 import { BasicAnimal, Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { GlobalService } from 'src/app/core/services/global.service';
-import { CattleService } from 'src/app/core/services/cattle.service'
+import { CattleServiceOld } from 'src/app/core/services/cattle.service'
 
 @Component({
   selector: 'gadm-animal-main',
@@ -31,7 +31,7 @@ export class AnimalMainComponent implements OnInit {
   filteredSireOptions: Observable<(Animal|Sire)[]>;
 
   constructor(private global: GlobalService,
-              private cattleService: CattleService) { }
+              private cattleService: CattleServiceOld) { }
 
   ngOnInit() {
 

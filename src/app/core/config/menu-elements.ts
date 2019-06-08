@@ -14,14 +14,14 @@ export const sideMenu = [
         'sub': [
             {
                 'name': 'Ativo',
-                'link': '/cattle/cattle-active',
+                'link': '/cattle/active',
                 'icon': 'icon-cattle-list',
                 'chip': false,
                 'open': false,
             },
             {
                 'name': 'Inativo',
-                'link': '/cattle/cattle-inactive',
+                'link': '/cattle/inactive',
                 'icon': 'icon-cattle-arq',
                 'chip': false,
                 'open': false,

@@ -5,13 +5,13 @@ export const PageTitles = {
     icon: 'icon-line-chart'
   },
 
-  'cattle-active' : {
+  'active' : {
     title: 'Gestão de Rebanho',
     subtitle: 'Ativos',
     icon: 'icon-cattle-list'
   },
 
-  'cattle-inactive' : {
+  'inactive' : {
     title: 'Gestão de Rebanho',
     subtitle: 'Histórico',
     icon: 'icon-cattle-arq'

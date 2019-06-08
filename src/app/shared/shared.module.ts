@@ -30,6 +30,8 @@ import { IndexCardComponent } from './index-card/index-card.component';
 import { BoxCollapsibleComponent } from './box-collapsible/box-collapsible.component';
 import { ChartCardComponent } from './chart-card/chart-card.component';
 import { LoadingScreenComponent } from './loading-screen/loading-screen.component';
+import { FeaturedTableComponent } from './featured-table/featured-table.component';
+import { ScrollableDirective } from './directives/scrollable.directive';
 
 
 
@@ -61,7 +63,9 @@ import { LoadingScreenComponent } from './loading-screen/loading-screen.componen
     IndexCardComponent,
     BoxCollapsibleComponent,
     ChartCardComponent,
-    LoadingScreenComponent
+    LoadingScreenComponent,
+    FeaturedTableComponent,
+    ScrollableDirective
   ],
   exports: [
     ChartsModule,
@@ -83,10 +87,12 @@ import { LoadingScreenComponent } from './loading-screen/loading-screen.componen
     BoxCollapsibleComponent,
     ChartCardComponent,
     LoadingScreenComponent,
+    FeaturedTableComponent,
     MatCheckboxModule,
     MatIconModule,
     MatButtonModule,
-    MatAutocompleteModule
+    MatAutocompleteModule,
+    ScrollableDirective
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }

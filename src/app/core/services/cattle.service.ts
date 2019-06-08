@@ -10,7 +10,7 @@ import { DbService } from './db.service'
 @Injectable({
   providedIn: 'root'
 })
-export class CattleService {
+export class CattleServiceOld {
 
   constructor (private db: DbService) {  }
 

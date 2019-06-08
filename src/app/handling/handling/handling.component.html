@@ -14,9 +14,15 @@
       </div>
     </div>
 
-    <gadm-loading-screen *ngIf="!(list$ | async)"></gadm-loading-screen>
+    <gadm-loading-screen *ngIf="!list"></gadm-loading-screen>
 
-    <gadm-handling-list *ngIf="list$ | async" [handlings]="list$ | async" [tableType]="tableType"></gadm-handling-list>
+    <gadm-featured-table
+      *ngIf="list"
+      [list]="list"
+      [columns]="columns"
+      [data]="(list.data|async)"
+      (detail)="log($event)"
+    ></gadm-featured-table>
 
   </gadm-box-collapsible>
 </div>

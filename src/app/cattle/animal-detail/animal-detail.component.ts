@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 
 import { BasicAnimal, Animal, Sire } from 'src/app/core/models/animal.model'
 
-import { CattleService } from '../../core/services/cattle.service'
+import { CattleServiceOld } from 'src/app/core/services/cattle.service'
 import { DbService } from '../../core/services/db.service'
 
 
@@ -58,7 +58,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     })
   })
 
-  constructor(private cattleService: CattleService,
+  constructor(private cattleService: CattleServiceOld,
               private db: DbService,
               private router: Router,
               private route: ActivatedRoute) { }
@@ -103,9 +103,9 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
 
   navExit(): void{
     if(this.curAnimal.active){
-      this.router.navigate(['/cattle/cattle-active'])
+      this.router.navigate(['/cattle/active'])
     } else {
-      this.router.navigate(['/cattle/cattle-inactive'])
+      this.router.navigate(['/cattle/inactive'])
     }
   }
 

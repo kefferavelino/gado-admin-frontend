@@ -6,7 +6,6 @@ import { CattleRoutingModule } from 'src/app/cattle/cattle-routing.module';
 import { SharedModule } from '../shared/shared.module';
 
 import { CattleComponent } from './cattle/cattle.component';
-import { CattleListComponent } from './cattle-list/cattle-list.component';
 import { AnimalDetailComponent } from './animal-detail/animal-detail.component';
 import { SireDetailComponent } from './sire-detail/sire-detail.component';
 import { AnimalMainComponent } from './animal-detail/animal-main/animal-main.component';
@@ -27,7 +26,6 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
   ],
   declarations: [
     CattleComponent,
-    CattleListComponent,
     AnimalDetailComponent,
     SireDetailComponent,
     AnimalMainComponent,

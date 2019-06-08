@@ -1,18 +1,18 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Observable  } from 'rxjs'
-import { map, combineLatest } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 
 import * as XLSX from 'xlsx';
 
-import { HandlingListComponent } from '../handling-list/handling-list.component'
+import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
 
-import { Mount, Birth } from '../../core/models/events.model'
-import { Animal, Sire } from '../../core/models/animal.model'
-import { EventsService } from '../../core/services/events.service'
-import { CattleService } from '../../core/services/cattle.service'
+import { PaginatorService } from '../../core/services/paginator.service'
+import { BirthsService } from '../births.service'
+import { MountsService } from '../mounts.service'
+import { WeaningsService } from '../weanings.service'
+import { LayoutService } from '../../core/services/layout.service'
 
-import { handlingToolbarButtons } from '../../core/config/handling-lists-config'
+
+import { handlingToolbarButtons, mountColumns, birthColumns, weaningColumns } from '../../core/config/handling-lists-config'
 
 
 @Component({
@@ -22,38 +22,56 @@ import { handlingToolbarButtons } from '../../core/config/handling-lists-config'
 })
 export class HandlingComponent implements OnInit {
 
-  constructor(private eventsService: EventsService,
-              private cattleService: CattleService,
+  constructor(private mounts: MountsService,
+              private births: BirthsService,
+              private weanings: WeaningsService,
+              private layoutService: LayoutService,
               private route: ActivatedRoute) { }
 
-  list$: Observable<Mount[]> | Observable<Birth[]>
+  list: PaginatorService
   buttons: any[] = handlingToolbarButtons
-  tableType: 'mount' | 'birth'
+  columns: any
 
-  @ViewChild(HandlingListComponent) handlingList: HandlingListComponent
+ @ViewChild(FeaturedTableComponent) handlingList: FeaturedTableComponent
 
   ngOnInit() {
     this.route.url.subscribe(url => {
       let curUrl = url.toString()
 
       if(curUrl == 'mounts') {
-        this.tableType = 'mount'
-        this.list$ = this.eventsService.mounts$
+        if(!this.mounts.data) this.mounts.init('date', {limit: 20, direction: 'desc'})
+        this.list = this.mounts
+        this.columns = mountColumns
       }
 
       else if (curUrl == 'calvings') {
-        this.tableType = 'birth'
-        this.list$ = this.eventsService.births$
+        if(!this.births.data) this.births.init('date', {limit: 20, direction: 'desc'})
+        this.list = this.births
+        this.columns = birthColumns
+      }
+
+      else if (curUrl == 'weanings') {
+        if(!this.weanings.data) this.weanings.init('date', {limit: 20, direction: 'desc'})
+        this.list = this.weanings
+        this.columns = weaningColumns
       }
 
       else {
 
       }
     })
+
+    this.layoutService.scroll.subscribe(e => {
+      if(e == 'bottom') this.list.more(5)
+    })
   }
 
   logSelection(){
     console.log(this.handlingList.selection.selected)
+  }
+
+  log(e){
+    console.log(e)
   }
 
   exportAsExcel(){

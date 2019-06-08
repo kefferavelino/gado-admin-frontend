@@ -6,7 +6,7 @@ import { combineLatest, map } from 'rxjs/operators';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
-import { CattleService } from '../../core/services/cattle.service'
+import { CattleServiceOld } from 'src/app/core/services/cattle.service'
 
 @Component({
   selector: 'gadm-sire-detail',
@@ -33,7 +33,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     obs : new FormControl('')
   })
 
-  constructor(private cattleService: CattleService,
+  constructor(private cattleService: CattleServiceOld,
               private router: Router,
               private route: ActivatedRoute) { }
 

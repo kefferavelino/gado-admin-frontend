@@ -2,7 +2,7 @@ export const cattleToolbarButtons = [
   {
     'name': 'add',
     'icon': 'icon-plus',
-    'action': 'logSelection',
+    'action': 'addCattle',
     'tooltip': 'Adicionar'
   },
   {
@@ -29,7 +29,7 @@ export const siresToolbarButtons = [
   {
     'name': 'add',
     'icon': 'icon-plus',
-    'action': 'logSelection',
+    'action': 'addSires',
     'tooltip': 'Adicionar'
   },
   {
@@ -65,11 +65,11 @@ export const cattleColumns = [
   },
   {
     'header': 'Nascimento',
-    'value': 'birthDate'
+    'value': 'birth.date'
   },
   {
     'header': 'Idade',
-    'value': 'ageString',
+    'value': 'age',
     'small-hide': true
   },
   {

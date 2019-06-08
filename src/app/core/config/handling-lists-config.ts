@@ -37,11 +37,11 @@ export const mountColumns = [
   },
   {
     'header': 'Matriz',
-    'value': 'damName'
+    'value': 'dam.name'
   },
   {
     'header': 'Reprodutor',
-    'value': 'sireName'
+    'value': 'sire.name'
   },
   {
     'header': 'Hora',
@@ -73,15 +73,37 @@ export const birthColumns = [
   },
   {
     'header': 'Matriz',
-    'value': 'damName'
+    'value': 'dam.name'
   },
   {
     'header': 'Reprodutor',
-    'value': 'sireName',
+    'value': 'sire.name',
     'small-hide': true
   },
   {
     'header': 'Bezerro',
-    'value': 'calfName'
+    'value': 'calf.name'
   }
+]
+
+export const weaningColumns = [
+
+  {
+    'header': '#',
+    'value': 'id',
+    'small-hide': true
+  },
+  {
+    'header': 'Data',
+    'value': 'date'
+  },
+  {
+    'header': 'Bezerro',
+    'value': 'calf.name'
+  },
+  {
+    'header': 'Matriz',
+    'value': 'dam.name'
+  }
+
 ]
