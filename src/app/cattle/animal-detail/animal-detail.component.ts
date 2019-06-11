@@ -7,6 +7,7 @@ import { map } from 'rxjs/operators';
 import { BasicAnimal, Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { CattleServiceOld } from 'src/app/core/services/cattle.service'
+import { AnimalDetailService } from './animal-detail.service'
 import { DbService } from '../../core/services/db.service'
 
 
@@ -18,6 +19,7 @@ import { DbService } from '../../core/services/db.service'
 export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
 
   cattleSubscription: Subscription
+  paramSubscription: Subscription
 
   currentID: string
   curAnimal: Animal
@@ -59,30 +61,28 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
   })
 
   constructor(private cattleService: CattleServiceOld,
-              private db: DbService,
+              private animal: AnimalDetailService,
               private router: Router,
               private route: ActivatedRoute) { }
 
   ngOnInit() {
 
     // gets current animal info by url-param
-    this.cattleSubscription = combineLatest(this.route.params, this.cattleService.cattleAll$, this.cattleService.siresAllBasic$).pipe(
-      map(([params, cattle, sires])=>{
-        this.currentID = params.id
-        this.cattle = cattle
-        this.sires = sires
-        return cattle.filter(animal => animal.id === params.id)
-      })
-    ).subscribe(animal => {
-      this.curAnimal = animal[0]
-      this.refresh()
+    this.paramSubscription = this.route.params.subscribe(params => {
+      this.currentID = params.id
+      this.cattleSubscription = this.animal.getAnimalById(params.id).subscribe(
+        animal => {
+           this.curAnimal = animal
+           this.refresh()
+        }
+      )
     })
-
   }
 
   ngOnDestroy(){
-    this.cattleSubscription.unsubscribe
-    this.curAnimal = undefined
+    if(this.cattleSubscription) this.cattleSubscription.unsubscribe()
+    if(this.paramSubscription) this.paramSubscription.unsubscribe()
+    if(this.curAnimal) this.curAnimal = undefined
   }
 
   ngOnChanges(){
@@ -90,7 +90,6 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
 
   nav_before():void{
     var nextId: string
-
      nextId = this.cattle[this.cattle.indexOf(this.curAnimal) - 1].id
      this.router.navigate(['/cattle/animal-detail/', nextId])
   }
@@ -149,7 +148,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     //update child mounts
 
 
-    console.log(updateObj)
+    //console.log(updateObj)
     //this.db.updateDbByObject(updateObj)
   }
 

@@ -21,7 +21,8 @@ export class CattleService extends PaginatorService {
    }
 
    reorder(field:string, direction:'asc'|'desc'){
-     super.init('cattle', field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend})
+     super.reset('cattle', field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend})
+
    }
 
    transformData(data: any): any{
@@ -29,18 +30,17 @@ export class CattleService extends PaginatorService {
        let birth = value.birth ? value.birth.date : ''
        let exit = value.exit ? value.exit.date : ''
         value.age = this.calculateAge(birth, exit)
-        //value.age=1
        })
        return data
    }
 
    private calculateAge(birth:string, outDate?:string){
-    if (!outDate) {
-      return Math.round(moment().diff(birth, 'years', true)*10)/10
-    } else {
-      return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
+      if (!outDate) {
+        return Math.round(moment().diff(birth, 'years', true)*10)/10
+      } else {
+        return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
+      }
     }
-  }
 
 
 

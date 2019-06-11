@@ -1,16 +1,25 @@
+interface FilterConfig{
+  fieldPath: string,
+  opStr: WhereFilterOp,
+  value: any
+}
+
 interface QueryConfig {
   path: string, //  path to collection
   field: string, // field to orderBy
   limit: number, // limit per query
   direction: 'asc'|'desc', // order direction
+  initialFilter: FilterConfig,
+  filters: FilterConfig[], //optional query filters using WHERE operator
   prepend: boolean // prepend to source?
 }
 
 import { Injectable } from '@angular/core';
 
-import { AngularFirestore, AngularFirestoreCollection } from '@angular/fire/firestore';
-import { Observable, BehaviorSubject } from 'rxjs';
-import { shareReplay, scan, take, tap } from 'rxjs/operators'
+import { AngularFirestore, AngularFirestoreCollection, CollectionReference, Query } from '@angular/fire/firestore';
+import { WhereFilterOp } from '@firebase/firestore-types'
+import { Observable, BehaviorSubject, Subject } from 'rxjs';
+import { shareReplay, scan, take, tap, startWith, switchMap} from 'rxjs/operators'
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +30,7 @@ export class PaginatorService {
   private _done = new BehaviorSubject(false);
   private _loading = new BehaviorSubject(false);
   private _data = new BehaviorSubject([]);
+  private _reset = new Subject();
 
   public query: QueryConfig;
 
@@ -33,6 +43,7 @@ export class PaginatorService {
 
   // Initial query sets options and defines the Observable
   // passing opts will override the defaults
+
   init(path: string, field: string, opts?: any) {
 
     this.query = {
@@ -41,29 +52,55 @@ export class PaginatorService {
       limit: 4,
       direction: 'asc',
       prepend: false,
+      filters: [],
+      initialFilter: undefined,
       ...opts
     }
 
     //clear subject
     this._done.next(false)
-    this._data.next([]);
 
     const first = this.afs.collection(this.query.path, ref => {
-      return ref
-      .orderBy(this.query.field, this.query.direction)
+      return this.buildQuery(ref, this.query)
       .limit(this.query.limit)
     })
 
     this.mapAndUpdate(first)
 
-
     // Create the observable array for consumption in components
-    this.data = this._data.asObservable().pipe(
-      scan( (acc, val) => {
-        return this.query.prepend ? val.concat(acc) : acc.concat(val)
-      }, []),
+    this.data = this._reset.pipe(
+      startWith(this._accumulator(this._data)),
+      switchMap(() => this._accumulator(this._data)),
       shareReplay(1)
     )
+  }
+
+
+  //resets data
+  reset(path: string, field: string, opts?: any){
+    this.query = {
+      path,
+      field,
+      limit: 4,
+      direction: 'asc',
+      prepend: false,
+      filters: [],
+      initialFilter: undefined,
+      ...opts
+    }
+
+    //clear subject
+    this._done.next(false)
+    this._data.next([])
+    this._reset.next()
+
+    const first = this.afs.collection(this.query.path, ref => {
+      return this.buildQuery(ref, this.query)
+      .limit(this.query.limit)
+    })
+
+    this.mapAndUpdate(first)
+
   }
 
 
@@ -72,8 +109,7 @@ export class PaginatorService {
     const cursor = this.getCursor()
 
     const more = this.afs.collection(this.query.path, ref => {
-      return ref
-              .orderBy(this.query.field, this.query.direction)
+      return this.buildQuery(ref, this.query)
               .limit(limit)
               .startAfter(cursor)
     })
@@ -82,7 +118,28 @@ export class PaginatorService {
 
   // Reorder
   reorder(field: string, direction: 'asc'|'desc'){
-    this.init(this.query.path, field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend})
+    this.reset(this.query.path, field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend, initialFilter: this.query.initialFilter})
+  }
+
+  //Filter data
+  filter(filters: FilterConfig[]){
+    this.reset(this.query.path, this.query.field, {limit: this.query.limit, prepend: this.query.prepend, initialFilter: this.query.initialFilter, filters: filters})
+  }
+
+  //transform fetched data (to be used when extended)
+  transformData(data: any[]): any[]{
+    return data
+  }
+
+  //build Query with specified parameters
+  private buildQuery(ref: CollectionReference, query: QueryConfig): Query{
+    let queryRef
+    if( query.field) queryRef = ref.orderBy(this.query.field, this.query.direction)
+    if (query.initialFilter) queryRef = queryRef.where(query.initialFilter.fieldPath, query.initialFilter.opStr, query.initialFilter.value)
+    for (let filter of query.filters){
+      queryRef = queryRef.where(filter.fieldPath, filter.opStr, filter.value)
+    }
+    return queryRef
   }
 
   // Determines the doc snapshot to paginate query
@@ -112,7 +169,6 @@ export class PaginatorService {
           return { ...data, doc }
         })
 
-
         // If prepending, reverse the batch order
         values = this.query.prepend ? values.reverse() : values
 
@@ -130,8 +186,14 @@ export class PaginatorService {
     ).subscribe()
   }
 
-  transformData(data: any[]): any[]{
-    return data
+  private _accumulator(_data: BehaviorSubject<any[]>): Observable<any[]>{
+    return _data.asObservable().pipe(
+      scan( (acc, val) => {
+        return this.query.prepend ? val.concat(acc) : acc.concat(val)
+      }, []),
+      shareReplay(1)
+    )
   }
+
 
 }

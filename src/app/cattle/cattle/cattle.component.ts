@@ -1,7 +1,8 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs'
 
- import * as XLSX from 'xlsx';
+import * as XLSX from 'xlsx';
 
 import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
 
@@ -9,6 +10,7 @@ import { PaginatorService } from '../../core/services/paginator.service'
 import { LayoutService } from '../../core/services/layout.service'
 import { SiresService } from '../sires.service'
 import { CattleService } from '../cattle.service'
+import { CattleActiveService } from '../cattle-active.service'
 
 import { cattleToolbarButtons, siresToolbarButtons, cattleColumns, siresColumns } from '../../core/config/cattle-lists-config'
 
@@ -18,29 +20,35 @@ import { cattleToolbarButtons, siresToolbarButtons, cattleColumns, siresColumns 
   templateUrl: './cattle.component.html',
   styleUrls: ['./cattle.component.scss']
 })
-export class CattleComponent implements OnInit {
+export class CattleComponent implements OnInit, OnDestroy {
 
   constructor(private cattle: CattleService,
+              private cattleActive: CattleActiveService,
               private sires: SiresService,
               private layoutService: LayoutService,
-              private route: ActivatedRoute) { }
+              private route: ActivatedRoute,
+              private router: Router) { }
 
   list: PaginatorService
   buttons: any
   columns: any
+
+  urlSubscription: Subscription
+  scrollSubscription: Subscription
 
 
   @ViewChild(FeaturedTableComponent) cattleList: FeaturedTableComponent
 
   ngOnInit() {
 
-    this.route.url.subscribe(url => {
+    this.urlSubscription = this.route.url.subscribe(url => {
+
       let curUrl = url.toString()
 
       if(curUrl == 'active') {
-        if(!this.cattle.data) this.cattle.init('id', {limit: 20, reverse: false})
+        if(!this.cattleActive.data) this.cattleActive.init('birth.date', {limit: 20, reverse: false, initialFilter: {fieldPath:'active', opStr:'==', value:true}})
         this.buttons = cattleToolbarButtons
-        this.list = this.cattle
+        this.list = this.cattleActive
         this.columns = cattleColumns
       }
 
@@ -61,10 +69,16 @@ export class CattleComponent implements OnInit {
       }
     })
 
-    this.layoutService.scroll.subscribe(e => {
-      if(e == 'bottom') this.list.more(5)
+    this.scrollSubscription = this.layoutService.scroll.subscribe(e => {
+      if(e == 'bottom') {
+        this.list.more(5)
+      }
     })
+  }
 
+  ngOnDestroy(){
+    if(this.scrollSubscription){this.scrollSubscription.unsubscribe()}
+    if(this.urlSubscription) this.urlSubscription.unsubscribe()
   }
 
   logSelection(){
@@ -73,6 +87,10 @@ export class CattleComponent implements OnInit {
 
   log(e){
     console.log(e)
+  }
+
+  navigateAnimalDetail(animal){
+    this.router.navigate(['/cattle/animal-detail/' + animal.id])
   }
 
   exportAsExcel(){

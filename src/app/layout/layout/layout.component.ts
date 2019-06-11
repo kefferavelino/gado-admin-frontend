@@ -12,7 +12,7 @@ import { LayoutService } from 'src/app/core/services/layout.service';
 export class LayoutComponent implements OnInit {
 
   constructor(private dbService: DbService,
-              private layoutService: LayoutService) { }
+              public layoutService: LayoutService) { }
 
   @ViewChild(SidebarComponent) sidebar: SidebarComponent
 

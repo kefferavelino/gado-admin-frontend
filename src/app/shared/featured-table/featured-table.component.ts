@@ -18,7 +18,8 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
 
   @Input() list: PaginatorService
   @Input() columns: any
-  @Input() data
+  @Input() data: any[]
+
 
   @Output() detail = new EventEmitter<any>()
 
@@ -38,7 +39,7 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
   }
 
   logCell(cell){
-    console.log(cell)
+    //console.log(cell)
   }
 
   _resolv(path, obj) {

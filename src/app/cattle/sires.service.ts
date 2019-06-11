@@ -20,7 +20,7 @@ export class SiresService extends PaginatorService{
    }
 
   reorder(field:string, direction: 'asc'|'desc'){
-     super.init('sires', field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend})
+     super.reset('sires', field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend, initialFilter: this.query.initialFilter})
    }
 
 }
