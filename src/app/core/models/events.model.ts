@@ -1,4 +1,4 @@
-import { BasicAnimal } from '../../core/models/animal.model'
+import { BasicAnimal } from './animal.model'
 
 export interface BasicEvent{
   id: string

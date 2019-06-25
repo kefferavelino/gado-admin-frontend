@@ -32,6 +32,15 @@
 <!-- tabs -->
     <mat-tab-group dynamicHeight class="animal__tab-group" mat-align-tabs="start" *ngIf="animalForm">
 
+      <mat-tab class="animal__tab">
+        <ng-template mat-tab-label class="animal__tab-label">
+          <svg class="animal__tab-icon icon">
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-tree"></svg:use>
+          </svg>
+          <div class="animal__tab-title">Pedigree</div>
+        </ng-template>
+        <gadm-animal-genetics></gadm-animal-genetics>
+      </mat-tab>
 
       <!-- main data tab -->
       <mat-tab class="animal__tab">

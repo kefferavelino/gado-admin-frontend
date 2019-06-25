@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 
+
 @Component({
   selector: 'gadm-animal-genetics',
   templateUrl: './animal-genetics.component.html',
