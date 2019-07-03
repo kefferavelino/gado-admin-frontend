@@ -1,6 +1,6 @@
 interface FilterConfig{
   fieldPath: string,
-  opStr: WhereFilterOp,
+  opStr: string,
   value: any
 }
 
@@ -15,11 +15,11 @@ interface QueryConfig {
 }
 
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
-import { AngularFirestore, AngularFirestoreCollection, CollectionReference, Query } from '@angular/fire/firestore';
-import { WhereFilterOp } from '@firebase/firestore-types'
 import { Observable, BehaviorSubject, Subject } from 'rxjs';
 import { shareReplay, scan, take, tap, startWith, switchMap} from 'rxjs/operators'
+import { API_URI } from '../../../environments/environment'
 
 @Injectable({
   providedIn: 'root'
@@ -31,6 +31,7 @@ export class PaginatorService {
   private _loading = new BehaviorSubject(false);
   private _data = new BehaviorSubject([]);
   private _reset = new Subject();
+  private _dataLength: number
 
   public query: QueryConfig;
 
@@ -39,17 +40,18 @@ export class PaginatorService {
   public done: Observable<boolean> = this._done.asObservable();
   public loading: Observable<boolean> = this._loading.asObservable();
 
-  constructor(private afs: AngularFirestore) { }
+  constructor(private http: HttpClient) { }
 
   // Initial query sets options and defines the Observable
   // passing opts will override the defaults
+
 
   init(path: string, field: string, opts?: any) {
 
     this.query = {
       path,
       field,
-      limit: 4,
+      limit: 10,
       direction: 'asc',
       prepend: false,
       filters: [],
@@ -60,28 +62,28 @@ export class PaginatorService {
     //clear subject
     this._done.next(false)
 
-    const first = this.afs.collection(this.query.path, ref => {
-      return this.buildQuery(ref, this.query)
-      .limit(this.query.limit)
-    })
+    //clear data length
+    this._dataLength = 0
+
+    const first = this.buildQuery(this.query)
 
     this.mapAndUpdate(first)
 
     // Create the observable array for consumption in components
     this.data = this._reset.pipe(
       startWith(this._accumulator(this._data)),
-      switchMap(() => this._accumulator(this._data)),
-      shareReplay(1)
+      switchMap(() => this._accumulator(this._data))
     )
   }
 
 
   //resets data
   reset(path: string, field: string, opts?: any){
+
     this.query = {
       path,
       field,
-      limit: 4,
+      limit: 10,
       direction: 'asc',
       prepend: false,
       filters: [],
@@ -89,30 +91,30 @@ export class PaginatorService {
       ...opts
     }
 
+    //console.log(this.query)
+
     //clear subject
     this._done.next(false)
     this._data.next([])
     this._reset.next()
 
-    const first = this.afs.collection(this.query.path, ref => {
-      return this.buildQuery(ref, this.query)
-      .limit(this.query.limit)
-    })
+    //clear data length
+    this._dataLength = 0
 
-    this.mapAndUpdate(first)
+    const reset = this.buildQuery(this.query)
+    this.mapAndUpdate(reset)
 
   }
 
 
   // Retrieves additional data from firestore
   more(limit: number) {
-    const cursor = this.getCursor()
 
-    const more = this.afs.collection(this.query.path, ref => {
-      return this.buildQuery(ref, this.query)
-              .limit(limit)
-              .startAfter(cursor)
-    })
+    //gets current data lenght to skip
+    const skip = this._dataLength
+
+    //build new query using limit provided and calculated skip
+    const more = this.buildQuery(this.query, limit, skip)
     this.mapAndUpdate(more)
   }
 
@@ -132,53 +134,50 @@ export class PaginatorService {
   }
 
   //build Query with specified parameters
-  private buildQuery(ref: CollectionReference, query: QueryConfig): Query{
-    let queryRef
-    if( query.field) queryRef = ref.orderBy(this.query.field, this.query.direction)
-    if (query.initialFilter) queryRef = queryRef.where(query.initialFilter.fieldPath, query.initialFilter.opStr, query.initialFilter.value)
-    for (let filter of query.filters){
-      queryRef = queryRef.where(filter.fieldPath, filter.opStr, filter.value)
-    }
-    return queryRef
-  }
+  private buildQuery(query: QueryConfig, limit: number = this.query.limit ,skip: number = 0): string{
 
-  // Determines the doc snapshot to paginate query
-  private getCursor() {
-    const current = this._data.value
-    if (current.length) {
-      return this.query.prepend ? current[0].doc : current[current.length - 1].doc
-    }
-    return null
-  }
+    var quer = `${this.query.path}\?`
 
+    //sort options
+    if(query.field)
+      quer = quer + `&sort=${this.query.direction=='desc'?'-':''}${this.query.field}`
+
+    //initial filter
+    if(query.initialFilter)
+      quer = quer + `&${this.query.initialFilter.fieldPath}${this.query.initialFilter.opStr}=${this.query.initialFilter.value}`
+
+    //apply filters
+    for(let filter of query.filters){
+      quer = quer + `&${filter.fieldPath}${filter.opStr}=${filter.value}`
+    }
+
+    //apply limits
+    quer = quer + `&limit=${limit}&skip=${skip}`
+
+    return quer
+
+  }
 
   // Maps the snapshot to usable format the updates source
-  private mapAndUpdate(col: AngularFirestoreCollection<any>) {
+  private mapAndUpdate(qString: string) {
 
     if (this._done.value || this._loading.value) { return };
 
     // loading
     this._loading.next(true)
 
-    // Map snapshot with doc ref (needed for cursor)
-    return col.snapshotChanges().pipe(
-      tap( arr => {
-        let values = arr.map(snap => {
-          const data = snap.payload.doc.data()
-          const doc = snap.payload.doc
-          return { ...data, doc }
-        })
+    //console.log(API_URI + qString)
 
-        // If prepending, reverse the batch order
-        values = this.query.prepend ? values.reverse() : values
+    this.http.get<any[]>(API_URI + qString).pipe(
+      tap(arr => {
+        this._data.next(this.transformData(arr))
 
-        // update source with new values, done loading
-        this._data.next(this.transformData(values))
-
+        //update _dataLength
+        this._dataLength = this._dataLength + arr.length
         this._loading.next(false)
 
         // no more values, mark done
-        if (!values.length) {
+        if (!arr.length) {
           this._done.next(true)
         }
       }),

@@ -20,6 +20,8 @@ export const environment = {
   }
 }
 
+export const API_URI = 'https://gado-admin-backend.herokuapp.com/api/'
+
 
 
 
