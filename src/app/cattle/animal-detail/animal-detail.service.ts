@@ -7,9 +7,7 @@ import { Animal } from 'src/app/core/models/animal.model'
 
 import { API_URI } from 'src/environments/environment'
 
-
 import * as moment from 'moment';
-
 
 @Injectable({
   providedIn: 'root'
@@ -27,6 +25,10 @@ export class AnimalDetailService {
             return animal
       })
     )
+  }
+
+  getNav(id: string): Observable<any>{
+    return this.http.get(`${API_URI}/cattle/${id}/nav`)
   }
 
   getAllDams(): Observable<Animal[]>{

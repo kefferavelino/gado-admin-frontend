@@ -7,16 +7,16 @@
 
     <div class="animal__header">
       <h2 class="animal__id">
-        {{ curAnimal.id }} ({{curAnimal.breed}})
+        {{ curAnimal.name }} ({{curAnimal.breed}})
       </h2>
 
       <div class="animal__toolbar">
-        <button class="btn btn-rnd animal__nav-btn" (click)="nav_before()">
+        <button class="btn btn-rnd animal__nav-btn" (click)="nav_prev()" [disabled]="navPrev == null">
           <svg class="animal__btn-icon icon">
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_before"></svg:use>
           </svg>
         </button>
-        <button class="btn btn-rnd animal__nav-btn" (click)="nav_next()">
+        <button class="btn btn-rnd animal__nav-btn" (click)="nav_next()" [disabled]="navNext == null">
           <svg class="animal__btn-icon icon">
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_next"></svg:use>
           </svg>

@@ -18,9 +18,13 @@ export class SireDetailComponent implements OnInit, OnDestroy {
 
   cattleSubscription: Subscription
   paramSubscription: Subscription
+  navSubscription: Subscription
 
   currentID: string
   curAnimal: Animal|Sire
+
+  navNext: string
+  navPrev: string
 
   sires: (Sire|Animal)[]
   //initialize forms
@@ -51,19 +55,28 @@ export class SireDetailComponent implements OnInit, OnDestroy {
            this.refresh()
         }
       )
+
+      //gets prev and next navigation links
+      this.navSubscription = this.sire.getNav(this.currentID).subscribe(nav => {
+        this.navNext = nav.next
+        this.navPrev = nav.prev
+      })
     })
   }
 
   ngOnDestroy(){
-    this.cattleSubscription.unsubscribe
+    if(this.cattleSubscription) this.cattleSubscription.unsubscribe()
+    if(this.paramSubscription) this.paramSubscription.unsubscribe()
+    if(this.navSubscription) this.navSubscription.unsubscribe()
+    if(this.curAnimal) this.curAnimal = undefined
   }
 
-  nav_before():void{
-
+  nav_prev():void{
+    this.router.navigate(['/cattle/sire-detail/'+ this.navPrev])
   }
 
   nav_next():void{
-
+    this.router.navigate(['/cattle/sire-detail/'+ this.navNext])
   }
 
   navExit(): void{
@@ -71,16 +84,17 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   refresh(): void{
+    this.animalForm.reset()
     this.animalForm.patchValue(this.curAnimal)
   }
 
   save(): void{
     var updatedSire = this.animalForm.value
     if(updatedSire.birth !== null) updatedSire.birth = moment(updatedSire.birth).format('YYYY-MM-DD')
-    if(updatedSire.birth !== 'Invalid Date') updatedSire.birth = null
+    if(updatedSire.birth == 'Invalid Date') updatedSire.birth = null
 
     this.sire.updateSire(updatedSire).subscribe(res => {
-      console.log(res)
+      //console.log(res)
     })
   }
 }

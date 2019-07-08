@@ -18,9 +18,13 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
 
   cattleSubscription: Subscription
   paramSubscription: Subscription
+  navSubscription: Subscription
 
   currentID: string
   curAnimal: Animal
+
+  navNext: string
+  navPrev: string
 
   //initialize forms
   animalForm = new FormGroup({
@@ -71,24 +75,33 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
            this.refresh()
         }
       )
+
+      //gets prev and next navigation links
+      this.navSubscription = this.animal.getNav(this.currentID).subscribe(nav => {
+        this.navNext = nav.next
+        this.navPrev = nav.prev
+      })
     })
+
+
   }
 
   ngOnDestroy(){
     if(this.cattleSubscription) this.cattleSubscription.unsubscribe()
     if(this.paramSubscription) this.paramSubscription.unsubscribe()
+    if(this.navSubscription) this.navSubscription.unsubscribe()
     if(this.curAnimal) this.curAnimal = undefined
   }
 
   ngOnChanges(){
   }
 
-  nav_before():void{
-
+  nav_prev():void{
+    this.router.navigate(['/cattle/animal-detail/'+ this.navPrev])
   }
 
   nav_next():void{
-
+    this.router.navigate(['/cattle/animal-detail/'+ this.navNext])
   }
 
   navExit(): void{
@@ -120,7 +133,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     updatedAnimal.dam = updatedAnimal.dam._id
 
     this.animal.updateAnimal(updatedAnimal).subscribe(res => {
-      console.log(res)
+      //console.log(res)
     })
 
   }

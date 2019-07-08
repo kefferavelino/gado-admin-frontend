@@ -24,6 +24,10 @@ export class SireDetailService {
     return this.http.get<Sire>(`${API_URI}sires/${id}`)
   }
 
+  getNav(id: string): Observable<any>{
+    return this.http.get(`${API_URI}/sires/${id}/nav`)
+  }
+
   updateSire(sire: Sire): Observable<Sire>{
     return this.http.put<Sire>(`${API_URI}sires/${sire._id}`, sire)
   }
