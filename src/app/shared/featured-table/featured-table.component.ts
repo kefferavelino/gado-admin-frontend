@@ -1,6 +1,9 @@
 import { Component, EventEmitter, OnInit, OnDestroy, Input, Output } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
 
 import { Subscription } from 'rxjs'
+import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+
 import { SelectionModel } from '@angular/cdk/collections';
 
 import { PaginatorService } from '../../core/services/paginator.service'
@@ -20,18 +23,47 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
   @Input() columns: any
   @Input() data: any[]
 
-
   @Output() detail = new EventEmitter<any>()
 
   displayedColumns: string[]
-  dataSourceSubscription: Subscription
+  filterSubscription: Subscription
 
+  filterForm: FormGroup
 
   ngOnInit() {
     this.displayedColumns = ['actions', ...this.columns.map(column => column.value)]
+
+    let filterGroup = {}
+
+    //initialize filterForm for each column
+    this.columns.map(column => {
+      filterGroup[column.value] = new FormControl('')
+    })
+    this.filterForm = new FormGroup(filterGroup)
+
+    //listen to filter valueChanges and filter list accordingly
+    this.filterSubscription = this.filterForm.valueChanges.pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+    ).subscribe(value => {
+      let query = []
+      for(let key in value){
+        if(value[key] !== '') {
+            query.push({
+            fieldPath: key,
+            opStr: '__regex',
+            value: `/${value[key]}/i`
+          })
+        }
+      }
+      this.list.filter(query)
+    })
+
+
   }
 
   ngOnDestroy(){
+    if(this.filterSubscription)this.filterSubscription.unsubscribe()
   }
 
   emitItem(item) {
@@ -41,6 +73,8 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
   logCell(cell){
     //console.log(cell)
   }
+
+
 
   _resolv(path, obj) {
     var properties = Array.isArray(path) ? path : path.split('.')

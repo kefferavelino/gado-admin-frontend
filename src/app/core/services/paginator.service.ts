@@ -44,8 +44,6 @@ export class PaginatorService {
 
   // Initial query sets options and defines the Observable
   // passing opts will override the defaults
-
-
   init(path: string, field: string, opts?: any) {
 
     this.query = {
@@ -64,7 +62,6 @@ export class PaginatorService {
 
     //clear data length
     this._dataLength = 0
-
     const first = this.buildQuery(this.query)
 
     this.mapAndUpdate(first)
@@ -91,8 +88,6 @@ export class PaginatorService {
       ...opts
     }
 
-    //console.log(this.query)
-
     //clear subject
     this._done.next(false)
     this._data.next([])
@@ -103,7 +98,6 @@ export class PaginatorService {
 
     const reset = this.buildQuery(this.query)
     this.mapAndUpdate(reset)
-
   }
 
 

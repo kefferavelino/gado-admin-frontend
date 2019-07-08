@@ -22,7 +22,6 @@ export class CattleActiveService extends PaginatorService {
 
    reorder(field:string, direction:'asc'|'desc'){
      super.reset('cattle', field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend, initialFilter: this.query.initialFilter})
-
    }
 
    transformData(data: any): any{
