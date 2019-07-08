@@ -12,6 +12,8 @@ import { SiresService } from '../sires.service'
 import { CattleService } from '../cattle.service'
 import { CattleActiveService } from '../cattle-active.service'
 
+import { Animal, Sire } from 'src/app/core/models/animal.model'
+
 import { cattleToolbarButtons, siresToolbarButtons, cattleColumns, siresColumns } from '../../core/config/cattle-lists-config'
 
 
@@ -61,7 +63,7 @@ export class CattleComponent implements OnInit, OnDestroy {
       }
 
       else {
-        if(!this.sires.data) this.sires.init('id', {limit: 20, direction: 'asc'})
+        this.sires.init('id', {limit: 20, direction: 'asc'})
         this.buttons = siresToolbarButtons
         this.list = this.sires
         this.columns = siresColumns
@@ -69,7 +71,7 @@ export class CattleComponent implements OnInit, OnDestroy {
       }
     })
 
-    this.scrollSubscription = this.layoutService.scroll.subscribe(e => {
+    this.scrollSubscription = this.layoutService.scroll.subscribe((e: string) => {
       if(e == 'bottom') {
         this.list.more(5)
       }
@@ -85,12 +87,13 @@ export class CattleComponent implements OnInit, OnDestroy {
     console.log(this.cattleList.selection.selected)
   }
 
-  log(e){
+  log(e:any){
     console.log(e)
   }
 
-  navigateAnimalDetail(animal){
-    this.router.navigate(['/cattle/animal-detail/' + animal.id])
+  navigateAnimalDetail(animal: Animal|Sire){
+    if(this.list === this.sires) this.router.navigate(['cattle/sire-detail/' + animal._id])
+    else this.router.navigate(['cattle/animal-detail/' + animal._id])
   }
 
   exportAsExcel(){

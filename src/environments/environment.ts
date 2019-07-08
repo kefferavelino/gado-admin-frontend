@@ -13,16 +13,9 @@ export const environment = {
     storageBucket: "gado-admin.appspot.com",
     messagingSenderId: "933087507244"
   },
-
-  algolia:{
-    appId:"XLGGWDGUZ9",
-    apiKey: "8212ad09c4ee79048ed2bf865d06aa09"
-  }
 }
 
-export const API_URI = 'https://gado-admin-backend.herokuapp.com/api/'
-
-
+export const API_URI = 'http://localhost:3003/api/'
 
 
 /*

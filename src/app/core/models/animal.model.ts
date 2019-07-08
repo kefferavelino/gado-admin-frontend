@@ -1,6 +1,7 @@
 import { BasicEvent } from './events.model'
 
 export interface BasicAnimal {
+  _id: string
   id: string
   handlingId: string
   name: string
@@ -10,10 +11,7 @@ export interface BasicAnimal {
 
 export interface Animal extends BasicAnimal{
   active: boolean
-  birth?: {
-    id: string
-    date: string
-  }
+  birth?: string
   age?: number
   color?: string
   breeder?: string

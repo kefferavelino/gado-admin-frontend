@@ -1,4 +1,4 @@
-<div class="main" *ngIf="cattle && dams && sires">
+<div class="main" *ngIf="dams && sires">
 
   <div class="main__img-container">
     <img class="main__img" [src]="defineImg(curAnimal.breed)" >
@@ -121,8 +121,8 @@
       </div>
 
       <div class="main__data--row first-row" >
-        <mat-form-field class="main__data--birth" formGroupName="birth">
-          <input matInput [matDatepicker]="birthForm" placeholder="Nascimento" formControlName="date">
+        <mat-form-field class="main__data--birth">
+          <input matInput [matDatepicker]="birthForm" placeholder="Nascimento" formControlName="birth">
           <mat-datepicker-toggle matSuffix [for]="birthForm"></mat-datepicker-toggle>
           <mat-datepicker #birthForm></mat-datepicker>
         </mat-form-field>
