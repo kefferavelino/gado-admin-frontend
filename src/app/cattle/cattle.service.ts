@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-
-import { AngularFirestore } from '@angular/fire/firestore';
+import { HttpClient } from '@angular/common/http';
 
 import { PaginatorService } from '../core/services/paginator.service'
+
+import { Animal } from 'src/app/core/models/animal.model'
+
 
 import * as moment from 'moment';
 
@@ -12,8 +14,8 @@ import * as moment from 'moment';
 
 export class CattleService extends PaginatorService {
 
-  constructor(afs: AngularFirestore) {
-    super(afs)
+  constructor(http: HttpClient) {
+    super(http)
    }
 
    init(field: string, opts?: any){
@@ -26,8 +28,8 @@ export class CattleService extends PaginatorService {
    }
 
    transformData(data: any): any{
-     data.map(value => {
-       let birth = value.birth ? value.birth.date : ''
+     data.map((value: Animal) => {
+       let birth = value.birth ? value.birth : ''
        let exit = value.exit ? value.exit.date : ''
         value.age = this.calculateAge(birth, exit)
        })

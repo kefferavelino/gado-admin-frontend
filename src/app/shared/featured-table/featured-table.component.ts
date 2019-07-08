@@ -61,10 +61,6 @@ masterToggle() {
       this.data.forEach(row => this.selection.select(row));
 }
 
-addData(){
-  this.list.more(3)
-}
-
 logSel(){
   console.log(this.selection.selected)
 }

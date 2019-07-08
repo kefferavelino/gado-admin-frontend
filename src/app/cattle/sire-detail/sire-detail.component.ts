@@ -2,11 +2,12 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs'
-import { combineLatest, map } from 'rxjs/operators';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
-import { CattleServiceOld } from 'src/app/core/services/cattle.service'
+import { SireDetailService } from './sire-detail.service'
+
+import * as moment from 'moment';
 
 @Component({
   selector: 'gadm-sire-detail',
@@ -16,6 +17,7 @@ import { CattleServiceOld } from 'src/app/core/services/cattle.service'
 export class SireDetailComponent implements OnInit, OnDestroy {
 
   cattleSubscription: Subscription
+  paramSubscription: Subscription
 
   currentID: string
   curAnimal: Animal|Sire
@@ -23,7 +25,9 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   sires: (Sire|Animal)[]
   //initialize forms
   animalForm = new FormGroup({
+    _id : new FormControl(''),
     id : new FormControl(''),
+    sex : new FormControl(''),
     handlingId : new FormControl(''),
     name : new FormControl(''),
     breed : new FormControl(''),
@@ -33,22 +37,20 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     obs : new FormControl('')
   })
 
-  constructor(private cattleService: CattleServiceOld,
+  constructor(private sire: SireDetailService,
               private router: Router,
               private route: ActivatedRoute) { }
 
   ngOnInit() {
     // gets current animal info by url-param
-    this.cattleSubscription = this.route.params.pipe(
-      combineLatest(this.cattleService.siresAll$),
-      map(([params, sires])=>{
-        this.currentID = params.id
-        this.sires = sires
-        return sires.filter(animal => animal.id === params.id)
-      })
-    ).subscribe(animal => {
-      this.curAnimal = animal[0]
-      this.refresh()
+    this.paramSubscription = this.route.params.subscribe(params => {
+      this.currentID = params.id
+      this.cattleSubscription = this.sire.getAnimalById(params.id).subscribe(
+        sire => {
+           this.curAnimal = sire
+           this.refresh()
+        }
+      )
     })
   }
 
@@ -57,16 +59,11 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   nav_before():void{
-    var nextId: string
 
-     nextId = this.sires[this.sires.indexOf(this.curAnimal) - 1].id
-     this.router.navigate(['/cattle/sire-detail/', nextId])
   }
 
   nav_next():void{
-    var nextId: string
-    nextId = this.sires[this.sires.indexOf(this.curAnimal) + 1].id
-    this.router.navigate(['/cattle/sire-detail/', nextId])
+
   }
 
   navExit(): void{
@@ -78,6 +75,12 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   save(): void{
-    console.log(this.animalForm.value)
+    var updatedSire = this.animalForm.value
+    if(updatedSire.birth !== null) updatedSire.birth = moment(updatedSire.birth).format('YYYY-MM-DD')
+    if(updatedSire.birth !== 'Invalid Date') updatedSire.birth = null
+
+    this.sire.updateSire(updatedSire).subscribe(res => {
+      console.log(res)
+    })
   }
 }

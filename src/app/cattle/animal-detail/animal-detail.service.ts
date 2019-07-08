@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
-import { AngularFirestore } from '@angular/fire/firestore';
+import { HttpClient } from '@angular/common/http';
 
 import { Observable } from 'rxjs'
 import { map } from 'rxjs/operators'
 import { Animal } from 'src/app/core/models/animal.model'
+
+import { API_URI } from 'src/environments/environment'
 
 
 import * as moment from 'moment';
@@ -14,17 +16,29 @@ import * as moment from 'moment';
 })
 export class AnimalDetailService {
 
-  constructor(private afs: AngularFirestore) { }
+  constructor(private http: HttpClient) { }
 
   getAnimalById(id: string): Observable<Animal>{
-    return this.afs.doc<Animal>('/cattle/' + id).valueChanges().pipe(
+    return this.http.get<Animal>(`${API_URI}/cattle/${id}?populate=dam&populate=sire`).pipe(
       map(animal => {
-        let birth = animal.birth ? animal.birth.date : ''
-        let exit = animal.exit ? animal.exit.date : ''
-        animal.age = this.calculateAge(birth, exit)
-        return animal
+            let birth = animal.birth ? animal.birth : ''
+            let exit = animal.exit ? animal.exit.date : ''
+            animal.age = this.calculateAge(birth, exit)
+            return animal
       })
     )
+  }
+
+  getAllDams(): Observable<Animal[]>{
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams`)
+  }
+
+  getAllSires(): Observable<Animal[]>{
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires`)
+  }
+
+  updateAnimal(animal: Animal): Observable<Animal>{
+    return this.http.put<Animal>(`${API_URI}cattle/${animal._id}`, animal)
   }
 
   private calculateAge(birth:string, outDate?:string){

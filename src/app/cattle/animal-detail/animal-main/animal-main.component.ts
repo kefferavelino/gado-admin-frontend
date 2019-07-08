@@ -4,10 +4,10 @@ import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
-import { BasicAnimal, Animal, Sire } from 'src/app/core/models/animal.model'
+import { Animal, Sire } from 'src/app/core/models/animal.model'
 
+import { AnimalDetailService } from '../animal-detail.service'
 import { GlobalService } from 'src/app/core/services/global.service';
-import { CattleServiceOld } from 'src/app/core/services/cattle.service'
 
 @Component({
   selector: 'gadm-animal-main',
@@ -31,7 +31,7 @@ export class AnimalMainComponent implements OnInit {
   filteredSireOptions: Observable<(Animal|Sire)[]>;
 
   constructor(private global: GlobalService,
-              private cattleService: CattleServiceOld) { }
+              private animalService: AnimalDetailService) { }
 
   ngOnInit() {
 
@@ -56,14 +56,21 @@ export class AnimalMainComponent implements OnInit {
     );
 
     //initialize cattle lists
-    this.cattleService.cattleAll$.subscribe(cattle => {
-      this.cattle = cattle
-      this.dams = cattle.filter(animal => animal.category == 'REP' && animal.sex =='F').map(
-        ({id, handlingId, breed, name}) => {
-          return <Animal>{id, handlingId, breed, name}
-        })
+    this.animalService.getAllDams().subscribe(dams => {
+      this.dams = dams
     })
-    this.cattleService.siresAllBasic$.subscribe(sires => this.sires = sires)
+    this.animalService.getAllSires().subscribe(sires => {
+      this.sires = sires
+    })
+
+    // this.cattleService.cattleAll$.subscribe(cattle => {
+    //   this.cattle = cattle
+    //   this.dams = cattle.filter(animal => animal.category == 'REP' && animal.sex =='F').map(
+    //     ({id, handlingId, breed, name}) => {
+    //       return <Animal>{id, handlingId, breed, name}
+    //     })
+    // })
+    // this.cattleService.siresAllBasic$.subscribe(sires => this.sires = sires)
 
   }
 
@@ -76,9 +83,9 @@ export class AnimalMainComponent implements OnInit {
       return ['.']
     }
     if (parent.id[0] === 'S'){
-      return ['/cattle/sire-detail/', parent.id]
+      return ['/cattle/sire-detail/', parent._id]
     } else if (parent.id[0]==='M' || parent.id[0]==='F') {
-      return ['/cattle/animal-detail/', parent.id]
+      return ['/cattle/animal-detail/', parent._id]
     } else {
       return ['.']
     }
@@ -87,7 +94,6 @@ export class AnimalMainComponent implements OnInit {
   defineImg(curBreed: string):string{
     return '/assets/img/' + this.breedOptions.filter(breed => breed.value === curBreed)[0].img
   }
-
 
   //filters for autocomplete
   private _filterDam(name: string): Animal[] {
@@ -101,7 +107,7 @@ export class AnimalMainComponent implements OnInit {
     const filterValue = name.toLowerCase();
     return this.sires.filter(option => {
       let nameOption = option.name === null ? '' : option.name.toLowerCase()
-      return (option.id.toLowerCase().indexOf(filterValue) != -1) || (nameOption.indexOf(filterValue) != -1)
+      return (nameOption.indexOf(filterValue) != -1)
     });
   }
 

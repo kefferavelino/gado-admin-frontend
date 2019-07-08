@@ -1,9 +1,7 @@
 import { Injectable } from '@angular/core';
-import { combineLatest, map, shareReplay } from 'rxjs/operators';
 import { of } from 'rxjs'
 
 import { dashboardItems } from '../../core/config/dashboard-items'
-import { CattleStatsService } from './cattle-stats.service'
 
 import { CattleInfoData, CattleInfoIndexData } from '../../core/models/cattle-info.model'
 
@@ -55,7 +53,7 @@ export class DashboardService {
   ]
 
 
-  constructor(private cattle: CattleStatsService) { }
+  constructor() { }
 
 get updatedDashboard(): CattleInfoData[] {
   return dashboardItems

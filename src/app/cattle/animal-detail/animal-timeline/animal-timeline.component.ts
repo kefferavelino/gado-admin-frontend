@@ -7,8 +7,6 @@ import * as moment from 'moment'
 import { Animal } from 'src/app/core/models/animal.model'
 import { Birth, Mount, Death } from 'src/app/core/models/events.model'
 
-import { EventsService } from 'src/app/core/services/events.service'
-
 @Component({
   selector: 'gadm-animal-timeline',
   templateUrl: './animal-timeline.component.html',
@@ -21,7 +19,7 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
 
   timeline: any[]
 
-  constructor (private eventsService: EventsService) {  }
+  constructor () {  }
 
   ngOnInit() {
   }

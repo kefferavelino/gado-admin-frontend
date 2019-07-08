@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  
+
   firebase: {
     apiKey: "AIzaSyCbELF1s0Y_QyAltlqOmwfxf0qlHRX3de0",
     authDomain: "gado-admin.firebaseapp.com",
@@ -15,3 +15,5 @@ export const environment = {
     apiKey: "8212ad09c4ee79048ed2bf865d06aa09"
   }
 };
+
+export const API_URI = 'https://gado-admin-backend.herokuapp.com/api/'

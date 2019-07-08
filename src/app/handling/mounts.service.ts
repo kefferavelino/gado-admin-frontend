@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { AngularFirestore } from '@angular/fire/firestore';
+import { HttpClient } from '@angular/common/http';
 
 import { PaginatorService } from '../core/services/paginator.service'
 
@@ -9,8 +9,8 @@ import { PaginatorService } from '../core/services/paginator.service'
 })
 export class MountsService extends PaginatorService{
 
-  constructor(afs: AngularFirestore) {
-    super(afs)
+  constructor(http: HttpClient) {
+    super(http)
    }
 
    init(field: string, opts?: any){
