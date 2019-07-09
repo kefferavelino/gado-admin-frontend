@@ -40,18 +40,21 @@ export class HandlingComponent implements OnInit {
 
       if(curUrl == 'mounts') {
         if(!this.mounts.data) this.mounts.init('date', {limit: 20, direction: 'desc'})
+        else this.mounts.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.mounts
         this.columns = mountColumns
       }
 
       else if (curUrl == 'calvings') {
         if(!this.births.data) this.births.init('date', {limit: 20, direction: 'desc'})
+        else this.births.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.births
         this.columns = birthColumns
       }
 
       else if (curUrl == 'weanings') {
         if(!this.weanings.data) this.weanings.init('date', {limit: 20, direction: 'desc'})
+        else this.weanings.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.weanings
         this.columns = weaningColumns
       }

@@ -38,6 +38,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     breeder : new FormControl(''),
     source : new FormControl(''),
     birth : new FormControl(''),
+    type : new FormControl(''),
     obs : new FormControl('')
   })
 

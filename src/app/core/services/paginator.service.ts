@@ -75,10 +75,10 @@ export class PaginatorService {
 
 
   //resets data
-  reset(path: string, field: string, opts?: any){
+  reset(field: string, opts?: any){
 
     this.query = {
-      path,
+      path: this.query.path,
       field,
       limit: 10,
       direction: 'asc',
@@ -114,12 +114,12 @@ export class PaginatorService {
 
   // Reorder
   reorder(field: string, direction: 'asc'|'desc'){
-    this.reset(this.query.path, field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend, initialFilter: this.query.initialFilter})
+    this.reset(field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend, initialFilter: this.query.initialFilter})
   }
 
   //Filter data
   filter(filters: FilterConfig[]){
-    this.reset(this.query.path, this.query.field, {limit: this.query.limit, prepend: this.query.prepend, initialFilter: this.query.initialFilter, filters: filters})
+    this.reset(this.query.field, {limit: this.query.limit, prepend: this.query.prepend, initialFilter: this.query.initialFilter, filters: filters})
   }
 
   //transform fetched data (to be used when extended)

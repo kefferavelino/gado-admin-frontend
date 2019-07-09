@@ -16,9 +16,4 @@ export class MountsService extends PaginatorService{
    init(field: string, opts?: any){
      super.init('mounts', field, opts)
    }
-
-   reorder(field:string, direction:'asc'|'desc'){
-     super.init('mounts', field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend})
-   }
-
 }

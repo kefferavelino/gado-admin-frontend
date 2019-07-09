@@ -54,6 +54,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     weaning: new FormControl(null),
     weightHistory: new FormControl(null),
     firstMount: new FormControl(null),
+    type: new FormControl(null),
     sisbov: new FormGroup({
       id: new FormControl(null),
       date: new FormControl(null),
@@ -127,10 +128,10 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     if(updatedAnimal.birth === 'Invalid Date') updatedAnimal.birth = null
     //correct parents
     updatedAnimal.sireObj = updatedAnimal.sire
-    updatedAnimal.sireType = updatedAnimal.sireObj.type
+    updatedAnimal.sireType = (updatedAnimal.sireObj ? updatedAnimal.sireObj.type : 'Cattle')
     updatedAnimal.damObj = updatedAnimal.dam
-    updatedAnimal.sire = updatedAnimal.sire._id
-    updatedAnimal.dam = updatedAnimal.dam._id
+    updatedAnimal.sire = (updatedAnimal.sire ? updatedAnimal.sire._id : null)
+    updatedAnimal.dam = (updatedAnimal.dam ? updatedAnimal.dam._id : null)
 
     this.animal.updateAnimal(updatedAnimal).subscribe(res => {
       //console.log(res)
