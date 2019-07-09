@@ -6,7 +6,7 @@ import * as XLSX from 'xlsx';
 import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
 
 import { PaginatorService } from '../../core/services/paginator.service'
-import { BirthsService } from '../births.service'
+import { CalvingsService } from '../calvings.service'
 import { MountsService } from '../mounts.service'
 import { WeaningsService } from '../weanings.service'
 import { LayoutService } from '../../core/services/layout.service'
@@ -23,7 +23,7 @@ import { handlingToolbarButtons, mountColumns, birthColumns, weaningColumns } fr
 export class HandlingComponent implements OnInit {
 
   constructor(private mounts: MountsService,
-              private births: BirthsService,
+              private calvings: CalvingsService,
               private weanings: WeaningsService,
               private layoutService: LayoutService,
               private route: ActivatedRoute) { }
@@ -46,9 +46,9 @@ export class HandlingComponent implements OnInit {
       }
 
       else if (curUrl == 'calvings') {
-        if(!this.births.data) this.births.init('date', {limit: 20, direction: 'desc'})
-        else this.births.reset('date', {limit: 20, direction: 'desc'})
-        this.list = this.births
+        if(!this.calvings.data) this.calvings.init('date', {limit: 20, direction: 'desc'})
+        else this.calvings.reset('date', {limit: 20, direction: 'desc'})
+        this.list = this.calvings
         this.columns = birthColumns
       }
 

@@ -7,7 +7,7 @@ import { PaginatorService } from '../core/services/paginator.service'
 @Injectable({
   providedIn: 'root'
 })
-export class BirthsService extends PaginatorService{
+export class CalvingsService extends PaginatorService{
 
   constructor(http: HttpClient) {
     super(http)

@@ -82,7 +82,7 @@
         </mat-form-field>
       </div>
 
-      <div class="main__data--row">
+      <div class="main__data--row" >
         <mat-form-field class="main__data--sire">
           <input matInput placeholder="Pai" formControlName="sire" [matAutocomplete]="sireAuto">
           <mat-autocomplete #sireAuto="matAutocomplete" [displayWith]="displayFn">
@@ -144,9 +144,9 @@
 
       </div>
 
-      <div class="main__data--row first-row">
+      <div class="main__data--row first-row" formGroupName="weaning">
         <mat-form-field class="main__data--weaning">
-          <input matInput [matDatepicker]="weaning" placeholder="Desmama" formControlName="weaning">
+          <input matInput [matDatepicker]="weaning" placeholder="Desmama" formControlName="date">
           <mat-datepicker-toggle matSuffix [for]="weaning"></mat-datepicker-toggle>
           <mat-datepicker #weaning></mat-datepicker>
         </mat-form-field>
@@ -156,7 +156,7 @@
         </mat-form-field>
 
         <mat-form-field class="main__data--weight">
-          <input matInput placeholder="Peso">
+          <input matInput placeholder="Peso" formControlName="weight">
           <span matSuffix>
             <svg class="main__data--icon icon" matSuffix>
               <svg:use xlink:href="/assets/svg/sprites.svg#icon-weight"></svg:use>

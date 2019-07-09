@@ -51,7 +51,11 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     obs: new FormControl(null),
     firstBirth: new FormControl(null),
     countBirth: new FormControl(null),
-    weaning: new FormControl(null),
+    weaning: new FormGroup({
+      _id: new FormControl(null),
+      date: new FormControl(null),
+      weight: new FormControl(null)
+    }),
     weightHistory: new FormControl(null),
     firstMount: new FormControl(null),
     type: new FormControl(null),
@@ -126,12 +130,23 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     //correct date values
     if(updatedAnimal.birth !== null) updatedAnimal.birth = moment(updatedAnimal.birth).format('YYYY-MM-DD')
     if(updatedAnimal.birth === 'Invalid Date') updatedAnimal.birth = null
+
     //correct parents
     updatedAnimal.sireObj = updatedAnimal.sire
     updatedAnimal.sireType = (updatedAnimal.sireObj ? updatedAnimal.sireObj.type : 'Cattle')
     updatedAnimal.damObj = updatedAnimal.dam
     updatedAnimal.sire = (updatedAnimal.sire ? updatedAnimal.sire._id : null)
     updatedAnimal.dam = (updatedAnimal.dam ? updatedAnimal.dam._id : null)
+
+    //correct events - weaning
+    if(updatedAnimal.weaning._id !== null) {
+      if(updatedAnimal.weaning.date !== null) updatedAnimal.weaning.date = moment(updatedAnimal.weaning.date).format('YYYY-MM-DD')
+      if(updatedAnimal.weaning.date === 'Invalid Date') updatedAnimal.weaning.date = null
+      updatedAnimal.weaningObj = updatedAnimal.weaning
+      updatedAnimal.weaning = updatedAnimal.weaningObj._id
+    } else {
+      delete updatedAnimal.weaning
+    }
 
     this.animal.updateAnimal(updatedAnimal).subscribe(res => {
       //console.log(res)

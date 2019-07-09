@@ -17,7 +17,7 @@ export class AnimalDetailService {
   constructor(private http: HttpClient) { }
 
   getAnimalById(id: string): Observable<Animal>{
-    return this.http.get<Animal>(`${API_URI}/cattle/${id}?populate=dam&populate=sire`).pipe(
+    return this.http.get<Animal>(`${API_URI}/cattle/${id}?populate=dam&populate=sire&populate=weaning`).pipe(
       map(animal => {
             let birth = animal.birth ? animal.birth : ''
             let exit = animal.exit ? animal.exit.date : ''
