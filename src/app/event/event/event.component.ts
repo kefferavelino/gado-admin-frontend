@@ -90,6 +90,13 @@ export class EventComponent implements OnInit, OnDestroy {
     if(this.urlSubscription) this.urlSubscription.unsubscribe()
   }
 
+  navigateEventDetail(event){
+    if(this.list === this.calvings) this.router.navigate(['event/calving-detail/' + event._id])
+    if(this.list === this.mounts) this.router.navigate(['event/mount-detail/' + event._id])
+    if(this.list === this.weanings) this.router.navigate(['event/weaning-detail/' + event._id])
+    if(this.list === this.deaths) this.router.navigate(['event/death-detail/' + event._id])
+  }
+
   logSelection(){
     console.log(this.eventList.selection.selected)
   }

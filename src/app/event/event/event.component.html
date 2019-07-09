@@ -21,7 +21,7 @@
       [list]="list"
       [columns]="columns"
       [data]="(list.data|async)"
-      (detail)="log($event)"
+      (detail)="navigateEventDetail($event)"
     ></gadm-featured-table>
 
   </gadm-box-collapsible>
