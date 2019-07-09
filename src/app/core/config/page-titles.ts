@@ -58,4 +58,10 @@ export const PageTitles = {
     subtitle: ' ',
     icon: 'icon-logo'
   },
+
+  'deaths' : {
+    title: 'Mortes',
+    subtitle: ' ',
+    icon: 'icon-logo'
+  },
 }

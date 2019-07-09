@@ -11,10 +11,11 @@ import { PaginatorService } from '../../core/services/paginator.service'
 import { CalvingsService } from '../calvings.service'
 import { MountsService } from '../mounts.service'
 import { WeaningsService } from '../weanings.service'
+import { DeathsService } from '../deaths.service'
 import { LayoutService } from '../../core/services/layout.service'
 
 
-import { eventToolbarButtons, mountColumns, birthColumns, weaningColumns } from '../../core/config/event-lists-config'
+import { eventToolbarButtons, mountColumns, birthColumns, weaningColumns, deathColumns } from '../../core/config/event-lists-config'
 
 
 @Component({
@@ -27,6 +28,7 @@ export class EventComponent implements OnInit, OnDestroy {
   constructor(private mounts: MountsService,
               private calvings: CalvingsService,
               private weanings: WeaningsService,
+              private deaths: DeathsService,
               private layoutService: LayoutService,
               private route: ActivatedRoute,
               private router: Router) { }
@@ -64,6 +66,13 @@ export class EventComponent implements OnInit, OnDestroy {
         else this.weanings.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.weanings
         this.columns = weaningColumns
+      }
+
+      else if (curUrl == 'deaths') {
+        if(!this.deaths.data) this.deaths.init('date', {limit: 20, direction: 'desc'})
+        else this.deaths.reset('date', {limit: 20, direction: 'desc'})
+        this.list = this.deaths
+        this.columns = deathColumns
       }
 
       else {

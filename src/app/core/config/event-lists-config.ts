@@ -107,3 +107,28 @@ export const weaningColumns = [
   }
 
 ]
+
+export const deathColumns = [
+
+  {
+    'header': '#',
+    'value': 'id',
+    'small-hide': true
+  },
+  {
+    'header': 'Animal',
+    'value': 'dead.name'
+  },
+  {
+    'header': 'Data',
+    'value': 'date'
+  },
+  {
+    'header': 'Cause',
+    'value': 'cause'
+  },
+  {
+    'header': 'Idade',
+    'value': 'age'
+  }
+]

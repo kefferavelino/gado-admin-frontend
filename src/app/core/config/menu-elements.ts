@@ -49,13 +49,6 @@ export const sideMenu = [
                 'open': false,
             },
             {
-                'name': 'Toque',
-                'link': '.',
-                'icon': 'icon-medicine',
-                'chip': false,
-                'open': false,
-            },
-            {
                 'name': 'Parto',
                 'link': '/event/calvings',
                 'icon': 'icon-calf',
@@ -75,7 +68,14 @@ export const sideMenu = [
                 'icon': 'icon-call_split',
                 'chip': false,
                 'open': false,
-            }
+            },
+            {
+                'name': 'Morte',
+                'link': '/event/deaths',
+                'icon': 'icon-plus',
+                'chip': false,
+                'open': false,
+            },
           ]
     }
 ];

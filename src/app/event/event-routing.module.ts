@@ -9,6 +9,7 @@ const routes: Routes = [
   {path:'calvings', component: EventComponent},
   {path:'vaccinations', component: EventComponent},
   {path:'weanings', component: EventComponent},
+  {path:'deaths', component: EventComponent}
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],
