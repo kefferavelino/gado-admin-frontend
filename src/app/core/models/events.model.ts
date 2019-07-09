@@ -82,14 +82,14 @@ export interface Weaning extends BasicEvent{
   obs?: string
 }
 
-export interface MedicalHandling extends BasicEvent{
+export interface MedicalEvent extends BasicEvent{
   animalId: {
     id: string
     handlingId: string
     name: string
     breed: string
   }
-  medicalHandling: string
+  medicalEvent: string
   weigth?: number
   obs?: string
 }

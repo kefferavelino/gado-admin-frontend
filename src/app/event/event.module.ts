@@ -1,20 +1,20 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { HandlingRoutingModule } from 'src/app/handling/handling-routing.module';
+import { EventRoutingModule } from 'src/app/event/event-routing.module';
 
 import { SharedModule } from '../shared/shared.module';
 
-import { HandlingComponent } from './handling/handling.component';
+import { EventComponent } from './event/event.component';
 
 @NgModule({
   declarations: [
-    HandlingComponent
+    EventComponent
   ],
   imports: [
     CommonModule,
-    HandlingRoutingModule,
+    EventRoutingModule,
     SharedModule,
   ]
 })
-export class HandlingModule { }
+export class EventModule { }

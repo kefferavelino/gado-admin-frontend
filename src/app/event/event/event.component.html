@@ -1,13 +1,13 @@
 <gadm-content-header></gadm-content-header>
 
 
-<div class="handling">
-  <gadm-box-collapsible class="handling__box" collapsible="false" >
+<div class="event">
+  <gadm-box-collapsible class="event__box" collapsible="false" >
 
-    <div class="handling__header">
-      <div class="handling__toolbar">
-        <button *ngFor="let button of buttons" class="btn btn-rnd handling__toolbar-btn" (click)="this[button.action]()">
-          <svg class="icon handling__toolbar-icon">
+    <div class="event__header">
+      <div class="event__toolbar">
+        <button *ngFor="let button of buttons" class="btn btn-rnd event__toolbar-btn" (click)="this[button.action]()">
+          <svg class="icon event__toolbar-icon">
             <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + button.icon"></use>
           </svg>
         </button>

@@ -14,7 +14,7 @@ import { UnguardedModule } from 'src/app/unguarded/unguarded.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { CattleModule } from 'src/app/cattle/cattle.module';
 import { DashboardModule } from 'src/app/dashboard/dashboard.module';
-import { HandlingModule } from 'src/app/handling/handling.module';
+import { EventModule } from 'src/app/event/event.module';
 
 import { AppComponent } from './app.component';
 
@@ -54,7 +54,7 @@ registerLocaleData(localePt, 'pt');
     SharedModule,
     CattleModule,
     DashboardModule,
-    HandlingModule,
+    EventModule,
     AngularFireModule.initializeApp(environment.firebase),
     AngularFirestoreModule,
     AngularFireDatabaseModule,

@@ -1,4 +1,4 @@
-export const handlingToolbarButtons = [
+export const eventToolbarButtons = [
   {
     'name': 'add',
     'icon': 'icon-plus',

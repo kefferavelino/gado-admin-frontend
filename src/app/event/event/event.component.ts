@@ -1,5 +1,7 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs'
+
 
 import * as XLSX from 'xlsx';
 
@@ -12,30 +14,35 @@ import { WeaningsService } from '../weanings.service'
 import { LayoutService } from '../../core/services/layout.service'
 
 
-import { handlingToolbarButtons, mountColumns, birthColumns, weaningColumns } from '../../core/config/handling-lists-config'
+import { eventToolbarButtons, mountColumns, birthColumns, weaningColumns } from '../../core/config/event-lists-config'
 
 
 @Component({
-  selector: 'gadm-handling',
-  templateUrl: './handling.component.html',
-  styleUrls: ['./handling.component.scss']
+  selector: 'gadm-event',
+  templateUrl: './event.component.html',
+  styleUrls: ['./event.component.scss']
 })
-export class HandlingComponent implements OnInit {
+export class EventComponent implements OnInit, OnDestroy {
 
   constructor(private mounts: MountsService,
               private calvings: CalvingsService,
               private weanings: WeaningsService,
               private layoutService: LayoutService,
-              private route: ActivatedRoute) { }
+              private route: ActivatedRoute,
+              private router: Router) { }
 
   list: PaginatorService
-  buttons: any[] = handlingToolbarButtons
+  buttons: any[] = eventToolbarButtons
   columns: any
 
- @ViewChild(FeaturedTableComponent) handlingList: FeaturedTableComponent
+  urlSubscription: Subscription
+  scrollSubscription: Subscription
+
+
+ @ViewChild(FeaturedTableComponent) eventList: FeaturedTableComponent
 
   ngOnInit() {
-    this.route.url.subscribe(url => {
+    this.urlSubscription = this.route.url.subscribe(url => {
       let curUrl = url.toString()
 
       if(curUrl == 'mounts') {
@@ -64,13 +71,18 @@ export class HandlingComponent implements OnInit {
       }
     })
 
-    this.layoutService.scroll.subscribe(e => {
+    this.scrollSubscription = this.layoutService.scroll.subscribe(e => {
       if(e == 'bottom') this.list.more(5)
     })
   }
 
+  ngOnDestroy(){
+    if(this.scrollSubscription){this.scrollSubscription.unsubscribe()}
+    if(this.urlSubscription) this.urlSubscription.unsubscribe()
+  }
+
   logSelection(){
-    console.log(this.handlingList.selection.selected)
+    console.log(this.eventList.selection.selected)
   }
 
   log(e){
@@ -79,7 +91,7 @@ export class HandlingComponent implements OnInit {
 
   exportAsExcel(){
     console.log('excel')
-    const ws: XLSX.WorkSheet=XLSX.utils.json_to_sheet (this.handlingList.selection.selected);
+    const ws: XLSX.WorkSheet=XLSX.utils.json_to_sheet (this.eventList.selection.selected);
     const wb: XLSX.WorkBook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Gado');
     /* save to file */
