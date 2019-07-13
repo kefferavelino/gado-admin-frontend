@@ -28,40 +28,40 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
 
   //initialize forms
   animalForm = new FormGroup({
-    id: new FormControl(null),
-    _id: new FormControl(null),
-    handlingId: new FormControl(null),
-    birth: new FormControl(null),
-    brand: new FormControl(null),
-    breeder: new FormControl(null),
-    age: new FormControl(null),
-    color: new FormControl(null),
-    breed: new FormControl(null),
-    category: new FormControl(null),
-    class: new FormControl(null),
-    sex: new FormControl(null),
-    lot: new FormControl(null),
-    name: new FormControl(null),
-    sire: new FormControl(null),
-    sireType: new FormControl(null),
-    dam: new FormControl(null),
-    active: new FormControl(null),
-    entry: new FormControl(null),
-    exit: new FormControl(null),
-    obs: new FormControl(null),
-    firstBirth: new FormControl(null),
-    countBirth: new FormControl(null),
+    id: new FormControl(undefined),
+    _id: new FormControl(undefined),
+    handlingId: new FormControl(undefined),
+    birth: new FormControl(undefined),
+    brand: new FormControl(undefined),
+    breeder: new FormControl(undefined),
+    age: new FormControl(undefined),
+    color: new FormControl(undefined),
+    breed: new FormControl(undefined),
+    category: new FormControl(undefined),
+    class: new FormControl(undefined),
+    sex: new FormControl(undefined),
+    lot: new FormControl(undefined),
+    name: new FormControl(undefined),
+    sire: new FormControl(undefined),
+    sireType: new FormControl(undefined),
+    dam: new FormControl(undefined),
+    active: new FormControl(undefined),
+    entry: new FormControl(undefined),
+    exit: new FormControl(undefined),
+    obs: new FormControl(undefined),
+    firstBirth: new FormControl(undefined),
+    countBirth: new FormControl(undefined),
     weaning: new FormGroup({
-      _id: new FormControl(null),
-      date: new FormControl(null),
-      weight: new FormControl(null)
+      _id: new FormControl(undefined),
+      date: new FormControl(undefined),
+      weight: new FormControl(undefined)
     }),
-    weightHistory: new FormControl(null),
-    firstMount: new FormControl(null),
-    type: new FormControl(null),
+    weightHistory: new FormControl(undefined),
+    firstMount: new FormControl(undefined),
+    type: new FormControl(undefined),
     sisbov: new FormGroup({
-      id: new FormControl(null),
-      date: new FormControl(null),
+      id: new FormControl(undefined),
+      date: new FormControl(undefined),
     })
   })
 
@@ -123,35 +123,39 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   save(): void{
+    console.log(`animalForm: `)
     console.log(this.animalForm.value)
+    //create variable to update database based on animalForm values
+    var updatedAnimal = this._removeNullValues(this.animalForm.value)
 
-    var updatedAnimal = this.animalForm.value
-
+    console.log(`updatedAnimal: `)
+    console.log(updatedAnimal)
     //correct date values
-    if(updatedAnimal.birth !== null) updatedAnimal.birth = moment(updatedAnimal.birth).format('YYYY-MM-DD')
-    if(updatedAnimal.birth === 'Invalid Date') updatedAnimal.birth = null
+    if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
+    //update sireType
+    updatedAnimal.sireType = (updatedAnimal.sire ? updatedAnimal.sire.type : 'Cattle')
+    //correct events date - weaning
+    if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
-    //correct parents
-    updatedAnimal.sireObj = updatedAnimal.sire
-    updatedAnimal.sireType = (updatedAnimal.sireObj ? updatedAnimal.sireObj.type : 'Cattle')
-    updatedAnimal.damObj = updatedAnimal.dam
-    updatedAnimal.sire = (updatedAnimal.sire ? updatedAnimal.sire._id : null)
-    updatedAnimal.dam = (updatedAnimal.dam ? updatedAnimal.dam._id : null)
+    this.animal.updateAnimal(updatedAnimal).subscribe(
+      res => console.log(res),
+      err => console.log(err.message)
+    )
+  }
 
-    //correct events - weaning
-    if(updatedAnimal.weaning._id !== null) {
-      if(updatedAnimal.weaning.date !== null) updatedAnimal.weaning.date = moment(updatedAnimal.weaning.date).format('YYYY-MM-DD')
-      if(updatedAnimal.weaning.date === 'Invalid Date') updatedAnimal.weaning.date = null
-      updatedAnimal.weaningObj = updatedAnimal.weaning
-      updatedAnimal.weaning = updatedAnimal.weaningObj._id
-    } else {
-      delete updatedAnimal.weaning
+  private _formatDate(date: string | moment.Moment|null): string|undefined {
+    if(date === null || date === 'Invalid Date') return undefined
+    else
+      return moment(date).format('YYYY-MM-DD')
+  }
+
+  private _removeNullValues(obj: any): any{
+    for (let prop in obj) {
+      if(obj[prop] === '' ){
+        obj[prop] = null
+      }
     }
-
-    this.animal.updateAnimal(updatedAnimal).subscribe(res => {
-      //console.log(res)
-    })
-
+    return obj
   }
 
 }
