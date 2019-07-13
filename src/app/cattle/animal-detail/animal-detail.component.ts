@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs'
 import { Animal } from 'src/app/core/models/animal.model'
 
 import { AnimalDetailService } from './animal-detail.service'
+import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
 
@@ -66,6 +67,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
   })
 
   constructor(private animal: AnimalDetailService,
+              private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
 
@@ -123,13 +125,9 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   save(): void{
-    console.log(`animalForm: `)
-    console.log(this.animalForm.value)
     //create variable to update database based on animalForm values
     var updatedAnimal = this._removeNullValues(this.animalForm.value)
 
-    console.log(`updatedAnimal: `)
-    console.log(updatedAnimal)
     //correct date values
     if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
     //update sireType
@@ -138,8 +136,8 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
     this.animal.updateAnimal(updatedAnimal).subscribe(
-      res => console.log(res),
-      err => console.log(err.message)
+      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!'); console.log(res)},
+      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
   }
 

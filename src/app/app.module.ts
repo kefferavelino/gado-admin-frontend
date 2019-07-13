@@ -7,6 +7,8 @@ import { AngularFireModule } from '@angular/fire';
 import { AngularFirestoreModule } from '@angular/fire/firestore';
 import { AngularFireDatabaseModule } from '@angular/fire/database';
 
+import { ToastrModule } from 'ngx-toastr';
+
 import { RoutingModule } from 'src/app/routing/routing.module';
 import { CoreModule } from 'src/app/core/core.module';
 import { LayoutModule } from 'src/app/layout/layout.module';
@@ -58,6 +60,7 @@ registerLocaleData(localePt, 'pt');
     AngularFireModule.initializeApp(environment.firebase),
     AngularFirestoreModule,
     AngularFireDatabaseModule,
+    ToastrModule.forRoot(), // ToastrModule added
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })
   ],
   providers: [
