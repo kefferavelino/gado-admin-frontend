@@ -27,11 +27,6 @@ export const eventToolbarButtons = [
 
 export const mountColumns = [
   {
-    'header': '#',
-    'value': 'id',
-    'small-hide': true
-  },
-  {
     'header': 'Data',
     'value': 'date'
   },
@@ -42,11 +37,6 @@ export const mountColumns = [
   {
     'header': 'Reprodutor',
     'value': 'sire.name'
-  },
-  {
-    'header': 'Hora',
-    'value': 'hour',
-    'small-hide': true
   },
   {
     'header': 'Tipo',
@@ -60,13 +50,7 @@ export const mountColumns = [
   },
 ]
 
-export const birthColumns = [
-
-  {
-    'header': '#',
-    'value': 'id',
-    'small-hide': true
-  },
+export const calvingColumns = [
   {
     'header': 'Data',
     'value': 'date'
@@ -87,12 +71,6 @@ export const birthColumns = [
 ]
 
 export const weaningColumns = [
-
-  {
-    'header': '#',
-    'value': 'id',
-    'small-hide': true
-  },
   {
     'header': 'Data',
     'value': 'date'
@@ -109,12 +87,6 @@ export const weaningColumns = [
 ]
 
 export const deathColumns = [
-
-  {
-    'header': '#',
-    'value': 'id',
-    'small-hide': true
-  },
   {
     'header': 'Animal',
     'value': 'dead.name'

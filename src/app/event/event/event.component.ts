@@ -15,7 +15,7 @@ import { DeathsService } from '../deaths.service'
 import { LayoutService } from '../../core/services/layout.service'
 
 
-import { eventToolbarButtons, mountColumns, birthColumns, weaningColumns, deathColumns } from '../../core/config/event-lists-config'
+import { eventToolbarButtons, mountColumns, calvingColumns, weaningColumns, deathColumns } from '../../core/config/event-lists-config'
 
 
 @Component({
@@ -58,7 +58,7 @@ export class EventComponent implements OnInit, OnDestroy {
         if(!this.calvings.data) this.calvings.init('date', {limit: 20, direction: 'desc'})
         else this.calvings.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.calvings
-        this.columns = birthColumns
+        this.columns = calvingColumns
       }
 
       else if (curUrl == 'weanings') {

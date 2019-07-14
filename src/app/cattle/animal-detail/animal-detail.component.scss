@@ -5,7 +5,7 @@
   font-family: $font-primary;
   display: grid;
   width: 100%;
-  //justify-items: center;
+  justify-items: center;
 
   @media only screen and (max-width: $bp-3){
     padding: 0;
@@ -13,7 +13,8 @@
 
   &__box{
     display: grid;
-    //max-width: 60rem;
+    width: 100%;
+    max-width: 80rem;
   }
 
   // HEADER ITEMS
