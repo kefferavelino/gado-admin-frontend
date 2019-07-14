@@ -1,0 +1,109 @@
+@import 'variables';
+
+.event {
+  padding: 2rem;
+  font-family: $font-primary;
+  display: grid;
+  width: 100%;
+  justify-items: center;
+
+  @media only screen and (max-width: $bp-3){
+    padding: 0;
+  }
+
+  &__box{
+    display: grid;
+    width: 100%;
+    max-width: 80rem;
+  }
+
+  // HEADER ITEMS
+  &__header{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 1rem;
+    border-bottom: $border-light
+  }
+
+  &__id{
+
+  }
+
+  &__inactive{
+    color: $color-grey-light-3;
+    margin-left: auto;
+  }
+
+  &__toolbar{
+    display: flex;
+    margin-left: 1rem;
+  }
+
+  &__nav-btn{
+    background-color: lighten($color-5, 10);
+    padding: .5rem;
+    height: 3.5rem;
+    width: 3.5rem;
+
+    &:last-of-type{
+      margin-right: auto;
+    }
+  }
+
+  &__toolbar-icon{
+    fill: $color-1;
+  }
+
+
+  // TABS ITEMS
+  &__tab-group{
+
+  }
+
+  &__tab{
+
+  }
+
+  &__tab-label{
+
+  }
+
+  &__tab-icon{
+    height: 2rem;
+    width: 2rem;
+  }
+
+  &__tab-title{
+    margin-left: .5rem;
+    @media only screen and (max-width: $bp-4){
+      display: none;
+    }
+  }
+
+  &__footer-buttons{
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__footer-btn{
+    margin: 0 .5rem;
+    border-radius: 0;
+    color: $color-white;
+
+    &--refresh{
+      background-color: $color-2;
+    }
+    &--save{
+      background-color: $color-1;
+    }
+    &--exit{
+      background-color: $color-0;
+    }
+  }
+}
+
+::ng-deep .mat-tab-label {
+  min-width: 72px !important;
+}

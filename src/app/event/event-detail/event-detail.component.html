@@ -1,0 +1,37 @@
+<gadm-content-header></gadm-content-header>
+
+  <gadm-box-collapsible class="event__box" collapsible="false" >
+
+<!-- header -->
+
+    <div class="event__header">
+      <h2 class="event__id">
+        {{ header }}
+      </h2>
+
+      <!-- nav -->
+      <div class="event__toolbar">
+        <button class="btn btn-rnd event__nav-btn" (click)="navPrev.emit()" [disabled]="navPrev == null">
+          <svg class="event__btn-icon icon">
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_before"></svg:use>
+          </svg>
+        </button>
+        <button class="btn btn-rnd event__nav-btn" (click)="navNext.emit()" [disabled]="navNext == null">
+          <svg class="event__btn-icon icon">
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_next"></svg:use>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+<!-- content -->
+    <ng-content></ng-content>
+
+    <div class="event__footer-buttons">
+      <button mat-flat-button class="btn event__footer-btn event__footer-btn--refresh" (click)="refresh.emit()">Desfazer</button>
+      <button mat-flat-button class="btn event__footer-btn event__footer-btn--save" (click)="save.emit()">Salvar</button>
+      <button mat-flat-button class="btn event__footer-btn event__footer-btn--exit" (click)="exit.emit()">Sair</button>
+    </div>
+
+  </gadm-box-collapsible>

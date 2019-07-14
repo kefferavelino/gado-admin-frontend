@@ -1,7 +1,8 @@
 import { BasicAnimal } from './animal.model'
 
 export interface BasicEvent{
-  id: string
+  _id: string
+  id?: string
   date: string
 }
 

@@ -41,9 +41,21 @@ export const PageTitles = {
     icon: 'icon-logo'
   },
 
+  'mount-detail' : {
+    title: 'Monta',
+    subtitle: 'Detalhe do evento',
+    icon: 'icon-logo'
+  },
+
   'calvings' : {
     title: 'Partos',
     subtitle: ' ',
+    icon: 'icon-logo'
+  },
+
+  'calving-detail' : {
+    title: 'Parto',
+    subtitle: 'Detalhe do evento',
     icon: 'icon-logo'
   },
 
@@ -59,9 +71,21 @@ export const PageTitles = {
     icon: 'icon-logo'
   },
 
+  'weaning-detail' : {
+    title: 'Desmama',
+    subtitle: 'Detalhe do evento',
+    icon: 'icon-logo'
+  },
+
   'deaths' : {
     title: 'Mortes',
     subtitle: ' ',
+    icon: 'icon-logo'
+  },
+
+  'death-detail' : {
+    title: 'Morte',
+    subtitle: 'Detalhe do evento',
     icon: 'icon-logo'
   },
 }
