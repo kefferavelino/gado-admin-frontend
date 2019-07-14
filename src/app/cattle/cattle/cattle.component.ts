@@ -48,8 +48,8 @@ export class CattleComponent implements OnInit, OnDestroy {
       let curUrl = url.toString()
 
       if(curUrl == 'active') {
-        if(!this.cattleActive.data) this.cattleActive.init('birth.date', {limit: 20, reverse: false, initialFilter: {fieldPath:'active', opStr:'', value:true}})
-        else this.cattleActive.reset('birth.date', {limit: 20, reverse: false, initialFilter: {fieldPath:'active', opStr:'', value:true}})
+        if(!this.cattleActive.data) this.cattleActive.init('birth.date', {limit: 20, reverse: false})
+        else this.cattleActive.reset('birth.date', {limit: 20, reverse: false})
         this.buttons = cattleToolbarButtons
         this.list = this.cattleActive
         this.columns = cattleColumns

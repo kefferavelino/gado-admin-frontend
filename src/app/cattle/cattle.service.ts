@@ -19,19 +19,19 @@ export class CattleService extends PaginatorService {
   }
 
   init(field: string, opts?: any){
-    super.init('cattle', field, opts)
+    super.init('cattle', field, { select: 'handlingId sex birth breed class lot',...opts})
   }
 
   transformData(data: any): any{
     data.map((value: Animal) => {
       let birth = value.birth ? value.birth : ''
       let exit = value.exit ? value.exit.date : ''
-      value.age = this.calculateAge(birth, exit)
+      value.age = this._calculateAge(birth, exit)
     })
     return data
   }
 
-  private calculateAge(birth:string, outDate?:string){
+  private _calculateAge(birth:string, outDate?:string){
     if (!outDate) {
       return Math.round(moment().diff(birth, 'years', true)*10)/10
     } else {

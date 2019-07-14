@@ -10,6 +10,7 @@ interface QueryConfig {
   limit: number, // limit per query
   direction: 'asc'|'desc', // order direction
   initialFilter: FilterConfig,
+  select: string, //optional to select fields to return
   filters: FilterConfig[], //optional query filters using WHERE operator
   prepend: boolean // prepend to source?
 }
@@ -144,6 +145,9 @@ export class PaginatorService {
     for(let filter of query.filters){
       quer = quer + `&${filter.fieldPath}${filter.opStr}=${filter.value}`
     }
+
+    if(query.select)
+    quer = quer + `&select=${this.query.select}`
 
     //apply limits
     quer = quer + `&limit=${limit}&skip=${skip}`
