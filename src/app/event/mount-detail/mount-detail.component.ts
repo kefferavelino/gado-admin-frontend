@@ -12,7 +12,7 @@ import { EventDetailService } from '../event-detail/event-detail.service'
   templateUrl: './mount-detail.component.html',
   styleUrls: ['./mount-detail.component.scss']
 })
-export class MountDetailComponent implements OnInit {
+export class MountDetailComponent implements OnInit, OnDestroy {
 
   eventSubscription: Subscription
   paramSubscription: Subscription
@@ -20,6 +20,7 @@ export class MountDetailComponent implements OnInit {
 
   currentID: string
   curEvent: BasicEvent
+  curCollection: string = 'mounts'
 
   navNext: string
   navPrev: string
@@ -43,14 +44,14 @@ export class MountDetailComponent implements OnInit {
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.subscribe(params => {
       this.currentID = params.id
-      this.eventSubscription = this.event.getEvent('mounts', this.currentID).subscribe(
+      this.eventSubscription = this.event.getEvent(this.curCollection, this.currentID).subscribe(
         event => {
            this.curEvent = event
            this.refresh()
         }
       )
       //gets prev and next navigation links
-      this.navSubscription = this.event.getNav('mounts', this.currentID).subscribe(nav => {
+      this.navSubscription = this.event.getNav(this.curCollection, this.currentID).subscribe(nav => {
         this.navNext = nav.next
         this.navPrev = nav.prev
       })
@@ -64,27 +65,27 @@ export class MountDetailComponent implements OnInit {
     if(this.curEvent) this.curEvent = undefined
   }
 
-  nav_prev():void{
-    this.router.navigate(['/event/mount-detail/'+ this.navPrev])
-  }
-
-  nav_next():void{
-    this.router.navigate(['/event/mount-detail/'+ this.navNext])
-  }
-
+  // nav_prev():void{
+  //   this.router.navigate(['/event/mount-detail/'+ this.navPrev])
+  // }
+  //
+  // nav_next():void{
+  //   this.router.navigate(['/event/mount-detail/'+ this.navNext])
+  // }
+  //
   refresh(): void{
     this.eventForm.reset()
     this.eventForm.patchValue(this.curEvent)
   }
-
-  exit(): void{
-    this.router.navigate(['event/mounts'])
-  }
-
-
-  save(): void{
-    console.log(this.curEvent)
-  }
+  //
+  // exit(): void{
+  //   this.router.navigate(['event/mounts'])
+  // }
+  //
+  //
+  // save(): void{
+  //   console.log(this.curEvent)
+  // }
 
 
 

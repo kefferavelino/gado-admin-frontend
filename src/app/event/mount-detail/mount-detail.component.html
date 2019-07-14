@@ -1,12 +1,13 @@
 <gadm-event-detail
   *ngIf="curEvent"
   [header]="'Monta dia: ' + curEvent.date"
-  (refresh)="refresh()"
+  (action)="$event(this)"
+  >
+  <!-- (refresh)="refresh()"
   (save)="save()"
   (exit)="exit()"
   (navPrev)="nav_prev()"
-  (navNext)="nav_next()"
-  >
+  (navNext)="nav_next()" -->
 
   <pre *ngIf="curEvent">
 

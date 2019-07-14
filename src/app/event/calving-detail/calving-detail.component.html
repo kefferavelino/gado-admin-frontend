@@ -1,3 +1,13 @@
-<p>
-  calving-detail works!
-</p>
+<gadm-event-detail
+  *ngIf="curEvent"
+  [header]="'Parto dia: ' + curEvent.date"
+  (action)="$event(this)"
+  >
+
+  <pre *ngIf="curEvent">
+
+      {{curEvent.id}}
+
+  </pre>
+
+</gadm-event-detail>
