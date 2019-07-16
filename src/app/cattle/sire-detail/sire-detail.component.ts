@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs'
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { SireDetailService } from './sire-detail.service'
+import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
 
@@ -43,6 +44,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   })
 
   constructor(private sire: SireDetailService,
+              private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
 
@@ -56,7 +58,6 @@ export class SireDetailComponent implements OnInit, OnDestroy {
            this.refresh()
         }
       )
-
       //gets prev and next navigation links
       this.navSubscription = this.sire.getNav(this.currentID).subscribe(nav => {
         this.navNext = nav.next
@@ -73,11 +74,11 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   nav_prev():void{
-    this.router.navigate(['/cattle/sire-detail/'+ this.navPrev])
+    if(this.navPrev) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navPrev))
   }
 
   nav_next():void{
-    this.router.navigate(['/cattle/sire-detail/'+ this.navNext])
+    if(this.navNext) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navNext))
   }
 
   navExit(): void{
@@ -90,12 +91,27 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   save(): void{
-    var updatedSire = this.animalForm.value
-    if(updatedSire.birth !== null) updatedSire.birth = moment(updatedSire.birth).format('YYYY-MM-DD')
-    if(updatedSire.birth == 'Invalid Date') updatedSire.birth = null
+    var updatedSire = this._correctNullValues(this.animalForm.value)
+    if(updatedSire.birth) updatedSire.birth = this._formatDate(updatedSire.birth)
 
-    this.sire.updateSire(updatedSire).subscribe(res => {
-      //console.log(res)
-    })
+    this.sire.updateSire(updatedSire).subscribe(
+      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!');},
+      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    )
+  }
+
+  private _formatDate(date: string | moment.Moment|null): string|undefined {
+    if(date === null || date === 'Invalid Date') return undefined
+    else
+      return moment(date).format('YYYY-MM-DD')
+  }
+
+  private _correctNullValues(obj: any): any{
+    for (let prop in obj) {
+      if(obj[prop] === '' ){
+        obj[prop] = null
+      }
+    }
+    return obj
   }
 }

@@ -15,7 +15,7 @@ import * as moment from 'moment';
   templateUrl: './animal-detail.component.html',
   styleUrls: ['./animal-detail.component.scss']
 })
-export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
+export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   cattleSubscription: Subscription
   paramSubscription: Subscription
@@ -82,15 +82,12 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
            this.refresh()
         }
       )
-
       //gets prev and next navigation links
       this.navSubscription = this.animal.getNav(this.currentID).subscribe(nav => {
         this.navNext = nav.next
         this.navPrev = nav.prev
       })
     })
-
-
   }
 
   ngOnDestroy(){
@@ -100,15 +97,12 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     if(this.curAnimal) this.curAnimal = undefined
   }
 
-  ngOnChanges(){
-  }
-
   nav_prev():void{
-    this.router.navigate(['/cattle/animal-detail/'+ this.navPrev])
+    if(this.navPrev) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navPrev))
   }
 
   nav_next():void{
-    this.router.navigate(['/cattle/animal-detail/'+ this.navNext])
+    if(this.navNext) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navNext))
   }
 
   navExit(): void{
@@ -126,8 +120,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
 
   save(): void{
     //create variable to update database based on animalForm values
-    var updatedAnimal = this._removeNullValues(this.animalForm.value)
-
+    var updatedAnimal = this._correctNullValues(this.animalForm.value)
     //correct date values
     if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
     //update sireType
@@ -136,7 +129,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
     if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
     this.animal.updateAnimal(updatedAnimal).subscribe(
-      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!'); console.log(res)},
+      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
   }
@@ -147,7 +140,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy, OnChanges {
       return moment(date).format('YYYY-MM-DD')
   }
 
-  private _removeNullValues(obj: any): any{
+  private _correctNullValues(obj: any): any{
     for (let prop in obj) {
       if(obj[prop] === '' ){
         obj[prop] = null
