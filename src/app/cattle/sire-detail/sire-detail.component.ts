@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
@@ -32,10 +32,10 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   animalForm = new FormGroup({
     _id : new FormControl(''),
     id : new FormControl(''),
-    sex : new FormControl(''),
-    handlingId : new FormControl(''),
-    name : new FormControl(''),
-    breed : new FormControl(''),
+    sex : new FormControl('', Validators.required),
+    handlingId : new FormControl('', Validators.required),
+    name : new FormControl('', Validators.required),
+    breed : new FormControl('', Validators.required),
     breeder : new FormControl(''),
     source : new FormControl(''),
     birth : new FormControl(''),

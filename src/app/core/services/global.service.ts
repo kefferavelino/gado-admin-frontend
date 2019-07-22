@@ -53,8 +53,14 @@ export class GlobalService {
   ]
 
   mountTypes = [
-    {value: 'MN'},
-    {value: 'INS'}
+    {value: 'MN', display: 'Monta Natural'},
+    {value: 'INS', display: 'Inseminação'}
+  ]
+
+  pregnancyCheck = [
+    {value: true, display: 'Prenha'},
+    {value: false, display: 'Vazia'},
+    {value: undefined, display: ''}
   ]
 
 }

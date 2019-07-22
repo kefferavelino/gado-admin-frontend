@@ -6,6 +6,7 @@ export interface BasicAnimal {
   handlingId: string
   name: string
   breed: string
+  type: 'Sire'|'Cattle'
   sex: 'M'|'F'
 }
 

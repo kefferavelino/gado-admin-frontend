@@ -19,16 +19,24 @@ export class EventDetailService {
 
   constructor(private http: HttpClient) { }
 
-  getEvent(eventList: string, id: string): Observable<BasicEvent>{
-    return this.http.get<BasicEvent>(`${API_URI}${eventList}/${id}`)
+  getEvent(eventList: string, id: string): Observable<any>{
+    return this.http.get(`${API_URI}${eventList}/${id}`)
   }
 
   getNav(eventList: string, id: string): Observable<any>{
     return this.http.get(`${API_URI}${eventList}/${id}/nav`)
   }
 
-  updateSire(eventList: string, event: BasicEvent): Observable<BasicEvent>{
-    return this.http.put<BasicEvent>(`${API_URI}${eventList}/${event._id}`, event)
+  updateSire(eventList: string, event: BasicEvent): Observable<any>{
+    return this.http.put(`${API_URI}${eventList}/${event._id}`, event)
+  }
+
+  getAllDams(): Observable<any>{
+    return this.http.get(`${API_URI}autocomplete/dams`)
+  }
+
+  getAllSires(): Observable<any>{
+    return this.http.get(`${API_URI}autocomplete/sires`)
   }
 
 }

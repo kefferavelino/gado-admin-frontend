@@ -1,0 +1,45 @@
+@import 'variables';
+
+.data {
+  padding: 3rem;
+
+  &--row{
+    display: flex;
+    & > * {
+      margin: 0 1rem;
+    }
+  }
+
+  &--date{
+    flex: 1 4rem;
+  }
+
+  &--calf{
+    flex: 1 4rem;
+  }
+
+  &--sire{
+    flex: 1 6rem;
+  }
+
+  &--dam{
+    flex: 1 6rem;
+  }
+
+  &--obs{
+    flex: 1;
+  }
+
+  &--check{
+    flex: 1 4rem;
+  }
+
+  &--calving-link{
+    height: 100%;
+  }
+}
+
+
+.first-row{
+  margin-top: 3rem;
+}

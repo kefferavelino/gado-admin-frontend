@@ -1,6 +1,6 @@
-import { Component, OnInit, OnDestroy, OnChanges } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs'
 
 import { Animal } from 'src/app/core/models/animal.model'
@@ -31,22 +31,22 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   animalForm = new FormGroup({
     id: new FormControl(undefined),
     _id: new FormControl(undefined),
-    handlingId: new FormControl(undefined),
-    birth: new FormControl(undefined),
+    handlingId: new FormControl(undefined, Validators.required),
+    birth: new FormControl(undefined, Validators.required),
     brand: new FormControl(undefined),
     breeder: new FormControl(undefined),
     age: new FormControl(undefined),
     color: new FormControl(undefined),
-    breed: new FormControl(undefined),
+    breed: new FormControl(undefined, Validators.required),
     category: new FormControl(undefined),
     class: new FormControl(undefined),
-    sex: new FormControl(undefined),
+    sex: new FormControl(undefined, Validators.required),
     lot: new FormControl(undefined),
     name: new FormControl(undefined),
     sire: new FormControl(undefined),
-    sireType: new FormControl(undefined),
+    sireType: new FormControl(undefined, Validators.required),
     dam: new FormControl(undefined),
-    active: new FormControl(undefined),
+    active: new FormControl(undefined, Validators.required),
     entry: new FormControl(undefined),
     exit: new FormControl(undefined),
     obs: new FormControl(undefined),

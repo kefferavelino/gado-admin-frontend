@@ -1,12 +1,15 @@
 import { OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
-import { Subscription } from 'rxjs'
+import { Subscription, Observable } from 'rxjs'
+import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+
 
 import { BasicEvent } from 'src/app/core/models/events.model'
+import { Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { EventDetailService } from './event-detail/event-detail.service'
-
+import { GlobalService } from 'src/app/core/services/global.service';
 
 export class BaseEventDetailComponent implements OnInit, OnDestroy {
 
@@ -22,17 +25,28 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   navPrev: string
 
   eventForm = new FormGroup({
-    _id : new FormControl(''),
-    id : new FormControl(''),
-    date : new FormControl(''),
-    dam : new FormControl(''),
-    sire : new FormControl(''),
-    type : new FormControl(''),
-    confirmed : new FormControl(''),
-    obs : new FormControl(''),
+    _id : new FormControl(undefined),
+    id : new FormControl(undefined),
+    date : new FormControl(undefined),
+    dam : new FormControl(undefined),
+    sire : new FormControl(undefined),
+    type : new FormControl(undefined),
+    confirmed : new FormControl(undefined),
+    calving: new FormControl(undefined),
+    obs : new FormControl(undefined),
   })
 
+
+  //dams and sires for autocomplete
+  dams: Animal[]
+  cattle: Animal[]
+  sires: (Sire|Animal)[]
+  filteredDamOptions: Observable<Animal[]>;
+  filteredCalfOptions: Observable<Animal[]>;
+  filteredSireOptions: Observable<(Animal|Sire)[]>;
+
   constructor(private event: EventDetailService,
+              public global: GlobalService,
               private router: Router,
               private route: ActivatedRoute) { }
 
@@ -52,6 +66,45 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
         this.navPrev = nav.prev
       })
     })
+
+    this.filteredDamOptions = this.eventForm.get('dam').valueChanges
+    .pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      startWith<string | Animal>(''),
+      map(value => value ? value : ''),
+      map(value => typeof value === 'string' ? value : value.name),
+      map(name => name ? this._filterDam(name) : [])
+    );
+
+    this.filteredSireOptions = this.eventForm.get('sire').valueChanges
+    .pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      startWith<string | Animal | Sire>(''),
+      map(value => value ? value : ''),
+      map(value => typeof value === 'string' ? value : value.name),
+      map(name => name ? this._filterSire(name) : [])
+    );
+
+    this.filteredCalfOptions = this.eventForm.get('dam').valueChanges
+    .pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      startWith<string | Animal>(''),
+      map(value => value ? value : ''),
+      map(value => typeof value === 'string' ? value : value.name),
+      map(name => name ? this._filterCalf(name) : [])
+    );
+
+    //initialize cattle lists
+    this.event.getAllDams().subscribe(dams => {
+      this.dams = dams
+      this.cattle = []
+    })
+    this.event.getAllSires().subscribe(sires => {
+      this.sires = sires
+    })
   }
 
   ngOnDestroy(){
@@ -64,6 +117,46 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   refresh(): void{
     this.eventForm.reset()
     this.eventForm.patchValue(this.curEvent)
+  }
+
+  displayFn(parent?: Animal | Sire): string | undefined {
+    return parent ? (parent.name ? parent.name : parent.id) + ' (' + parent.breed + ')' : undefined;
+  }
+
+  navToParent(parent: Animal | Sire | undefined):string[]{
+    if(parent === null || !parent || !parent._id){
+      return ['.']
+    }
+    if (parent.type === 'Sire'){
+      return ['/cattle/sire-detail/', parent._id]
+    } else if (parent.type ==='Cattle') {
+      return ['/cattle/animal-detail/', parent._id]
+    } else {
+      return ['.']
+    }
+  }
+
+  //filters for autocomplete
+  private _filterDam(name: string): Animal[] {
+    const filterValue = name.toLowerCase();
+    return this.dams.filter(option => {
+      return (option.handlingId.indexOf(filterValue) != -1) || (option.name.toLowerCase().indexOf(filterValue) != -1)
+    });
+  }
+
+  private _filterSire(name: string): (Animal|Sire)[] {
+    const filterValue = name.toLowerCase();
+    return this.sires.filter(option => {
+      let nameOption = option.name === null ? '' : option.name.toLowerCase()
+      return (nameOption.indexOf(filterValue) != -1)
+    });
+  }
+
+  private _filterCalf(name: string): Animal[] {
+    const filterValue = name.toLowerCase();
+    return this.cattle.filter(option => {
+      return (option.handlingId.indexOf(filterValue) != -1) || (option.name.toLowerCase().indexOf(filterValue) != -1)
+    });
   }
 
 }

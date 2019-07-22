@@ -19,7 +19,6 @@ export class AnimalMainComponent implements OnInit {
   @Input() curAnimal: Animal
   @Input() animalForm: FormGroup
 
-  cattle: Animal[]
   dams: Animal[]
   sires: (Sire|Animal)[]
 
@@ -62,16 +61,6 @@ export class AnimalMainComponent implements OnInit {
     this.animalService.getAllSires().subscribe(sires => {
       this.sires = sires
     })
-
-    // this.cattleService.cattleAll$.subscribe(cattle => {
-    //   this.cattle = cattle
-    //   this.dams = cattle.filter(animal => animal.category == 'REP' && animal.sex =='F').map(
-    //     ({id, handlingId, breed, name}) => {
-    //       return <Animal>{id, handlingId, breed, name}
-    //     })
-    // })
-    // this.cattleService.siresAllBasic$.subscribe(sires => this.sires = sires)
-
   }
 
   displayFn(parent?: Animal | Sire): string | undefined {
