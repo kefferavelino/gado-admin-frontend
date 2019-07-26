@@ -22,8 +22,9 @@
 
   &--calf{
     flex: 1 4rem;
-    //font-weight: bold;
-
+    & *:not(:last-child) {
+      cursor: not-allowed;
+    }
   }
 
 
@@ -49,6 +50,15 @@
   }
 }
 
+.tab-title{
+  margin-left: .5rem;
+  font-weight: bold;
+}
+
+.btn{
+  height: 1.5rem;
+  width: 1.5rem;
+}
 
 .first-row{
   margin-top: 3rem;

@@ -29,7 +29,11 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   }
 
   navToCalving(calvingId: string):string[]{
-    return ['/cattle/animal-detail/', calvingId]
+    return ['/event/mount-detail/', calvingId]
+  }
+
+  openSelectOptions(){
+    alert('adicionar modal aqui')
   }
 
 
