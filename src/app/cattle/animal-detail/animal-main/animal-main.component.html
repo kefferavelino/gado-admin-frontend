@@ -90,9 +90,11 @@
               {{sire.name}} ({{sire.breed}})
             </mat-option>
           </mat-autocomplete>
-          <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('sire').value)" [disabled]="!curAnimal.sire && curAnimal.sire !== null">
-            <mat-icon>open_in_new</mat-icon>
-          </a>
+          <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('sire').value)" [disabled]="!curAnimal.sire && curAnimal.sire !== null">
+            <svg class="main__data--icon icon" matSuffix>
+              <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+            </svg>
+          </button>
         </mat-form-field>
 
         <mat-form-field class="main__data--dam">
@@ -102,9 +104,11 @@
               {{dam.name}} ({{dam.breed}})
             </mat-option>
           </mat-autocomplete>
-          <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('dam').value)" [disabled]="!curAnimal.dam && curAnimal.dam !== null">
-            <mat-icon>open_in_new</mat-icon>
-          </a>
+          <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('dam').value)" [disabled]="!curAnimal.dam && curAnimal.dam !== null">
+            <svg class="main__data--icon icon" matSuffix>
+              <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+            </svg>
+          </button>
         </mat-form-field>
       </div>
 

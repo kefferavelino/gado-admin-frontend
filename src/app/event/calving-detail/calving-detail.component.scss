@@ -5,9 +5,15 @@
 
   &--row{
     display: flex;
+    align-items: center;
     & > * {
       margin: 0 1rem;
     }
+  }
+
+  &--icon{
+    width: 1.3rem;
+    height: 1.3rem;
   }
 
   &--date{
@@ -16,7 +22,11 @@
 
   &--calf{
     flex: 1 4rem;
+    //font-weight: bold;
+
   }
+
+
 
   &--sire{
     flex: 1 6rem;
@@ -42,4 +52,9 @@
 
 .first-row{
   margin-top: 3rem;
+}
+
+// override material design input field styling for readonly mode
+/deep/.mat-form-field-disabled .mat-form-field-underline {
+    height: 0;
 }

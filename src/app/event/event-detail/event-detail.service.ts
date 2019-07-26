@@ -20,7 +20,7 @@ export class EventDetailService {
   constructor(private http: HttpClient) { }
 
   getEvent(eventList: string, id: string): Observable<any>{
-    return this.http.get(`${API_URI}${eventList}/${id}`)
+    return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
   }
 
   getNav(eventList: string, id: string): Observable<any>{

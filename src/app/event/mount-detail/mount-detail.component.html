@@ -29,9 +29,11 @@
             {{dam.name}} ({{dam.breed}})
           </mat-option>
         </mat-autocomplete>
-        <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
-          <mat-icon>open_in_new</mat-icon>
-        </a>
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>
+        </button>
       </mat-form-field>
 
       <mat-form-field class="data--sire">
@@ -41,9 +43,11 @@
             {{sire.name}} ({{sire.breed}})
           </mat-option>
         </mat-autocomplete>
-        <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('sire').value)" [disabled]="!curEvent.sire && curEvent.sire !== null">
-          <mat-icon>open_in_new</mat-icon>
-        </a>
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('sire').value)" [disabled]="!curEvent.sire && curEvent.sire !== null">
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>
+        </button>
       </mat-form-field>
     </div>
 
@@ -57,7 +61,7 @@
       </mat-form-field>
       <div class="data--check" >
         <span *ngIf="eventForm.value.calving">Ir para parto</span>
-        <button mat-icon-button *ngIf="eventForm.value.calving" class="data--calving-link" [routerLink]="['/event/calving-detail/', eventForm.get('calving').value]">
+        <button mat-icon-button *ngIf="eventForm.value.calving" class="data--calving-link" [routerLink]="['/event/calving-detail/', eventForm.get('calving').value._id]">
           <mat-icon>open_in_new</mat-icon>
         </button>
       </div>

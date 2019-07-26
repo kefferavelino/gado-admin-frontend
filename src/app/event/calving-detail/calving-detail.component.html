@@ -13,15 +13,16 @@
       </mat-form-field>
 
       <mat-form-field class="data--calf">
-        <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto">
+        <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" readonly>
         <mat-autocomplete #calfAuto="matAutocomplete" [displayWith]="displayFn">
           <mat-option *ngFor="let calf of filteredCalfOptions | async" [value]="calf">
             {{calf.name}} ({{calf.breed}})
           </mat-option>
         </mat-autocomplete>
-        <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['/cattle/animal-detail/', eventForm.get('calf').value._id]" >
-          <mat-icon>open_in_new</mat-icon>
-        </a>
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['/cattle/animal-detail/', eventForm.get('calf').value._id]" >
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>        </button>
       </mat-form-field>
     </div>
 
@@ -33,9 +34,11 @@
             {{dam.name}} ({{dam.breed}})
           </mat-option>
         </mat-autocomplete>
-        <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
-          <mat-icon>open_in_new</mat-icon>
-        </a>
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>
+        </button>
       </mat-form-field>
 
       <mat-form-field class="data--sire">
@@ -45,20 +48,31 @@
             {{sire.name}} ({{sire.breed}})
           </mat-option>
         </mat-autocomplete>
-        <a class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('sire').value)" [disabled]="!curEvent.sire && curEvent.sire !== null">
-          <mat-icon>open_in_new</mat-icon>
-        </a>
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('sire').value)" [disabled]="!curEvent.sire && curEvent.sire !== null">
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>
+        </button>
       </mat-form-field>
     </div>
 
-    <div class="data--row first-row">
-      <div class="data--check" >
-        <span *ngIf="eventForm.value.mount">Ir para monta</span>
-        <button mat-icon-button *ngIf="eventForm.value.mount" class="data--calving-link" [routerLink]="['/event/mount-detail/', eventForm.get('mount').value]">
-          <mat-icon>open_in_new</mat-icon>
-        </button>
-      </div>
-      <div class="data--check"></div>
+    <div class="data--row first-row" *ngIf="eventForm.value.mount">
+      <h3>Monta:</h3>
+      <button mat-icon-button class="data--calving-link" [routerLink]="['/event/mount-detail/', eventForm.get('mount').value._id]">
+        <mat-icon>open_in_new</mat-icon>
+      </button>
+      <button mat-icon-button class="data--calving-link">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </div>
+
+    <div class="data--row" *ngIf="eventForm.value.mount">
+      <mat-form-field class="data-mount">
+        <input matInput placeholder="Data" [value]="curEvent.mount.date">
+      </mat-form-field>
+      <mat-form-field class="data-mount">
+        <input matInput placeholder="Tipo" [value]="curEvent.mount.type">
+      </mat-form-field>
     </div>
 
     <div class="data--row first-row">
