@@ -69,8 +69,3 @@
 .first-row{
   margin-top: 3rem;
 }
-
-// override material design input field styling for readonly mode
-/deep/.mat-form-field-disabled .mat-form-field-underline {
-    height: 0;
-}

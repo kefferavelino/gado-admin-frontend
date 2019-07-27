@@ -72,6 +72,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
       })
     })
 
+    if(this.eventForm.get('dam'))
     this.filteredDamOptions = this.eventForm.get('dam').valueChanges
     .pipe(
       debounceTime(500),
@@ -82,6 +83,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
       map(name => name ? this._filterDam(name) : [])
     );
 
+    if(this.eventForm.get('sire'))
     this.filteredSireOptions = this.eventForm.get('sire').valueChanges
     .pipe(
       debounceTime(500),
@@ -92,6 +94,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
       map(name => name ? this._filterSire(name) : [])
     );
 
+    if(this.eventForm.get('calf'))
     this.filteredCalfOptions = this.eventForm.get('dam').valueChanges
     .pipe(
       debounceTime(500),

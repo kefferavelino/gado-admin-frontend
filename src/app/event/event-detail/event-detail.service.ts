@@ -4,6 +4,9 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs'
 import { map } from 'rxjs/operators'
 import { BasicEvent, Mount, Birth, Weaning, Death } from 'src/app/core/models/events.model'
+import { Animal } from 'src/app/core/models/animal.model'
+
+import * as moment from 'moment';
 
 import { API_URI } from 'src/environments/environment'
 
@@ -52,12 +55,25 @@ export class EventDetailService {
     return this.http.get(`${API_URI}autocomplete/sires`)
   }
 
+  getAnimalById(id: string): Observable<Animal>{
+    return this.http.get<Animal>(`${API_URI}/cattle/${id}`).pipe(
+    )
+  }
+
   getAllMountsByDam(damId: string): Observable<Mount[]>{
     return this.http.get<AllEvents>(`${API_URI}cattle/${damId}/eventsAll`).pipe(
       map(events => {
         return events.breeding.mounts.sort((a,b) => -a.date.localeCompare(b.date))
       })
     )
+  }
+
+  protected calculateAge(birth:string, outDate?:string){
+    if (!outDate) {
+      return Math.round(moment().diff(birth, 'years', true)*10)/10
+    } else {
+      return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
+    }
   }
 
 }

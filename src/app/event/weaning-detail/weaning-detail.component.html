@@ -1,13 +1,50 @@
 <gadm-event-detail
   *ngIf="curEvent"
-  [header]="'Desmama dia: ' + curEvent.date"
+  [header]="'Desmama dia: ' + displayDate(curEvent.date)"
   (action)="$event(this)"
   >
 
-  <pre *ngIf="curEvent">
+  <form class="data" [formGroup]="eventForm" *ngIf="eventForm">
 
-      {{curEvent|json}}
+    <div class="data--row first-row">
+      <mat-form-field class="data--date">
+        <input matInput [matDatepicker]="dateForm" placeholder="Data" formControlName="date">
+        <mat-datepicker-toggle matSuffix [for]="dateForm"></mat-datepicker-toggle>
+        <mat-datepicker #dateForm></mat-datepicker>
+      </mat-form-field>
+    </div>
 
-  </pre>
+    <div class="data--row">
+      <mat-form-field class="data--calf">
+        <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" readonly>
+        <mat-autocomplete #calfAuto="matAutocomplete" [displayWith]="displayFn">
+        </mat-autocomplete>
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['/cattle/animal-detail/', eventForm.get('calf').value._id]" >
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>
+        </button>
+      </mat-form-field>
+
+      <mat-form-field class="data--dam">
+        <input matInput placeholder="Mãe" formControlName="dam" [matAutocomplete]="damAuto" readonly>
+        <mat-autocomplete #damAuto="matAutocomplete" [displayWith]="displayFn">
+        </mat-autocomplete>
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>
+        </button>
+      </mat-form-field>
+    </div>
+
+    <div class="data--row first-row">
+        <mat-form-field class="data--obs">
+          <textarea matInput placeholder="Observação" formControlName="obs" rows="8"></textarea>
+        </mat-form-field>
+    </div>
+
+  </form>
+
 
 </gadm-event-detail>
