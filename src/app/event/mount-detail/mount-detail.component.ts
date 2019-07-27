@@ -2,6 +2,10 @@ import { Component} from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { BaseEventDetailComponent } from '../base-event-detail.component'
+import { Mount, Birth } from 'src/app/core/models/events.model'
+
+import * as moment from 'moment';
+
 
 @Component({
   selector: 'gadm-mount-detail',
@@ -36,6 +40,10 @@ export class MountDetailComponent extends BaseEventDetailComponent{
 
   navToCalving(calvingId: string):string[]{
     return ['/cattle/animal-detail/', calvingId]
+  }
+
+  displayCalving(event?: Birth): string | undefined {
+    return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.calf.name} (${event.calf.breed})` : undefined;
   }
 
 }

@@ -1,6 +1,6 @@
 <gadm-event-detail
   *ngIf="curEvent"
-  [header]="'Monta dia: ' + curEvent.date"
+  [header]="'Monta dia: ' + displayDate(curEvent.date)"
   (action)="$event(this)"
   >
 
@@ -59,12 +59,19 @@
           </mat-option>
         </mat-select>
       </mat-form-field>
-      <div class="data--check" >
-        <span *ngIf="eventForm.value.calving">Ir para parto</span>
-        <button mat-icon-button *ngIf="eventForm.value.calving" class="data--calving-link" [routerLink]="['/event/calving-detail/', eventForm.get('calving').value._id]">
-          <mat-icon>open_in_new</mat-icon>
+
+      <mat-form-field class="data--calving" *ngIf="eventForm.get('calving').value">
+        <input matInput placeholder="Parto" formControlName="calving" [matAutocomplete]="calvingAuto" readonly>
+        <mat-autocomplete #calvingAuto="matAutocomplete" [displayWith]="displayCalving">
+        </mat-autocomplete>
+        <button class="main__btn" mat-button matSuffix mat-icon-button *ngIf="eventForm.get('calving').value" [routerLink]="['/event/calving-detail/', eventForm.get('calving').value._id]">
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>
         </button>
-      </div>
+      </mat-form-field>
+
+
     </div>
 
     <div class="data--row first-row">

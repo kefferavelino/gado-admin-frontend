@@ -1,7 +1,13 @@
-import { Component} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { Observable, Subscription } from 'rxjs'
 
 import { BaseEventDetailComponent } from '../base-event-detail.component'
+
+import { Mount, Birth } from 'src/app/core/models/events.model'
+
+import * as moment from 'moment';
+
 
 @Component({
   selector: 'gadm-calving-detail',
@@ -10,7 +16,13 @@ import { BaseEventDetailComponent } from '../base-event-detail.component'
 })
 export class CalvingDetailComponent extends BaseEventDetailComponent {
 
-  curCollection= 'calvings'
+  curCollection = 'calvings'
+  curEvent: Birth
+  mountOptions: Observable<Mount[]>
+
+  gestation: number = 0
+
+  mountFormSubscription: Subscription
 
   //eventForm definition
   eventForm = new FormGroup({
@@ -24,7 +36,26 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     obs : new FormControl(undefined),
   })
 
-  logE(event){
+  ngOnInit(){
+    super.ngOnInit()
+
+    this.mountFormSubscription = this.eventForm.valueChanges.subscribe(event => {
+      if(event && event.mount && event.mount.date && event.date) this.gestation = moment(event.date).diff(event.mount.date, 'days')
+    })
+
+  }
+
+  ngOnDestroy(){
+    this.mountFormSubscription.unsubscribe()
+  }
+
+  refresh(): void{
+    this.eventForm.reset()
+    this.eventForm.patchValue(this.curEvent)
+    this.mountOptions = this.event.getAllMountsByDam(this.curEvent.dam._id)
+  }
+
+  logE(event: any){
     console.log(event)
   }
 
@@ -33,8 +64,29 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   }
 
   openSelectOptions(){
-    alert('adicionar modal aqui')
+    alert('adicionar modal aqui - ')
   }
 
+  displayMount(event?: Mount): string | undefined {
+    return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.type} | ${event.sire.name}` : undefined;
+  }
+
+  save(): void{
+    //create variable to update database based on animalForm values
+    var updatedCalving = this._correctNullValues(this.eventForm.value)
+    //correct date values
+    if(updatedCalving.date) updatedCalving.date = this._formatDate(updatedCalving.date)
+    //add oldMount if mount changed
+    if(updatedCalving.mount !== this.curEvent.mount){
+      updatedCalving.oldMount = this.curEvent.mount
+    }
+    this.event.updateEvent(this.curCollection, updatedCalving).subscribe(
+      res => {
+        this.message.success(`Parto do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+        this.curEvent = updatedCalving
+      },
+      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    )
+  }
 
 }

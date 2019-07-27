@@ -24,8 +24,7 @@ export class EventDetailComponent implements OnInit {
   }
 
   refresh(comp: any): void{
-    comp.eventForm.reset()
-    comp.eventForm.patchValue(comp.curEvent)
+    comp.refresh()
   }
 
   exit(comp: any): void{
@@ -34,7 +33,7 @@ export class EventDetailComponent implements OnInit {
 
 
   save(comp: any): void{
-    console.log(comp)
+    comp.save()
   }
 
 }

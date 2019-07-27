@@ -9,19 +9,22 @@ export interface BasicEvent{
 export interface Birth extends BasicEvent{
   dam?: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string
   }
   sire?: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string
   }
-  mountId?: string
+  mount?: Mount
   calf: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string
@@ -33,16 +36,19 @@ export interface Birth extends BasicEvent{
 export interface Mount extends BasicEvent{
   dam?: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string
   }
   sire?: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string
   }
+  calving: Birth
   type: string
   confirmed?: boolean
   obs?: string
@@ -51,6 +57,7 @@ export interface Mount extends BasicEvent{
 export interface Death extends BasicEvent{
   dead: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string
@@ -63,6 +70,7 @@ export interface Death extends BasicEvent{
 export interface Vaccination extends BasicEvent{
   animal: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string
@@ -75,6 +83,7 @@ export interface Vaccination extends BasicEvent{
 export interface Weaning extends BasicEvent{
   calf: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string
@@ -86,6 +95,7 @@ export interface Weaning extends BasicEvent{
 export interface MedicalEvent extends BasicEvent{
   animalId: {
     id: string
+    _id: string
     handlingId: string
     name: string
     breed: string

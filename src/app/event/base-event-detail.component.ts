@@ -10,6 +10,10 @@ import { Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { EventDetailService } from './event-detail/event-detail.service'
 import { GlobalService } from 'src/app/core/services/global.service';
+import { MessagingService } from 'src/app/core/services/messaging.service'
+
+import * as moment from 'moment';
+
 
 export class BaseEventDetailComponent implements OnInit, OnDestroy {
 
@@ -45,10 +49,11 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   filteredCalfOptions: Observable<Animal[]>;
   filteredSireOptions: Observable<(Animal|Sire)[]>;
 
-  constructor(private event: EventDetailService,
+  constructor(public event: EventDetailService,
+              public message: MessagingService,
               public global: GlobalService,
-              private router: Router,
-              private route: ActivatedRoute) { }
+              public router: Router,
+              public route: ActivatedRoute) { }
 
   ngOnInit() {
     // gets current animal info by url-param
@@ -119,9 +124,24 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     this.eventForm.patchValue(this.curEvent)
   }
 
+  save(): void{
+    //create variable to update database based on animalForm values
+    var updatedEvent = this._correctNullValues(this.eventForm.value)
+    //correct date values
+    if(updatedEvent.date) updatedEvent.date = this._formatDate(updatedEvent.date)
+
+    this.event.updateEvent(this.curCollection, updatedEvent).subscribe(
+      res => {
+        this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+        this.curEvent = updatedEvent
+      },
+      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    )  }
+
   displayFn(parent?: Animal | Sire): string | undefined {
     return parent ? (parent.name ? parent.name : parent.id) + ' (' + parent.breed + ')' : undefined;
   }
+
 
   navToParent(parent: Animal | Sire | undefined):string[]{
     if(parent === null || !parent || !parent._id){
@@ -157,6 +177,25 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     return this.cattle.filter(option => {
       return (option.handlingId.indexOf(filterValue) != -1) || (option.name.toLowerCase().indexOf(filterValue) != -1)
     });
+  }
+
+  protected _formatDate(date: string | moment.Moment|null): string|undefined {
+    if(date === null || date === 'Invalid Date') return undefined
+    else
+      return moment(date).format('YYYY-MM-DD')
+  }
+
+  protected _correctNullValues(obj: any): any{
+    for (let prop in obj) {
+      if(obj[prop] === '' ){
+        obj[prop] = null
+      }
+    }
+    return obj
+  }
+
+  displayDate(date: string): string{
+    return moment(date).format('DD/MM/YYYY')
   }
 
 }

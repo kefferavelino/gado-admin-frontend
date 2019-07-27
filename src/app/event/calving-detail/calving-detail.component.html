@@ -1,6 +1,6 @@
 <gadm-event-detail
   *ngIf="curEvent && eventForm.value.calf"
-  [header]="'Parto dia: ' + curEvent.date"
+  [header]="'Parto dia: ' + displayDate(curEvent.date)"
   (action)="$event(this)"
   >
 
@@ -15,9 +15,6 @@
       <mat-form-field class="data--calf">
         <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" readonly>
         <mat-autocomplete #calfAuto="matAutocomplete" [displayWith]="displayFn">
-          <mat-option *ngFor="let calf of filteredCalfOptions | async" [value]="calf">
-            {{calf.name}} ({{calf.breed}})
-          </mat-option>
         </mat-autocomplete>
         <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['/cattle/animal-detail/', eventForm.get('calf').value._id]" >
           <svg class="data--icon icon" matSuffix>
@@ -57,44 +54,39 @@
       </mat-form-field>
     </div>
 
-    <mat-tab-group *ngIf="eventForm.value.mount">
-      <mat-tab class="animal__tab">
-        <ng-template mat-tab-label class="animal__tab-label">
-          <svg class="data--icon icon">
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-venus-mars"></svg:use>
-          </svg>
-          <div class="tab-title">Monta</div>
-        </ng-template>
-        <button class="btn" mat-button mat-icon-button [routerLink]="navToCalving(eventForm.get('mount').value._id)" [disabled]="!curEvent.sire && curEvent.sire !== null">
-          <svg class="data--icon icon">
+    <div class="data--row first-row">
+      <mat-form-field class="data--mount">
+        <input matInput placeholder="Monta" formControlName="mount" [matAutocomplete]="mountAuto">
+        <mat-autocomplete #mountAuto="matAutocomplete" [displayWith]="displayMount">
+          <mat-option *ngFor="let mount of mountOptions | async" [value]="mount">
+            {{mount.date | date: 'dd/MM/yyyy'}} | {{mount.type}} | {{mount.sire.name}}
+          </mat-option>
+        </mat-autocomplete>
+        <button class="main__btn" mat-button matSuffix mat-icon-button *ngIf="eventForm.get('mount').value" [routerLink]="['/event/mount-detail/', eventForm.get('mount').value._id]">
+          <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>
         </button>
-        <button class="btn" mat-button mat-icon-button (click)="openSelectOptions()" [disabled]="!curEvent.sire && curEvent.sire !== null">
-          <svg class="data--icon icon">
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-mode_edit"></svg:use>
-          </svg>
-        </button>
+      </mat-form-field>
 
-        <div class="data--row" *ngIf="eventForm.value.mount">
-          <mat-form-field class="data-mount">
-            <input matInput placeholder="Data" [value]="curEvent.mount.date">
-          </mat-form-field>
-          <mat-form-field class="data-mount">
-            <input matInput placeholder="Tipo" [value]="curEvent.mount.type">
-          </mat-form-field>
-        </div>
+      <mat-form-field class="data--gest">
+        <input matInput placeholder="Gestação" [value]="gestation" readonly>
+        <span matSuffix class="data__unit">
+          dias
+        </span>
+      </mat-form-field>
 
-        <div class="data--row first-row">
-            <mat-form-field class="data--obs">
-              <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
-            </mat-form-field>
-        </div>
+    </div>
+
+    <div class="data--row first-row">
+        <mat-form-field class="data--obs">
+          <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
+        </mat-form-field>
+    </div>
 
 
-      </mat-tab>
 
-    </mat-tab-group>
+
 
   </form>
 </gadm-event-detail>

@@ -3,6 +3,10 @@
 .data {
   padding: 3rem;
 
+  &__unit{
+    font-size: 1.2rem;
+  }
+
   &--row{
     display: flex;
     align-items: center;
@@ -27,8 +31,6 @@
     }
   }
 
-
-
   &--sire{
     flex: 1 6rem;
   }
@@ -37,12 +39,16 @@
     flex: 1 6rem;
   }
 
-  &--obs{
-    flex: 1;
+  &--mount{
+    flex:3 1 0;
   }
 
-  &--check{
-    flex: 1 4rem;
+  &--gest{
+    flex:1 1 0;
+  }
+
+  &--obs{
+    flex: 1;
   }
 
   &--calving-link{
