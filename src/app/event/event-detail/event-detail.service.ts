@@ -3,24 +3,12 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { Observable } from 'rxjs'
 import { map } from 'rxjs/operators'
-import { BasicEvent, Mount, Birth, Weaning, Death } from 'src/app/core/models/events.model'
+import { BasicEvent, Mount } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
 import * as moment from 'moment';
 
 import { API_URI } from 'src/environments/environment'
-
-interface AllEvents {
-  living: {
-    calving: Birth
-    weaning: Weaning
-    death: Death
-  }
-  breeding: {
-    mounts: Mount[]
-    calvings: Birth[]
-  }
-}
 
 @Injectable({
   providedIn: 'root'
@@ -61,9 +49,9 @@ export class EventDetailService {
   }
 
   getAllMountsByDam(damId: string): Observable<Mount[]>{
-    return this.http.get<AllEvents>(`${API_URI}cattle/${damId}/eventsAll`).pipe(
+    return this.http.get<any[]>(`${API_URI}cattle/${damId}/events`).pipe(
       map(events => {
-        return events.breeding.mounts.sort((a,b) => -a.date.localeCompare(b.date))
+        return events.filter(event => event.event === 'mountDam').sort((a,b) => -a.date.localeCompare(b.date))
       })
     )
   }
