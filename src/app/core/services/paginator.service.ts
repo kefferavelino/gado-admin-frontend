@@ -81,11 +81,11 @@ export class PaginatorService {
     this.query = {
       path: this.query.path,
       field,
-      limit: 10,
-      direction: 'asc',
-      prepend: false,
-      filters: [],
-      initialFilter: undefined,
+      limit: this.query.limit,
+      direction: this.query.direction,
+      prepend: this.query.prepend,
+      filters: this.query.filters,
+      initialFilter: this.query.initialFilter,
       ...opts
     }
 
