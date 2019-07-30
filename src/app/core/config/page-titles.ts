@@ -88,4 +88,22 @@ export const PageTitles = {
     subtitle: 'Detalhe do evento',
     icon: 'icon-logo'
   },
+
+  'buyings' : {
+    title: 'Compras',
+    subtitle: ' ',
+    icon: 'icon-logo'
+  },
+
+  'sellings' : {
+    title: 'Vendas',
+    subtitle: ' ',
+    icon: 'icon-logo'
+  },
+
+  'transaction-detail' : {
+    title: 'Transação',
+    subtitle: 'Detalhe do evento',
+    icon: 'icon-logo'
+  },
 }

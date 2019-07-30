@@ -1,3 +1,5 @@
+import { DatePipe } from '@angular/common'
+
 export const eventToolbarButtons = [
   {
     'name': 'add',
@@ -28,7 +30,9 @@ export const eventToolbarButtons = [
 export const mountColumns = [
   {
     'header': 'Data',
-    'value': 'date'
+    'value': 'date',
+    'pipe': DatePipe,
+    'pipeArgs': ['dd/MM/yyyy'],
   },
   {
     'header': 'Matriz',
@@ -53,7 +57,9 @@ export const mountColumns = [
 export const calvingColumns = [
   {
     'header': 'Data',
-    'value': 'date'
+    'value': 'date',
+    'pipe': DatePipe,
+    'pipeArgs': ['dd/MM/yyyy'],
   },
   {
     'header': 'Matriz',
@@ -73,7 +79,9 @@ export const calvingColumns = [
 export const weaningColumns = [
   {
     'header': 'Data',
-    'value': 'date'
+    'value': 'date',
+    'pipe': DatePipe,
+    'pipeArgs': ['dd/MM/yyyy'],
   },
   {
     'header': 'Bezerro',
@@ -93,7 +101,9 @@ export const deathColumns = [
   },
   {
     'header': 'Data',
-    'value': 'date'
+    'value': 'date',
+    'pipe': DatePipe,
+    'pipeArgs': ['dd/MM/yyyy'],
   },
   {
     'header': 'Cause',

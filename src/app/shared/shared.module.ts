@@ -33,8 +33,8 @@ import { LoadingScreenComponent } from './loading-screen/loading-screen.componen
 import { FeaturedTableComponent } from './featured-table/featured-table.component';
 import { ScrollableDirective } from './directives/scrollable.directive';
 
-
-
+//pipes
+import { DynamicPipe } from './pipes/dynamic.pipe';
 
 @NgModule({
   imports: [
@@ -65,7 +65,8 @@ import { ScrollableDirective } from './directives/scrollable.directive';
     ChartCardComponent,
     LoadingScreenComponent,
     FeaturedTableComponent,
-    ScrollableDirective
+    ScrollableDirective,
+    DynamicPipe,
   ],
   exports: [
     ChartsModule,
@@ -92,7 +93,8 @@ import { ScrollableDirective } from './directives/scrollable.directive';
     MatIconModule,
     MatButtonModule,
     MatAutocompleteModule,
-    ScrollableDirective
+    ScrollableDirective,
+    DynamicPipe
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }

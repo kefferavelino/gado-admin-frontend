@@ -66,7 +66,7 @@ export class CattleComponent implements OnInit, OnDestroy {
 
       else {
         if(!this.sires.data) this.sires.init('id', {limit: 20, direction: 'asc'})
-        else this.sires.reset('id', {limit: 20, direction: 'asc'})
+        else this.sires.reset('-id', {limit: 20, direction: 'asc'})
         this.buttons = siresToolbarButtons
         this.list = this.sires
         this.columns = siresColumns

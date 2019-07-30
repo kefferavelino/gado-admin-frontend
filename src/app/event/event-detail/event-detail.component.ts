@@ -31,7 +31,6 @@ export class EventDetailComponent implements OnInit {
     comp.router.navigate([`event/${comp.curCollection}`])
   }
 
-
   save(comp: any): void{
     comp.save()
   }

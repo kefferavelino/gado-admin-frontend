@@ -5,7 +5,6 @@ import { PaginatorService } from '../core/services/paginator.service'
 
 import { Animal } from 'src/app/core/models/animal.model'
 
-
 import * as moment from 'moment';
 
 @Injectable({

@@ -17,6 +17,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { CattleModule } from 'src/app/cattle/cattle.module';
 import { DashboardModule } from 'src/app/dashboard/dashboard.module';
 import { EventModule } from 'src/app/event/event.module';
+import { TransactionsModule } from 'src/app/transactions/transactions.module';
 
 import { AppComponent } from './app.component';
 
@@ -57,6 +58,7 @@ registerLocaleData(localePt, 'pt');
     CattleModule,
     DashboardModule,
     EventModule,
+    TransactionsModule,
     AngularFireModule.initializeApp(environment.firebase),
     AngularFirestoreModule,
     AngularFireDatabaseModule,

@@ -1,7 +1,7 @@
 export const sideMenu = [
     {
         'name': 'Painel',
-        'icon': 'icon-line-chart',
+        'icon': 'icon-stats',
         'link': '/dashboard',
         'open': false,
         'chip': false,
@@ -37,7 +37,7 @@ export const sideMenu = [
     },
     {
         'name': 'Manejos',
-        'icon': 'icon-assignment_ind',
+        'icon': 'icon-clipboard-list',
         'link': false,
         'open': false,
         'sub': [
@@ -77,5 +77,27 @@ export const sideMenu = [
                 'open': false,
             },
           ]
-    }
+    },
+    {
+        'name': 'Transações',
+        'icon': 'icon-attach_money',
+        'link': false,
+        'open': false,
+        'sub': [
+            {
+                'name': 'Vendas',
+                'link': '/transactions/sellings',
+                'icon': 'icon-dollar',
+                'chip': false,
+                'open': false,
+            },
+            {
+                'name': 'Compras',
+                'link': '/transactions/buyings',
+                'icon': 'icon-dollar',
+                'chip': false,
+                'open': false,
+            },
+          ]
+    },
 ];

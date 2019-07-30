@@ -36,7 +36,7 @@ l
       </mat-form-field>
 		</th>
 		<td mat-cell *matCellDef="let element" class="cattle-table__cell" [class.small-hide]="column['small-hide']" (click)="emitItem(element)">
-		{{_resolv(column.value, element)}} </td>
+		{{_resolv(column.value, element) | dynamicPipe: column.pipe: column.pipeArgs}} </td>
 	</ng-container>
 	<tr mat-header-row *matHeaderRowDef="displayedColumns" class="cattle-table__header-row"></tr>
 	<tr mat-row *matRowDef="let row; columns: displayedColumns;" class="cattle-table__row"></tr>

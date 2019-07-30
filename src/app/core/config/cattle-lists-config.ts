@@ -1,3 +1,5 @@
+import { DatePipe } from '@angular/common'
+
 export const cattleToolbarButtons = [
   {
     'name': 'add',
@@ -65,7 +67,9 @@ export const cattleColumns = [
   },
   {
     'header': 'Nascimento',
-    'value': 'birth'
+    'value': 'birth',
+    'pipe': DatePipe,
+    'pipeArgs': ['dd/MM/yyyy'],
   },
   {
     'header': 'Idade',
@@ -105,7 +109,9 @@ export const siresColumns = [
   {
     'header': 'Nascimento',
     'value': 'birth',
-    'small-hide': true
+    'small-hide': true,
+    'pipe': DatePipe,
+    'pipeArgs': ['dd/MM/yyyy'],
   },
   {
     'header': 'Criador',

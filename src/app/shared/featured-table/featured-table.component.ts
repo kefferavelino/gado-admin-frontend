@@ -1,5 +1,6 @@
 import { Component, EventEmitter, OnInit, OnDestroy, Input, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { DatePipe, CurrencyPipe } from '@angular/common'
 
 import { Subscription } from 'rxjs'
 import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -11,7 +12,8 @@ import { PaginatorService } from '../../core/services/paginator.service'
 @Component({
   selector: 'gadm-featured-table',
   templateUrl: './featured-table.component.html',
-  styleUrls: ['./featured-table.component.scss']
+  styleUrls: ['./featured-table.component.scss'],
+  providers: [ DatePipe, CurrencyPipe ]
 })
 export class FeaturedTableComponent implements OnInit, OnDestroy {
 

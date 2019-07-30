@@ -1,0 +1,28 @@
+<gadm-content-header></gadm-content-header>
+
+
+<div class="transaction">
+  <gadm-box-collapsible class="transaction__box" collapsible="false" >
+
+    <div class="transaction__header">
+      <div class="transaction__toolbar">
+        <button *ngFor="let button of buttons" class="btn btn-rnd transaction__toolbar-btn" (click)="this[button.action]()">
+          <svg class="icon transaction__toolbar-icon">
+            <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + button.icon"></use>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <gadm-loading-screen *ngIf="!list"></gadm-loading-screen>
+
+    <gadm-featured-table
+      *ngIf="list"
+      [list]="list"
+      [columns]="columns"
+      [data]="(list.data|async)"
+      (detail)="navDetail($event)"
+    ></gadm-featured-table>
+
+  </gadm-box-collapsible>
+</div>

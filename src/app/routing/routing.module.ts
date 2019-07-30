@@ -18,7 +18,8 @@ const routes: Routes = [
       {path:'', redirectTo: 'dashboard', pathMatch: 'full'},
       {path:'dashboard', loadChildren: '../dashboard/dashboard.module#DashboardModule'},
       {path:'cattle', loadChildren: '../cattle/cattle.module#CattleModule'},
-      {path:'event', loadChildren: '../event/event.module#EventModule'}
+      {path:'event', loadChildren: '../event/event.module#EventModule'},
+      {path:'transactions', loadChildren: '../transactions/transactions.module#TransactionsModule'},
     ]
   },
   {
