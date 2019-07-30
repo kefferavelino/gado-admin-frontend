@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common'
+import { DatePipe, DecimalPipe } from '@angular/common'
 
 export const cattleToolbarButtons = [
   {
@@ -74,7 +74,9 @@ export const cattleColumns = [
   {
     'header': 'Idade',
     'value': 'age',
-    'small-hide': true
+    'small-hide': true,
+    'pipe': DecimalPipe,
+    'pipeArgs': ['1.1-2'],
   },
   {
     'header': 'Raça',

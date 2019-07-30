@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common'
+import { DatePipe, DecimalPipe } from '@angular/common'
 
 export const eventToolbarButtons = [
   {
@@ -111,6 +111,8 @@ export const deathColumns = [
   },
   {
     'header': 'Idade',
-    'value': 'age'
+    'value': 'age',
+    'pipe': DecimalPipe,
+    'pipeArgs': ['1.2-2'],
   }
 ]
