@@ -16,10 +16,10 @@ const routes: Routes = [
     canActivate: [AuthGuardService],
     children: [
       {path:'', redirectTo: 'dashboard', pathMatch: 'full'},
-      {path:'dashboard', loadChildren: '../dashboard/dashboard.module#DashboardModule'},
-      {path:'cattle', loadChildren: '../cattle/cattle.module#CattleModule'},
-      {path:'event', loadChildren: '../event/event.module#EventModule'},
-      {path:'transactions', loadChildren: '../transactions/transactions.module#TransactionsModule'},
+      {path:'dashboard', loadChildren: () => import('../dashboard/dashboard.module').then(m => m.DashboardModule)},
+      {path:'cattle', loadChildren: () => import('../cattle/cattle.module').then(m => m.CattleModule)},
+      {path:'event', loadChildren: () => import('../event/event.module').then(m => m.EventModule)},
+      {path:'transactions', loadChildren: () => import('../transactions/transactions.module').then(m => m.TransactionsModule)},
     ]
   },
   {

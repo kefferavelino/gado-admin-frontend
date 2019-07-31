@@ -90,6 +90,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   refresh(): void{
     let arr = <FormArray>this.transactionForm.controls.cattle
     //reset FormArray
+    arr.controls = []
     console.log(arr.value)
     //pushes new items to array forEach item in curTransaction
     this.curTransaction.cattle.forEach(item => {
