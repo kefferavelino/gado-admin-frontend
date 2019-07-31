@@ -41,7 +41,7 @@ export class EventComponent implements OnInit, OnDestroy {
   scrollSubscription: Subscription
 
 
- @ViewChild(FeaturedTableComponent) eventList: FeaturedTableComponent
+ @ViewChild(FeaturedTableComponent, {static: false}) eventList: FeaturedTableComponent
 
   ngOnInit() {
     this.urlSubscription = this.route.url.subscribe(url => {

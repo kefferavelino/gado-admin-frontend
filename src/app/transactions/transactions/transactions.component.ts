@@ -36,7 +36,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   urlSubscription: Subscription
   scrollSubscription: Subscription
 
-  @ViewChild(FeaturedTableComponent) transactionList: FeaturedTableComponent
+  @ViewChild(FeaturedTableComponent, {static: false}) transactionList: FeaturedTableComponent
 
 
   ngOnInit() {

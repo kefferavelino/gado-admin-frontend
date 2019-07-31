@@ -39,7 +39,7 @@ export class CattleComponent implements OnInit, OnDestroy {
   scrollSubscription: Subscription
 
 
-  @ViewChild(FeaturedTableComponent) cattleList: FeaturedTableComponent
+  @ViewChild(FeaturedTableComponent, {static: false}) cattleList: FeaturedTableComponent
 
   ngOnInit() {
 

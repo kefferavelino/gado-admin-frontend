@@ -12,7 +12,7 @@ export class LayoutComponent implements OnInit {
 
   constructor(public layoutService: LayoutService) { }
 
-  @ViewChild(SidebarComponent) sidebar: SidebarComponent
+  @ViewChild(SidebarComponent, {static: true}) sidebar: SidebarComponent
 
   @Output() scroll = new EventEmitter<any>()
 
