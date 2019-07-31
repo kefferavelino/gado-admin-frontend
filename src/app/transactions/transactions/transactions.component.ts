@@ -46,7 +46,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
       //sets correct service based on url
       this.list = (curUrl === 'buyings' ? this.buyings : this.sellings)
-      console.log(this.list)
+
       //initialize service and configure views
       !this.list.data ? this.list.init('-date', {limit: 20, reverse:false}) : this.list.reset('-date', {limit: 20, reverse:false})
       this.buttons = transactionsToolbarButtons
@@ -55,7 +55,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
     this.scrollSubscription = this.layoutService.scroll.subscribe((e: string) => {
       if(e == 'bottom') {
-        this.list.more(5)
+        this.list.more(10)
       }
     })
   }

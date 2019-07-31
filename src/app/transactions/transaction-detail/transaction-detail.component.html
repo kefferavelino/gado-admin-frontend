@@ -1,5 +1,45 @@
 <gadm-content-header></gadm-content-header>
 
-<p>
-  transaction-detail works!
-</p>
+<!-- <pre>
+  {{transactionForm.value | json}}
+  **********************
+  {{curTransaction | json}}
+</pre> -->
+<gadm-loading-screen *ngIf="!curTransaction"></gadm-loading-screen>
+<div class="transaction" *ngIf="curTransaction">
+  <gadm-box-collapsible class="transaction__box" collapsible="false" >
+
+<!-- header -->
+
+    <div class="transaction__header">
+      <h2 class="transaction__id">
+        {{(curTransaction.type==='SELL'? 'Venda' : 'Compra')}} dia: {{ curTransaction.date | date : 'dd/MM/yyyy' }}
+      </h2>
+
+      <!-- nav -->
+      <div class="transaction__toolbar">
+        <button class="btn btn-rnd transaction__nav-btn" (click)="nav_prev()" [disabled]="navPrev == null">
+          <svg class="transaction__btn-icon icon">
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_before"></svg:use>
+          </svg>
+        </button>
+        <button class="btn btn-rnd transaction__nav-btn" (click)="nav_next()" [disabled]="navNext == null">
+          <svg class="transaction__btn-icon icon">
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_next"></svg:use>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+<!-- content -->
+    <!-- <ng-content></ng-content> -->
+
+    <div class="transaction__footer-buttons">
+      <button mat-flat-button class="btn transaction__footer-btn transaction__footer-btn--refresh" (click)="refresh()">Desfazer</button>
+      <button mat-flat-button class="btn transaction__footer-btn transaction__footer-btn--save" (click)="save()">Salvar</button>
+      <button mat-flat-button class="btn transaction__footer-btn transaction__footer-btn--exit" (click)="exit()">Sair</button>
+    </div>
+
+  </gadm-box-collapsible>
+</div>
