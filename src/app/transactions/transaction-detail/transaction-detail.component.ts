@@ -4,6 +4,7 @@ import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs'
 
 import { Transaction } from 'src/app/core/models/transaction.model'
+import { Animal } from 'src/app/core/models/animal.model'
 
 import { TransactionDetailService } from './transaction-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
@@ -36,6 +37,8 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     type : new FormControl(undefined, Validators.required),
     transactionValue : new FormControl(undefined),
     cattle: new FormArray ([]),
+    total: new FormControl(undefined),
+    lotSize: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
 
@@ -69,6 +72,10 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     if(this.curTransaction) this.curTransaction = undefined
   }
 
+  get cattle() {
+    return this.transactionForm.get('cattle') as FormArray;
+  }
+
   nav_prev():void{
     if(this.navPrev) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navPrev))
   }
@@ -100,6 +107,21 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     })
     this.transactionForm.reset()
     this.transactionForm.patchValue(this.curTransaction)
+  }
+
+  displayFn = (animal: Animal | undefined) => {
+    return animal
+          // ? (animal.name ? animal.name : animal.id) + ' (' + animal.breed + ') ' + `- ${animal.age} anos`
+          ? `${animal.name} (${animal.breed}) | ${animal.sex} | ${this._calculateAge(animal.birth, this.curTransaction.date)} anos`
+          : undefined;
+  }
+
+  private _calculateAge(birth:string, outDate?:string){
+    if (!outDate) {
+      return Math.round(moment().diff(birth, 'years', true)*10)/10
+    } else {
+      return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
+    }
   }
 
 }

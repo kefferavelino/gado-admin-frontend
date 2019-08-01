@@ -17,7 +17,7 @@
     max-width: 60rem;
   }
 
-  // HEADER ITEMS
+  // HEADER
   &__header{
     width: 100%;
     display: flex;
@@ -25,15 +25,6 @@
     justify-content: flex-start;
     padding-bottom: 1rem;
     border-bottom: $border-light
-  }
-
-  &__id{
-
-  }
-
-  &__inactive{
-    color: $color-grey-light-3;
-    margin-left: auto;
   }
 
   &__toolbar{
@@ -56,32 +47,7 @@
     fill: $color-1;
   }
 
-
-  // TABS ITEMS
-  &__tab-group{
-
-  }
-
-  &__tab{
-
-  }
-
-  &__tab-label{
-
-  }
-
-  &__tab-icon{
-    height: 2rem;
-    width: 2rem;
-  }
-
-  &__tab-title{
-    margin-left: .5rem;
-    @media only screen and (max-width: $bp-4){
-      display: none;
-    }
-  }
-
+  //FOOTER
   &__footer-buttons{
     display: flex;
     justify-content: flex-end;
@@ -104,6 +70,86 @@
   }
 }
 
-::ng-deep .mat-tab-label {
-  min-width: 72px !important;
+//CONTENT (DATA)
+.data {
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-gap: 1rem;
+
+  &__unit{
+    font-size: 1.2rem;
+  }
+
+  &--row{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-gap: 1rem;
+  }
+
+  &--icon{
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  &--date{
+    grid-column: 1/2;
+  }
+
+  &--counterpart{
+    grid-column: 1/5;
+  }
+
+  &--transaction-value{
+    grid-column: 1/3;
+  }
+
+  &--total-value{
+    grid-column: 3/5;
+  }
+
+  &--cattle{
+    grid-column: 1/5;
+  }
+
+  &--animal-row{
+    grid-column: 1/5;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-gap: 1rem;
+  }
+
+  &--animal{
+    grid-column: 1/4;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-gap: 1rem;
+    align-content: center;
+  }
+
+  &--animal-detail{
+    grid-column: 1/4;
+  }
+
+  &--animal-actions{
+    grid-column: 4/5;
+    display: flex;
+    align-items: center;
+  }
+
+  &--animal-value{
+    grid-column: 4/5;
+  }
+
+  &--obs{
+    grid-column: 1/5;
+  }
+}
+
+.first-row{
+  margin-top: 3rem;
+}
+
+::ng-deep .mat-form-field-infix {
+  width: 100% !important;
 }

@@ -5,6 +5,7 @@
   **********************
   {{curTransaction | json}}
 </pre> -->
+
 <gadm-loading-screen *ngIf="!curTransaction"></gadm-loading-screen>
 <div class="transaction" *ngIf="curTransaction">
   <gadm-box-collapsible class="transaction__box" collapsible="false" >
@@ -32,9 +33,76 @@
 
     </div>
 
-<!-- content -->
-    <!-- <ng-content></ng-content> -->
+    <!-- content -->
 
+    <form class="data" [formGroup]="transactionForm" *ngIf="transactionForm">
+
+      <mat-form-field class="data--date">
+        <input matInput [matDatepicker]="dateForm" placeholder="Data" formControlName="date">
+        <mat-datepicker-toggle matSuffix [for]="dateForm"></mat-datepicker-toggle>
+        <mat-datepicker #dateForm></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="data--counterpart">
+        <input matInput placeholder="Contraparte" formControlName="counterpart">
+      </mat-form-field>
+
+      <mat-form-field class="data--transaction-value">
+        <input matInput placeholder="Valor Transação" formControlName="transactionValue">
+      </mat-form-field>
+
+      <mat-form-field class="data--total-value">
+        <input matInput placeholder="Valor Total" formControlName="total" readonly>
+      </mat-form-field>
+
+      <div class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction">
+
+        <div  class="data--animal-row" *ngFor="let animal of cattle.controls; let i=index">
+
+          <div [formGroupName]="i" class="data--animal">
+
+            <mat-form-field class="data--animal-detail">
+              <input matInput placeholder="Animal" formControlName="animalId" [matAutocomplete]="animalAuto" readonly>
+              <mat-autocomplete #animalAuto="matAutocomplete" [displayWith]="displayFn">
+              </mat-autocomplete>
+              <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['.']" >
+                <svg class="data--icon icon" matSuffix>
+                  <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+                </svg>
+              </button>
+            </mat-form-field>
+
+            <mat-form-field class="data--animal-value">
+              <input matInput placeholder="Valor" formControlName="value">
+            </mat-form-field>
+          </div>
+
+          <div class="data--animal-actions">
+            <button class="main__btn" mat-button matSuffix mat-icon-button>
+              <svg class="data--icon icon" matSuffix>
+                <svg:use xlink:href="/assets/svg/sprites.svg#icon-mode_edit"></svg:use>
+              </svg>
+            </button>
+            <button class="main__btn" mat-button matSuffix mat-icon-button>
+              <svg class="data--icon icon" matSuffix>
+                <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
+              </svg>
+            </button>
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <mat-form-field class="data--obs first-row">
+        <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
+      </mat-form-field>
+
+    </form>
+
+
+    <!-- footer -->
     <div class="transaction__footer-buttons">
       <button mat-flat-button class="btn transaction__footer-btn transaction__footer-btn--refresh" (click)="refresh()">Desfazer</button>
       <button mat-flat-button class="btn transaction__footer-btn transaction__footer-btn--save" (click)="save()">Salvar</button>
