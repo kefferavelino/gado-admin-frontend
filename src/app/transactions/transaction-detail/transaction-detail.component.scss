@@ -92,6 +92,13 @@
     height: 1.3rem;
   }
 
+  &--icon-del{
+    width: 2rem;
+    height: 2rem;
+
+    fill: red;
+  }
+
   &--date{
     grid-column: 1/2;
   }
@@ -112,10 +119,14 @@
     grid-column: 1/5;
   }
 
+  &--add-btn{
+    margin: 3rem 0;
+  }
+
   &--animal-row{
     grid-column: 1/5;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 3rem;
     grid-gap: 1rem;
   }
 

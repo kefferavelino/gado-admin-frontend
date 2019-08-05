@@ -55,14 +55,16 @@
         <input matInput placeholder="Valor Total" formControlName="total" readonly>
       </mat-form-field>
 
-      <div class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction">
+      <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction" title="Gado Negociado">
+
+        <button mat-raised-button class="data--add-btn" (click)="addAnimal()">Adicionar</button>
 
         <div  class="data--animal-row" *ngFor="let animal of cattle.controls; let i=index">
 
           <div [formGroupName]="i" class="data--animal">
 
             <mat-form-field class="data--animal-detail">
-              <input matInput placeholder="Animal" formControlName="animalId" [matAutocomplete]="animalAuto" readonly>
+              <input matInput placeholder="Animal" formControlName="animalId" [matAutocomplete]="animalAuto">
               <mat-autocomplete #animalAuto="matAutocomplete" [displayWith]="displayFn">
               </mat-autocomplete>
               <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['.']" >
@@ -78,21 +80,15 @@
           </div>
 
           <div class="data--animal-actions">
-            <button class="main__btn" mat-button matSuffix mat-icon-button>
-              <svg class="data--icon icon" matSuffix>
-                <svg:use xlink:href="/assets/svg/sprites.svg#icon-mode_edit"></svg:use>
-              </svg>
-            </button>
-            <button class="main__btn" mat-button matSuffix mat-icon-button>
-              <svg class="data--icon icon" matSuffix>
+            <button class="btn" mat-icon-button (click)="delAnimal(i)">
+              <svg class="data--icon-del icon" matSuffix>
                 <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
               </svg>
             </button>
           </div>
 
-
         </div>
-      </div>
+      </gadm-box-collapsible>
 
 
       <mat-form-field class="data--obs first-row">

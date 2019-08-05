@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs'
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { Transaction } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
@@ -21,6 +22,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   cattleSubscription: Subscription
   paramSubscription: Subscription
   navSubscription: Subscription
+  formSubscription: Subscription
 
   currentID: string
   curTransaction: Transaction
@@ -63,17 +65,25 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
         this.navPrev = nav.prev
       })
     })
+
+    //form subscription to update total value on changes
+    this.formSubscription = this.transactionForm.valueChanges.pipe(
+      debounceTime(500),
+      distinctUntilChanged()
+    ).subscribe(value => {
+      this.transactionForm.patchValue({
+        total: value.cattle.reduce((acc, cur) => acc + parseFloat(cur.value), 0) + parseFloat(value.transactionValue)
+      })
+    })
+
   }
 
   ngOnDestroy(){
     if(this.cattleSubscription) this.cattleSubscription.unsubscribe()
     if(this.paramSubscription) this.paramSubscription.unsubscribe()
     if(this.navSubscription) this.navSubscription.unsubscribe()
+    if(this.formSubscription) this.formSubscription.unsubscribe()
     if(this.curTransaction) this.curTransaction = undefined
-  }
-
-  get cattle() {
-    return this.transactionForm.get('cattle') as FormArray;
   }
 
   nav_prev():void{
@@ -109,12 +119,31 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     this.transactionForm.patchValue(this.curTransaction)
   }
 
+  //Cattle arrayForm
+
+  get cattle() {
+    return this.transactionForm.get('cattle') as FormArray;
+  }
+
+  addAnimal(){
+    this.cattle.insert(0, new FormGroup({
+             animalId: new FormControl(undefined, Validators.required),
+             value: new FormControl(undefined, Validators.required)
+           }))
+  }
+
+  delAnimal(animal: any){
+    this.cattle.removeAt(animal)
+  }
+
   displayFn = (animal: Animal | undefined) => {
     return animal
           // ? (animal.name ? animal.name : animal.id) + ' (' + animal.breed + ') ' + `- ${animal.age} anos`
           ? `${animal.name} (${animal.breed}) | ${animal.sex} | ${this._calculateAge(animal.birth, this.curTransaction.date)} anos`
           : undefined;
   }
+
+  //Private functions
 
   private _calculateAge(birth:string, outDate?:string){
     if (!outDate) {
