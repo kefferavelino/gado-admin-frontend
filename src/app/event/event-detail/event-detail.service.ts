@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
-import { Observable } from 'rxjs'
+import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
 import { BasicEvent, Mount } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
@@ -35,12 +35,22 @@ export class EventDetailService {
     return this.http.put(`${API_URI}${eventList}/${event._id}`, event)
   }
 
-  getAllDams(): Observable<any>{
-    return this.http.get(`${API_URI}autocomplete/dams`)
+  getAllDams(): Observable<Animal[]>{
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams`)
   }
 
-  getAllSires(): Observable<any>{
-    return this.http.get(`${API_URI}autocomplete/sires`)
+  getFilteredDams(filter: string): Observable<Animal[]>{
+    if(filter === '') return of([])
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?filter=${filter}`)
+  }
+
+  getAllSires(): Observable<Animal[]>{
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires`)
+  }
+
+  getFilteredSires(filter: string): Observable<Animal[]>{
+    if(filter === '') return of([])
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?filter=${filter}`)
   }
 
   getAnimalById(id: string): Observable<Animal>{

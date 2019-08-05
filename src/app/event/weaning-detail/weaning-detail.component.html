@@ -1,6 +1,6 @@
 <gadm-event-detail
   *ngIf="curEvent"
-  [header]="'Desmama dia: ' + displayDate(curEvent.date)"
+  [header]="'Desmama dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
   (action)="$event(this)"
   >
 

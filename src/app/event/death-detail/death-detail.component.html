@@ -1,6 +1,6 @@
 <gadm-event-detail
   *ngIf="curEvent"
-  [header]="'Morte dia: ' + displayDate(curEvent.date)"
+  [header]="'Morte dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
   (action)="$event(this)"
   >
 
@@ -23,7 +23,7 @@
 
     <div class="data--row">
       <mat-form-field class="data--dead">
-        <input matInput placeholder="Bezerro" formControlName="dead" [matAutocomplete]="deadAuto" readonly>
+        <input matInput placeholder="Animal" formControlName="dead" [matAutocomplete]="deadAuto" readonly>
         <mat-autocomplete #deadAuto="matAutocomplete" [displayWith]="displayFn">
         </mat-autocomplete>
         <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['/cattle/animal-detail/', eventForm.get('dead').value._id]" >

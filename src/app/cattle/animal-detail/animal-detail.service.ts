@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { Observable } from 'rxjs'
+import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
 import { Animal } from 'src/app/core/models/animal.model'
 
@@ -35,8 +35,18 @@ export class AnimalDetailService {
     return this.http.get<Animal[]>(`${API_URI}autocomplete/dams`)
   }
 
+  getFilteredDams(filter: string): Observable<Animal[]>{
+    if(filter === '') return of([])
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?filter=${filter}`)
+  }
+
   getAllSires(): Observable<Animal[]>{
     return this.http.get<Animal[]>(`${API_URI}autocomplete/sires`)
+  }
+
+  getFilteredSires(filter: string): Observable<Animal[]>{
+    if(filter === '') return of([])
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?filter=${filter}`)
   }
 
   updateAnimal(animal: Animal): Observable<Animal>{

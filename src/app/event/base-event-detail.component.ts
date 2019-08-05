@@ -2,7 +2,7 @@ import { OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription, Observable } from 'rxjs'
-import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 
 import { BasicEvent } from 'src/app/core/models/events.model'
@@ -42,9 +42,6 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
 
 
   //dams and sires for autocomplete
-  dams: Animal[]
-  cattle: Animal[]
-  sires: (Sire|Animal)[]
   filteredDamOptions: Observable<Animal[]>;
   filteredCalfOptions: Observable<Animal[]>;
   filteredSireOptions: Observable<(Animal|Sire)[]>;
@@ -77,10 +74,8 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     .pipe(
       debounceTime(500),
       distinctUntilChanged(),
-      startWith<string | Animal>(''),
-      map(value => value ? value : ''),
-      map(value => typeof value === 'string' ? value : value.name),
-      map(name => name ? this._filterDam(name) : [])
+      startWith(''),
+      switchMap(value => this.event.getFilteredDams(value))
     );
 
     if(this.eventForm.get('sire'))
@@ -88,31 +83,9 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     .pipe(
       debounceTime(500),
       distinctUntilChanged(),
-      startWith<string | Animal | Sire>(''),
-      map(value => value ? value : ''),
-      map(value => typeof value === 'string' ? value : value.name),
-      map(name => name ? this._filterSire(name) : [])
+      startWith(''),
+      switchMap(value => this.event.getFilteredSires(value))
     );
-
-    if(this.eventForm.get('calf'))
-    this.filteredCalfOptions = this.eventForm.get('dam').valueChanges
-    .pipe(
-      debounceTime(500),
-      distinctUntilChanged(),
-      startWith<string | Animal>(''),
-      map(value => value ? value : ''),
-      map(value => typeof value === 'string' ? value : value.name),
-      map(name => name ? this._filterCalf(name) : [])
-    );
-
-    //initialize cattle lists
-    this.event.getAllDams().subscribe(dams => {
-      this.dams = dams
-      this.cattle = []
-    })
-    this.event.getAllSires().subscribe(sires => {
-      this.sires = sires
-    })
   }
 
   ngOnDestroy(){
@@ -139,66 +112,32 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
         this.curEvent = updatedEvent
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    )  }
+    )
+  }
 
   displayFn(parent?: Animal | Sire): string | undefined {
-    return parent ? (parent.name ? parent.name : parent.id) + ' (' + parent.breed + ')' : undefined;
+    return parent ? `${(parent.name ? parent.name : parent.id)} (${parent.breed})` : undefined;
   }
-
 
   navToParent(parent: Animal | Sire | undefined):string[]{
-    if(parent === null || !parent || !parent._id){
-      return ['.']
-    }
-    if (parent.type === 'Sire'){
-      return ['/cattle/sire-detail/', parent._id]
-    } else if (parent.type ==='Cattle') {
-      return ['/cattle/animal-detail/', parent._id]
-    } else {
-      return ['.']
-    }
+    if(parent === null || !parent) return ['.'];
+    return (parent.type === 'Sire')
+            ? ['/cattle/sire-detail/', parent._id]
+            : ['/cattle/animal-detail/', parent._id]
   }
 
-  //filters for autocomplete
-  private _filterDam(name: string): Animal[] {
-    const filterValue = name.toLowerCase();
-    return this.dams.filter(option => {
-      return (option.handlingId.indexOf(filterValue) != -1) || (option.name.toLowerCase().indexOf(filterValue) != -1)
-    });
-  }
-
-  private _filterSire(name: string): (Animal|Sire)[] {
-    const filterValue = name.toLowerCase();
-    return this.sires.filter(option => {
-      let nameOption = option.name === null ? '' : option.name.toLowerCase()
-      return (nameOption.indexOf(filterValue) != -1)
-    });
-  }
-
-  private _filterCalf(name: string): Animal[] {
-    const filterValue = name.toLowerCase();
-    return this.cattle.filter(option => {
-      return (option.handlingId.indexOf(filterValue) != -1) || (option.name.toLowerCase().indexOf(filterValue) != -1)
-    });
-  }
-
+  //private functions
   protected _formatDate(date: string | moment.Moment|null): string|undefined {
-    if(date === null || date === 'Invalid Date') return undefined
+    if(date === null || date === 'Invalid Date')
+      return undefined;
     else
-      return moment(date).format('YYYY-MM-DD')
+      return moment(date).format('YYYY-MM-DD');
   }
 
   protected _correctNullValues(obj: any): any{
     for (let prop in obj) {
-      if(obj[prop] === '' ){
-        obj[prop] = null
-      }
+      if(obj[prop] === '' ) obj[prop] = null
     }
     return obj
   }
-
-  displayDate(date: string): string{
-    return moment(date).format('DD/MM/YYYY')
-  }
-
 }

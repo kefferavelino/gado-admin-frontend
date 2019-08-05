@@ -2,7 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 import { Observable } from 'rxjs';
-import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -18,9 +18,6 @@ export class AnimalMainComponent implements OnInit {
 
   @Input() curAnimal: Animal
   @Input() animalForm: FormGroup
-
-  dams: Animal[]
-  sires: (Sire|Animal)[]
 
   sexOptions = this.global.sexOptions
   breedOptions = this.global.breedOptions
@@ -38,67 +35,33 @@ export class AnimalMainComponent implements OnInit {
     .pipe(
       debounceTime(500),
       distinctUntilChanged(),
-      startWith<string | Animal>(''),
-      map(value => value ? value : ''),
-      map(value => typeof value === 'string' ? value : value.name),
-      map(name => name ? this._filterDam(name) : [])
+      startWith(''),
+      switchMap(value => this.animalService.getFilteredDams(value))
     );
 
     this.filteredSireOptions = this.animalForm.get('sire').valueChanges
     .pipe(
       debounceTime(500),
       distinctUntilChanged(),
-      startWith<string | Animal | Sire>(''),
-      map(value => value ? value : ''),
-      map(value => typeof value === 'string' ? value : value.name),
-      map(name => name ? this._filterSire(name) : [])
+      startWith(''),
+      switchMap(value => this.animalService.getFilteredSires(value))
     );
-
-    //initialize cattle lists
-    this.animalService.getAllDams().subscribe(dams => {
-      this.dams = dams
-    })
-    this.animalService.getAllSires().subscribe(sires => {
-      this.sires = sires
-    })
   }
 
   displayFn(parent?: Animal | Sire): string | undefined {
-    return parent ? (parent.name ? parent.name : parent.id) + ' (' + parent.breed + ')' : undefined;
+    return parent ? `${(parent.name ? parent.name : parent.id)} (${parent.breed})` : undefined;
   }
 
   navToParent(parent: Animal | Sire | undefined):string[]{
-    if(parent === null || !parent || !parent.id){
-      return ['.']
-    }
-    if (parent.id[0] === 'S'){
-      return ['/cattle/sire-detail/', parent._id]
-    } else if (parent.id[0]==='M' || parent.id[0]==='F') {
-      return ['/cattle/animal-detail/', parent._id]
-    } else {
-      return ['.']
-    }
+    if(parent === null || !parent) return ['.'];
+    return (parent.type === 'Sire')
+            ? ['/cattle/sire-detail/', parent._id]
+            : ['/cattle/animal-detail/', parent._id]
   }
 
   defineImg(curBreed: string):string{
-    return '/assets/img/' + this.breedOptions.filter(breed => breed.value === curBreed)[0].img
+    let imagePath = this.breedOptions.filter(breed => breed.value === curBreed)[0].img
+    return `/assets/img/${imagePath}`
   }
-
-  //filters for autocomplete
-  private _filterDam(name: string): Animal[] {
-    const filterValue = name.toLowerCase();
-    return this.dams.filter(option => {
-      return (option.handlingId.indexOf(filterValue) != -1) || (option.name.toLowerCase().indexOf(filterValue) != -1)
-    });
-  }
-
-  private _filterSire(name: string): (Animal|Sire)[] {
-    const filterValue = name.toLowerCase();
-    return this.sires.filter(option => {
-      let nameOption = option.name === null ? '' : option.name.toLowerCase()
-      return (nameOption.indexOf(filterValue) != -1)
-    });
-  }
-
 
 }
