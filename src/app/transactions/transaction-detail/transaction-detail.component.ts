@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
-import { Subscription } from 'rxjs'
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { Subscription, Observable, of } from 'rxjs'
+import { tap, switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { Transaction } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
@@ -19,7 +19,7 @@ import * as moment from 'moment';
 })
 export class TransactionDetailComponent implements OnInit, OnDestroy {
 
-  cattleSubscription: Subscription
+  transactionSubscription: Subscription
   paramSubscription: Subscription
   navSubscription: Subscription
   formSubscription: Subscription
@@ -39,10 +39,13 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     type : new FormControl(undefined, Validators.required),
     transactionValue : new FormControl(undefined),
     cattle: new FormArray ([]),
+    removedCattle: new FormArray ([]),
     total: new FormControl(undefined),
     lotSize: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
+
+  filteredAnimalOption: Observable<Animal[]>[] = []
 
   constructor(private transaction: TransactionDetailService,
               private message: MessagingService,
@@ -53,7 +56,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.subscribe(params => {
       this.currentID = params.id
-      this.cattleSubscription = this.transaction.getTransactionById(this.currentID).subscribe(
+      this.transactionSubscription = this.transaction.getTransactionById(this.currentID).subscribe(
         animal => {
            this.curTransaction = animal
            this.refresh()
@@ -75,11 +78,10 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
         total: value.cattle.reduce((acc, cur) => acc + parseFloat(cur.value), 0) + parseFloat(value.transactionValue)
       })
     })
-
   }
 
   ngOnDestroy(){
-    if(this.cattleSubscription) this.cattleSubscription.unsubscribe()
+    if(this.transactionSubscription) this.transactionSubscription.unsubscribe()
     if(this.paramSubscription) this.paramSubscription.unsubscribe()
     if(this.navSubscription) this.navSubscription.unsubscribe()
     if(this.formSubscription) this.formSubscription.unsubscribe()
@@ -105,35 +107,44 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   refresh(): void{
-    let arr = <FormArray>this.transactionForm.controls.cattle
     //clear FormArray
-    arr.clear()
-    //pushes new items to array forEach item in curTransaction
-    this.curTransaction.cattle.forEach(item => {
-      arr.push(new FormGroup({
-               animalId: new FormControl(undefined, Validators.required),
-               value: new FormControl(undefined, Validators.required)
-             }))
-    })
+    this.cattle.clear()
+    //pushes new items to array forEach item in curTransaction.cattle
+    this.curTransaction.cattle.forEach(item => this.addAnimal())
     this.transactionForm.reset()
     this.transactionForm.patchValue(this.curTransaction)
   }
 
-  //Cattle arrayForm
-
+  //Cattle FormArray functions
   get cattle() {
     return this.transactionForm.get('cattle') as FormArray;
+  }
+  get removedCattle() {
+    return this.transactionForm.get('removedCattle') as FormArray;
   }
 
   addAnimal(){
     this.cattle.insert(0, new FormGroup({
-             animalId: new FormControl(undefined, Validators.required),
+             animal: new FormControl(undefined, Validators.required),
              value: new FormControl(undefined, Validators.required)
            }))
+    this._manageFilteredOptions(0)
   }
 
-  delAnimal(animal: any){
-    this.cattle.removeAt(animal)
+  delAnimal(index: number){
+    this.removedCattle.push(this.cattle.at(index))
+    this.cattle.removeAt(index)
+    this.filteredAnimalOption.splice(index, 1)
+  }
+
+  private _manageFilteredOptions(index: number){
+    this.filteredAnimalOption.splice(index, 0, this.cattle.at(index).get('animal').valueChanges.pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      startWith(''),
+      //tap(value => console.log(value)),
+      switchMap(value => this.transaction.getAnimalOptions(value))
+    ))
   }
 
   displayFn = (animal: Animal | undefined) => {

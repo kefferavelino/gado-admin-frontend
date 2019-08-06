@@ -10,7 +10,7 @@ export interface Transaction{
   transactionValue?: number
   totalValue?: number
   cattle: {
-    animalId: string
+    animal: string
     value: number
   }[]
 }

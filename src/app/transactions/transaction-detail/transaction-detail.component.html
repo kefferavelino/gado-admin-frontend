@@ -64,8 +64,11 @@
           <div [formGroupName]="i" class="data--animal">
 
             <mat-form-field class="data--animal-detail">
-              <input matInput placeholder="Animal" formControlName="animalId" [matAutocomplete]="animalAuto">
+              <input matInput placeholder="Animal" formControlName="animal" [matAutocomplete]="animalAuto">
               <mat-autocomplete #animalAuto="matAutocomplete" [displayWith]="displayFn">
+                <mat-option *ngFor="let dam of filteredAnimalOption[i] | async" [value]="dam">
+                  {{dam.name}} ({{dam.breed}})
+                </mat-option>
               </mat-autocomplete>
               <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['.']" >
                 <svg class="data--icon icon" matSuffix>
