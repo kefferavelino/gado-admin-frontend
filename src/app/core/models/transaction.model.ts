@@ -1,4 +1,4 @@
-import { BasicAnimal } from './animal.model'
+import { BasicAnimal, Animal } from './animal.model'
 
 export interface Transaction{
   _id: string
@@ -10,7 +10,7 @@ export interface Transaction{
   transactionValue?: number
   totalValue?: number
   cattle: {
-    animal: string
+    animal: Animal
     value: number
   }[]
 }

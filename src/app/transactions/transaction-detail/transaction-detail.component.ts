@@ -143,7 +143,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
       distinctUntilChanged(),
       startWith(''),
       //tap(value => console.log(value)),
-      switchMap(value => this.transaction.getAnimalOptions(value))
+      switchMap(value => this.transaction.getAnimalOptions(value, this.curTransaction.cattle.map(animal => animal.animal)))
     ))
   }
 
