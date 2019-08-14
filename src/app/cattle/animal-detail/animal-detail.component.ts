@@ -142,8 +142,8 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   private _correctNullValues(obj: any): any{
     for (let prop in obj) {
-      if(obj[prop] === '' ){
-        obj[prop] = null
+      if(obj[prop] === '' || obj[prop] === null || (obj[prop]._id !== undefined && !obj[prop]._id)){
+        obj[prop] = undefined
       }
     }
     return obj
