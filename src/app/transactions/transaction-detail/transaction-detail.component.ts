@@ -96,10 +96,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     if(this.navNext) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navNext))
   }
 
-  save(): void {
-    console.log(this.transactionForm.value)
-  }
-
   exit(): void{
       let curExitUrl: string = (this.curTransaction.type === 'SELL' ? 'sellings' : 'buyings')
 
@@ -113,6 +109,24 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     this.curTransaction.cattle.forEach(item => this.addAnimal())
     this.transactionForm.reset()
     this.transactionForm.patchValue(this.curTransaction)
+  }
+
+  save(): void {
+    //create variable to update database based on animalForm values
+    var updatedTransaction = this._correctNullValues(this.transactionForm.value)
+    //correct date values
+    if(updatedTransaction.date) updatedTransaction.date = this._formatDate(updatedTransaction.date)
+    console.log(updatedTransaction)
+
+    this.transaction.updateTransaction(updatedTransaction).subscribe(
+      res => {
+        this.message.success(`Parto do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+        this.curTransaction = updatedTransaction
+      },
+      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    )
+
+
   }
 
   //Cattle FormArray functions
@@ -155,13 +169,27 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   //Private functions
-
   private _calculateAge(birth:string, outDate?:string){
     if (!outDate) {
       return Math.round(moment().diff(birth, 'years', true)*10)/10
     } else {
       return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
     }
+  }
+
+  private _formatDate(date: string | moment.Moment|null): string|undefined {
+    if(date === null || date === 'Invalid Date') return undefined
+    else
+      return moment(date).format('YYYY-MM-DD')
+  }
+
+  private _correctNullValues(obj: any): any{
+    for (let prop in obj) {
+      if(obj[prop] === '' || obj[prop] === null || (obj[prop]._id !== undefined && !obj[prop]._id)){
+        obj[prop] = undefined
+      }
+    }
+    return obj
   }
 
 }
