@@ -106,6 +106,8 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     //correct date values
     if(updatedEvent.date) updatedEvent.date = this._formatDate(updatedEvent.date)
 
+    console.log(updatedEvent)
+
     this.event.updateEvent(this.curCollection, updatedEvent).subscribe(
       res => {
         this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')

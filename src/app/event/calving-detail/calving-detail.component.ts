@@ -76,13 +76,10 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     var updatedCalving = this._correctNullValues(this.eventForm.value)
     //correct date values
     if(updatedCalving.date) updatedCalving.date = this._formatDate(updatedCalving.date)
-    //add oldMount if mount changed
-    if(updatedCalving.mount !== this.curEvent.mount){
-      updatedCalving.oldMount = this.curEvent.mount
-    }
+
     this.event.updateEvent(this.curCollection, updatedCalving).subscribe(
       res => {
-        this.message.success(`Parto do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+        this.message.success(`Transação do dia ${res.date} atualizada com sucesso`, 'Boa doutor!')
         this.curEvent = updatedCalving
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
