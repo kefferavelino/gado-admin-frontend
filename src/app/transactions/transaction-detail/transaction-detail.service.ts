@@ -23,7 +23,7 @@ export class TransactionDetailService {
   constructor(private http: HttpClient) { }
 
   getTransactionById(id: string): Observable<Transaction>{
-    return this.http.get<Transaction>(`${API_URI}transactions/${id}?populate=cattle.animal`)
+    return this.http.get<Transaction>(`${API_URI}transactions/${id}?populate=cattle.animal,handlingId name breed birth age sex`)
   }
 
   getNav(id: string): Observable<any>{
@@ -37,18 +37,12 @@ export class TransactionDetailService {
   getAnimalOptions(filter: string, additional: Animal[] = []): Observable<Animal[]>{
     if(filter === '') return of([])
     return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?filter=${filter}`).pipe(
-      map(options => [...options, ...additional.filter(animal => {
-        //filter additional cattle that matches filter
-        if(!animal) return false
-        return (animal.handlingId.includes(filter) || animal.name.toLowerCase().includes(filter.toLowerCase()))
-      })
-    ])
+        map(options => [...options, ...additional.filter(animal => {
+          //filter additional cattle that matches filter
+          if(!animal) return false
+          return (animal.handlingId.includes(filter) || animal.name.toLowerCase().includes(filter.toLowerCase()))
+        })
+      ])
     )
   }
-
-  // _filterAdditional = (animal: Animal) => {
-  //   if(!animal) return false
-  //   return animal.handlingId.toLowerCase().includes(filter)
-  // }
-
 }

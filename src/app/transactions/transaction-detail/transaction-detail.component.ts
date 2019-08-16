@@ -39,7 +39,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     type : new FormControl(undefined, Validators.required),
     transactionValue : new FormControl(undefined),
     cattle: new FormArray ([]),
-    removedCattle: new FormArray ([]),
     total: new FormControl(undefined),
     lotSize: new FormControl(undefined),
     obs : new FormControl(undefined),
@@ -120,7 +119,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
     this.transaction.updateTransaction(updatedTransaction).subscribe(
       res => {
-        this.message.success(`Parto do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+        this.message.success(`Transação do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
         this.curTransaction = updatedTransaction
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
@@ -133,9 +132,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   get cattle() {
     return this.transactionForm.get('cattle') as FormArray;
   }
-  get removedCattle() {
-    return this.transactionForm.get('removedCattle') as FormArray;
-  }
 
   addAnimal(){
     this.cattle.insert(0, new FormGroup({
@@ -146,7 +142,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   delAnimal(index: number){
-    this.removedCattle.push(this.cattle.at(index))
     this.cattle.removeAt(index)
     this.filteredAnimalOption.splice(index, 1)
   }
