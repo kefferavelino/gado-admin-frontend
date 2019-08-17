@@ -24,7 +24,16 @@ export class EventDetailService {
   constructor(private http: HttpClient) { }
 
   getEvent(eventList: string, id: string): Observable<any>{
-    if(id === 'new') return of({})
+    if(id === 'new') return of({
+      type:'INS',
+      sire:{
+        breed:'AA',
+        handlingId: 'HBB114280',
+        name: 'Gaius',
+        type: 'Sire',
+        _id: '5d06c4c8548b291ad1bcc6fd'
+      }
+    })
     return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
   }
 

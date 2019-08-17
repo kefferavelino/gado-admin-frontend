@@ -4,7 +4,7 @@
   (action)="$event(this)"
   >
 
-  <form class="data" [formGroup]="eventForm" *ngIf="eventForm">
+  <form class="data" [formGroup]="eventForm" *ngIf="eventForm" (submit)="save()">
     <div class="data--row first-row">
       <mat-form-field class="data--date">
         <input matInput [matDatepicker]="dateForm" placeholder="Data" formControlName="date">
