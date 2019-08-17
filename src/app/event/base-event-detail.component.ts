@@ -100,6 +100,10 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     if(this.curEvent) this.eventForm.patchValue(this.curEvent)
   }
 
+  exit(): void{
+    this.router.navigate([`event/${this.curCollection}`])
+  }
+
   save(): void{
     //create variable to update database based on animalForm values
     var updatedEvent = this._correctNullValues(this.eventForm.value)
@@ -115,7 +119,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     saveFn.subscribe(
       res => {
         this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
-        //this.curEvent = updatedEvent
+        if(this.currentID === 'new') this.refresh()
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
@@ -126,8 +130,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     this.event.deleteEvent(this.curCollection, this.curEvent).subscribe(
       res => {
         this.message.success(`Evento do dia ${this.curEvent.date} removido com sucesso`, 'Boa doutor!')
-        this.curEvent = undefined
-        this.refresh()
+        this.exit()
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )

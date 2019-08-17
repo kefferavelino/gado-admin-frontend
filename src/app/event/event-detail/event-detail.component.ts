@@ -32,7 +32,7 @@ export class EventDetailComponent implements OnInit {
   }
 
   exit(comp: any): void{
-    comp.router.navigate([`event/${comp.curCollection}`])
+    comp.exit()
   }
 
   save(comp: any): void{
