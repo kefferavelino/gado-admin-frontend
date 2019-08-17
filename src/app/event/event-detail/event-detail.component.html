@@ -17,12 +17,19 @@
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_before"></svg:use>
           </svg>
         </button>
+
         <button class="btn btn-rnd event__nav-btn" (click)="action.emit(navNext)" [disabled]="navNext == null">
           <svg class="event__btn-icon icon">
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_next"></svg:use>
           </svg>
         </button>
+
       </div>
+      <button class="btn btn-rnd event__del-btn" (click)="action.emit(delete)" [disabled]="navNext == null">
+        <svg class="event__del-icon icon">
+          <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
+        </svg>
+      </button>
 
     </div>
 

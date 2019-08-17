@@ -27,6 +27,10 @@ export class EventDetailComponent implements OnInit {
     comp.refresh()
   }
 
+  delete(comp: any): void{
+    comp.delete()
+  }
+
   exit(comp: any): void{
     comp.router.navigate([`event/${comp.curCollection}`])
   }

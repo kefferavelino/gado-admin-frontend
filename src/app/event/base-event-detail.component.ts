@@ -97,7 +97,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
 
   refresh(): void{
     this.eventForm.reset()
-    this.eventForm.patchValue(this.curEvent)
+    if(this.curEvent) this.eventForm.patchValue(this.curEvent)
   }
 
   save(): void{
@@ -108,13 +108,30 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
 
     console.log(updatedEvent)
 
-    this.event.updateEvent(this.curCollection, updatedEvent).subscribe(
+    const saveFn = this.currentID === 'new'
+                  ? this.event.createEvent(this.curCollection, updatedEvent)
+                  : this.event.updateEvent(this.curCollection, updatedEvent)
+
+    saveFn.subscribe(
       res => {
         this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
-        this.curEvent = updatedEvent
+        //this.curEvent = updatedEvent
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
+  }
+
+  delete(): void{
+    console.log('DELETE')
+    this.event.deleteEvent(this.curCollection, this.curEvent).subscribe(
+      res => {
+        this.message.success(`Evento do dia ${this.curEvent.date} removido com sucesso`, 'Boa doutor!')
+        this.curEvent = undefined
+        this.refresh()
+      },
+      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    )
+
   }
 
   displayFn(parent?: Animal | Sire): string | undefined {
@@ -138,7 +155,9 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
 
   protected _correctNullValues(obj: any): any{
     for (let prop in obj) {
-      if(obj[prop] === '' ) obj[prop] = null
+      if(obj[prop] === '' || obj[prop] === null || (obj[prop]._id !== undefined && !obj[prop]._id)){
+        obj[prop] = undefined
+      }
     }
     return obj
   }

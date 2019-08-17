@@ -46,10 +46,18 @@
     padding: .5rem;
     height: 3.5rem;
     width: 3.5rem;
+  }
 
-    &:last-of-type{
-      margin-right: auto;
-    }
+  &__del-btn{
+    background-color: lighten($color-5, 10);
+    padding: .5rem;
+    height: 3.5rem;
+    width: 3.5rem;
+    margin-left: auto;
+  }
+
+  &__del-icon{
+    fill: red;
   }
 
   &__toolbar-icon{

@@ -4,7 +4,7 @@ export const eventToolbarButtons = [
   {
     'name': 'add',
     'icon': 'icon-plus',
-    'action': 'logSelection',
+    'action': 'new',
     'tooltip': 'Adicionar'
   },
   {

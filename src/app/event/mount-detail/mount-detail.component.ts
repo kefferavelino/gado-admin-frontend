@@ -1,6 +1,8 @@
 import { Component} from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
+import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+
 import { BaseEventDetailComponent } from '../base-event-detail.component'
 import { Mount, Birth } from 'src/app/core/models/events.model'
 
@@ -33,6 +35,19 @@ export class MountDetailComponent extends BaseEventDetailComponent{
     calving: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
+
+  ngOnInit(){
+    super.ngOnInit()
+
+    if(this.eventForm.get('dam'))
+    this.filteredDamOptions = this.eventForm.get('dam').valueChanges
+    .pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      startWith(''),
+      switchMap(value => this.event.getFilteredCows(value))
+    );
+  }
 
   logE(event){
     console.log(event)

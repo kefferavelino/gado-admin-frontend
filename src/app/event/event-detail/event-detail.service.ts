@@ -24,15 +24,25 @@ export class EventDetailService {
   constructor(private http: HttpClient) { }
 
   getEvent(eventList: string, id: string): Observable<any>{
+    if(id === 'new') return of({})
     return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
   }
 
   getNav(eventList: string, id: string): Observable<any>{
+    if(id === 'new') return of({})
     return this.http.get(`${API_URI}${eventList}/${id}/nav`)
   }
 
   updateEvent(eventList: string, event: BasicEvent): Observable<any>{
     return this.http.put(`${API_URI}${eventList}/${event._id}`, event)
+  }
+
+  createEvent(eventList: string, event: BasicEvent): Observable<any>{
+    return this.http.post(`${API_URI}${eventList}`, event)
+  }
+
+  deleteEvent(eventList: string, event: BasicEvent): Observable<any>{
+    return this.http.delete(`${API_URI}${eventList}/${event._id}`)
   }
 
   getAllDams(): Observable<Animal[]>{
@@ -42,6 +52,11 @@ export class EventDetailService {
   getFilteredDams(filter: string): Observable<Animal[]>{
     if(filter === '') return of([])
     return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?filter=${filter}`)
+  }
+
+  getFilteredCows(filter: string): Observable<Animal[]>{
+    if(filter === '') return of([])
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/cows?filter=${filter}`)
   }
 
   getAllSires(): Observable<Animal[]>{
