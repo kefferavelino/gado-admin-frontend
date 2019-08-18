@@ -93,8 +93,13 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   save(): void{
     var updatedSire = this._correctNullValues(this.animalForm.value)
     if(updatedSire.birth) updatedSire.birth = this._formatDate(updatedSire.birth)
+    updatedSire.sireType = (updatedSire.sire ? updatedSire.sire.type : 'Sire')
 
-    this.sire.updateSire(updatedSire).subscribe(
+    const saveFn = this.currentID === 'new'
+                  ? this.sire.createSire(updatedSire)
+                  : this.sire.updateSire(updatedSire)
+
+    saveFn.subscribe(
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!');},
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )

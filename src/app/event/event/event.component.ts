@@ -109,7 +109,8 @@ export class EventComponent implements OnInit, OnDestroy {
     if(this.list === this.calvings) this.router.navigate(['event/calving-detail/new'])
     if(this.list === this.mounts) this.router.navigate(['event/mount-detail/new'])
     if(this.list === this.weanings) this.router.navigate(['event/weaning-detail/new'])
-    if(this.list === this.deaths) this.router.navigate(['event/death-detail/new'])  }
+    if(this.list === this.deaths) this.router.navigate(['event/death-detail/new'])
+  }
 
   exportAsExcel(){
     console.log('excel')

@@ -119,16 +119,16 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   save(): void{
-    //create variable to update database based on animalForm values
     var updatedAnimal = this._correctNullValues(this.animalForm.value)
-    //correct date values
     if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
-    //update sireType
     updatedAnimal.sireType = (updatedAnimal.sire ? updatedAnimal.sire.type : 'Cattle')
-    //correct events date - weaning
     if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
-    this.animal.updateAnimal(updatedAnimal).subscribe(
+    const saveFn = this.currentID === 'new'
+                  ? this.animal.createAnimal(updatedAnimal)
+                  : this.animal.updateAnimal(updatedAnimal)
+
+    saveFn.subscribe(
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )

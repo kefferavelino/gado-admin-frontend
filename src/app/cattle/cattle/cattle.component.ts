@@ -11,6 +11,8 @@ import { LayoutService } from '../../core/services/layout.service'
 import { SiresService } from '../sires.service'
 import { CattleService } from '../cattle.service'
 import { CattleActiveService } from '../cattle-active.service'
+import { AnimalDetailService } from '../animal-detail/animal-detail.service'
+import { SireDetailService } from '../sire-detail/sire-detail.service'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -29,7 +31,10 @@ export class CattleComponent implements OnInit, OnDestroy {
               private sires: SiresService,
               private layoutService: LayoutService,
               private route: ActivatedRoute,
-              private router: Router) { }
+              private router: Router,
+              private animalDetail: AnimalDetailService,
+              private sireDetail: SireDetailService,
+            ) { }
 
   list: PaginatorService
   buttons: any
@@ -65,7 +70,7 @@ export class CattleComponent implements OnInit, OnDestroy {
       }
 
       else {
-        if(!this.sires.data) this.sires.init('id', {limit: 20, direction: 'asc'})
+        if(!this.sires.data) this.sires.init('-id', {limit: 20, direction: 'asc'})
         else this.sires.reset('-id', {limit: 20, direction: 'asc'})
         this.buttons = siresToolbarButtons
         this.list = this.sires
@@ -84,6 +89,17 @@ export class CattleComponent implements OnInit, OnDestroy {
   ngOnDestroy(){
     if(this.scrollSubscription){this.scrollSubscription.unsubscribe()}
     if(this.urlSubscription) this.urlSubscription.unsubscribe()
+  }
+
+  new(){
+    if(this.list === this.sires) {
+      this.sireDetail.initialData = {sex: 'M', type:'Sire', name:'Novo', breed: 'NE'};
+      this.router.navigate(['cattle/sire-detail/new'])
+    }
+    else {
+      this.animalDetail.initialData = {type:'Cattle', name:'Novo', breed: 'NE'};
+      this.router.navigate(['cattle/animal-detail/new'])
+    }
   }
 
   logSelection(){

@@ -14,9 +14,20 @@ import * as moment from 'moment';
 })
 export class AnimalDetailService {
 
+  private _initialData: any =
+  {
+    brand: 'AA',
+    breeder: 'Fazenda Diamante'
+  }
+
   constructor(private http: HttpClient) { }
 
+  set initialData(data: any){
+    this._initialData = {...this._initialData, ...data}
+  }
+
   getAnimalById(id: string): Observable<Animal>{
+    if(id === 'new') return of(<Animal>this._initialData)
     return this.http.get<Animal>(`${API_URI}/cattle/${id}?populate=dam&populate=sire&populate=weaning`).pipe(
       map(animal => {
             let birth = animal.birth ? animal.birth : ''
@@ -28,6 +39,7 @@ export class AnimalDetailService {
   }
 
   getNav(id: string): Observable<any>{
+    if(id === 'new') return of({})
     return this.http.get(`${API_URI}/cattle/${id}/nav`)
   }
 
@@ -51,6 +63,10 @@ export class AnimalDetailService {
 
   updateAnimal(animal: Animal): Observable<Animal>{
     return this.http.put<Animal>(`${API_URI}cattle/${animal._id}`, animal)
+  }
+
+  createAnimal(animal: Animal): Observable<Animal>{
+    return this.http.post<Animal>(`${API_URI}cattle`, animal)
   }
 
   private calculateAge(birth:string, outDate?:string){

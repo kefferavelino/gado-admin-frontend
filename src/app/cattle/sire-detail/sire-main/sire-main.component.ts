@@ -26,6 +26,7 @@ export class SireMainComponent implements OnInit {
   }
 
   defineImg(curBreed: string):string{
+    if(!curBreed) return '/assets/img/nelore.png'
     return '/assets/img/' + this.breedOptions.filter(breed => breed.value === curBreed)[0].img
   }
 

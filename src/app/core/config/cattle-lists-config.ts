@@ -4,7 +4,7 @@ export const cattleToolbarButtons = [
   {
     'name': 'add',
     'icon': 'icon-plus',
-    'action': 'addCattle',
+    'action': 'new',
     'tooltip': 'Adicionar'
   },
   {
@@ -31,7 +31,7 @@ export const siresToolbarButtons = [
   {
     'name': 'add',
     'icon': 'icon-plus',
-    'action': 'addSires',
+    'action': 'new',
     'tooltip': 'Adicionar'
   },
   {

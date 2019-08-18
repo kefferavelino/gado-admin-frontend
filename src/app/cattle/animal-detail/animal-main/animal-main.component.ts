@@ -60,7 +60,8 @@ export class AnimalMainComponent implements OnInit {
   }
 
   defineImg(curBreed: string):string{
-    let imagePath = this.breedOptions.filter(breed => breed.value === curBreed)[0].img
+    let imagePath = 'nelore.png'
+    if(curBreed) imagePath = this.breedOptions.filter(breed => breed.value === curBreed)[0].img
     return `/assets/img/${imagePath}`
   }
 
