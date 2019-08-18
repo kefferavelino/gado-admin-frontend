@@ -45,7 +45,7 @@ export class MountDetailComponent extends BaseEventDetailComponent{
       debounceTime(500),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.event.getFilteredCows(value))
+      switchMap(value => this.event.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
     );
   }
 
