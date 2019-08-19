@@ -58,9 +58,9 @@ export class EventDetailService {
     return this.http.get<Animal[]>(`${API_URI}autocomplete/dams`)
   }
 
-  getFilteredDams(filter: string): Observable<Animal[]>{
+  getFilteredDams(filter: string, date: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?filter=${filter}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?filter=${filter}&date=${date}`)
   }
 
   getFilteredCows(filter: string, date: string): Observable<Animal[]>{
@@ -72,9 +72,9 @@ export class EventDetailService {
     return this.http.get<Animal[]>(`${API_URI}autocomplete/sires`)
   }
 
-  getFilteredSires(filter: string): Observable<Animal[]>{
+  getFilteredSires(filter: string, date: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?filter=${filter}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?filter=${filter}&date=${date}`)
   }
 
   getAnimalById(id: string): Observable<Animal>{

@@ -75,7 +75,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
       debounceTime(500),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.event.getFilteredDams(value))
+      switchMap(value => this.event.getFilteredDams(value, this._formatDate(this.eventForm.value.date)))
     );
 
     if(this.eventForm.get('sire'))
@@ -84,7 +84,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
       debounceTime(500),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.event.getFilteredSires(value))
+      switchMap(value => this.event.getFilteredSires(value, this._formatDate(this.eventForm.value.date)))
     );
   }
 
