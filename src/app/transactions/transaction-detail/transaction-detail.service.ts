@@ -14,24 +14,34 @@ import { API_URI } from 'src/environments/environment'
 })
 export class TransactionDetailService {
 
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type':  'application/json',
-    })
-  };
+  private _initialData: any =
+  {
+    brand: 'AA',
+    breeder: 'Fazenda Diamante'
+  }
 
   constructor(private http: HttpClient) { }
 
+  set initialData(data: any){
+    this._initialData = {...this._initialData, ...data}
+  }
+
   getTransactionById(id: string): Observable<Transaction>{
+    if(id === 'new') return of(this._initialData)
     return this.http.get<Transaction>(`${API_URI}transactions/${id}?populate=cattle.animal,handlingId name breed birth age sex`)
   }
 
   getNav(id: string): Observable<any>{
+    if(id === 'new') return of({})
     return this.http.get(`${API_URI}transactions/${id}/nav`)
   }
 
   updateTransaction(transaction: Transaction): Observable<any>{
     return this.http.put(`${API_URI}transactions/${transaction._id}`, transaction)
+  }
+
+  createTransaction(transaction: Transaction): Observable<any>{
+    return this.http.post(`${API_URI}transactions/`, transaction)
   }
 
   getAnimalOptions(filter: string, additional: Animal[] = []): Observable<Animal[]>{

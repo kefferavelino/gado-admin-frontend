@@ -105,6 +105,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     //clear FormArray
     this.cattle.clear()
     //pushes new items to array forEach item in curTransaction.cattle
+    if(!this.curTransaction.cattle) this.curTransaction.cattle = []
     this.curTransaction.cattle.forEach(item => this.addAnimal())
     this.transactionForm.reset()
     this.transactionForm.patchValue(this.curTransaction)
@@ -115,11 +116,14 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     var updatedTransaction = this._correctNullValues(this.transactionForm.value)
     //correct date values
     if(updatedTransaction.date) updatedTransaction.date = this._formatDate(updatedTransaction.date)
-    console.log(updatedTransaction)
 
-    this.transaction.updateTransaction(updatedTransaction).subscribe(
+    const saveFn = this.currentID === 'new'
+                  ? this.transaction.createTransaction(updatedTransaction)
+                  : this.transaction.updateTransaction(updatedTransaction)
+
+    saveFn.subscribe(
       res => {
-        this.message.success(`Transação do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+        this.message.success(`Transação do dia ${res.date} atualizada com sucesso`, 'Boa doutor!')
         this.curTransaction = updatedTransaction
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')

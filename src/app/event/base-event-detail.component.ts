@@ -146,6 +146,11 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
             : ['/cattle/animal-detail/', parent._id]
   }
 
+  navToAnimal(animal: Animal | undefined):string[]{
+    if(animal === null || !animal) return ['.'];
+    return ['/cattle/animal-detail/', animal._id]
+  }
+
   //private functions
   protected _formatDate(date: string | moment.Moment|null): string|undefined {
     if(date === null || date === 'Invalid Date')

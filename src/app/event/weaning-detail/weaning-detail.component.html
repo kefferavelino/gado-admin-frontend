@@ -19,7 +19,7 @@
         <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" readonly>
         <mat-autocomplete #calfAuto="matAutocomplete" [displayWith]="displayFn">
         </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['/cattle/animal-detail/', eventForm.get('calf').value._id]" >
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToAnimal(eventForm.get('calf').value)">
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>

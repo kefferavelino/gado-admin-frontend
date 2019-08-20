@@ -26,7 +26,7 @@
         <input matInput placeholder="Animal" formControlName="dead" [matAutocomplete]="deadAuto" readonly>
         <mat-autocomplete #deadAuto="matAutocomplete" [displayWith]="displayFn">
         </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['/cattle/animal-detail/', eventForm.get('dead').value._id]" >
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToAnimal(eventForm.get('dead').value)" >
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>

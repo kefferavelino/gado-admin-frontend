@@ -4,7 +4,7 @@ export const transactionsToolbarButtons = [
   {
     'name': 'add',
     'icon': 'icon-plus',
-    'action': 'logSelection',
+    'action': 'new',
     'tooltip': 'Adicionar'
   },
   {
