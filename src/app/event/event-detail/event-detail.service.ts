@@ -15,25 +15,20 @@ import { API_URI } from 'src/environments/environment'
 })
 export class EventDetailService {
 
-  httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type':  'application/json',
-    })
-  };
+  private _initialData: any =
+  {
+    brand: 'AA',
+    breeder: 'Fazenda Diamante'
+  }
 
   constructor(private http: HttpClient) { }
 
+  set initialData(data: any){
+    this._initialData = {...this._initialData, ...data}
+  }
+
   getEvent(eventList: string, id: string): Observable<any>{
-    if(id === 'new') return of({
-      type:'INS',
-      sire:{
-        breed:'AA',
-        handlingId: 'HBB114280',
-        name: 'Gaius',
-        type: 'Sire',
-        _id: '5d06c4c8548b291ad1bcc6fd'
-      }
-    })
+    if(id === 'new') return of(this._initialData)
     return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
   }
 

@@ -26,9 +26,9 @@
 
   &--calf{
     flex: 1 4rem;
-    & *:not(:last-child) {
-      cursor: not-allowed;
-    }
+    // & *:not(:last-child) {
+    //   cursor: not-allowed;
+    // }
   }
 
   &--sire{

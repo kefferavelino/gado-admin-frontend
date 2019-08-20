@@ -1,5 +1,5 @@
 <gadm-event-detail
-  *ngIf="curEvent && eventForm.value.calf"
+  *ngIf="curEvent"
   [header]="'Parto dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
   (action)="$event(this)"
   >
@@ -13,10 +13,10 @@
       </mat-form-field>
 
       <mat-form-field class="data--calf">
-        <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" readonly>
+        <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" [readonly]="this.currentID !=='new'">
         <mat-autocomplete #calfAuto="matAutocomplete" [displayWith]="displayFn">
         </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['/cattle/animal-detail/', eventForm.get('calf').value._id]" >
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToCalf(eventForm.get('calf').value)" [disabled]="!curEvent.calf">
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>
@@ -32,7 +32,7 @@
             {{dam.name}} ({{dam.breed}})
           </mat-option>
         </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam">
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>

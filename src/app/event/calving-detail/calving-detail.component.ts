@@ -6,6 +6,7 @@ import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/o
 import { BaseEventDetailComponent } from '../base-event-detail.component'
 
 import { Mount, Birth } from 'src/app/core/models/events.model'
+import { Animal } from 'src/app/core/models/animal.model'
 
 import * as moment from 'moment';
 
@@ -23,7 +24,7 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
 
   gestation: number = 0
 
-  mountFormSubscription: Subscription
+  eventFormSubscription: Subscription
 
   //eventForm definition
   eventForm = new FormGroup({
@@ -40,26 +41,29 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   ngOnInit(){
     super.ngOnInit()
 
-    this.mountFormSubscription = this.eventForm.valueChanges.pipe(
-      //debounceTime(10),
+    this.eventFormSubscription = this.eventForm.valueChanges.pipe(
+      debounceTime(100),
       distinctUntilChanged(),
     ).subscribe(event => {
-      if(event && event.mount && event.mount.date && event.date) {
+      if(event.dam && event.dam._id)
+        this.mountOptions = this.event.getAllMountsByDam(event.dam._id)
+      if(event.mount && event.mount.date && event.date)
         this.gestation = moment(event.date).diff(event.mount.date, 'days')
+      if(event.mount && event.mount.sire)
         this.eventForm.get('sire').setValue(event.mount.sire, {emitEvent: false})
-      }
     })
 
   }
 
   ngOnDestroy(){
-    this.mountFormSubscription.unsubscribe()
+    this.eventFormSubscription.unsubscribe()
   }
 
   refresh(): void{
     this.eventForm.reset()
     this.eventForm.patchValue(this.curEvent)
-    this.mountOptions = this.event.getAllMountsByDam(this.curEvent.dam._id)
+    if(this.curEvent.dam)
+      this.mountOptions = this.event.getAllMountsByDam(this.curEvent.dam._id)
   }
 
   logE(event: any){
@@ -70,27 +74,17 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     return ['/event/mount-detail/', calvingId]
   }
 
+  navToCalf(calf: Animal | undefined):string[]{
+    if(calf === null || !calf) return ['.'];
+    return ['/cattle/sire-detail/', calf._id]
+  }
+
   openSelectOptions(){
     alert('adicionar modal aqui - ')
   }
 
   displayMount(event?: Mount): string | undefined {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.type} | ${event.sire.name}` : undefined;
-  }
-
-  save(): void{
-    //create variable to update database based on animalForm values
-    var updatedCalving = this._correctNullValues(this.eventForm.value)
-    //correct date values
-    if(updatedCalving.date) updatedCalving.date = this._formatDate(updatedCalving.date)
-
-    this.event.updateEvent(this.curCollection, updatedCalving).subscribe(
-      res => {
-        this.message.success(`Transação do dia ${res.date} atualizada com sucesso`, 'Boa doutor!')
-        this.curEvent = updatedCalving
-      },
-      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    )
   }
 
 }
