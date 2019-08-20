@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs'
+import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { BaseEventDetailComponent } from '../base-event-detail.component'
 
@@ -39,8 +40,14 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   ngOnInit(){
     super.ngOnInit()
 
-    this.mountFormSubscription = this.eventForm.valueChanges.subscribe(event => {
-      if(event && event.mount && event.mount.date && event.date) this.gestation = moment(event.date).diff(event.mount.date, 'days')
+    this.mountFormSubscription = this.eventForm.valueChanges.pipe(
+      //debounceTime(10),
+      distinctUntilChanged(),
+    ).subscribe(event => {
+      if(event && event.mount && event.mount.date && event.date) {
+        this.gestation = moment(event.date).diff(event.mount.date, 'days')
+        this.eventForm.get('sire').setValue(event.mount.sire, {emitEvent: false})
+      }
     })
 
   }
