@@ -42,7 +42,7 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     super.ngOnInit()
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
-      debounceTime(100),
+      debounceTime(1000),
       distinctUntilChanged(),
     ).subscribe(event => {
       if(event.dam && event.dam._id)
@@ -51,6 +51,8 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
         this.gestation = moment(event.date).diff(event.mount.date, 'days')
       if(event.mount && event.mount.sire)
         this.eventForm.get('sire').setValue(event.mount.sire, {emitEvent: false})
+      if(event.calf && typeof(event.calf) === 'string')
+        this.newCalf(event.calf)
     })
 
   }
@@ -74,16 +76,11 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     return ['/event/mount-detail/', calvingId]
   }
 
-  navToCalf(calf: Animal | undefined):string[]{
-    if(calf === null || !calf) return ['.'];
-    return ['/cattle/sire-detail/', calf._id]
+  newCalf(calf?: string){
+    alert(`Adicionar Modal para o bezerro ${calf}`)
   }
 
-  openSelectOptions(){
-    alert('adicionar modal aqui - ')
-  }
-
-  displayMount(event?: Mount): string | undefined {
+  private _displayMount(event?: Mount): string | undefined {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.type} | ${event.sire.name}` : undefined;
   }
 

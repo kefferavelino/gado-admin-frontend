@@ -16,9 +16,14 @@
         <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" [readonly]="this.currentID !=='new'">
         <mat-autocomplete #calfAuto="matAutocomplete" [displayWith]="displayFn">
         </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToCalf(eventForm.get('calf').value)" [disabled]="!curEvent.calf">
+        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToAnimal(eventForm.get('calf').value)" *ngIf="curEvent.calf">
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
+          </svg>
+        </button>
+        <button class="main__btn" mat-button matSuffix mat-icon-button (click)="newCalf()" *ngIf="!curEvent.calf">
+          <svg class="data--icon icon" matSuffix>
+            <svg:use xlink:href="/assets/svg/sprites.svg#icon-plus"></svg:use>
           </svg>
         </button>
       </mat-form-field>
@@ -57,7 +62,7 @@
     <div class="data--row first-row">
       <mat-form-field class="data--mount">
         <input matInput placeholder="Monta" formControlName="mount" [matAutocomplete]="mountAuto">
-        <mat-autocomplete #mountAuto="matAutocomplete" [displayWith]="displayMount">
+        <mat-autocomplete #mountAuto="matAutocomplete" [displayWith]="_displayMount">
           <mat-option *ngFor="let mount of mountOptions | async" [value]="mount">
             {{mount.date | date: 'dd/MM/yyyy'}} | {{mount.type}} | {{mount.sire.name}}
           </mat-option>
