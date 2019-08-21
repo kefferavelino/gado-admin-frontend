@@ -91,4 +91,6 @@
   </form>
 </gadm-event-detail>
 
-<gadm-modal #cattleModal></gadm-modal>
+<gadm-modal #cattleModal state="">
+  <gadm-animal-main [(animalForm)]="animalForm" [(curAnimal)]="curAnimal"></gadm-animal-main>
+</gadm-modal>

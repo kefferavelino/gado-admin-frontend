@@ -33,6 +33,9 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
     AnimalGeneticsComponent,
     AnimalDamHabilityComponent,
     SireMainComponent
+  ],
+  exports: [
+    AnimalMainComponent,
   ]
 })
 export class CattleModule { }

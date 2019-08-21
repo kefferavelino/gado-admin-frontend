@@ -1,10 +1,10 @@
 <div class="main">
 
   <div class="main__img-container">
-    <img class="main__img" [src]="defineImg(curAnimal.breed)" >
+    <img class="main__img" [src]="defineImg()" >
   </div>
 
-  <form class="main__data" [formGroup]="animalForm" *ngIf="curAnimal">
+  <form class="main__data" [formGroup]="animalForm" *ngIf="animalForm">
 
 
       <div class="main__data--row">

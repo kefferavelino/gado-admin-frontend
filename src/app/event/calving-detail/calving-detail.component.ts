@@ -26,6 +26,52 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
 
   eventFormSubscription: Subscription
 
+  //initialize forms
+  animalForm = new FormGroup({
+    id: new FormControl(undefined),
+    _id: new FormControl(undefined),
+    handlingId: new FormControl(undefined),
+    birth: new FormControl(undefined),
+    brand: new FormControl(undefined),
+    breeder: new FormControl(undefined),
+    age: new FormControl(undefined),
+    color: new FormControl(undefined),
+    breed: new FormControl(undefined),
+    category: new FormControl(undefined),
+    class: new FormControl(undefined),
+    sex: new FormControl(undefined),
+    lot: new FormControl(undefined),
+    name: new FormControl(undefined),
+    sire: new FormControl(undefined),
+    sireType: new FormControl(undefined),
+    dam: new FormControl(undefined),
+    active: new FormControl(undefined),
+    entry: new FormControl(undefined),
+    exit: new FormControl(undefined),
+    obs: new FormControl(undefined),
+    firstBirth: new FormControl(undefined),
+    countBirth: new FormControl(undefined),
+    weaning: new FormGroup({
+      _id: new FormControl(undefined),
+      date: new FormControl(undefined),
+      weight: new FormControl(undefined)
+    }),
+    weightHistory: new FormControl(undefined),
+    firstMount: new FormControl(undefined),
+    type: new FormControl(undefined),
+    sisbov: new FormGroup({
+      id: new FormControl(undefined),
+      date: new FormControl(undefined),
+    })
+  })
+
+  curAnimal = {}
+
+  state = {
+    curAnimal: this.curAnimal,
+    animalForm: this.animalForm,
+  }
+
   //eventForm definition
   eventForm = new FormGroup({
     _id : new FormControl(undefined),

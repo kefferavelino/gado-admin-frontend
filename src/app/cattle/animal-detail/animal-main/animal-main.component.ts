@@ -46,6 +46,8 @@ export class AnimalMainComponent implements OnInit {
       startWith(''),
       switchMap(value => this.animalService.getFilteredSires(value))
     );
+
+    console.log(this.animalForm)
   }
 
   displayFn(parent?: Animal | Sire): string | undefined {
@@ -59,9 +61,9 @@ export class AnimalMainComponent implements OnInit {
             : ['/cattle/animal-detail/', parent._id]
   }
 
-  defineImg(curBreed: string):string{
+  defineImg():string{
     let imagePath = 'nelore.png'
-    if(curBreed) imagePath = this.breedOptions.filter(breed => breed.value === curBreed)[0].img
+    if(this.curAnimal && this.curAnimal.breed) imagePath = this.breedOptions.filter(breed => breed.value === this.curAnimal.breed)[0].img
     return `/assets/img/${imagePath}`
   }
 

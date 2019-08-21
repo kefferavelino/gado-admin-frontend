@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 
 import { EventRoutingModule } from 'src/app/event/event-routing.module';
 
+import { CattleModule } from 'src/app/cattle/cattle.module';
+
 import { SharedModule } from '../shared/shared.module';
 
 import { EventComponent } from './event/event.component';
@@ -25,6 +27,7 @@ import { EventDetailComponent } from './event-detail/event-detail.component';
     CommonModule,
     EventRoutingModule,
     SharedModule,
+    CattleModule,
   ]
 })
 export class EventModule { }
