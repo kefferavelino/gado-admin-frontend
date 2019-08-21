@@ -21,7 +21,7 @@
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>
         </button>
-        <button class="main__btn" mat-button matSuffix mat-icon-button (click)="newCalf()" *ngIf="!curEvent.calf">
+        <button class="main__btn" mat-button matSuffix mat-icon-button (click)="cattleModal.show()" *ngIf="!curEvent.calf">
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-plus"></svg:use>
           </svg>
@@ -88,10 +88,7 @@
           <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
         </mat-form-field>
     </div>
-
-
-
-
-
   </form>
 </gadm-event-detail>
+
+<gadm-modal #cattleModal></gadm-modal>

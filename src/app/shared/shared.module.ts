@@ -31,6 +31,9 @@ import { BoxCollapsibleComponent } from './box-collapsible/box-collapsible.compo
 import { ChartCardComponent } from './chart-card/chart-card.component';
 import { LoadingScreenComponent } from './loading-screen/loading-screen.component';
 import { FeaturedTableComponent } from './featured-table/featured-table.component';
+import { ModalComponent } from './modal/modal.component';
+
+//directives
 import { ScrollableDirective } from './directives/scrollable.directive';
 
 //pipes
@@ -67,6 +70,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     FeaturedTableComponent,
     ScrollableDirective,
     DynamicPipe,
+    ModalComponent,
   ],
   exports: [
     ChartsModule,
@@ -89,12 +93,13 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     ChartCardComponent,
     LoadingScreenComponent,
     FeaturedTableComponent,
+    ModalComponent,
     MatCheckboxModule,
     MatIconModule,
     MatButtonModule,
     MatAutocompleteModule,
     ScrollableDirective,
-    DynamicPipe
+    DynamicPipe,
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }
