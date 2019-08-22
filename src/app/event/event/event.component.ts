@@ -2,7 +2,6 @@ import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs'
 
-
 import * as XLSX from 'xlsx';
 
 import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
@@ -16,7 +15,6 @@ import { LayoutService } from '../../core/services/layout.service'
 
 
 import { eventToolbarButtons, mountColumns, calvingColumns, weaningColumns, deathColumns } from '../../core/config/event-lists-config'
-
 
 @Component({
   selector: 'gadm-event',
@@ -39,7 +37,6 @@ export class EventComponent implements OnInit, OnDestroy {
 
   urlSubscription: Subscription
   scrollSubscription: Subscription
-
 
  @ViewChild(FeaturedTableComponent, {static: false}) eventList: FeaturedTableComponent
 
@@ -75,9 +72,6 @@ export class EventComponent implements OnInit, OnDestroy {
         this.columns = deathColumns
       }
 
-      else {
-
-      }
     })
 
     this.scrollSubscription = this.layoutService.scroll.subscribe(e => {
@@ -90,7 +84,7 @@ export class EventComponent implements OnInit, OnDestroy {
     if(this.urlSubscription) this.urlSubscription.unsubscribe()
   }
 
-  navigateEventDetail(event){
+  navDetail(event: any){
     if(this.list === this.calvings) this.router.navigate(['event/calving-detail/' + event._id])
     if(this.list === this.mounts) this.router.navigate(['event/mount-detail/' + event._id])
     if(this.list === this.weanings) this.router.navigate(['event/weaning-detail/' + event._id])
@@ -101,7 +95,7 @@ export class EventComponent implements OnInit, OnDestroy {
     console.log(this.eventList.selection.selected)
   }
 
-  log(e){
+  log(e: any){
     console.log(e)
   }
 

@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { CattleRoutingModule } from 'src/app/cattle/cattle-routing.module';
 
 import { SharedModule } from '../shared/shared.module';
+import { SharedLayoutModule } from '../shared-layout/shared-layout.module';
 
 import { CattleComponent } from './cattle/cattle.component';
 import { AnimalDetailComponent } from './animal-detail/animal-detail.component';
@@ -16,13 +17,13 @@ import { SireMainComponent } from './sire-detail/sire-main/sire-main.component'
 
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 
-
 @NgModule({
   imports: [
     CommonModule,
     CattleRoutingModule,
     SharedModule,
-    PerfectScrollbarModule
+    SharedLayoutModule,
+    PerfectScrollbarModule,
   ],
   declarations: [
     CattleComponent,

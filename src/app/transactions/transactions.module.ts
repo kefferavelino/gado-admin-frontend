@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { TransactionsRoutingModule } from 'src/app/transactions/transactions-routing.module';
 
 import { SharedModule } from '../shared/shared.module';
+import { SharedLayoutModule } from '../shared-layout/shared-layout.module';
 
 import { TransactionsComponent } from './transactions/transactions.component';
 import { TransactionDetailComponent } from './transaction-detail/transaction-detail.component';
@@ -15,8 +16,9 @@ import { TransactionDetailComponent } from './transaction-detail/transaction-det
   ],
   imports: [
     CommonModule,
-    SharedModule,
     TransactionsRoutingModule,
+    SharedModule,
+    SharedLayoutModule,
   ]
 })
 export class TransactionsModule { }

@@ -1,28 +1,16 @@
-<gadm-content-header></gadm-content-header>
+<gadm-frame-lists
+  [buttons]="buttons"
+  (action)="this[$event]()"
+>
 
+  <gadm-featured-table
+    *ngIf="list"
+    [list]="list"
+    [columns]="columns"
+    [data]="(list.data|async)"
+    (detail)="navDetail($event)"
+  ></gadm-featured-table>
 
-<div class="event">
-  <gadm-box-collapsible class="event__box" collapsible="false" >
+  <gadm-loading-screen *ngIf="!list"></gadm-loading-screen>
 
-    <div class="event__header">
-      <div class="event__toolbar">
-        <button *ngFor="let button of buttons" class="btn btn-rnd event__toolbar-btn" (click)="this[button.action]()">
-          <svg class="icon event__toolbar-icon">
-            <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + button.icon"></use>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <gadm-loading-screen *ngIf="!list"></gadm-loading-screen>
-
-    <gadm-featured-table
-      *ngIf="list"
-      [list]="list"
-      [columns]="columns"
-      [data]="(list.data|async)"
-      (detail)="navigateEventDetail($event)"
-    ></gadm-featured-table>
-
-  </gadm-box-collapsible>
-</div>
+</gadm-frame-lists>

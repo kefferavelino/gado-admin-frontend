@@ -1,0 +1,23 @@
+<gadm-content-header></gadm-content-header>
+
+<div class="frame">
+  <gadm-box-collapsible class="frame__box" collapsible="false">
+
+    <div class="frame__header">
+      <div class="frame__toolbar">
+        <button *ngFor="let button of buttons"
+                class="btn btn-rnd frame__toolbar-btn"
+                (click)="action.emit(button.action)">
+
+          <svg class="icon frame__toolbar-icon">
+            <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + button.icon"></use>
+          </svg>
+
+        </button>
+      </div>
+    </div>
+
+    <ng-content></ng-content>
+
+  </gadm-box-collapsible>
+</div>

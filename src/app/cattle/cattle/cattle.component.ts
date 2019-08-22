@@ -66,7 +66,6 @@ export class CattleComponent implements OnInit, OnDestroy {
         this.buttons = cattleToolbarButtons
         this.list = this.cattle
         this.columns = cattleColumns
-
       }
 
       else {
@@ -75,7 +74,6 @@ export class CattleComponent implements OnInit, OnDestroy {
         this.buttons = siresToolbarButtons
         this.list = this.sires
         this.columns = siresColumns
-
       }
     })
 
@@ -110,7 +108,7 @@ export class CattleComponent implements OnInit, OnDestroy {
     console.log(e)
   }
 
-  navigateAnimalDetail(animal: Animal|Sire){
+  navDetail(animal: Animal|Sire){
     if(this.list === this.sires) this.router.navigate(['cattle/sire-detail/' + animal._id])
     else this.router.navigate(['cattle/animal-detail/' + animal._id])
   }
@@ -123,6 +121,5 @@ export class CattleComponent implements OnInit, OnDestroy {
     /* save to file */
     XLSX.writeFile(wb, 'Gado.xlsx');
   }
-
 
 }
