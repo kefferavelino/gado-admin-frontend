@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router'
 
 @Component({
   selector: 'gadm-frame-detail',
@@ -7,13 +8,28 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 })
 export class FrameDetailComponent implements OnInit {
 
-  constructor() { }
+  constructor(private router: Router,
+              private route: ActivatedRoute) { }
 
   @Input() header: string
-  @Input() inactive: boolean
+  @Input() nav: {
+    next:string
+    prev:string
+  }
+  @Input() inactive: boolean = false
   @Output() action = new EventEmitter<any>()
 
   ngOnInit() {
+
+  }
+
+  navPrev():void{
+    console.log(this.router.url)
+    if(this.nav.prev) this.router.navigate(['../', this.nav.prev], { relativeTo: this.route })
+  }
+
+  navNext():void{
+    if(this.nav.next) this.router.navigate(['../', this.nav.next], { relativeTo: this.route })
   }
 
 }

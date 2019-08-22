@@ -11,19 +11,19 @@
 
       <!-- nav -->
       <div class="frame__toolbar">
-        <button class="btn btn-rnd frame__nav-btn" (click)="action.emit('navPrev')">
+        <button class="btn btn-rnd frame__nav-btn" (click)="navPrev()">
           <svg class="frame__btn-icon icon">
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_before"></svg:use>
           </svg>
         </button>
-        <button class="btn btn-rnd frame__nav-btn" (click)="action.emit('navNext')">
+        <button class="btn btn-rnd frame__nav-btn" (click)="navNext()">
           <svg class="frame__btn-icon icon">
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_next"></svg:use>
           </svg>
         </button>
       </div>
 
-      <h3 *ngIf="inactive !== undefined" class="frame__inactive">
+      <h3 *ngIf="inactive" class="frame__inactive">
         INATIVO
       </h3>
 
