@@ -132,6 +132,10 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
   }
 
+  delete(): void {
+    console.log('DELETE')
+  }
+
   //Cattle FormArray functions
   get cattle() {
     return this.transactionForm.get('cattle') as FormArray;
