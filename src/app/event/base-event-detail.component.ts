@@ -25,8 +25,10 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   curEvent: BasicEvent
   curCollection: string
 
-  navNext: string
-  navPrev: string
+  nav: {
+    next:string
+    prev:string
+  }
 
   eventForm = new FormGroup({
     _id : new FormControl(undefined),
@@ -64,8 +66,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
       )
       //gets prev and next navigation links
       this.navSubscription = this.event.getNav(this.curCollection, this.currentID).subscribe(nav => {
-        this.navNext = nav.next
-        this.navPrev = nav.prev
+        this.nav = nav
       })
     })
 

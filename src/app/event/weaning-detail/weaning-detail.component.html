@@ -2,6 +2,7 @@
   *ngIf="curEvent"
   [header]="'Desmama dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
   (action)="this[$event]()"
+  [nav]="nav"
   >
 
   <form class="data" [formGroup]="eventForm" *ngIf="eventForm">

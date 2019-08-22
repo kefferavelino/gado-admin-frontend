@@ -2,6 +2,7 @@
   *ngIf="curTransaction"
   [header]="'Transação dia: ' + (curTransaction.date|date:'dd/MM/yyyy')"
   (action)="this[$event]()"
+  [nav]="nav"
   >
 
   <!-- {{(curTransaction.type==='SELL'? 'Venda' : 'Compra')}} dia: {{ curTransaction.date | date : 'dd/MM/yyyy' }} -->

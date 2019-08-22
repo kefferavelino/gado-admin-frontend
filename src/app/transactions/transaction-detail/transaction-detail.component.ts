@@ -27,8 +27,10 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   currentID: string
   curTransaction: Transaction
 
-  navNext: string
-  navPrev: string
+  nav: {
+    next:string
+    prev:string
+  }
 
   //initialize forms
   transactionForm = new FormGroup({
@@ -63,8 +65,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
       )
       //gets prev and next navigation links
       this.navSubscription = this.transaction.getNav(this.currentID).subscribe(nav => {
-        this.navNext = nav.next
-        this.navPrev = nav.prev
+        this.nav = nav
       })
     })
 
@@ -85,14 +86,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     if(this.navSubscription) this.navSubscription.unsubscribe()
     if(this.formSubscription) this.formSubscription.unsubscribe()
     if(this.curTransaction) this.curTransaction = undefined
-  }
-
-  nav_prev():void{
-    if(this.navPrev) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navPrev))
-  }
-
-  nav_next():void{
-    if(this.navNext) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navNext))
   }
 
   exit(): void{
