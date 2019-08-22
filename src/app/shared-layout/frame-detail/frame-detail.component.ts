@@ -10,6 +10,7 @@ export class FrameDetailComponent implements OnInit {
   constructor() { }
 
   @Input() header: string
+  @Input() inactive: boolean
   @Output() action = new EventEmitter<any>()
 
   ngOnInit() {

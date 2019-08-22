@@ -23,6 +23,10 @@
         </button>
       </div>
 
+      <h3 *ngIf="inactive !== undefined" class="frame__inactive">
+        INATIVO
+      </h3>
+
       <!-- delete button -->
       <button class="btn btn-rnd frame__del-btn" (click)="action.emit('delete')">
         <svg class="frame__del-icon icon">
