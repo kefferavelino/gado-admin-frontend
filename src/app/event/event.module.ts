@@ -13,7 +13,6 @@ import { MountDetailComponent } from './mount-detail/mount-detail.component';
 import { CalvingDetailComponent } from './calving-detail/calving-detail.component';
 import { WeaningDetailComponent } from './weaning-detail/weaning-detail.component';
 import { DeathDetailComponent } from './death-detail/death-detail.component';
-import { EventDetailComponent } from './event-detail/event-detail.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +21,6 @@ import { EventDetailComponent } from './event-detail/event-detail.component';
     CalvingDetailComponent,
     WeaningDetailComponent,
     DeathDetailComponent,
-    EventDetailComponent
   ],
   imports: [
     CommonModule,

@@ -1,7 +1,7 @@
-<gadm-event-detail
+<gadm-frame-detail
   *ngIf="curEvent"
   [header]="'Monta dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
-  (action)="$event(this)"
+  (action)="this[$event]()"
   >
 
   <form class="data" [formGroup]="eventForm" *ngIf="eventForm" (submit)="save()">
@@ -82,4 +82,4 @@
 
   </form>
 
-</gadm-event-detail>
+</gadm-frame-detail>

@@ -1,7 +1,7 @@
-<gadm-event-detail
+<gadm-frame-detail
   *ngIf="curEvent"
   [header]="'Parto dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
-  (action)="$event(this)"
+  (action)="this[$event]()"
   >
 
   <form class="data" [formGroup]="eventForm" *ngIf="eventForm">
@@ -89,7 +89,7 @@
         </mat-form-field>
     </div>
   </form>
-</gadm-event-detail>
+</gadm-frame-detail>
 
 <gadm-modal #cattleModal state="">
   <gadm-animal-main [(animalForm)]="animalForm" [(curAnimal)]="curAnimal"></gadm-animal-main>
