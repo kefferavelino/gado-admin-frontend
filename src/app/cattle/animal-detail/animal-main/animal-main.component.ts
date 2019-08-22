@@ -46,8 +46,6 @@ export class AnimalMainComponent implements OnInit {
       startWith(''),
       switchMap(value => this.animalService.getFilteredSires(value))
     );
-
-    console.log(this.animalForm)
   }
 
   displayFn(parent?: Animal | Sire): string | undefined {

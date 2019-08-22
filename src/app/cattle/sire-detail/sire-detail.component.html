@@ -1,36 +1,12 @@
-<gadm-content-header></gadm-content-header>
+<gadm-frame-detail
+  *ngIf="curAnimal"
+  [header]="curAnimal.name + ' (' + curAnimal.breed +')'"
+  (action)="this[$event]()"
+  [nav]="nav"
+  >
 
-<div class="animal" *ngIf="curAnimal">
-  <gadm-box-collapsible class="animal__box" collapsible="false" >
-
-<!-- header -->
-
-    <div class="animal__header">
-      <h2 class="animal__id">
-        {{ curAnimal.name }} ({{curAnimal.breed}})
-      </h2>
-
-      <div class="animal__toolbar">
-        <button class="btn btn-rnd animal__nav-btn" (click)="nav_prev()" [disabled]="navPrev == null">
-          <svg class="animal__btn-icon icon">
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_before"></svg:use>
-          </svg>
-        </button>
-        <button class="btn btn-rnd animal__nav-btn" (click)="nav_next()" [disabled]="navNext == null">
-          <svg class="animal__btn-icon icon">
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_next"></svg:use>
-          </svg>
-        </button>
-      </div>
-
-      <h3 *ngIf="curAnimal.active===false" class="animal__inactive">
-        INATIVO
-      </h3>
-    </div>
-
-<!-- tabs -->
+    <!-- content -->
     <mat-tab-group class="animal__tab-group" mat-align-tabs="start">
-
 
       <!-- main data tab -->
       <mat-tab class="animal__tab">
@@ -56,11 +32,4 @@
 
     </mat-tab-group>
 
-    <div class="animal__footer-buttons">
-      <button mat-flat-button class="btn animal__footer-btn animal__footer-btn--refresh" (click)="refresh()">Desfazer</button>
-      <button mat-flat-button class="btn animal__footer-btn animal__footer-btn--save" (click)="save()">Salvar</button>
-      <button mat-flat-button class="btn animal__footer-btn animal__footer-btn--exit" (click)="navExit()">Sair</button>
-    </div>
-
-  </gadm-box-collapsible>
-</div>
+</gadm-frame-detail>

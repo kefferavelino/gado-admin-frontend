@@ -24,8 +24,10 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   currentID: string
   curAnimal: Animal|Sire
 
-  navNext: string
-  navPrev: string
+  nav: {
+    next:string
+    prev:string
+  }
 
   sires: (Sire|Animal)[]
   //initialize forms
@@ -60,8 +62,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
       )
       //gets prev and next navigation links
       this.navSubscription = this.sire.getNav(this.currentID).subscribe(nav => {
-        this.navNext = nav.next
-        this.navPrev = nav.prev
+        this.nav = nav
       })
     })
   }
@@ -73,15 +74,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     if(this.curAnimal) this.curAnimal = undefined
   }
 
-  nav_prev():void{
-    if(this.navPrev) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navPrev))
-  }
-
-  nav_next():void{
-    if(this.navNext) this.router.navigateByUrl(this.router.url.replace(this.currentID, this.navNext))
-  }
-
-  navExit(): void{
+  exit(): void{
     this.router.navigate(['cattle/sires'])
   }
 
@@ -103,6 +96,10 @@ export class SireDetailComponent implements OnInit, OnDestroy {
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!');},
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
+  }
+
+  delete(): void{
+    console.log('DELETE')
   }
 
   private _formatDate(date: string | moment.Moment|null): string|undefined {
