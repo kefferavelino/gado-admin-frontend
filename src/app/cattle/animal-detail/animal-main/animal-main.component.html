@@ -83,33 +83,28 @@
       </div>
 
       <div class="main__data--row" >
-        <mat-form-field class="main__data--sire">
-          <input matInput placeholder="Pai" formControlName="sire" [matAutocomplete]="sireAuto">
-          <mat-autocomplete #sireAuto="matAutocomplete" [displayWith]="displayFn">
-            <mat-option *ngFor="let sire of filteredSireOptions | async" [value]="sire">
-              {{sire.name}} ({{sire.breed}})
-            </mat-option>
-          </mat-autocomplete>
-          <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('sire').value)" [disabled]="!curAnimal.sire && curAnimal.sire !== null">
-            <svg class="main__data--icon icon" matSuffix>
-              <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-            </svg>
-          </button>
-        </mat-form-field>
 
-        <mat-form-field class="main__data--dam">
-          <input matInput placeholder="Mãe" formControlName="dam" [matAutocomplete]="damAuto">
-          <mat-autocomplete #damAuto="matAutocomplete" [displayWith]="displayFn">
-            <mat-option *ngFor="let dam of filteredDamOptions | async" [value]="dam">
-              {{dam.name}} ({{dam.breed}})
-            </mat-option>
-          </mat-autocomplete>
-          <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(animalForm.get('dam').value)" [disabled]="!curAnimal.dam && curAnimal.dam !== null">
-            <svg class="main__data--icon icon" matSuffix>
-              <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-            </svg>
-          </button>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--sire"
+          formControlName="sire"
+          type = "autocomplete"
+          placeholder = "Pai"
+          suffixIcon = "file-text"
+          [suffixFn] = "navToParent"
+          [options] = "filteredSireOptions"
+          [displayFn] = "displayFn"
+        ></gadm-form-field>
+
+        <gadm-form-field
+          class="main__data--dam"
+          formControlName="dam"
+          type = "autocomplete"
+          placeholder = "Mãe"
+          suffixIcon = "file-text"
+          [suffixFn] = "navToParent"
+          [options] = "filteredDamOptions"
+          [displayFn] = "displayFn"
+        ></gadm-form-field>
       </div>
 
       <div class="main__data--row first-row" formGroupName="sisbov">

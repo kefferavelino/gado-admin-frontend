@@ -1,0 +1,14 @@
+<mat-form-field class="form-field">
+  <input matInput [placeholder]="placeholder" [matAutocomplete]="autocomplete" [(ngModel)]="value">
+  <mat-autocomplete #autocomplete="matAutocomplete" [displayWith]="displayFn">
+    <mat-option *ngFor="let option of options | async" [value]="option">
+      {{ displayFn(option) }}
+    </mat-option>
+  </mat-autocomplete>
+  <button class="form-field__btn" mat-button matSuffix mat-icon-button
+    *ngIf="suffixIcon" (click)="suffixFn(value)">
+    <svg class="form-field__icon icon" matSuffix>
+      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixIcon"></svg:use>
+    </svg>
+  </button>
+</mat-form-field>

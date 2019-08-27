@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms'
+import { FormsModule }   from '@angular/forms';
 
 import { ChartsModule } from 'ng2-charts-x';
 
@@ -38,12 +40,15 @@ import { ScrollableDirective } from './directives/scrollable.directive';
 
 //pipes
 import { DynamicPipe } from './pipes/dynamic.pipe';
+import { FormFieldComponent } from './form-field/form-field.component';
 
 @NgModule({
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    FormsModule,
     ChartsModule,
+    RouterModule,
     MatTableModule,
     MatPaginatorModule,
     MatSortModule,
@@ -57,7 +62,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     MatCheckboxModule,
     MatIconModule,
     MatButtonModule,
-    MatAutocompleteModule
+    MatAutocompleteModule,
   ],
   declarations: [
     ContentHeaderComponent,
@@ -71,6 +76,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     ScrollableDirective,
     DynamicPipe,
     ModalComponent,
+    FormFieldComponent,
   ],
   exports: [
     ChartsModule,
@@ -85,6 +91,12 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     MatDatepickerModule,
     MatMomentDateModule,
     MatTabsModule,
+    MatCheckboxModule,
+    MatIconModule,
+    MatButtonModule,
+    MatAutocompleteModule,
+    ScrollableDirective,
+    DynamicPipe,
     ContentHeaderComponent,
     MarketCardComponent,
     WeatherCardComponent,
@@ -94,12 +106,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     LoadingScreenComponent,
     FeaturedTableComponent,
     ModalComponent,
-    MatCheckboxModule,
-    MatIconModule,
-    MatButtonModule,
-    MatAutocompleteModule,
-    ScrollableDirective,
-    DynamicPipe,
+    FormFieldComponent,
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }

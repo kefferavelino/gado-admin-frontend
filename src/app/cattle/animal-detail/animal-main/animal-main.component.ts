@@ -1,8 +1,9 @@
 import { Component, OnInit, Input } from '@angular/core';
+import { Router } from '@angular/router'
 import { FormGroup } from '@angular/forms';
 
 import { Observable } from 'rxjs';
-import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { switchMap, startWith, debounceTime, distinctUntilChanged, tap } from 'rxjs/operators';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -27,6 +28,7 @@ export class AnimalMainComponent implements OnInit {
   filteredSireOptions: Observable<(Animal|Sire)[]>;
 
   constructor(private global: GlobalService,
+              public router: Router,
               private animalService: AnimalDetailService) { }
 
   ngOnInit() {
@@ -49,14 +51,16 @@ export class AnimalMainComponent implements OnInit {
   }
 
   displayFn(parent?: Animal | Sire): string | undefined {
-    return parent ? `${(parent.name ? parent.name : parent.id)} (${parent.breed})` : undefined;
+    return parent ? `${(parent.name ? parent.name : parent.handlingId)} (${parent.breed})` : undefined;
   }
 
-  navToParent(parent: Animal | Sire | undefined):string[]{
-    if(parent === null || !parent) return ['.'];
-    return (parent.type === 'Sire')
+  navToParent(parent: Animal | Sire | undefined): void{
+    let nav: any
+    if(parent === null || !parent) nav = ['.'];
+    else nav = (parent.type === 'Sire')
             ? ['/cattle/sire-detail/', parent._id]
             : ['/cattle/animal-detail/', parent._id]
+    this.router.navigate(nav)
   }
 
   defineImg():string{
