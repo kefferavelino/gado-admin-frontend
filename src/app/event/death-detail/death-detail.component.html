@@ -6,44 +6,52 @@
   >
 
   <form class="data" [formGroup]="eventForm" *ngIf="eventForm">
-
     <div class="data--row first-row">
-      <mat-form-field class="data--date">
-        <input matInput [matDatepicker]="dateForm" placeholder="Data" formControlName="date">
-        <mat-datepicker-toggle matSuffix [for]="dateForm"></mat-datepicker-toggle>
-        <mat-datepicker #dateForm></mat-datepicker>
-      </mat-form-field>
+      <gadm-form-field-date
+        class="data--date"
+        formControlName="date"
+        placeholder="Data"
+      ></gadm-form-field-date>
 
-      <mat-form-field class="data--age">
-        <input matInput placeholder="Idade" formControlName="age" readonly>
-        <span matSuffix class="data__unit">
-          anos
-        </span>
-      </mat-form-field>
+      <gadm-form-field
+        readonly
+        class="data--age"
+        type="input"
+        formControlName="age"
+        placeholder="Idade"
+        suffixTxt="anos"
+      ></gadm-form-field>
     </div>
 
     <div class="data--row">
-      <mat-form-field class="data--dead">
-        <input matInput placeholder="Animal" formControlName="dead" [matAutocomplete]="deadAuto" readonly>
-        <mat-autocomplete #deadAuto="matAutocomplete" [displayWith]="displayFn">
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToAnimal(eventForm.get('dead').value)" >
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        [readonly]="!isNew"
+        class="data--dead"
+        formControlName="dead"
+        type="autocomplete"
+        placeholder="Animal"
+        suffixBtn="file-text"
+        [suffixFn]="navToAnimal"
+        [displayFn]="displayFn"
+      ></gadm-form-field>
 
-      <mat-form-field class="data--cause">
-        <input matInput placeholder="Idade" formControlName="cause">
-      </mat-form-field>
+      <gadm-form-field
+        class="data--cause"
+        type="input"
+        formControlName="cause"
+        placeholder="Causa"
+      ></gadm-form-field>
 
     </div>
 
     <div class="data--row first-row">
-        <mat-form-field class="data--obs">
-          <textarea matInput placeholder="Observação" formControlName="obs" rows="8"></textarea>
-        </mat-form-field>
+      <gadm-form-field
+        class="data--obs"
+        formControlName="obs"
+        rows="5"
+        type="textarea"
+        placeholder="Observação"
+      ></gadm-form-field>
     </div>
 
   </form>

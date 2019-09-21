@@ -6,43 +6,46 @@
   >
 
   <form class="data" [formGroup]="eventForm" *ngIf="eventForm">
-
     <div class="data--row first-row">
-      <mat-form-field class="data--date">
-        <input matInput [matDatepicker]="dateForm" placeholder="Data" formControlName="date">
-        <mat-datepicker-toggle matSuffix [for]="dateForm"></mat-datepicker-toggle>
-        <mat-datepicker #dateForm></mat-datepicker>
-      </mat-form-field>
+      <gadm-form-field-date
+        class="data--date"
+        formControlName="date"
+        placeholder="Data"
+      ></gadm-form-field-date>
     </div>
 
     <div class="data--row">
-      <mat-form-field class="data--calf">
-        <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" readonly>
-        <mat-autocomplete #calfAuto="matAutocomplete" [displayWith]="displayFn">
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToAnimal(eventForm.get('calf').value)">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        [readonly]="!isNew"
+        class="data--calf"
+        formControlName="calf"
+        type="autocomplete"
+        placeholder="Bezerro"
+        [suffixBtn]="isNew ? 'plus' : 'file-text'"
+        [suffixFn]="isNew ? newCalf : navToAnimal"
+        [displayFn]="displayFn"
+      ></gadm-form-field>
 
-      <mat-form-field class="data--dam">
-        <input matInput placeholder="Mãe" formControlName="dam" [matAutocomplete]="damAuto" readonly>
-        <mat-autocomplete #damAuto="matAutocomplete" [displayWith]="displayFn">
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--dam"
+        formControlName="dam"
+        type="autocomplete"
+        placeholder="Mãe"
+        suffixBtn="file-text"
+        [suffixFn]="navToParent"
+        [options]="filteredDamOptions"
+        [displayFn]="displayFn"
+      ></gadm-form-field>
     </div>
 
     <div class="data--row first-row">
-        <mat-form-field class="data--obs">
-          <textarea matInput placeholder="Observação" formControlName="obs" rows="8"></textarea>
-        </mat-form-field>
+      <gadm-form-field
+        class="data--obs"
+        formControlName="obs"
+        rows="5"
+        type="textarea"
+        placeholder="Observação"
+      ></gadm-form-field>
     </div>
 
   </form>
