@@ -14,13 +14,13 @@
       ></gadm-form-field-date>
 
       <gadm-form-field
-        readonly
+        [readonly]="!isNew"
         class="data--calf"
         formControlName="calf"
         type="autocomplete"
         placeholder="Bezerro"
-        suffixBtn="file-text"
-        [suffixFn]="navToAnimal"
+        [suffixBtn]="isNew ? 'plus' : 'file-text'"
+        [suffixFn]="isNew ? newCalf : navToAnimal"
         [displayFn]="displayFn"
       ></gadm-form-field>
     </div>
@@ -54,7 +54,7 @@
         class="data--mount"
         formControlName="mount"
         type="autocomplete"
-        placeholder="Pai"
+        placeholder="Monta"
         suffixBtn="file-text"
         [suffixFn]="navToMount"
         [options]="mountOptions"
@@ -62,7 +62,7 @@
       ></gadm-form-field>
 
       <gadm-form-field
-        readonly   
+        readonly
         class="data--gest"
         type="input"
         formControlName="gestation"

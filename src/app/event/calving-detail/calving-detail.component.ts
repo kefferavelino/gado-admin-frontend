@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs'
-import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { take, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { BaseEventDetailComponent } from '../base-event-detail.component'
 
@@ -10,6 +10,7 @@ import { Animal } from 'src/app/core/models/animal.model'
 
 import * as moment from 'moment';
 
+import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 @Component({
   selector: 'gadm-calving-detail',
@@ -21,7 +22,6 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   curCollection = 'calvings'
   curEvent: Birth
   mountOptions: Observable<Mount[]>
-
   gestation: number = 0
 
   eventFormSubscription: Subscription
@@ -79,11 +79,13 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     date : new FormControl(undefined),
     dam : new FormControl(undefined),
     sire : new FormControl(undefined),
-    calf : new FormControl({value: undefined, disabled: true}),
+    calf : new FormControl(undefined),
     mount: new FormControl(undefined),
-    gestation: new FormControl({value: 0, disabled: true}),
+    gestation: new FormControl(0),
     obs : new FormControl(undefined),
   })
+
+  @ViewChild('cattleModal', {static: false}) cattleModal: ModalComponent
 
   ngOnInit(){
     super.ngOnInit()
@@ -99,8 +101,13 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
         this.eventForm.get('gestation').setValue(this.gestation, {emitEvent: false})
       if(event.mount && event.mount.sire)
         this.eventForm.get('sire').setValue(event.mount.sire, {emitEvent: false})
-      if(event.calf && typeof(event.calf) === 'string')
-        this.newCalf(event.calf)
+    })
+
+    this.eventForm.get('calf').valueChanges.pipe(
+      debounceTime(3000),
+      take(1)
+    ).subscribe(calf =>{
+      this.newCalf(calf)
     })
 
   }
@@ -125,8 +132,12 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     this.router.navigate(nav)
   }
 
-  newCalf(calf?: string){
-    alert(`Adicionar Modal para o bezerro ${calf}`)
+  newCalf = (calf?: string) => {
+    this.animalForm.patchValue({
+      handlingId: calf,
+      birth: this.eventForm.get('date'),
+    })
+    this.cattleModal.show()
   }
 
   displayMount(event?: Mount): string | undefined {

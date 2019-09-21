@@ -25,6 +25,8 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   curEvent: BasicEvent
   curCollection: string
 
+  isNew: boolean
+
   nav: {
     next:string
     prev:string
@@ -58,6 +60,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.subscribe(params => {
       this.currentID = params.id
+      this.isNew = (this.currentID === 'new')
       this.eventSubscription = this.event.getEvent(this.curCollection, this.currentID).subscribe(
         event => {
            this.curEvent = event
