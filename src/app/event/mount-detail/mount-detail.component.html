@@ -5,63 +5,64 @@
   [nav]="nav"
   >
 
-  <form class="data" [formGroup]="eventForm" *ngIf="eventForm" (submit)="save()">
+  <form class="data" [formGroup]="eventForm" *ngIf="eventForm" >
     <div class="data--row first-row">
-      <mat-form-field class="data--date">
-        <input matInput [matDatepicker]="dateForm" placeholder="Data" formControlName="date">
-        <mat-datepicker-toggle matSuffix [for]="dateForm"></mat-datepicker-toggle>
-        <mat-datepicker #dateForm></mat-datepicker>
-      </mat-form-field>
+      <gadm-form-field-date
+        class="data--date"
+        formControlName="date"
+        placeholder="Data"
+      ></gadm-form-field-date>
 
-      <mat-form-field class="data--type">
-        <mat-select placeholder="Tipo" formControlName="type">
-          <mat-option *ngFor="let type of mountTypes" [value]="type.value">
-            {{type.display}}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--type"
+        formControlName="type"
+        type="select"
+        placeholder="Tipo"
+        [options]="mountTypes"
+      ></gadm-form-field>
     </div>
 
     <div class="data--row">
-      <mat-form-field class="data--dam">
-        <input matInput placeholder="Vaca" formControlName="dam" [matAutocomplete]="damAuto">
-        <mat-autocomplete #damAuto="matAutocomplete" [displayWith]="displayFn">
-          <mat-option *ngFor="let dam of filteredDamOptions | async" [value]="dam">
-            {{dam.name}} ({{dam.breed}})
-          </mat-option>
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button (click)="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--dam"
+        formControlName="dam"
+        type="autocomplete"
+        placeholder="Mãe"
+        suffixBtn="file-text"
+        [suffixFn]="navToParent"
+        [options]="filteredDamOptions"
+        [displayFn]="displayFn"
+      ></gadm-form-field>
 
-      <mat-form-field class="data--sire">
-        <input matInput placeholder="Touro" formControlName="sire" [matAutocomplete]="sireAuto">
-        <mat-autocomplete #sireAuto="matAutocomplete" [displayWith]="displayFn">
-          <mat-option *ngFor="let sire of filteredSireOptions | async" [value]="sire">
-            {{sire.name}} ({{sire.breed}})
-          </mat-option>
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button (click)="navToParent(eventForm.get('sire').value)" [disabled]="!curEvent.sire && curEvent.sire !== null">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--sire"
+        formControlName="sire"
+        type="autocomplete"
+        placeholder="Pai"
+        suffixBtn="file-text"
+        [suffixFn]="navToParent"
+        [options]="filteredSireOptions"
+        [displayFn]="displayFn"
+      ></gadm-form-field>
     </div>
 
     <div class="data--row first-row">
-      <mat-form-field class="data--check">
+      <!-- <mat-form-field class="data--check">
         <mat-select placeholder="Resultado Toque" formControlName="confirmed">
           <mat-option *ngFor="let check of pregnancyCheck" [value]="check.value">
             {{check.display}}
           </mat-option>
         </mat-select>
-      </mat-form-field>
+      </mat-form-field> -->
+      <gadm-form-field
+        class="data--check"
+        formControlName="confirmed"
+        type="select"
+        placeholder="Resultado Toque"
+        [options]="pregnancyCheck"
+      ></gadm-form-field>
 
-      <mat-form-field class="data--calving" *ngIf="eventForm.get('calving').value">
+      <!-- <mat-form-field class="data--calving" *ngIf="eventForm.get('calving').value">
         <input matInput placeholder="Parto" formControlName="calving" [matAutocomplete]="calvingAuto" readonly>
         <mat-autocomplete #calvingAuto="matAutocomplete" [displayWith]="displayCalving">
         </mat-autocomplete>
@@ -70,7 +71,17 @@
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>
         </button>
-      </mat-form-field>
+      </mat-form-field> -->
+      <gadm-form-field
+        readonly
+        class="data--calving"
+        formControlName="calving"
+        type="autocomplete"
+        placeholder="Parto"
+        suffixBtn="file-text"
+        [suffixFn]="navToCalving"
+        [displayFn]="displayCalving"
+      ></gadm-form-field>
 
 
     </div>

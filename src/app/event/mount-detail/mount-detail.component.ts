@@ -53,9 +53,9 @@ export class MountDetailComponent extends BaseEventDetailComponent{
     console.log(event)
   }
 
-  navToCalving(calvingId: string):string[]{
-    return ['/cattle/animal-detail/', calvingId]
-  }
+  navToCalving(calving: Birth): void{
+    let nav = ['/event/calving-detail/', calving._id]
+    this.router.navigate(nav)  }
 
   displayCalving(event?: Birth): string | undefined {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.calf.name} (${event.calf.breed})` : undefined;
