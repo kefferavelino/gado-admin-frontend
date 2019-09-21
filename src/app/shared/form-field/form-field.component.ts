@@ -1,4 +1,5 @@
-import { Component,  Input, forwardRef } from '@angular/core';
+import { Component, OnInit, Input, forwardRef } from '@angular/core';
+import { isObservable, of } from "rxjs";
 import { Router } from '@angular/router'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR  } from '@angular/forms';
 
@@ -15,22 +16,28 @@ import { Observable } from 'rxjs';
     multi: true
   }],
 })
-export class FormFieldComponent implements ControlValueAccessor {
+export class FormFieldComponent implements ControlValueAccessor, OnInit {
 
-  @Input() type: 'autocomplete' | 'input' | 'textarea'
+  @Input() type: 'autocomplete' | 'input' | 'select' | 'textarea'
 
-  @Input() options: Observable<any[]>
-  @Input() displayFn: Function
+  @Input() options: Observable<any[]> | any[]
+  @Input() displayFn: Function = (opt) => opt
   @Input() placeholder: string
 
   @Input() suffixIcon: string
-  @Input() suffixFn: Function = ()=>{}
+  @Input() suffixFn: Function = () => {}
 
   onChange: any = (_: any) => {}
   onTouch: any = () => {}
   val: any = this.value // this is the updated value that the class accesses
 
   constructor(public router: Router) { }
+
+  ngOnInit(){
+    if(!isObservable(this.options)){
+      this.options = of(this.options)
+    }
+  }
 
   get value() {
     return this.val

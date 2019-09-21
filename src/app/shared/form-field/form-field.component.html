@@ -1,14 +1,43 @@
-<mat-form-field class="form-field">
-  <input matInput [placeholder]="placeholder" [matAutocomplete]="autocomplete" [(ngModel)]="value">
-  <mat-autocomplete #autocomplete="matAutocomplete" [displayWith]="displayFn">
-    <mat-option *ngFor="let option of options | async" [value]="option">
-      {{ displayFn(option) }}
-    </mat-option>
-  </mat-autocomplete>
-  <button class="form-field__btn" mat-button matSuffix mat-icon-button
-    *ngIf="suffixIcon" (click)="suffixFn(value)">
-    <svg class="form-field__icon icon" matSuffix>
-      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixIcon"></svg:use>
-    </svg>
-  </button>
-</mat-form-field>
+<div class="form-container" [ngSwitch]="type">
+
+  <!-- AUTOCOMPLETE -->
+  <mat-form-field class="form-field" *ngSwitchCase = "'autocomplete'">
+
+
+    <input matInput [placeholder]="placeholder" [matAutocomplete]="autocomplete" [(ngModel)]="value">
+    <mat-autocomplete #autocomplete="matAutocomplete" [displayWith]="displayFn">
+      <mat-option *ngFor="let option of options | async" [value]="option">
+        {{ displayFn(option) }}
+      </mat-option>
+    </mat-autocomplete>
+
+
+
+    <button class="form-field__btn" mat-button matSuffix mat-icon-button
+      *ngIf="suffixIcon" (click)="suffixFn(value)">
+      <svg class="form-field__icon icon" matSuffix>
+        <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixIcon"></svg:use>
+      </svg>
+    </button>
+
+
+  </mat-form-field>
+
+  <!-- INPUT -->
+  <mat-form-field class="form-field" *ngSwitchCase = "'input'">
+    <input matInput [placeholder]="placeholder" [(ngModel)]="value">
+
+    <button class="form-field__btn" mat-button matSuffix mat-icon-button
+      *ngIf="suffixIcon" (click)="suffixFn(value)">
+      <svg class="form-field__icon icon" matSuffix>
+        <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixIcon"></svg:use>
+      </svg>
+    </button>
+
+  </mat-form-field>
+
+  <div *ngSwitchDefault>
+    {{type}}
+  </div>
+
+</div>

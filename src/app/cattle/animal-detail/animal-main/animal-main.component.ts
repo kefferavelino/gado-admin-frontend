@@ -54,6 +54,10 @@ export class AnimalMainComponent implements OnInit {
     return parent ? `${(parent.name ? parent.name : parent.handlingId)} (${parent.breed})` : undefined;
   }
 
+  displayFnSelect(opt: any): string {
+    return opt.value
+  }
+
   navToParent(parent: Animal | Sire | undefined): void{
     let nav: any
     if(parent === null || !parent) nav = ['.'];
