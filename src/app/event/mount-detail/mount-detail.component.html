@@ -30,7 +30,7 @@
             {{dam.name}} ({{dam.breed}})
           </mat-option>
         </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
+        <button class="main__btn" mat-button matSuffix mat-icon-button (click)="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam && curEvent.dam !== null">
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>
@@ -44,7 +44,7 @@
             {{sire.name}} ({{sire.breed}})
           </mat-option>
         </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('sire').value)" [disabled]="!curEvent.sire && curEvent.sire !== null">
+        <button class="main__btn" mat-button matSuffix mat-icon-button (click)="navToParent(eventForm.get('sire').value)" [disabled]="!curEvent.sire && curEvent.sire !== null">
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>
@@ -65,7 +65,7 @@
         <input matInput placeholder="Parto" formControlName="calving" [matAutocomplete]="calvingAuto" readonly>
         <mat-autocomplete #calvingAuto="matAutocomplete" [displayWith]="displayCalving">
         </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button *ngIf="eventForm.get('calving').value" [routerLink]="['/event/calving-detail/', eventForm.get('calving').value._id]">
+        <button class="main__btn" mat-button matSuffix mat-icon-button *ngIf="eventForm.get('calving').value" (click)="['/event/calving-detail/', eventForm.get('calving').value._id]">
           <svg class="data--icon icon" matSuffix>
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
           </svg>

@@ -7,88 +7,80 @@
 
   <form class="data" [formGroup]="eventForm" *ngIf="eventForm">
     <div class="data--row first-row">
-      <mat-form-field class="data--date">
-        <input matInput [matDatepicker]="dateForm" placeholder="Data" formControlName="date">
-        <mat-datepicker-toggle matSuffix [for]="dateForm"></mat-datepicker-toggle>
-        <mat-datepicker #dateForm></mat-datepicker>
-      </mat-form-field>
+      <gadm-form-field-date
+        class="data--date"
+        formControlName="date"
+        placeholder="Data"
+      ></gadm-form-field-date>
 
-      <mat-form-field class="data--calf">
-        <input matInput placeholder="Bezerro" formControlName="calf" [matAutocomplete]="calfAuto" [readonly]="this.currentID !=='new'">
-        <mat-autocomplete #calfAuto="matAutocomplete" [displayWith]="displayFn">
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToAnimal(eventForm.get('calf').value)" *ngIf="curEvent.calf">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-        <button class="main__btn" mat-button matSuffix mat-icon-button (click)="cattleModal.show()" *ngIf="!curEvent.calf">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-plus"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        readonly
+        class="data--calf"
+        formControlName="calf"
+        type="autocomplete"
+        placeholder="Bezerro"
+        suffixBtn="file-text"
+        [suffixFn]="navToAnimal"
+        [displayFn]="displayFn"
+      ></gadm-form-field>
     </div>
 
     <div class="data--row">
-      <mat-form-field class="data--dam">
-        <input matInput placeholder="Vaca" formControlName="dam" [matAutocomplete]="damAuto">
-        <mat-autocomplete #damAuto="matAutocomplete" [displayWith]="displayFn">
-          <mat-option *ngFor="let dam of filteredDamOptions | async" [value]="dam">
-            {{dam.name}} ({{dam.breed}})
-          </mat-option>
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('dam').value)" [disabled]="!curEvent.dam">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--dam"
+        formControlName="dam"
+        type="autocomplete"
+        placeholder="Mãe"
+        suffixBtn="file-text"
+        [suffixFn]="navToParent"
+        [options]="filteredDamOptions"
+        [displayFn]="displayFn"
+      ></gadm-form-field>
 
-      <mat-form-field class="data--sire">
-        <input matInput placeholder="Touro" formControlName="sire" [matAutocomplete]="sireAuto">
-        <mat-autocomplete #sireAuto="matAutocomplete" [displayWith]="displayFn">
-          <mat-option *ngFor="let sire of filteredSireOptions | async" [value]="sire">
-            {{sire.name}} ({{sire.breed}})
-          </mat-option>
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="navToParent(eventForm.get('sire').value)" [disabled]="!curEvent.sire && curEvent.sire !== null">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--sire"
+        formControlName="sire"
+        type="autocomplete"
+        placeholder="Pai"
+        suffixBtn="file-text"
+        [suffixFn]="navToParent"
+        [options]="filteredSireOptions"
+        [displayFn]="displayFn"
+      ></gadm-form-field>
     </div>
 
     <div class="data--row first-row">
-      <mat-form-field class="data--mount">
-        <input matInput placeholder="Monta" formControlName="mount" [matAutocomplete]="mountAuto">
-        <mat-autocomplete #mountAuto="matAutocomplete" [displayWith]="_displayMount">
-          <mat-option *ngFor="let mount of mountOptions | async" [value]="mount">
-            {{mount.date | date: 'dd/MM/yyyy'}} | {{mount.type}} | {{mount.sire.name}}
-          </mat-option>
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button *ngIf="eventForm.get('mount').value" [routerLink]="['/event/mount-detail/', eventForm.get('mount').value._id]">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--mount"
+        formControlName="mount"
+        type="autocomplete"
+        placeholder="Pai"
+        suffixBtn="file-text"
+        [suffixFn]="navToMount"
+        [options]="mountOptions"
+        [displayFn]="displayMount"
+      ></gadm-form-field>
 
-      <mat-form-field class="data--gest">
-        <input matInput placeholder="Gestação" [value]="gestation" readonly>
-        <span matSuffix class="data__unit">
-          dias
-        </span>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--gest"
+        type="input"
+        formControlName="gestation"
+        placeholder="Gestação"
+        suffixTxt="dias"
+      ></gadm-form-field>
 
     </div>
 
     <div class="data--row first-row">
-        <mat-form-field class="data--obs">
-          <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
-        </mat-form-field>
+        <gadm-form-field
+          class="data--obs"
+          formControlName="obs"
+          rows="5"
+          type="textarea"
+          placeholder="Observação"
+        ></gadm-form-field>
     </div>
+    
   </form>
 </gadm-frame-detail>
 

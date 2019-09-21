@@ -137,19 +137,23 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   }
 
   displayFn(parent?: Animal | Sire): string | undefined {
-    return parent ? `${(parent.name ? parent.name : parent.id)} (${parent.breed})` : undefined;
+    return parent ? `${(parent.name ? parent.name : parent.handlingId)} (${parent.breed})` : undefined;
   }
 
-  navToParent(parent: Animal | Sire | undefined):string[]{
-    if(parent === null || !parent) return ['.'];
-    return (parent.type === 'Sire')
+  navToParent(parent: Animal | Sire | undefined): void{
+    let nav: any
+    if(parent === null || !parent) nav = ['.'];
+    else nav = (parent.type === 'Sire')
             ? ['/cattle/sire-detail/', parent._id]
             : ['/cattle/animal-detail/', parent._id]
+    this.router.navigate(nav)
   }
 
   navToAnimal(animal: Animal | undefined):string[]{
+    let nav:any
     if(animal === null || !animal) return ['.'];
-    return ['/cattle/animal-detail/', animal._id]
+    else nav = ['/cattle/animal-detail/', animal._id]
+    this.router.navigate(nav)
   }
 
   //private functions

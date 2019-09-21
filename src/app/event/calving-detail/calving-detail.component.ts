@@ -79,8 +79,9 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     date : new FormControl(undefined),
     dam : new FormControl(undefined),
     sire : new FormControl(undefined),
-    calf : new FormControl({undefined, disabled: true}),
+    calf : new FormControl({value: undefined, disabled: true}),
     mount: new FormControl(undefined),
+    gestation: new FormControl({value: 0, disabled: true}),
     obs : new FormControl(undefined),
   })
 
@@ -95,6 +96,7 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
         this.mountOptions = this.event.getAllMountsByDam(event.dam._id)
       if(event.mount && event.mount.date && event.date)
         this.gestation = moment(event.date).diff(event.mount.date, 'days')
+        this.eventForm.get('gestation').setValue(this.gestation, {emitEvent: false})
       if(event.mount && event.mount.sire)
         this.eventForm.get('sire').setValue(event.mount.sire, {emitEvent: false})
       if(event.calf && typeof(event.calf) === 'string')
@@ -118,15 +120,16 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     console.log(event)
   }
 
-  navToCalving(calvingId: string):string[]{
-    return ['/event/mount-detail/', calvingId]
+  navToMount(mount: Mount): void{
+    let nav = ['/event/mount-detail/', mount._id]
+    this.router.navigate(nav)
   }
 
   newCalf(calf?: string){
     alert(`Adicionar Modal para o bezerro ${calf}`)
   }
 
-  private _displayMount(event?: Mount): string | undefined {
+  displayMount(event?: Mount): string | undefined {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.type} | ${event.sire.name}` : undefined;
   }
 
