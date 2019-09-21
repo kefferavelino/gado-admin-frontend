@@ -1,7 +1,12 @@
 @import 'variables';
 
-.form-field{
+.form-container{
+  width: 100%;
+}
 
+.form-field{
+  width: 100%;
+  
   &__img-container{
 
   }
@@ -25,7 +30,7 @@
     height: 1.3rem;
   }
 
-  &__unit{
+  &__suffix-txt{
     font-size: 1.2rem;
   }
 

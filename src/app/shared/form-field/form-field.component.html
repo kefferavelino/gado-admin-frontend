@@ -1,43 +1,59 @@
-<div class="form-container" [ngSwitch]="type">
-
-  <!-- AUTOCOMPLETE -->
-  <mat-form-field class="form-field" *ngSwitchCase = "'autocomplete'">
+<div class="form-container" >
 
 
-    <input matInput [placeholder]="placeholder" [matAutocomplete]="autocomplete" [(ngModel)]="value">
-    <mat-autocomplete #autocomplete="matAutocomplete" [displayWith]="displayFn">
-      <mat-option *ngFor="let option of options | async" [value]="option">
-        {{ displayFn(option) }}
-      </mat-option>
-    </mat-autocomplete>
+  <mat-form-field class="form-field" [ngSwitch]="type" >
 
+    <!-- AUTOCOMPLETE -->
+    <div class="form-field-option" *ngSwitchCase = "'autocomplete'">
+      <input matInput [placeholder]="placeholder" [matAutocomplete]="autocomplete" [(ngModel)]="value">
+      <mat-autocomplete #autocomplete="matAutocomplete" [displayWith]="displayFn">
+        <mat-option *ngFor="let option of options | async" [value]="option">
+          {{ displayFn(option) }}
+        </mat-option>
+      </mat-autocomplete>
+    </div>
 
+    <!-- INPUT -->
+    <div class="form-field-option" *ngSwitchCase = "'input'">
+      <input matInput [placeholder]="placeholder" [(ngModel)]="value">
+    </div>
 
+    <!-- SELECT -->
+    <div class="form-field-option" *ngSwitchCase = "'select'">
+      <mat-select [placeholder]="placeholder" [(ngModel)]="value">
+        <mat-option *ngFor="let option of options | async" [value]="option.value">
+          {{option.value}}
+        </mat-option>
+      </mat-select>
+    </div>
+
+    <!-- TEXTAREA -->
+    <div class="form-field-option" *ngSwitchCase = "'textarea'">
+      <textarea matInput [placeholder]="placeholder" [(ngModel)]="value" [rows]="rows"></textarea>
+    </div>
+
+    <div class="form-field-option" *ngSwitchDefault>
+      {{type}}
+    </div>
+
+    <!-- SUFFIXES -->
     <button class="form-field__btn" mat-button matSuffix mat-icon-button
-      *ngIf="suffixIcon" (click)="suffixFn(value)">
+            *ngIf="suffixBtn" (click)="suffixFn(value)">
       <svg class="form-field__icon icon" matSuffix>
-        <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixIcon"></svg:use>
+        <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixBtn"></svg:use>
       </svg>
     </button>
 
-
-  </mat-form-field>
-
-  <!-- INPUT -->
-  <mat-form-field class="form-field" *ngSwitchCase = "'input'">
-    <input matInput [placeholder]="placeholder" [(ngModel)]="value">
-
-    <button class="form-field__btn" mat-button matSuffix mat-icon-button
-      *ngIf="suffixIcon" (click)="suffixFn(value)">
+    <span matSuffix *ngIf="suffixIcon">
       <svg class="form-field__icon icon" matSuffix>
         <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixIcon"></svg:use>
       </svg>
-    </button>
+    </span>
+
+    <span matSuffix *ngIf="suffixTxt" class="form-field__suffix-txt">
+      {{suffixTxt}}
+    </span>
 
   </mat-form-field>
-
-  <div *ngSwitchDefault>
-    {{type}}
-  </div>
 
 </div>

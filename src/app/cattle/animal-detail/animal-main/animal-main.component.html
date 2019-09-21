@@ -12,89 +12,87 @@
         <gadm-form-field
           class="main__data--id"
           formControlName="handlingId"
-          type = "input"
-          placeholder = "No. Manejo"
-          suffixIcon = "price-tag"
+          type="input"
+          placeholder="No. Manejo"
+          suffixIcon="price-tag"
         ></gadm-form-field>
-<!--
-        <mat-form-field class="main__data--sex">
-          <mat-select placeholder="Sexo" formControlName="sex">
-            <mat-option *ngFor="let sex of sexOptions" [value]="sex.value">
-              {{sex.value}}
-            </mat-option>
-          </mat-select>
-        </mat-form-field> -->
 
         <gadm-form-field
           class="main__data--sex"
           formControlName="sex"
-          type = "autocomplete"
-          placeholder = "Sexo"
-          [options] = "sexOptions"
-          [displayFn] = "displayFnSelect"
+          type="select"
+          placeholder="Sexo"
+          [options]="sexOptions"
         ></gadm-form-field>
 
-        <mat-form-field class="main__data--breed">
-          <mat-select placeholder="Raça" formControlName="breed">
-            <mat-option *ngFor="let breed of breedOptions" [value]="breed.value">
-              {{breed.value}}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--breed"
+          formControlName="breed"
+          type="select"
+          placeholder="Raça"
+          [options]="breedOptions"
+        ></gadm-form-field>
 
-        <mat-form-field class="main__data--color">
-          <input matInput placeholder="Cor" formControlName="color">
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--color"
+          formControlName="color"
+          type="input"
+          placeholder="Cor"
+        ></gadm-form-field>
 
-        <!-- <mat-form-field class="main__data--name">
-          <input matInput placeholder="Nome" formControlName="name">
-        </mat-form-field> -->
         <gadm-form-field
           class="main__data--name"
           formControlName="name"
-          type = "input"
-          placeholder = "Nome"
+          type="input"
+          placeholder="Nome"
         ></gadm-form-field>
       </div>
 
       <div class="main__data--row">
-        <mat-form-field class="main__data--brand">
-          <input matInput placeholder="Marca" formControlName="brand">
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--brand"
+          formControlName="brand"
+          type="input"
+          placeholder="Marca"
+        ></gadm-form-field>
 
-        <mat-form-field class="main__data--breeder">
-          <input matInput placeholder="Criador" formControlName="breeder">
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--breeder"
+          formControlName="breeder"
+          type="input"
+          placeholder="Criador"
+        ></gadm-form-field>
 
-        <mat-form-field class="main__data--class">
-          <mat-select placeholder="Classe" formControlName="class">
-            <mat-option *ngFor="let class of classOptions" [value]="class.value">
-              {{class.value}}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--class"
+          formControlName="class"
+          type="select"
+          placeholder="Classe"
+          [options]="classOptions"
+        ></gadm-form-field>
 
-        <mat-form-field class="main__data--lot">
-          <input matInput placeholder="Lote" formControlName="lot">
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--lot"
+          formControlName="lot"
+          type="input"
+          placeholder="Lote"
+        ></gadm-form-field>
       </div>
 
       <div class="main__data--row">
-        <mat-form-field class="main__data--weight">
-          <input matInput placeholder="Peso" >
-          <span matSuffix>
-            <svg class="main__data--icon icon" matSuffix>
-              <svg:use xlink:href="/assets/svg/sprites.svg#icon-weight"></svg:use>
-            </svg>
-          </span>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--weight"
+          type="input"
+          placeholder="Peso"
+          suffixIcon="weight"
+        ></gadm-form-field>
 
-        <mat-form-field class="main__data--weight-rate" readonly>
-          <input matInput placeholder="GMD" >
-          <span matSuffix class="main__unit">
-            Kg/dia
-          </span>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--weight-rate"
+          type="input"
+          placeholder="GMD"
+          suffixTxt="Kg/dia"
+        ></gadm-form-field>
       </div>
 
       <div class="main__data--row" >
@@ -102,87 +100,97 @@
         <gadm-form-field
           class="main__data--sire"
           formControlName="sire"
-          type = "autocomplete"
-          placeholder = "Pai"
-          suffixIcon = "file-text"
-          [suffixFn] = "navToParent"
-          [options] = "filteredSireOptions"
-          [displayFn] = "displayFn"
+          type="autocomplete"
+          placeholder="Pai"
+          suffixBtn="file-text"
+          [suffixFn]="navToParent"
+          [options]="filteredSireOptions"
+          [displayFn]="displayFn"
         ></gadm-form-field>
 
         <gadm-form-field
           class="main__data--dam"
           formControlName="dam"
-          type = "autocomplete"
-          placeholder = "Mãe"
-          suffixIcon = "file-text"
-          [suffixFn] = "navToParent"
-          [options] = "filteredDamOptions"
-          [displayFn] = "displayFn"
+          type="autocomplete"
+          placeholder="Mãe"
+          suffixBtn="file-text"
+          [suffixFn]="navToParent"
+          [options]="filteredDamOptions"
+          [displayFn]="displayFn"
         ></gadm-form-field>
       </div>
 
       <div class="main__data--row first-row" formGroupName="sisbov">
-        <mat-form-field class="main__data--sisbov">
-          <input matInput placeholder="Sisbov" formControlName="id">
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--sisbov"
+          formControlName="id"
+          type="input"
+          placeholder="Sisbov"
+        ></gadm-form-field>
 
-        <mat-form-field class="main__data--sisbovDate">
-          <input matInput [matDatepicker]="sisbovDate" placeholder="Data Registro" formControlName="date">
-          <mat-datepicker-toggle matSuffix [for]="sisbovDate"></mat-datepicker-toggle>
-          <mat-datepicker #sisbovDate></mat-datepicker>
-        </mat-form-field>
+        <gadm-form-field-date
+          class="main__data--sisbovDate"
+          formControlName="date"
+          placeholder="Data Registro"
+        ></gadm-form-field-date>
       </div>
 
       <div class="main__data--row first-row" >
-        <mat-form-field class="main__data--birth">
-          <input matInput [matDatepicker]="birthForm" placeholder="Nascimento" formControlName="birth">
-          <mat-datepicker-toggle matSuffix [for]="birthForm"></mat-datepicker-toggle>
-          <mat-datepicker #birthForm></mat-datepicker>
-        </mat-form-field>
 
-        <mat-form-field class="main__data--age">
-          <input matInput placeholder="Idade" formControlName="age" readonly>
-        </mat-form-field>
+        <gadm-form-field-date
+          class="main__data--birth"
+          formControlName="birth"
+          placeholder="Nascimento"
+        ></gadm-form-field-date>
 
-        <mat-form-field class="main__data--weight">
-          <input matInput placeholder="Peso">
-          <span matSuffix>
-            <svg class="main__data--icon icon" matSuffix>
-              <svg:use xlink:href="/assets/svg/sprites.svg#icon-weight"></svg:use>
-            </svg>
-          </span>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--age"
+          formControlName="age"
+          type="input"
+          placeholder="Idade"
+        ></gadm-form-field>
+
+        <gadm-form-field
+          class="main__data--weight"
+          type="input"
+          placeholder="Peso"
+          suffixIcon="weight"
+        ></gadm-form-field>
       </div>
+
       <div class="main__data--row">
 
       </div>
 
       <div class="main__data--row first-row" formGroupName="weaning">
-        <mat-form-field class="main__data--weaning">
-          <input matInput [matDatepicker]="weaning" placeholder="Desmama" formControlName="date">
-          <mat-datepicker-toggle matSuffix [for]="weaning"></mat-datepicker-toggle>
-          <mat-datepicker #weaning></mat-datepicker>
-        </mat-form-field>
+        <gadm-form-field-date
+          class="main__data--weaning"
+          formControlName="date"
+          placeholder="Desmama"
+        ></gadm-form-field-date>
 
-        <mat-form-field class="main__data--age">
-          <input matInput placeholder="Idade" readonly>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--age"
+          type="input"
+          placeholder="Idade"
+        ></gadm-form-field>
 
-        <mat-form-field class="main__data--weight">
-          <input matInput placeholder="Peso" formControlName="weight">
-          <span matSuffix>
-            <svg class="main__data--icon icon" matSuffix>
-              <svg:use xlink:href="/assets/svg/sprites.svg#icon-weight"></svg:use>
-            </svg>
-          </span>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--weight"
+          type="input"
+          placeholder="Peso"
+          suffixIcon="weight"
+        ></gadm-form-field>
       </div>
 
       <div class="main__data--row">
-        <mat-form-field class="main__data--obs">
-          <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
-        </mat-form-field>
+        <gadm-form-field
+          class="main__data--obs"
+          formControlName="obs"
+          rows="5"
+          type="textarea"
+          placeholder="Observação"
+        ></gadm-form-field>
       </div>
 
   </form>

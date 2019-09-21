@@ -21,10 +21,13 @@ export class FormFieldComponent implements ControlValueAccessor, OnInit {
   @Input() type: 'autocomplete' | 'input' | 'select' | 'textarea'
 
   @Input() options: Observable<any[]> | any[]
-  @Input() displayFn: Function = (opt) => opt
+  @Input() displayFn: Function = (opt: any) => opt
   @Input() placeholder: string
+  @Input() rows: number = 5 //for TEXTAREA
 
   @Input() suffixIcon: string
+  @Input() suffixBtn: string
+  @Input() suffixTxt: string
   @Input() suffixFn: Function = () => {}
 
   onChange: any = (_: any) => {}

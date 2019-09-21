@@ -34,13 +34,14 @@ import { ChartCardComponent } from './chart-card/chart-card.component';
 import { LoadingScreenComponent } from './loading-screen/loading-screen.component';
 import { FeaturedTableComponent } from './featured-table/featured-table.component';
 import { ModalComponent } from './modal/modal.component';
+import { FormFieldComponent } from './form-field/form-field.component';
+import { FormFieldDateComponent } from './form-field-date/form-field-date.component';
 
 //directives
 import { ScrollableDirective } from './directives/scrollable.directive';
 
 //pipes
 import { DynamicPipe } from './pipes/dynamic.pipe';
-import { FormFieldComponent } from './form-field/form-field.component';
 
 @NgModule({
   imports: [
@@ -77,6 +78,7 @@ import { FormFieldComponent } from './form-field/form-field.component';
     DynamicPipe,
     ModalComponent,
     FormFieldComponent,
+    FormFieldDateComponent,
   ],
   exports: [
     ChartsModule,
@@ -107,6 +109,7 @@ import { FormFieldComponent } from './form-field/form-field.component';
     FeaturedTableComponent,
     ModalComponent,
     FormFieldComponent,
+    FormFieldDateComponent,
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }
