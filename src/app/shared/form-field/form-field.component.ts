@@ -22,6 +22,7 @@ export class FormFieldComponent implements ControlValueAccessor, OnInit {
   @Input() readonly: any
 
   @Input() options: Observable<any[]> | any[] = []
+  @Input() optDisplay: string = 'value'
   @Input() displayFn: Function = (opt: any) => opt
   @Input() placeholder: string
   @Input() rows: number = 5 //for TEXTAREA

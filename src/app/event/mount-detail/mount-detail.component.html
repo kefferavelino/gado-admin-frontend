@@ -19,6 +19,7 @@
         type="select"
         placeholder="Tipo"
         [options]="mountTypes"
+        optDisplay="display"
       ></gadm-form-field>
     </div>
 
@@ -47,31 +48,15 @@
     </div>
 
     <div class="data--row first-row">
-      <!-- <mat-form-field class="data--check">
-        <mat-select placeholder="Resultado Toque" formControlName="confirmed">
-          <mat-option *ngFor="let check of pregnancyCheck" [value]="check.value">
-            {{check.display}}
-          </mat-option>
-        </mat-select>
-      </mat-form-field> -->
       <gadm-form-field
         class="data--check"
         formControlName="confirmed"
         type="select"
         placeholder="Resultado Toque"
         [options]="pregnancyCheck"
+        optDisplay="display"
       ></gadm-form-field>
 
-      <!-- <mat-form-field class="data--calving" *ngIf="eventForm.get('calving').value">
-        <input matInput placeholder="Parto" formControlName="calving" [matAutocomplete]="calvingAuto" readonly>
-        <mat-autocomplete #calvingAuto="matAutocomplete" [displayWith]="displayCalving">
-        </mat-autocomplete>
-        <button class="main__btn" mat-button matSuffix mat-icon-button *ngIf="eventForm.get('calving').value" (click)="['/event/calving-detail/', eventForm.get('calving').value._id]">
-          <svg class="data--icon icon" matSuffix>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
-          </svg>
-        </button>
-      </mat-form-field> -->
       <gadm-form-field
         readonly
         class="data--calving"
@@ -82,16 +67,17 @@
         [suffixFn]="navToCalving"
         [displayFn]="displayCalving"
       ></gadm-form-field>
-
-
     </div>
 
     <div class="data--row first-row">
-        <mat-form-field class="data--obs">
-          <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
-        </mat-form-field>
+      <gadm-form-field
+        class="data--obs"
+        formControlName="obs"
+        rows="5"
+        type="textarea"
+        placeholder="Observação"
+      ></gadm-form-field>
     </div>
 
   </form>
-
 </gadm-frame-detail>

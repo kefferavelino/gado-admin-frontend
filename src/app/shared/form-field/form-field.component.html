@@ -22,7 +22,7 @@
     <div class="form-field-option" *ngSwitchCase = "'select'">
       <mat-select [placeholder]="placeholder" [(ngModel)]="value">
         <mat-option *ngFor="let option of options | async" [value]="option.value">
-          {{option.value}}
+          {{option[optDisplay]}}
         </mat-option>
       </mat-select>
     </div>
