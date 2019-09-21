@@ -19,6 +19,7 @@ import { Observable } from 'rxjs';
 export class FormFieldComponent implements ControlValueAccessor, OnInit {
 
   @Input() type: 'autocomplete' | 'input' | 'select' | 'textarea'
+  @Input() readonly: any
 
   @Input() options: Observable<any[]> | any[] = []
   @Input() displayFn: Function = (opt: any) => opt

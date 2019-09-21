@@ -5,7 +5,7 @@
 
     <!-- AUTOCOMPLETE -->
     <div class="form-field-option" *ngSwitchCase = "'autocomplete'">
-      <input matInput [placeholder]="placeholder" [matAutocomplete]="autocomplete" [(ngModel)]="value">
+      <input matInput [placeholder]="placeholder" [matAutocomplete]="autocomplete" [(ngModel)]="value" [readonly]="readonly">
       <mat-autocomplete #autocomplete="matAutocomplete" [displayWith]="displayFn">
         <mat-option *ngFor="let option of options | async" [value]="option">
           {{ displayFn(option) }}
@@ -15,7 +15,7 @@
 
     <!-- INPUT -->
     <div class="form-field-option" *ngSwitchCase = "'input'">
-      <input matInput [placeholder]="placeholder" [(ngModel)]="value">
+      <input matInput [placeholder]="placeholder" [(ngModel)]="value" [readonly]="readonly">
     </div>
 
     <!-- SELECT -->
@@ -29,7 +29,7 @@
 
     <!-- TEXTAREA -->
     <div class="form-field-option" *ngSwitchCase = "'textarea'">
-      <textarea matInput [placeholder]="placeholder" [(ngModel)]="value" [rows]="rows"></textarea>
+      <textarea matInput [placeholder]="placeholder" [(ngModel)]="value" [rows]="rows" [readonly]="readonly"></textarea>
     </div>
 
     <div class="form-field-option" *ngSwitchDefault>
