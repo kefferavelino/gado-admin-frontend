@@ -91,7 +91,7 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     super.ngOnInit()
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
-      debounceTime(1000),
+      debounceTime(5),
       distinctUntilChanged(),
     ).subscribe(event => {
       if(event.dam && event.dam._id)
@@ -104,10 +104,10 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     })
 
     this.eventForm.get('calf').valueChanges.pipe(
-      debounceTime(3000),
+      debounceTime(1500),
       take(1)
     ).subscribe(calf =>{
-      this.newCalf(calf)
+      if(this.isNew) this.newCalf(calf)
     })
 
   }

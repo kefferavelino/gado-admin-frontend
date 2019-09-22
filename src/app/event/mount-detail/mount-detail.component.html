@@ -58,6 +58,7 @@
       ></gadm-form-field>
 
       <gadm-form-field
+        *ngIf="eventForm.get('calving').value"
         readonly
         class="data--calving"
         formControlName="calving"
