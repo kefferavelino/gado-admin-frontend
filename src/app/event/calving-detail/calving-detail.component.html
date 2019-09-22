@@ -56,8 +56,8 @@
         formControlName="mount"
         type="autocomplete"
         placeholder="Monta"
-        suffixBtn="file-text"
-        [suffixFn]="navToMount"
+        [suffixBtn]="!hasMount ? 'plus' : 'file-text'"
+        [suffixFn]="!hasMount ? newMount : navToMount"
         [options]="mountOptions"
         [displayFn]="displayMount"
       ></gadm-form-field>
@@ -88,4 +88,8 @@
 
 <gadm-modal #cattleModal state="">
   <gadm-animal-main [(animalForm)]="animalForm" [(curAnimal)]="curAnimal"></gadm-animal-main>
+</gadm-modal>
+
+<gadm-modal #mountModal state="">
+  MountTest
 </gadm-modal>

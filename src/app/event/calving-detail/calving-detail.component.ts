@@ -24,6 +24,8 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   mountOptions: Observable<Mount[]>
   gestation: number = 0
 
+  hasMount: boolean = false
+
   eventFormSubscription: Subscription
 
   //initialize forms
@@ -86,23 +88,30 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   })
 
   @ViewChild('cattleModal', {static: false}) cattleModal: ModalComponent
+  @ViewChild('mountModal', {static: false}) mountModal: ModalComponent
 
   ngOnInit(){
     super.ngOnInit()
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
-      debounceTime(5),
+      debounceTime(10),
       distinctUntilChanged(),
     ).subscribe(event => {
+      //sets hasMount flag
+      this.hasMount = !!event.mount
+      //updates mounts options based on dam selection
       if(event.dam && event.dam._id)
         this.mountOptions = this.event.getAllMountsByDam(event.dam._id)
+      //updates gestation based on mount and date
       if(event.mount && event.mount.date && event.date)
         this.gestation = moment(event.date).diff(event.mount.date, 'days')
         this.eventForm.get('gestation').setValue(this.gestation, {emitEvent: false})
+      //updates sires when mount changes
       if(event.mount && event.mount.sire)
         this.eventForm.get('sire').setValue(event.mount.sire, {emitEvent: false})
     })
 
+    //opens cattle modal when added calf number
     this.eventForm.get('calf').valueChanges.pipe(
       debounceTime(1500),
       take(1)
@@ -138,6 +147,10 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
       birth: this.eventForm.get('date'),
     })
     this.cattleModal.show()
+  }
+
+  newMount = (mount?: string) => {
+    this.mountModal.show()
   }
 
   displayMount(event?: Mount): string | undefined {
