@@ -24,8 +24,13 @@ export class ModalComponent implements OnInit {
     this.isOpen = false
   }
 
+  closeByClickOutside(id: string): void {
+    if(id === 'modal'){
+      this.close()
+    }
+  }
+
   toggle(): void{
     this.isOpen = !this.isOpen
   }
-
 }
