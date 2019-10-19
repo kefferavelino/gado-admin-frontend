@@ -20,10 +20,7 @@ export class AnimalMainComponent implements OnInit {
   @Input() curAnimal: Animal
   @Input() animalForm: FormGroup
 
-  sexOptions = this.global.sexOptions
   breedOptions = this.global.breedOptions
-  classOptions = this.global.classOptions
-  categoryOptions = this.global.categoryOptions
   filteredDamOptions: Observable<Animal[]>;
   filteredSireOptions: Observable<(Animal|Sire)[]>;
 

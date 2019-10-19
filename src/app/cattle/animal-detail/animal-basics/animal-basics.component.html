@@ -1,0 +1,72 @@
+<form class="main__data" [formGroup]="animalForm" *ngIf="animalForm">
+  <div class="main__data--row">
+    <gadm-form-field
+      class="main__data--id"
+      formControlName="handlingId"
+      type="input"
+      placeholder="No. Manejo"
+      suffixIcon="price-tag"
+    ></gadm-form-field>
+
+    <gadm-form-field
+      class="main__data--sex"
+      formControlName="sex"
+      type="select"
+      placeholder="Sexo"
+      [options]="sexOptions"
+    ></gadm-form-field>
+
+    <gadm-form-field
+      class="main__data--breed"
+      formControlName="breed"
+      type="select"
+      placeholder="Raça"
+      [options]="breedOptions"
+    ></gadm-form-field>
+
+    <gadm-form-field
+      class="main__data--color"
+      formControlName="color"
+      type="input"
+      placeholder="Cor"
+    ></gadm-form-field>
+
+    <gadm-form-field
+      class="main__data--name"
+      formControlName="name"
+      type="input"
+      placeholder="Nome"
+    ></gadm-form-field>
+  </div>
+
+  <div class="main__data--row">
+    <gadm-form-field
+      class="main__data--brand"
+      formControlName="brand"
+      type="input"
+      placeholder="Marca"
+    ></gadm-form-field>
+
+    <gadm-form-field
+      class="main__data--breeder"
+      formControlName="breeder"
+      type="input"
+      placeholder="Criador"
+    ></gadm-form-field>
+
+    <gadm-form-field
+      class="main__data--class"
+      formControlName="class"
+      type="select"
+      placeholder="Classe"
+      [options]="classOptions"
+    ></gadm-form-field>
+
+    <gadm-form-field
+      class="main__data--lot"
+      formControlName="lot"
+      type="input"
+      placeholder="Lote"
+    ></gadm-form-field>
+  </div>
+</form>

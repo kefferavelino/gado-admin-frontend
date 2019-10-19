@@ -10,6 +10,8 @@ import { CattleComponent } from './cattle/cattle.component';
 import { AnimalDetailComponent } from './animal-detail/animal-detail.component';
 import { SireDetailComponent } from './sire-detail/sire-detail.component';
 import { AnimalMainComponent } from './animal-detail/animal-main/animal-main.component';
+import { AnimalBasicsComponent } from './animal-detail/animal-basics/animal-basics.component';
+
 import { AnimalTimelineComponent } from './animal-detail/animal-timeline/animal-timeline.component';
 import { AnimalGeneticsComponent } from './animal-detail/animal-genetics/animal-genetics.component';
 import { AnimalDamHabilityComponent } from './animal-detail/animal-dam-hability/animal-dam-hability.component';
@@ -33,10 +35,12 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
     AnimalTimelineComponent,
     AnimalGeneticsComponent,
     AnimalDamHabilityComponent,
-    SireMainComponent
+    SireMainComponent,
+    AnimalBasicsComponent
   ],
   exports: [
     AnimalMainComponent,
+    AnimalBasicsComponent
   ]
 })
 export class CattleModule { }
