@@ -69,3 +69,18 @@
 .first-row{
   margin-top: 3rem;
 }
+
+.modal{
+
+  & > * {
+    max-width: 40rem;
+  }
+
+  &__calf{
+    max-width: 40rem;
+  }
+
+  &__mount{
+    max-width: 40rem;
+  }
+}

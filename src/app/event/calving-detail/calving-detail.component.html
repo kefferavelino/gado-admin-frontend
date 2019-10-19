@@ -86,11 +86,14 @@
   </form>
 </gadm-frame-detail>
 
-<gadm-modal #cattleModal state="">
-  <gadm-animal-basics [(animalForm)]="animalForm">
+<gadm-modal #cattleModal state="" >
+  <gadm-animal-basics [(animalForm)]="animalForm" class="modal__calf">
   </gadm-animal-basics>
 </gadm-modal>
 
-<gadm-modal #mountModal state="">
-  MountTest
+<gadm-modal #mountModal state="" >
+  <div class="modal__mount">
+    MountTest
+  </div>
+
 </gadm-modal>

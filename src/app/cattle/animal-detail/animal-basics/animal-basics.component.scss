@@ -2,41 +2,7 @@
 
 .main{
 
-  padding: 3rem;
-  display: grid;
-  grid-gap: 1rem;
-  grid-template-columns: 1fr 2fr;
-  // font-size: 1.4rem;
-
-  @media only screen and (max-width: $bp-5){
-    grid-template-columns: 1fr;
-    grid-gap: 3rem;
-  }
-
-  &__img-container{
-
-  }
-
-  &__img{
-    width: 100%;
-  }
-
-  &__btn{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    &:hover{
-      background-color: $color-grey-light-1;
-    }
-  }
-
-  &__unit{
-    font-size: 1.2rem;
-  }
-
   &__data{
-
 
     &--row{
       display: flex;
@@ -197,8 +163,6 @@
 .first-row{
   margin-top: 3rem;
 }
-
-
 
 ::ng-deep .mat-form-field-infix {
   width: 100% !important;
