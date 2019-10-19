@@ -69,9 +69,7 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
 
   curAnimal = {}
 
-  state = {
-    curAnimal: this.curAnimal,
-    animalForm: this.animalForm,
+  animalModalState = {
   }
 
   //eventForm definition

@@ -8,12 +8,15 @@ import { Component, OnInit, Input } from '@angular/core';
 export class ModalComponent implements OnInit {
 
   @Input() state: any
+  @Input() width: string = '60%'
+  @Input() title: string = '' 
 
   isOpen: boolean = false
 
   constructor() { }
 
   ngOnInit() {
+    console.log(this.state)
   }
 
   show(): void{

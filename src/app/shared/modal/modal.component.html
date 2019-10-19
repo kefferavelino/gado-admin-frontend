@@ -2,9 +2,16 @@
 <div id="modal" class="modal" [ngClass]="isOpen ? 'open' : 'close'" (click)="closeByClickOutside($event.target.id)">
 
   <!-- Modal content -->
-  <div class="modal-content">
-    <span class="close" (click)="close()">&times;</span>
-    <ng-content></ng-content>
+  <div class="modal__content" [style.width]=width>
+    <div class="modal__header">
+      <h2 class="modal__title">
+        {{ title }}
+      </h2>
+      <span class="modal__close close" (click)="close()">&times;</span>
+    </div>
+    <div class="modal__body">
+      <ng-content></ng-content>
+    </div>
   </div>
 
 </div>

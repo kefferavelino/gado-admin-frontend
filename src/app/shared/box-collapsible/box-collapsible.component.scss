@@ -3,7 +3,7 @@
 
 .box{
   padding: 0 1rem 1rem 1rem;
-  background-color: lighten($color-5, 10);
+  background-color: $color-background;
   box-shadow: $shadow-elevation-1;
   transition: all .2s $aceleration-1;
   border-radius: 2px;
