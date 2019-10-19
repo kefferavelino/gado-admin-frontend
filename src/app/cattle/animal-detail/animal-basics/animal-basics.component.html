@@ -1,5 +1,4 @@
 <form class="main__data" [formGroup]="animalForm" *ngIf="animalForm">
-  <div class="main__data--row">
     <gadm-form-field
       class="main__data--id"
       formControlName="handlingId"
@@ -37,9 +36,7 @@
       type="input"
       placeholder="Nome"
     ></gadm-form-field>
-  </div>
 
-  <div class="main__data--row">
     <gadm-form-field
       class="main__data--brand"
       formControlName="brand"
@@ -57,9 +54,10 @@
     <gadm-form-field
       class="main__data--class"
       formControlName="class"
-      type="select"
+      type="autocomplete"
       placeholder="Classe"
       [options]="classOptions"
+      [displayFn]="displayFn"
     ></gadm-form-field>
 
     <gadm-form-field
@@ -68,5 +66,4 @@
       type="input"
       placeholder="Lote"
     ></gadm-form-field>
-  </div>
 </form>
