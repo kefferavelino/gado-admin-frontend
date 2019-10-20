@@ -4,13 +4,13 @@ import { Observable, Subscription } from 'rxjs'
 import { take, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { BaseEventDetailComponent } from '../base-event-detail.component'
+import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 import { Mount, Birth } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
 import * as moment from 'moment';
 
-import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 @Component({
   selector: 'gadm-calving-detail',
@@ -23,9 +23,10 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   curEvent: Birth
   mountOptions: Observable<Mount[]>
   gestation: number = 0
-
   hasMount: boolean = false
-
+  curAnimal = {}
+  animalModalState = {
+  }
   eventFormSubscription: Subscription
 
   //initialize forms
@@ -51,26 +52,12 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     entry: new FormControl(undefined),
     exit: new FormControl(undefined),
     obs: new FormControl(undefined),
-    firstBirth: new FormControl(undefined),
-    countBirth: new FormControl(undefined),
-    weaning: new FormGroup({
-      _id: new FormControl(undefined),
-      date: new FormControl(undefined),
-      weight: new FormControl(undefined)
-    }),
-    weightHistory: new FormControl(undefined),
-    firstMount: new FormControl(undefined),
     type: new FormControl(undefined),
     sisbov: new FormGroup({
       id: new FormControl(undefined),
       date: new FormControl(undefined),
     })
   })
-
-  curAnimal = {}
-
-  animalModalState = {
-  }
 
   //eventForm definition
   eventForm = new FormGroup({
@@ -87,6 +74,7 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
 
   @ViewChild('cattleModal', {static: false}) cattleModal: ModalComponent
   @ViewChild('mountModal', {static: false}) mountModal: ModalComponent
+
 
   ngOnInit(){
     super.ngOnInit()
@@ -142,8 +130,12 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   newCalf = (calf?: string) => {
     this.animalForm.patchValue({
       handlingId: calf,
+      name: calf,
       birth: this.eventForm.get('date'),
+      sire: this.eventForm.get('sire'),
+      dam: this.eventForm.get('dam'),
     })
+    this._patchAnimalByEvent(this.animalForm, this.eventForm)
     this.cattleModal.show()
   }
 
@@ -151,8 +143,25 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     this.mountModal.show()
   }
 
-  displayMount(event?: Mount): string | undefined {
+  private displayMount(event?: Mount): string | undefined {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.type} | ${event.sire.name}` : undefined;
+  }
+
+  private _patchAnimalByEvent(animalForm: FormGroup, eventForm: FormGroup): void {
+    let patchValue = eventForm.value
+
+    if(patchValue.calf) patchValue.handlingId = patchValue.calf.padStart(6, "0")
+    if(patchValue.calf) patchValue.name = patchValue.calf.padStart(6, "0")
+    patchValue.breeder = this.global.default.breeder
+    patchValue.brand = this.global.default.brand
+
+    if(patchValue.date) patchValue.birth = patchValue.date
+    if(patchValue.sire) patchValue.sireType = patchValue.sire.type
+    if(patchValue.dam) patchValue.damType = patchValue.dam.type
+
+    console.log(patchValue)
+
+    animalForm.patchValue(patchValue)
   }
 
 }

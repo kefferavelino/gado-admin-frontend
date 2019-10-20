@@ -12,6 +12,7 @@ import { MountsService } from '../mounts.service'
 import { WeaningsService } from '../weanings.service'
 import { DeathsService } from '../deaths.service'
 import { LayoutService } from '../../core/services/layout.service'
+import { GlobalService } from 'src/app/core/services/global.service';
 
 
 import { eventToolbarButtons, mountColumns, calvingColumns, weaningColumns, deathColumns } from '../../core/config/event-lists-config'
@@ -27,6 +28,7 @@ export class EventComponent implements OnInit, OnDestroy {
               private calvings: CalvingsService,
               private weanings: WeaningsService,
               private deaths: DeathsService,
+              protected global: GlobalService,
               private layoutService: LayoutService,
               private route: ActivatedRoute,
               private router: Router) { }

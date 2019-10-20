@@ -7,6 +7,11 @@ export class GlobalService {
 
   constructor() { }
 
+  default = {
+    breeder: 'Fazenda Diamante',
+    brand: 'AA',
+  }
+
   sexOptions = [
     {value: 'M'},
     {value: 'F'}
