@@ -1,0 +1,48 @@
+@import 'variables';
+
+.data {
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 1rem;
+  grid-template-areas:
+  "date type"
+  "dam dam"
+  "sire sire"
+  "check check"
+  "obs obs";
+
+  &--date{
+    grid-area: date
+  }
+  &--type{
+    grid-area: type
+  }
+  &--dam{
+    grid-area: dam
+  }
+  &--sire{
+    grid-area: sire
+  }
+  &--check{
+    grid-area: check
+  }
+  &--obs{
+    grid-area: obs
+  }
+
+  &__footer-buttons{
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__footer-btn{
+    margin: 0 .5rem;
+    border-radius: 0;
+    color: $color-white;
+
+    &--save{
+      background-color: $color-1;
+    }
+  }
+}

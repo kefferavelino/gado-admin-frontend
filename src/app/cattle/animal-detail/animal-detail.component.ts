@@ -130,6 +130,13 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   delete(): void {
     console.log('DELETE')
+    this.animal.deleteAnimal(this.curAnimal).subscribe(
+      res => {
+        this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
+        this.exit()
+      },
+      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    )
   }
 
   private _formatDate(date: string | moment.Moment|null): string|undefined {

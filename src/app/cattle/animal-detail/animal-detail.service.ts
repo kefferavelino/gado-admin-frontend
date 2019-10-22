@@ -69,6 +69,10 @@ export class AnimalDetailService {
     return this.http.post<Animal>(`${API_URI}cattle`, animal)
   }
 
+  deleteAnimal(animal: Animal): Observable<Animal>{
+    return this.http.delete<Animal>(`${API_URI}cattle/${animal._id}`)
+  }
+
   private calculateAge(birth:string, outDate?:string){
     if (!outDate) {
       return Math.round(moment().diff(birth, 'years', true)*10)/10

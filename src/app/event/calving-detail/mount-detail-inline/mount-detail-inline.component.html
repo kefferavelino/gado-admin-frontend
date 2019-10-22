@@ -1,0 +1,57 @@
+<form class="data" [formGroup]="eventForm" *ngIf="eventForm" >
+  <gadm-form-field-date
+  class="data--date"
+  formControlName="date"
+  placeholder="Data"
+  ></gadm-form-field-date>
+
+  <gadm-form-field
+  class="data--type"
+  formControlName="type"
+  type="select"
+  placeholder="Tipo"
+  [options]="mountTypes"
+  optDisplay="display"
+  ></gadm-form-field>
+
+  <gadm-form-field
+  class="data--dam"
+  formControlName="dam"
+  type="autocomplete"
+  placeholder="Mãe"
+  [options]="filteredDamOptions"
+  [displayFn]="displayFn"
+  ></gadm-form-field>
+
+  <gadm-form-field
+  class="data--sire"
+  formControlName="sire"
+  type="autocomplete"
+  placeholder="Pai"
+  [options]="filteredSireOptions"
+  [displayFn]="displayFn"
+  ></gadm-form-field>
+
+  <gadm-form-field
+  class="data--check"
+  formControlName="confirmed"
+  type="select"
+  placeholder="Resultado Toque"
+  [options]="pregnancyCheck"
+  optDisplay="display"
+  ></gadm-form-field>
+
+
+  <gadm-form-field
+  class="data--obs"
+  formControlName="obs"
+  rows="5"
+  type="textarea"
+  placeholder="Observação"
+  ></gadm-form-field>
+
+</form>
+
+<div class="data__footer-buttons">
+  <button mat-flat-button class="btn data__footer-btn data__footer-btn--save" (click)="save()">Salvar</button>
+</div>
