@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { MountDetailComponent } from '../../mount-detail/mount-detail.component'
 import { Mount } from 'src/app/core/models/events.model'
@@ -15,7 +16,23 @@ export class MountDetailInlineComponent extends MountDetailComponent {
   @Output() onSave = new EventEmitter<any>()
 
   ngOnInit(){
+    if(this.eventForm.get('dam'))
+    this.filteredDamOptions = this.eventForm.get('dam').valueChanges
+    .pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      startWith(''),
+      switchMap(value => this.event.getFilteredDams(value, this._formatDate(this.eventForm.value.date)))
+    );
 
+    if(this.eventForm.get('sire'))
+    this.filteredSireOptions = this.eventForm.get('sire').valueChanges
+    .pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      startWith(''),
+      switchMap(value => this.event.getFilteredSires(value, this._formatDate(this.eventForm.value.date)))
+    );
   }
 
   save(): void{

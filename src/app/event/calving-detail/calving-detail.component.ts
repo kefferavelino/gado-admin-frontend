@@ -89,12 +89,11 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
 
 
   ngOnInit(){
-    console.log(`curCollection: ${this.curCollection}`)
     this.curCollection = 'calvings'
     super.ngOnInit()
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
-      debounceTime(5),
+      debounceTime(2),
       distinctUntilChanged(),
     ).subscribe(event => {
       //sets hasMount flag
