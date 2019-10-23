@@ -5,6 +5,7 @@ import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/o
 import { MountDetailComponent } from '../../mount-detail/mount-detail.component'
 import { Mount } from 'src/app/core/models/events.model'
 
+
 @Component({
   selector: 'gadm-mount-detail-inline',
   templateUrl: './mount-detail-inline.component.html',
