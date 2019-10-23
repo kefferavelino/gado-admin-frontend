@@ -34,11 +34,9 @@ export class FormFieldDateComponent implements ControlValueAccessor, OnInit {
 
   set value(val: any) {  // this value is updated by programmatic changes
     if(val !== undefined && this.val !== val){
-      //convert to string ISO format
-      val = moment(val).format('YYYY-MM-DD')
       this.val = val
-      this.onChange(val)
-      this.onTouch(val)
+      this.onChange(moment(val).format('YYYY-MM-DD'))
+      this.onTouch(moment(val).format('YYYY-MM-DD'))
     }
   }
 
