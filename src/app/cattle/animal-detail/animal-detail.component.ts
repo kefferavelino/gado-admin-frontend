@@ -135,7 +135,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
         this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
         this.exit()
       },
-      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+      err => this.message.error(`Erro: ${err.error.message}`,'Não deu certo')
     )
   }
 

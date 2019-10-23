@@ -40,7 +40,7 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     age: new FormControl(undefined),
     color: new FormControl(undefined),
     breed: new FormControl(undefined, Validators.required),
-    category: new FormControl(undefined),
+    category: new FormControl('BEZ'),
     class: new FormControl(undefined),
     sex: new FormControl(undefined, Validators.required),
     lot: new FormControl(undefined),
