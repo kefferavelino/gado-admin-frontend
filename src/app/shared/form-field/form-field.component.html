@@ -7,7 +7,7 @@
     <div class="form-field-option" *ngSwitchCase = "'autocomplete'">
       <input matInput [placeholder]="placeholder" [matAutocomplete]="autocomplete" [(ngModel)]="value" [readonly]="readonly">
       <mat-autocomplete #autocomplete="matAutocomplete" [displayWith]="displayFn">
-        <mat-option *ngFor="let option of options | async" [value]="option">
+        <mat-option *ngFor="let option of options | async" [value]="valueFn(option)">
           {{ displayFn(option) }}
         </mat-option>
       </mat-autocomplete>

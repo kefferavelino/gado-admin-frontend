@@ -25,7 +25,6 @@ export class AnimalBasicsComponent implements OnInit {
 
   displayFn(opt: any): string {
     return opt ? `${opt.value ? opt.value : opt}` : null;
-
   }
 
 }

@@ -26,6 +26,7 @@ export class FormFieldComponent implements ControlValueAccessor, OnInit {
   @Input() displayFn: Function = (opt: any) => opt
   @Input() placeholder: string
   @Input() rows: number = 5 //for TEXTAREA
+  @Input() valueFn: Function = (opt: any) => opt
 
   @Input() suffixIcon: string
   @Input() suffixBtn: string
