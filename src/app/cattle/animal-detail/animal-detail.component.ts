@@ -111,21 +111,20 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     this.animalForm.patchValue(this.curAnimal)
   }
 
-  save(): void{
-    console.log(this.animalForm.value)
-    // var updatedAnimal = this._correctNullValues(this.animalForm.value)
-    // if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
-    // updatedAnimal.sireType = (updatedAnimal.sire ? updatedAnimal.sire.type : 'Cattle')
-    // if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
-    //
-    // const saveFn = this.currentID === 'new'
-    //               ? this.animal.createAnimal(updatedAnimal)
-    //               : this.animal.updateAnimal(updatedAnimal)
-    //
-    // saveFn.subscribe(
-    //   res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
-    //   err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    // )
+  save(): void {
+    var updatedAnimal = this._correctNullValues(this.animalForm.value)
+    if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
+    updatedAnimal.sireType = (updatedAnimal.sire ? updatedAnimal.sire.type : 'Cattle')
+    if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
+
+    const saveFn = this.currentID === 'new'
+                  ? this.animal.createAnimal(updatedAnimal)
+                  : this.animal.updateAnimal(updatedAnimal)
+
+    saveFn.subscribe(
+      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
+      err => {this.message.error(`Erro: ${err.error.message}`,'Não deu certo')}
+    )
   }
 
   delete(): void {
