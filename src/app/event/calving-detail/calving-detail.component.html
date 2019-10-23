@@ -59,7 +59,7 @@
         [suffixBtn]="!hasMount ? 'plus' : 'file-text'"
         [suffixFn]="!hasMount ? newMount : navToMount"
         [options]="mountOptions"
-        [displayFn]="displayMount"
+        [displayFn]="_displayMount"
       ></gadm-form-field>
 
       <gadm-form-field
@@ -91,9 +91,6 @@
   </gadm-animal-basics>
 </gadm-modal>
 
-<gadm-modal #mountModal state="" title="Detalhes da Monta" width="60%">
-  <div class="modal__mount">
-    MountTest
-  </div>
-
+<gadm-modal #mountModal state="" title="Nova Monta" width="60%">
+  <gadm-mount-detail-inline [(eventForm)]="mountForm" (onSave)="updateMount($event)"></gadm-mount-detail-inline>
 </gadm-modal>

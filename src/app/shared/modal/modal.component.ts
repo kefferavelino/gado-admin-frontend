@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'gadm-modal',
@@ -9,14 +9,16 @@ export class ModalComponent implements OnInit {
 
   @Input() state: any
   @Input() width: string = '60%'
-  @Input() title: string = '' 
+  @Input() title: string = ''
+  @Output() onClose = new EventEmitter<any>()
+
 
   isOpen: boolean = false
 
   constructor() { }
 
   ngOnInit() {
-    console.log(this.state)
+    //console.log(this.state)
   }
 
   show(): void{
@@ -24,6 +26,7 @@ export class ModalComponent implements OnInit {
   }
 
   close(): void{
+    this.onClose.emit()
     this.isOpen = false
   }
 

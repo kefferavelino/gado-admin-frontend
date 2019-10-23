@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs'
 import { take, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
@@ -24,39 +24,51 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   mountOptions: Observable<Mount[]>
   gestation: number = 0
   hasMount: boolean = false
+  curMount: any = {}
   curAnimal = {}
-  animalModalState = {
-  }
+  animalModalState = {}
   eventFormSubscription: Subscription
 
   //initialize forms
   animalForm = new FormGroup({
     id: new FormControl(undefined),
-    _id: new FormControl(undefined),
-    handlingId: new FormControl(undefined),
-    birth: new FormControl(undefined),
-    brand: new FormControl(undefined),
-    breeder: new FormControl(undefined),
+    _id: new FormControl('new', Validators.required),
+    handlingId: new FormControl(undefined, Validators.required),
+    birth: new FormControl(undefined, Validators.required),
+    brand: new FormControl(this.global.default.brand, Validators.required),
+    breeder: new FormControl(this.global.default.breeder, Validators.required),
     age: new FormControl(undefined),
     color: new FormControl(undefined),
-    breed: new FormControl(undefined),
+    breed: new FormControl(undefined, Validators.required),
     category: new FormControl(undefined),
     class: new FormControl(undefined),
-    sex: new FormControl(undefined),
+    sex: new FormControl(undefined, Validators.required),
     lot: new FormControl(undefined),
-    name: new FormControl(undefined),
+    name: new FormControl(undefined, Validators.required),
     sire: new FormControl(undefined),
     sireType: new FormControl(undefined),
     dam: new FormControl(undefined),
-    active: new FormControl(undefined),
+    damType: new FormControl('Cattle'),
+    active: new FormControl(true, Validators.required),
     entry: new FormControl(undefined),
     exit: new FormControl(undefined),
     obs: new FormControl(undefined),
-    type: new FormControl(undefined),
+    type: new FormControl('Cattle', Validators.required),
     sisbov: new FormGroup({
       id: new FormControl(undefined),
       date: new FormControl(undefined),
     })
+  })
+
+  //mountForm definition
+  mountForm = new FormGroup({
+    _id : new FormControl(undefined),
+    date : new FormControl(undefined),
+    dam : new FormControl(undefined),
+    sire : new FormControl(undefined),
+    type : new FormControl(undefined),
+    confirmed : new FormControl(undefined),
+    obs : new FormControl(undefined),
   })
 
   //eventForm definition
@@ -77,10 +89,12 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
 
 
   ngOnInit(){
+    console.log(`curCollection: ${this.curCollection}`)
+    this.curCollection = 'calvings'
     super.ngOnInit()
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
-      debounceTime(10),
+      debounceTime(5),
       distinctUntilChanged(),
     ).subscribe(event => {
       //sets hasMount flag
@@ -116,6 +130,14 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
     this.eventForm.patchValue(this.curEvent)
     if(this.curEvent.dam)
       this.mountOptions = this.event.getAllMountsByDam(this.curEvent.dam._id)
+
+  }
+
+  save(): void {
+    //console.log(this.animalForm.value)
+    if(this.currentID === 'new') this.eventForm.get('calf').setValue(this.animalForm.value, {emitEvent: false})
+    //console.log(this.eventForm.value)
+    super.save()
   }
 
   logE(event: any){
@@ -128,40 +150,45 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   }
 
   newCalf = (calf?: string) => {
-    this.animalForm.patchValue({
-      handlingId: calf,
-      name: calf,
-      birth: this.eventForm.get('date'),
-      sire: this.eventForm.get('sire'),
-      dam: this.eventForm.get('dam'),
-    })
     this._patchAnimalByEvent(this.animalForm, this.eventForm)
     this.cattleModal.show()
   }
 
   newMount = (mount?: string) => {
+    this._patchMountByCalving(this.mountForm, this.eventForm)
+    console.log(this.mountForm.value)
     this.mountModal.show()
   }
 
-  private displayMount(event?: Mount): string | undefined {
+  updateMount(mount: Mount): void {
+    this.eventForm.get('mount').setValue(mount, {emitEvent: false})
+    this.mountModal.close()
+  }
+
+  private _displayMount(event?: Mount): string | undefined {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.type} | ${event.sire.name}` : undefined;
   }
 
   private _patchAnimalByEvent(animalForm: FormGroup, eventForm: FormGroup): void {
     let patchValue = eventForm.value
-
+    patchValue._id = 'new'
     if(patchValue.calf) patchValue.handlingId = patchValue.calf.padStart(6, "0")
     if(patchValue.calf) patchValue.name = patchValue.calf.padStart(6, "0")
-    patchValue.breeder = this.global.default.breeder
-    patchValue.brand = this.global.default.brand
-
     if(patchValue.date) patchValue.birth = patchValue.date
     if(patchValue.sire) patchValue.sireType = patchValue.sire.type
     if(patchValue.dam) patchValue.damType = patchValue.dam.type
 
-    console.log(patchValue)
-
     animalForm.patchValue(patchValue)
   }
+
+  private _patchMountByCalving(mountForm: FormGroup, eventForm: FormGroup): void {
+    let patchValue = eventForm.value
+    patchValue.confirmed = true
+    patchValue.type = 'MN'
+    if(moment(patchValue.date).isValid()) patchValue.date = moment(patchValue.date).subtract(283, 'days').format('YYYY-MM-DD')
+    mountForm.patchValue(patchValue)
+  }
+
+
 
 }
