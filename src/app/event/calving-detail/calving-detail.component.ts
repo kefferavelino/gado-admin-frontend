@@ -89,7 +89,6 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
 
 
   ngOnInit(){
-    this.curCollection = 'calvings'
     super.ngOnInit()
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
@@ -102,9 +101,10 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
       if(event.dam && event.dam._id)
         this.mountOptions = this.event.getAllMountsByDam(event.dam._id)
       //updates gestation based on mount and date
-      if(event.mount && event.mount.date && event.date)
+      if(event.mount && event.mount.date && event.date){
         this.gestation = moment(event.date).diff(event.mount.date, 'days')
         this.eventForm.get('gestation').setValue(this.gestation, {emitEvent: false})
+      }
       //updates sires when mount changes
       if(event.mount && event.mount.sire)
         this.eventForm.get('sire').setValue(event.mount.sire, {emitEvent: false})

@@ -63,6 +63,11 @@ export class EventDetailService {
     return this.http.get<Animal[]>(`${API_URI}autocomplete/cows?filter=${filter}&date=${date}`)
   }
 
+  getFilteredActive(filter: string): Observable<Animal[]>{
+    if(filter === '') return of([])
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?filter=${filter}`)
+  }
+
   getAllSires(): Observable<Animal[]>{
     return this.http.get<Animal[]>(`${API_URI}autocomplete/sires`)
   }

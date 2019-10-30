@@ -49,6 +49,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   filteredDamOptions: Observable<Animal[]>;
   filteredCalfOptions: Observable<Animal[]>;
   filteredSireOptions: Observable<(Animal|Sire)[]>;
+  filteredActiveOptions: Observable<(Animal|Sire)[]>;
 
   constructor(public event: EventDetailService,
               public message: MessagingService,
@@ -76,19 +77,28 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     if(this.eventForm.get('dam'))
     this.filteredDamOptions = this.eventForm.get('dam').valueChanges
     .pipe(
-      debounceTime(500),
+      debounceTime(300),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.event.getFilteredDams(value, this._formatDate(this.eventForm.value.date)))
+      switchMap(value => this.event.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
     );
 
     if(this.eventForm.get('sire'))
     this.filteredSireOptions = this.eventForm.get('sire').valueChanges
     .pipe(
-      debounceTime(500),
+      debounceTime(300),
       distinctUntilChanged(),
       startWith(''),
       switchMap(value => this.event.getFilteredSires(value, this._formatDate(this.eventForm.value.date)))
+    );
+
+    if(this.eventForm.get('dead'))
+    this.filteredActiveOptions = this.eventForm.get('dead').valueChanges
+    .pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      startWith(''),
+      switchMap(value => this.event.getFilteredActive(value))
     );
   }
 
@@ -112,8 +122,9 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     //create variable to update database based on animalForm values
     var updatedEvent = this._correctNullValues(this.eventForm.value)
     //correct date values
-    if(updatedEvent.date) updatedEvent.date = this._formatDate(updatedEvent.date)
-
+    //if(updatedEvent.date) updatedEvent.date = this._formatDate(updatedEvent.date)
+    console.log(this.curCollection)
+    console.log(updatedEvent)
     const saveFn = this.currentID === 'new'
                   ? this.event.createEvent(this.curCollection, updatedEvent)
                   : this.event.updateEvent(this.curCollection, updatedEvent)

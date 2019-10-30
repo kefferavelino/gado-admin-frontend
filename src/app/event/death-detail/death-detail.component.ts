@@ -1,13 +1,14 @@
 import { Component} from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs'
-import { take } from 'rxjs/operators'
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { BaseEventDetailComponent } from '../base-event-detail.component'
 
 import { Death } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
+import * as moment from 'moment';
 
 @Component({
   selector: 'gadm-death-detail',
@@ -21,7 +22,7 @@ export class DeathDetailComponent extends BaseEventDetailComponent {
 
   dead: Animal
 
-  mountFormSubscription: Subscription
+  eventFormSubscription: Subscription
 
   //eventForm definition
   eventForm = new FormGroup({
@@ -36,6 +37,17 @@ export class DeathDetailComponent extends BaseEventDetailComponent {
 
   ngOnInit(){
     super.ngOnInit()
+
+    this.eventFormSubscription = this.eventForm.valueChanges.pipe(
+      debounceTime(100),
+      distinctUntilChanged(),
+    ).subscribe(event => {
+      //updates dead age
+      if(event.date && event.dead){
+        let age = moment(event.date).diff(event.dead.birth, 'years', true).toFixed(2)
+        this.eventForm.get('age').setValue(age, {emitEvent: false})
+      }
+    })
   }
 
   ngOnDestroy(){
