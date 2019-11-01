@@ -44,6 +44,10 @@ export class TransactionDetailService {
     return this.http.post(`${API_URI}transactions/`, transaction)
   }
 
+  deleteTransaction(transaction: Transaction): Observable<any>{
+    return this.http.delete(`${API_URI}transactions/${transaction._id}`)
+  }
+
   getAnimalOptions(filter: string, additional: Animal[] = []): Observable<Animal[]>{
     if(filter === '') return of([])
     return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?filter=${filter}`).pipe(

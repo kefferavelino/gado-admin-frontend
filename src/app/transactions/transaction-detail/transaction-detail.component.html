@@ -11,23 +11,42 @@
 
     <form class="data" [formGroup]="transactionForm" *ngIf="transactionForm">
 
-      <mat-form-field class="data--date">
-        <input matInput [matDatepicker]="dateForm" placeholder="Data" formControlName="date">
-        <mat-datepicker-toggle matSuffix [for]="dateForm"></mat-datepicker-toggle>
-        <mat-datepicker #dateForm></mat-datepicker>
-      </mat-form-field>
+      <gadm-form-field-date
+        class="data--date"
+        formControlName="date"
+        placeholder="Data"
+      ></gadm-form-field-date>
 
-      <mat-form-field class="data--counterpart">
-        <input matInput placeholder="Contraparte" formControlName="counterpart">
-      </mat-form-field>
+      <gadm-form-field
+        class="data--type"
+        formControlName="type"
+        type="select"
+        placeholder="Tipo"
+        [options]="transactionType"
+        optDisplay="display"
+      ></gadm-form-field>
 
-      <mat-form-field class="data--transaction-value">
-        <input matInput placeholder="Valor Transação" formControlName="transactionValue">
-      </mat-form-field>
+      <gadm-form-field
+        class="data--counterpart"
+        formControlName="counterpart"
+        type="input"
+        placeholder="Contraparte"
+      ></gadm-form-field>
 
-      <mat-form-field class="data--total-value">
-        <input matInput placeholder="Valor Total" formControlName="total" readonly>
-      </mat-form-field>
+      <gadm-form-field
+        class="data--transaction-value"
+        formControlName="transactionValue"
+        type="input"
+        placeholder="Valor Transação"
+      ></gadm-form-field>
+
+      <gadm-form-field
+        readonly
+        class="data--total-value"
+        formControlName="total"
+        type="input"
+        placeholder="Valor Total"
+      ></gadm-form-field>
 
       <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction" title="Gado Negociado">
 

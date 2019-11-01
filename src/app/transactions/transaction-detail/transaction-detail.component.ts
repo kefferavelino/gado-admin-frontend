@@ -32,13 +32,18 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     prev:string
   }
 
+  transactionType = [
+      {value: 'SELL', display: 'Venda'},
+      {value: 'BUY', display: 'Compra'}
+    ]
+
   //initialize forms
   transactionForm = new FormGroup({
     _id : new FormControl(undefined, Validators.required),
     id : new FormControl(undefined),
     date : new FormControl(undefined, Validators.required),
     counterpart : new FormControl(undefined, Validators.required),
-    type : new FormControl(undefined, Validators.required),
+    type : new FormControl('SELL', Validators.required),
     transactionValue : new FormControl(undefined),
     cattle: new FormArray ([]),
     total: new FormControl(undefined),
@@ -90,7 +95,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
   exit(): void{
       let curExitUrl: string = (this.curTransaction.type === 'SELL' ? 'sellings' : 'buyings')
-
       this.router.navigate([`/transactions/${curExitUrl}`])
   }
 
@@ -108,8 +112,10 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     //create variable to update database based on animalForm values
     var updatedTransaction = this._correctNullValues(this.transactionForm.value)
     //correct date values
-    if(updatedTransaction.date) updatedTransaction.date = this._formatDate(updatedTransaction.date)
+    //if(updatedTransaction.date) updatedTransaction.date = this._formatDate(updatedTransaction.date)
 
+    if(!updatedTransaction.type) updatedTransaction.type = 'SELL'
+    console.log(updatedTransaction)
     const saveFn = this.currentID === 'new'
                   ? this.transaction.createTransaction(updatedTransaction)
                   : this.transaction.updateTransaction(updatedTransaction)
@@ -127,6 +133,13 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
   delete(): void {
     console.log('DELETE')
+    this.transaction.deleteTransaction(this.curTransaction).subscribe(
+      res => {
+        this.message.success(`Transação do dia ${this.curTransaction.date} removido com sucesso`, 'Boa doutor!')
+        this.exit()
+      },
+      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    )
   }
 
   //Cattle FormArray functions
