@@ -38,5 +38,9 @@ export class SireDetailService {
     return this.http.post<Sire>(`${API_URI}sires/`, sire)
   }
 
+  deleteSire(sire: Sire): Observable<Sire>{
+    return this.http.delete<Sire>(`${API_URI}sires/${sire._id}`)
+  }
+
 
 }

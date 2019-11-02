@@ -98,8 +98,18 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     )
   }
 
-  delete(): void{
-    console.log('DELETE')
+  delete(): void {
+    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
+      if(confirm === true){
+        this.sire.deleteSire(this.curAnimal).subscribe(
+          res => {
+            this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
+            this.exit()
+          },
+          err => this.message.error(`Erro: ${err.error.message}`,'Não deu certo')
+        )
+      }
+    })
   }
 
   private _formatDate(date: string | moment.Moment|null): string|undefined {

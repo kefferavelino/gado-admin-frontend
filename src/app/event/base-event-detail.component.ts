@@ -123,8 +123,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     var updatedEvent = this._correctNullValues(this.eventForm.value)
     //correct date values
     //if(updatedEvent.date) updatedEvent.date = this._formatDate(updatedEvent.date)
-    console.log(this.curCollection)
-    console.log(updatedEvent)
+
     const saveFn = this.currentID === 'new'
                   ? this.event.createEvent(this.curCollection, updatedEvent)
                   : this.event.updateEvent(this.curCollection, updatedEvent)
@@ -139,15 +138,18 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   }
 
   delete(): void{
-    console.log('DELETE')
-    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(ret => console.log(ret))
-    // this.event.deleteEvent(this.curCollection, this.curEvent).subscribe(
-    //   res => {
-    //     this.message.success(`Evento do dia ${this.curEvent.date} removido com sucesso`, 'Boa doutor!')
-    //     this.exit()
-    //   },
-    //   err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    // )
+    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
+      if(confirm === true){
+        this.event.deleteEvent(this.curCollection, this.curEvent).subscribe(
+          res => {
+            this.message.success(`Evento do dia ${this.curEvent.date} removido com sucesso`, 'Boa doutor!')
+            this.exit()
+          },
+          err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+        )
+      }
+    })
+
 
   }
 

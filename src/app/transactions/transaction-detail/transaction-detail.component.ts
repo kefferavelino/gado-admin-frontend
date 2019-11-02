@@ -132,14 +132,17 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   delete(): void {
-    console.log('DELETE')
-    this.transaction.deleteTransaction(this.curTransaction).subscribe(
-      res => {
-        this.message.success(`Transação do dia ${this.curTransaction.date} removido com sucesso`, 'Boa doutor!')
-        this.exit()
-      },
-      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    )
+    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
+      if(confirm === true){
+        this.transaction.deleteTransaction(this.curTransaction).subscribe(
+          res => {
+            this.message.success(`Transação do dia ${this.curTransaction.date} removido com sucesso`, 'Boa doutor!')
+            this.exit()
+          },
+          err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+        )
+      }
+    })
   }
 
   //Cattle FormArray functions

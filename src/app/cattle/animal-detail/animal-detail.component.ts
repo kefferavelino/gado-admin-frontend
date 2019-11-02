@@ -128,14 +128,17 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   delete(): void {
-    console.log('DELETE')
-    this.animal.deleteAnimal(this.curAnimal).subscribe(
-      res => {
-        this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
-        this.exit()
-      },
-      err => this.message.error(`Erro: ${err.error.message}`,'Não deu certo')
-    )
+    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
+      if(confirm === true){
+        this.animal.deleteAnimal(this.curAnimal).subscribe(
+          res => {
+            this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
+            this.exit()
+          },
+          err => this.message.error(`Erro: ${err.error.message}`,'Não deu certo')
+        )
+      }
+    })
   }
 
   private _formatDate(date: string | moment.Moment|null): string|undefined {
