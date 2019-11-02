@@ -21,6 +21,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from '@angular/material/button';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatDialogModule } from '@angular/material/dialog';
 
 
 
@@ -36,6 +37,7 @@ import { FeaturedTableComponent } from './featured-table/featured-table.componen
 import { ModalComponent } from './modal/modal.component';
 import { FormFieldComponent } from './form-field/form-field.component';
 import { FormFieldDateComponent } from './form-field-date/form-field-date.component';
+import { DialogBoxComponent } from './dialog-box/dialog-box.component';
 
 //directives
 import { ScrollableDirective } from './directives/scrollable.directive';
@@ -64,6 +66,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     MatIconModule,
     MatButtonModule,
     MatAutocompleteModule,
+    MatDialogModule,
   ],
   declarations: [
     ContentHeaderComponent,
@@ -79,6 +82,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     ModalComponent,
     FormFieldComponent,
     FormFieldDateComponent,
+    DialogBoxComponent,
   ],
   exports: [
     ChartsModule,
@@ -97,6 +101,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     MatIconModule,
     MatButtonModule,
     MatAutocompleteModule,
+    MatDialogModule,
     ScrollableDirective,
     DynamicPipe,
     ContentHeaderComponent,
@@ -110,6 +115,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     ModalComponent,
     FormFieldComponent,
     FormFieldDateComponent,
+    DialogBoxComponent,
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }

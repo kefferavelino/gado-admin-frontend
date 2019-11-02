@@ -1,0 +1,19 @@
+@import 'variables';
+
+.footer{
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  &__btn{
+    margin: 0 .5rem;
+    border-radius: 0;
+    color: $color-white;
+
+    &--no{
+      background-color: $color-1;
+    }
+    &--yes{
+      background-color: $color-0;
+    }
+  }
+}

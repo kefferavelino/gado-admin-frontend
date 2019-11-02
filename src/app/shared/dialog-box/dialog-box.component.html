@@ -1,0 +1,8 @@
+<h1 mat-dialog-title class="header">{{data.title}}</h1>
+<div mat-dialog-content class="body">
+  <p>{{data.message}}</p>
+</div>
+<div mat-dialog-actions class="footer">
+  <button mat-button mat-flat-button class="btn footer__btn footer__btn--no" [mat-dialog-close]="false" cdkFocusInitial>Não</button>
+  <button mat-button mat-flat-button class="btn footer__btn footer__btn--yes" [mat-dialog-close]="true">Sim</button>
+</div>
