@@ -36,6 +36,14 @@
       [options]="breedOptions"
     ></gadm-form-field>
 
+    <gadm-form-field
+      class="main__data--sex"
+      formControlName="sex"
+      type="select"
+      placeholder="Sexo"
+      [options]="sexOptions"
+    ></gadm-form-field>
+
     <gadm-form-field-date
       class="main__data--birth"
       formControlName="birth"
@@ -45,7 +53,7 @@
     <gadm-form-field
       class="main__data--obs"
       formControlName="obs"
-      rows="5"
+      rows="10"
       type="textarea"
       placeholder="Observação"
     ></gadm-form-field>

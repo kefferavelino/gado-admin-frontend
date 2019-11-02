@@ -22,17 +22,20 @@
 
   &__data{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(8, 1fr);
     grid-gap: 1rem;
-    grid-template-areas: "name name handlingId handlingId"
-    "breeder breeder breed birth"
-    "obs obs obs obs";
+    grid-template-areas: "name name name name handlingId handlingId handlingId handlingId"
+    "sex breed birth birth breeder breeder breeder breeder "
+    "obs obs obs obs obs obs obs obs";
 
     &--name{
       grid-area: name;
     }
     &--handlingId{
       grid-area: handlingId;
+    }
+    &--sex{
+      grid-area: sex;
     }
     &--breed{
       grid-area: breed;

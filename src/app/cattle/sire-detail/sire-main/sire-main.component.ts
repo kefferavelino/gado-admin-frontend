@@ -19,6 +19,7 @@ export class SireMainComponent implements OnInit {
   @Input() animalForm: FormGroup
 
   breedOptions = this.global.breedOptions
+  sexOptions = this.global.sexOptions
 
   constructor(private global: GlobalService) { }
 
