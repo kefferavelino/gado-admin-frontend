@@ -6,6 +6,7 @@ import { HttpClientModule } from "@angular/common/http";
 import { AngularFireModule } from '@angular/fire';
 import { AngularFirestoreModule } from '@angular/fire/firestore';
 import { AngularFireDatabaseModule } from '@angular/fire/database';
+import { AngularFireStorageModule } from '@angular/fire/storage';
 
 import { ToastrModule } from 'ngx-toastr';
 
@@ -62,6 +63,7 @@ registerLocaleData(localePt, 'pt');
     AngularFireModule.initializeApp(environment.firebase),
     AngularFirestoreModule,
     AngularFireDatabaseModule,
+    AngularFireStorageModule,
     ToastrModule.forRoot(), // ToastrModule added
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })
   ],

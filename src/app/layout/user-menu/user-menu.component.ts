@@ -2,6 +2,7 @@ import { Component, OnInit, Input, HostListener, ElementRef } from '@angular/cor
 import { userFake } from '../../core/services/user-fake'
 
 import { AuthService } from '../../core/auth.service'
+import { UserService } from '../../core/services/user.service'
 
 @Component({
   selector: 'gadm-user-menu',
@@ -11,6 +12,8 @@ import { AuthService } from '../../core/auth.service'
 export class UserMenuComponent implements OnInit {
 
   isOpen: boolean = false;
+
+  user
 
   @Input() currentUser = null;
   @HostListener('document:click', ['$event', '$event.target'])
@@ -26,14 +29,20 @@ export class UserMenuComponent implements OnInit {
   }
 
   constructor(private elementRef: ElementRef,
-              private authService: AuthService) {}
+              private authService: AuthService,
+              private userService: UserService) {}
 
   ngOnInit() {
     this.currentUser = userFake;
+    this.userService.user.subscribe(user => this.user = user)
   }
 
   logout(){
     this.authService.logout()
+  }
+
+  logUser() {
+    console.log(this.user)
   }
 
 }
