@@ -12,6 +12,7 @@ export class FrameDetailComponent implements OnInit {
               private route: ActivatedRoute) { }
 
   @Input() header: string
+  @Input() noDelBtn: boolean
   @Input() nav: {
     next:string
     prev:string
