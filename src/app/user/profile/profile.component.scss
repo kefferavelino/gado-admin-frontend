@@ -1,0 +1,18 @@
+@import 'variables';
+
+.profile {
+  padding: 3rem;
+  display: grid;
+  grid-gap: 1rem;
+  grid-template-columns: 1fr 2fr;
+
+  &__picture{
+    &--img{
+      width: 100%;
+    }
+  }
+
+  &__data{
+
+  }
+}

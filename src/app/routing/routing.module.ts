@@ -20,6 +20,7 @@ const routes: Routes = [
       {path:'cattle', loadChildren: () => import('../cattle/cattle.module').then(m => m.CattleModule)},
       {path:'event', loadChildren: () => import('../event/event.module').then(m => m.EventModule)},
       {path:'transactions', loadChildren: () => import('../transactions/transactions.module').then(m => m.TransactionsModule)},
+      {path:'user', loadChildren: () => import('../user/user.module').then(m => m.UserModule)},
     ]
   },
   {

@@ -106,4 +106,16 @@ export const PageTitles = {
     subtitle: 'Detalhe do evento',
     icon: 'icon-logo'
   },
+
+  'profile' : {
+    title: 'Usuário',
+    subtitle: 'Perfil',
+    icon: 'icon-logo'
+  },
+
+  'config' : {
+    title: 'Usuário',
+    subtitle: 'Configurações',
+    icon: 'icon-logo'
+  },
 }

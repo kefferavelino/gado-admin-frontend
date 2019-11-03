@@ -10,7 +10,7 @@
 
 <ul class="user-menu__options">
   <li class="user-menu__option">
-    <a class="user-menu__name">
+    <a class="user-menu__name" [routerLink]="['/user/profile']">
       Perfil
     </a>
     <svg class="icon user-menu__icon">
@@ -19,7 +19,7 @@
   </li>
 
   <li class="user-menu__option">
-    <a class="user-menu__name" (click)="logUser()">
+    <a class="user-menu__name" (click)="logUser()" [routerLink]="['/user/config']">
       Configurações
     </a>
     <svg class="icon user-menu__icon">

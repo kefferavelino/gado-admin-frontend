@@ -4,6 +4,8 @@ import { userFake } from '../../core/services/user-fake'
 import { AuthService } from '../../core/auth.service'
 import { UserService } from '../../core/services/user.service'
 
+import { User } from 'src/app/core/models/user.model'
+
 @Component({
   selector: 'gadm-user-menu',
   templateUrl: './user-menu.component.html',
@@ -13,7 +15,7 @@ export class UserMenuComponent implements OnInit {
 
   isOpen: boolean = false;
 
-  user
+  user: User
 
   @Input() currentUser = null;
   @HostListener('document:click', ['$event', '$event.target'])
@@ -21,7 +23,6 @@ export class UserMenuComponent implements OnInit {
     if (!targetElement) {
       return;
     }
-
     const clickedInside = this.elementRef.nativeElement.contains(targetElement);
     if (!clickedInside) {
         this.isOpen = false;
