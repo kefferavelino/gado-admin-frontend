@@ -38,11 +38,16 @@ export class UserMenuComponent implements OnInit {
     this.userService.user.subscribe(user => this.user = user)
   }
 
+  closeMenu() {
+    this.isOpen = false;
+  }
+
   logout(){
     this.authService.logout()
   }
 
   logUser() {
+    this.closeMenu()
     console.log(this.user)
   }
 

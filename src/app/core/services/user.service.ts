@@ -3,7 +3,7 @@ import { AngularFirestore, AngularFirestoreDocument } from '@angular/fire/firest
 
 import { AngularFireStorage } from '@angular/fire/storage';
 import { Observable, combineLatest, of } from 'rxjs';
-import { map, mergeMap } from 'rxjs/operators';
+import { map, mergeMap, finalize } from 'rxjs/operators';
 
 import { AuthService} from '../auth.service'
 
@@ -37,7 +37,24 @@ export class UserService {
     return this.afs.doc<User>(`users/${user.uid}`).update(user)
   }
 
-  //uploadPhoto(user: User, )
+  updateProfilePicture(user:User, picture: Blob){
+    const ref = this.storage.ref(`users/${user.uid}/profile.jpg`)
+    let url: Observable<string>
+
+    ref.put(picture).snapshotChanges().pipe(
+      finalize(() => {
+        url = ref.getDownloadURL()
+        url.subscribe(url =>{
+          let updatedUser = {...user, photoURL: url}
+          console.log(updatedUser)
+          this.updateUser(updatedUser)
+        })
+      })
+    ).subscribe()
+  }
+
+  getAllPictures(uid: string){
+  }
 
 
 

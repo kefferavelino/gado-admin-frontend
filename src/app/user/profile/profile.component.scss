@@ -7,12 +7,28 @@
   grid-template-columns: 1fr 2fr;
 
   &__picture{
+    position: relative;
+
     &--img{
       width: 100%;
+    }
+
+    &--edit-btn{
+      padding: .5rem;
+      width: 3rem;
+      height: 3rem;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: $color-0;
+    }
+
+    &--edit-icon{
+      fill: $color-white;
     }
   }
 
   &__data{
-
+    padding: 3rem;
   }
 }
