@@ -2,7 +2,7 @@
 <div id="modal" class="modal" [ngClass]="isOpen ? 'open' : 'close'" (click)="closeByClickOutside($event.target.id)">
 
   <!-- Modal content -->
-  <div class="modal__content" [style.width]=width>
+  <div class="modal__content" [style.min-width]=width>
     <div class="modal__header">
       <h2 class="modal__title">
         {{ title }}
