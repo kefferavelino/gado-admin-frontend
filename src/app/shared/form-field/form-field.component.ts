@@ -57,6 +57,11 @@ export class FormFieldComponent implements ControlValueAccessor, OnInit {
     }
   }
 
+  suffixFnFinal(value: any){
+    event.stopPropagation();
+    this.suffixFn(value)
+  }
+
   // this method sets the value programmatically
   writeValue(value: any){
     this.value = value

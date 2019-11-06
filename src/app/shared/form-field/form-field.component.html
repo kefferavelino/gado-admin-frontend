@@ -38,7 +38,7 @@
 
     <!-- SUFFIXES -->
     <button class="form-field__btn" mat-button matSuffix mat-icon-button
-            *ngIf="suffixBtn" (click)="suffixFn(value)">
+            *ngIf="suffixBtn" (click)="suffixFnFinal(value)">
       <svg class="form-field__icon icon" matSuffix>
         <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixBtn"></svg:use>
       </svg>
