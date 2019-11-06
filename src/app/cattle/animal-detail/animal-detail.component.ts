@@ -115,6 +115,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     var updatedAnimal = this._correctNullValues(this.animalForm.value)
     if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
     updatedAnimal.sireType = (updatedAnimal.sire ? updatedAnimal.sire.type : 'Cattle')
+    updatedAnimal.damType = (updatedAnimal.dam ? updatedAnimal.dam.type : 'Cattle')
     if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
     const saveFn = this.currentID === 'new'
