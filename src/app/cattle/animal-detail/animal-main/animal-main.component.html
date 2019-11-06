@@ -6,6 +6,8 @@
 
   <form class="main__data" [formGroup]="animalForm" *ngIf="animalForm">
 
+    <div class="divider">Descritivo</div>
+
     <gadm-animal-basics [(animalForm)]="animalForm">
     </gadm-animal-basics>
 
@@ -24,6 +26,8 @@
           suffixTxt="Kg/dia"
         ></gadm-form-field>
       </div>
+
+      <div class="divider">Nascimento</div>
 
       <div class="main__data--row" >
 

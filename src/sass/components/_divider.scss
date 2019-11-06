@@ -1,0 +1,17 @@
+.divider {
+
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1rem .5rem;
+
+  &::after {
+      content: '';
+      flex: 1;
+      border-bottom: $border-light;
+  }
+
+  &::after {
+      margin-left: .5rem;
+  }
+}
