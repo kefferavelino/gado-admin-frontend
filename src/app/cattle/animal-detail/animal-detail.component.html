@@ -1,3 +1,4 @@
+<gadm-loading-screen *ngIf="!curAnimal"></gadm-loading-screen>
 <gadm-frame-detail
   *ngIf="curAnimal"
   [header]="curAnimal.handlingId + ' (' + curAnimal.breed +')'"

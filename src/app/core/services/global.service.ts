@@ -62,6 +62,19 @@ export class GlobalService {
     {value: 'INS', display: 'Inseminação'}
   ]
 
+  eventTypes = [
+    {value: 'Calving', display: 'Nascimento', path: '/event/calving-detail/'},
+    {value: 'calvingDam', display: 'Nascimento', path: '/event/calving-detail/'},
+    {value: 'calvingSire', display: 'Nascimento', path: '/event/calving-detail/'},
+    {value: 'Mount', display: 'Monta', path: '/event/mount-detail/'},
+    {value: 'mountDam', display: 'Monta', path: '/event/mount-detail/'},
+    {value: 'mountSire', display: 'Monta', path: '/event/mount-detail/'},
+    {value: 'Weaning', display: 'Desmame', path: '/event/weaning-detail/'},
+    {value: 'Death', display: 'Morte', path: '/event/death-detail/'},
+    {value: 'Transaction', display: 'Transação', path: '/transactions/transaction-detail/'},
+    {value: 'Initial', display: 'Inicial', path: '/'},
+  ]
+
   pregnancyCheck = [
     {value: true, display: 'Prenha'},
     {value: false, display: 'Vazia'},

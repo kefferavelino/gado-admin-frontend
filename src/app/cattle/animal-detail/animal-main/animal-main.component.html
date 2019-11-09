@@ -19,13 +19,15 @@
     <div class="main__divider divider">Movimentação</div>
 
     <div class="main__data--row">
-      <svg class="main__data--icon icon">
-        <svg:use xlink:href="/assets/svg/sprites.svg#icon-login"></svg:use>
-      </svg>
+      <button class="btn btn-rnd main__data--edit" (click)="navToEvent(curAnimal.entry, curAnimal.entryType)">
+        <svg class="main__data--icon icon">
+          <svg:use xlink:href="/assets/svg/sprites.svg#icon-login"></svg:use>
+        </svg>
+      </button>
 
       <gadm-form-field
         readonly
-        class="main__data--birth"
+        class="main__data--date"
         type="autocomplete"
         [displayFn]="displayEventDate"
         formControlName="entry"
@@ -34,20 +36,21 @@
 
       <gadm-form-field
         readonly
-        class="main__data--age"
+        class="main__data--event"
         formControlName="entryType"
-        type="input"
+        type="autocomplete"
+        [displayFn]="displayEventType"
       ></gadm-form-field>
-    </div>
 
-    <div class="main__data--row">
-      <svg class="main__data--icon icon">
-        <svg:use xlink:href="/assets/svg/sprites.svg#icon-log-out"></svg:use>
-      </svg>
+      <button class="btn btn-rnd main__data--edit" (click)="navToEvent(curAnimal.exit, curAnimal.exitType)">
+        <svg class="main__data--icon icon">
+          <svg:use xlink:href="/assets/svg/sprites.svg#icon-log-out"></svg:use>
+        </svg>
+      </button>
 
       <gadm-form-field
         readonly
-        class="main__data--birth"
+        class="main__data--date"
         type="autocomplete"
         [displayFn]="displayEventDate"
         formControlName="exit"
@@ -56,9 +59,10 @@
 
       <gadm-form-field
         readonly
-        class="main__data--age"
+        class="main__data--event"
         formControlName="exitType"
-        type="input"
+        type="autocomplete"
+        [displayFn]="displayEventType"
       ></gadm-form-field>
     </div>
 
