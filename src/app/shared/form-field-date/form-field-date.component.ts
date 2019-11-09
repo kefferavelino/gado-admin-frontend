@@ -18,6 +18,7 @@ import * as moment from 'moment';
 export class FormFieldDateComponent implements ControlValueAccessor, OnInit {
 
   @Input() placeholder: string
+  @Input() readonly: any
 
   onChange: any = (_: any) => {}
   onTouch: any = () => {}

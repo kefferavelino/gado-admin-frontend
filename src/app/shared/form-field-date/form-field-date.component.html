@@ -1,5 +1,5 @@
 <mat-form-field class="form-container">
-  <input matInput [matDatepicker]="datePicker" [placeholder]="placeholder" [(ngModel)]="value">
+  <input matInput [matDatepicker]="datePicker" [placeholder]="placeholder" [(ngModel)]="value" [readonly]="readonly">
   <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
   <mat-datepicker #datePicker></mat-datepicker>
 </mat-form-field>
