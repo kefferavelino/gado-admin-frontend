@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
-import { Subscription, Observable, of } from 'rxjs'
+import { Subscription, Observable, combineLatest } from 'rxjs'
 import { tap, switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { Transaction } from 'src/app/core/models/transaction.model'
@@ -59,20 +59,16 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
               private route: ActivatedRoute) { }
 
   ngOnInit() {
-    // gets current animal info by url-param
-    this.paramSubscription = this.route.params.subscribe(params => {
-      this.currentID = params.id
-      this.transactionSubscription = this.transaction.getTransactionById(this.currentID).subscribe(
-        animal => {
-           this.curTransaction = animal
-           this.refresh()
-        }
-      )
-      //gets prev and next navigation links
-      this.navSubscription = this.transaction.getNav(this.currentID).subscribe(nav => {
-        this.nav = nav
-      })
+    // gets current transaction info by url-param
+    this.paramSubscription = this.route.params.pipe(
+      tap(params => this.currentID = params.id),
+      switchMap(params => combineLatest(this.transaction.getTransactionById(params.id), this.transaction.getNav(params.id)))
+    ).subscribe(([transaction,nav]) => {
+      this.nav = nav
+      this.curTransaction = transaction
+      this.refresh()
     })
+
 
     //form subscription to update total value on changes
     this.formSubscription = this.transactionForm.valueChanges.pipe(

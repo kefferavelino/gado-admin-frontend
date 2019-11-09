@@ -1,8 +1,8 @@
 import { OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
-import { Subscription, Observable } from 'rxjs'
-import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { Subscription, Observable, combineLatest } from 'rxjs'
+import { switchMap, startWith, debounceTime, distinctUntilChanged, tap } from 'rxjs/operators';
 
 
 import { BasicEvent } from 'src/app/core/models/events.model'
@@ -58,22 +58,17 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
               public route: ActivatedRoute) { }
 
   ngOnInit() {
-    // gets current animal info by url-param
-    this.paramSubscription = this.route.params.subscribe(params => {
-      this.currentID = params.id
-      this.isNew = (this.currentID === 'new')
-      this.eventSubscription = this.event.getEvent(this.curCollection, this.currentID).subscribe(
-        event => {
-           this.curEvent = event
-           this.refresh()
-        }
-      )
-      //gets prev and next navigation links
-      this.navSubscription = this.event.getNav(this.curCollection, this.currentID).subscribe(nav => {
-        this.nav = nav
-      })
+    // gets current event info by url-param
+    this.paramSubscription = this.route.params.pipe(
+      tap(params => this.currentID = params.id),
+      switchMap(params => combineLatest(this.event.getEvent(this.curCollection, params.id), this.event.getNav(this.curCollection, params.id)))
+    ).subscribe(([event,nav]) => {
+      this.nav = nav
+      this.curEvent = event
+      this.refresh()
     })
 
+    //autocomplete options
     if(this.eventForm.get('dam'))
     this.filteredDamOptions = this.eventForm.get('dam').valueChanges
     .pipe(
@@ -82,7 +77,6 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
       startWith(''),
       switchMap(value => this.event.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
     );
-
     if(this.eventForm.get('sire'))
     this.filteredSireOptions = this.eventForm.get('sire').valueChanges
     .pipe(
@@ -91,7 +85,6 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
       startWith(''),
       switchMap(value => this.event.getFilteredSires(value, this._formatDate(this.eventForm.value.date)))
     );
-
     if(this.eventForm.get('dead'))
     this.filteredActiveOptions = this.eventForm.get('dead').valueChanges
     .pipe(

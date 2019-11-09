@@ -1,7 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Subscription } from 'rxjs'
+import { Subscription, combineLatest } from 'rxjs'
+import { switchMap, tap } from 'rxjs/operators'
 
 import { Animal } from 'src/app/core/models/animal.model'
 
@@ -76,20 +77,14 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
               private route: ActivatedRoute) { }
 
   ngOnInit() {
-
     // gets current animal info by url-param
-    this.paramSubscription = this.route.params.subscribe(params => {
-      this.currentID = params.id
-      this.cattleSubscription = this.animal.getAnimalById(params.id).subscribe(
-        animal => {
-           this.curAnimal = animal
-           this.refresh()
-        }
-      )
-      //gets prev and next navigation links
-      this.navSubscription = this.animal.getNav(this.currentID).subscribe(nav => {
-        this.nav = nav
-      })
+    this.paramSubscription = this.route.params.pipe(
+      tap(params => this.currentID = params.id),
+      switchMap(params => combineLatest(this.animal.getAnimalById(params.id), this.animal.getNav(params.id)))
+    ).subscribe(([animal,nav]) => {
+      this.nav = nav
+      this.curAnimal = animal
+      this.refresh()
     })
   }
 
@@ -120,16 +115,16 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     updatedAnimal.damType = (updatedAnimal.dam ? updatedAnimal.dam.type : 'Cattle')
     if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
-    console.log(updatedAnimal)
+    //console.log(updatedAnimal)
 
     const saveFn = this.currentID === 'new'
                   ? this.animal.createAnimal(updatedAnimal)
                   : this.animal.updateAnimal(updatedAnimal)
 
-    // saveFn.subscribe(
-    //   res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
-    //   err => {this.message.error(`Erro: ${err.error.message}`,'Não deu certo')}
-    // )
+    saveFn.subscribe(
+      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
+      err => {this.message.error(`Erro: ${err.error.message}`,'Não deu certo')}
+    )
   }
 
   delete(): void {
