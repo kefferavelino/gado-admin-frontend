@@ -6,9 +6,12 @@ import { Observable } from 'rxjs';
 import { switchMap, startWith, debounceTime, distinctUntilChanged, tap } from 'rxjs/operators';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
+import { BasicEvent } from 'src/app/core/models/events.model'
 
 import { AnimalDetailService } from '../animal-detail.service'
 import { GlobalService } from 'src/app/core/services/global.service';
+
+import * as moment from 'moment';
 
 @Component({
   selector: 'gadm-animal-main',
@@ -30,38 +33,14 @@ export class AnimalMainComponent implements OnInit {
 
   ngOnInit() {
 
-    this.filteredDamOptions = this.animalForm.get('dam').valueChanges
-    .pipe(
-      debounceTime(500),
-      distinctUntilChanged(),
-      startWith(''),
-      switchMap(value => this.animalService.getFilteredDams(value))
-    );
-
-    this.filteredSireOptions = this.animalForm.get('sire').valueChanges
-    .pipe(
-      debounceTime(500),
-      distinctUntilChanged(),
-      startWith(''),
-      switchMap(value => this.animalService.getFilteredSires(value))
-    );
   }
 
-  displayFn(parent?: Animal | Sire): string | undefined {
-    return parent ? `${(parent.name ? parent.name : parent.handlingId)} (${parent.breed})` : undefined;
+  displayEventDate(event?: BasicEvent): string | undefined {
+    return event ? `${moment(event.date).format('DD/MM/YYYY')}` : undefined;
   }
 
   displayFnSelect(opt: any): string {
     return opt.value
-  }
-
-  navToParent(parent: Animal | Sire | undefined): void{
-    let nav: any
-    if(parent === null || !parent) nav = ['.'];
-    else nav = (parent.type === 'Sire')
-            ? ['/cattle/sire-detail/', parent._id]
-            : ['/cattle/animal-detail/', parent._id]
-    this.router.navigate(nav)
   }
 
   defineImg():string{

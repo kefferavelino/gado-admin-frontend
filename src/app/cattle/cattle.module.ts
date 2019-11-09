@@ -18,6 +18,7 @@ import { AnimalDamHabilityComponent } from './animal-detail/animal-dam-hability/
 import { SireMainComponent } from './sire-detail/sire-main/sire-main.component'
 
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+import { AnimalBirthComponent } from './animal-detail/animal-birth/animal-birth.component';
 
 @NgModule({
   imports: [
@@ -36,7 +37,8 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
     AnimalGeneticsComponent,
     AnimalDamHabilityComponent,
     SireMainComponent,
-    AnimalBasicsComponent
+    AnimalBasicsComponent,
+    AnimalBirthComponent
   ],
   exports: [
     AnimalMainComponent,

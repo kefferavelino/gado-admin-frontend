@@ -1,0 +1,46 @@
+@import 'variables';
+
+.main{
+
+  &__data{
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(6, 1fr);
+    grid-gap: 1rem;
+    grid-template-areas:
+    "birth birth age . . edit"
+    "sire sire sire dam dam dam";
+
+    margin: 0 1rem;
+
+    &--birth{
+      grid-area: birth;
+    }
+    &--age{
+      grid-area: age;
+    }
+    &--edit{
+      grid-area: edit;
+      width: 2rem;
+      height: 2rem;
+      justify-self: end;
+    }
+    &--dam{
+      grid-area: dam;
+    }
+    &--sire{
+      grid-area: sire;
+    }
+  }
+}
+
+
+::ng-deep .mat-form-field-infix {
+  width: 100% !important;
+  //border-top: 0;
+}
+
+::ng-deep .mat-form-field-underline {
+  width: 100% !important;
+  //border-top: 0;
+}

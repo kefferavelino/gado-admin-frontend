@@ -1,0 +1,46 @@
+<form class="main__data" [formGroup]="animalForm" *ngIf="animalForm">
+  <gadm-form-field-date
+    [readonly]="hasCalving"
+    class="main__data--birth"
+    formControlName="birth"
+    placeholder="Nascimento"
+  ></gadm-form-field-date>
+
+  <gadm-form-field
+    readonly
+    class="main__data--age"
+    formControlName="age"
+    type="input"
+    placeholder="Idade"
+  ></gadm-form-field>
+
+  <button class="btn btn-rnd main__data--edit" (click)="navToBirth(hasCalving)" *ngIf="hasCalving">
+    <svg class="main__data--icon icon">
+      <svg:use xlink:href="/assets/svg/sprites.svg#icon-mode_edit"></svg:use>
+    </svg>
+  </button>
+
+  <gadm-form-field
+    [readonly]="hasCalving"
+    class="main__data--sire"
+    formControlName="sire"
+    type="autocomplete"
+    placeholder="Pai"
+    suffixBtn="file-text"
+    [suffixFn]="navToParent"
+    [options]="filteredSireOptions"
+    [displayFn]="displayFn"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    [readonly]="hasCalving"
+    class="main__data--dam"
+    formControlName="dam"
+    type="autocomplete"
+    placeholder="Mãe"
+    suffixBtn="file-text"
+    [suffixFn]="navToParent"
+    [options]="filteredDamOptions"
+    [displayFn]="displayFn"
+  ></gadm-form-field>
+</form>

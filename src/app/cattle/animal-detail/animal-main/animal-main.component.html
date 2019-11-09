@@ -6,126 +6,108 @@
 
   <form class="main__data" [formGroup]="animalForm" *ngIf="animalForm">
 
-    <div class="divider">Descritivo</div>
+    <div class="main__divider divider">Descritivo</div>
 
     <gadm-animal-basics [(animalForm)]="animalForm">
     </gadm-animal-basics>
 
-      <div class="main__data--row">
-        <gadm-form-field
-          class="main__data--weight"
-          type="input"
-          placeholder="Peso"
-          suffixIcon="weight"
-        ></gadm-form-field>
+    <div class="main__divider divider">Nascimento</div>
 
-        <gadm-form-field
-          class="main__data--weight-rate"
-          type="input"
-          placeholder="GMD"
-          suffixTxt="Kg/dia"
-        ></gadm-form-field>
-      </div>
+    <gadm-animal-birth [(animalForm)]="animalForm">
+    </gadm-animal-birth>
 
-      <div class="divider">Nascimento</div>
+    <div class="main__divider divider">Movimentação</div>
 
-      <div class="main__data--row" >
+    <div class="main__data--row">
+      <svg class="main__data--icon icon">
+        <svg:use xlink:href="/assets/svg/sprites.svg#icon-login"></svg:use>
+      </svg>
 
-        <gadm-form-field
-          class="main__data--sire"
-          formControlName="sire"
-          type="autocomplete"
-          placeholder="Pai"
-          suffixBtn="file-text"
-          [suffixFn]="navToParent"
-          [options]="filteredSireOptions"
-          [displayFn]="displayFn"
-        ></gadm-form-field>
+      <gadm-form-field
+        readonly
+        class="main__data--birth"
+        type="autocomplete"
+        [displayFn]="displayEventDate"
+        formControlName="entry"
+        placeholder="Entrada"
+      ></gadm-form-field>
 
-        <gadm-form-field
-          class="main__data--dam"
-          formControlName="dam"
-          type="autocomplete"
-          placeholder="Mãe"
-          suffixBtn="file-text"
-          [suffixFn]="navToParent"
-          [options]="filteredDamOptions"
-          [displayFn]="displayFn"
-        ></gadm-form-field>
-      </div>
+      <gadm-form-field
+        readonly
+        class="main__data--age"
+        formControlName="entryType"
+        type="input"
+      ></gadm-form-field>
+    </div>
 
-      <div class="main__data--row first-row" formGroupName="sisbov">
-        <gadm-form-field
-          class="main__data--sisbov"
-          formControlName="id"
-          type="input"
-          placeholder="Sisbov"
-        ></gadm-form-field>
+    <div class="main__data--row">
+      <svg class="main__data--icon icon">
+        <svg:use xlink:href="/assets/svg/sprites.svg#icon-log-out"></svg:use>
+      </svg>
 
-        <gadm-form-field-date
-          class="main__data--sisbovDate"
-          formControlName="date"
-          placeholder="Data Registro"
-        ></gadm-form-field-date>
-      </div>
+      <gadm-form-field
+        readonly
+        class="main__data--birth"
+        type="autocomplete"
+        [displayFn]="displayEventDate"
+        formControlName="exit"
+        placeholder="Saida"
+      ></gadm-form-field>
 
-      <div class="main__data--row first-row" >
+      <gadm-form-field
+        readonly
+        class="main__data--age"
+        formControlName="exitType"
+        type="input"
+      ></gadm-form-field>
+    </div>
 
-        <gadm-form-field-date
-          class="main__data--birth"
-          formControlName="birth"
-          placeholder="Nascimento"
-        ></gadm-form-field-date>
+    <div class="main__divider divider">Sisbov</div>
 
-        <gadm-form-field
-          class="main__data--age"
-          formControlName="age"
-          type="input"
-          placeholder="Idade"
-        ></gadm-form-field>
+    <div class="main__data--row" formGroupName="sisbov">
 
-        <gadm-form-field
-          class="main__data--weight"
-          type="input"
-          placeholder="Peso"
-          suffixIcon="weight"
-        ></gadm-form-field>
-      </div>
+      <gadm-form-field
+        class="main__data--sisbov"
+        formControlName="id"
+        type="input"
+        placeholder="Sisbov"
+      ></gadm-form-field>
 
-      <div class="main__data--row">
+      <gadm-form-field-date
+        class="main__data--sisbovDate"
+        formControlName="date"
+        placeholder="Data Registro"
+      ></gadm-form-field-date>
+    </div>
 
-      </div>
+    <div class="main__divider divider">Peso</div>
 
-      <div class="main__data--row first-row" formGroupName="weaning">
-        <gadm-form-field-date
-          class="main__data--weaning"
-          formControlName="date"
-          placeholder="Desmama"
-        ></gadm-form-field-date>
+    <div class="main__data--row">
+      <gadm-form-field
+        class="main__data--weight"
+        type="input"
+        placeholder="Peso"
+        suffixIcon="weight"
+      ></gadm-form-field>
 
-        <gadm-form-field
-          class="main__data--age"
-          type="input"
-          placeholder="Idade"
-        ></gadm-form-field>
+      <gadm-form-field
+        class="main__data--weight-rate"
+        type="input"
+        placeholder="GMD"
+        suffixTxt="Kg/dia"
+      ></gadm-form-field>
+    </div>
 
-        <gadm-form-field
-          class="main__data--weight"
-          type="input"
-          placeholder="Peso"
-          suffixIcon="weight"
-        ></gadm-form-field>
-      </div>
+    <div class="main__divider divider">Observação</div>
 
-      <div class="main__data--row">
-        <gadm-form-field
-          class="main__data--obs"
-          formControlName="obs"
-          rows="5"
-          type="textarea"
-          placeholder="Observação"
-        ></gadm-form-field>
-      </div>
+    <div class="main__data--row">
+      <gadm-form-field
+        class="main__data--obs"
+        formControlName="obs"
+        rows="5"
+        type="textarea"
+      ></gadm-form-field>
+    </div>
 
   </form>
 </div>

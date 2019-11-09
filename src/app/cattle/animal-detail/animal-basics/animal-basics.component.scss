@@ -4,6 +4,7 @@
 
   &__data{
     display: grid;
+    align-items: center;
     grid-template-columns: repeat(8, 1fr);
     grid-gap: 1rem;
     grid-template-areas:

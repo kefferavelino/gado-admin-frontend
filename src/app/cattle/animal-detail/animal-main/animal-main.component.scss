@@ -31,6 +31,10 @@
     }
   }
 
+  &__divider {
+    font-size: 1.2rem;
+  }
+
   &__unit{
     font-size: 1.2rem;
   }
@@ -41,6 +45,7 @@
     &--row{
       display: flex;
       flex-flow: row;
+      align-items: center;
       // justify-content: space-between;
       & > * {
         margin: 0 1rem;
@@ -118,8 +123,8 @@
     }
 
     &--icon{
-      width: 1.3rem;
-      height: 1.3rem;
+      width: 2rem;
+      height: 2rem;
     }
 
 

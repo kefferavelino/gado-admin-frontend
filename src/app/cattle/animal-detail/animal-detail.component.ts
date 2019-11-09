@@ -50,7 +50,9 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     dam: new FormControl(undefined),
     active: new FormControl(undefined, Validators.required),
     entry: new FormControl(undefined),
+    entryType: new FormControl(undefined, Validators.required),
     exit: new FormControl(undefined),
+    exitType: new FormControl(undefined, Validators.required),
     obs: new FormControl(undefined),
     firstBirth: new FormControl(undefined),
     countBirth: new FormControl(undefined),
@@ -118,14 +120,16 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     updatedAnimal.damType = (updatedAnimal.dam ? updatedAnimal.dam.type : 'Cattle')
     if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
+    console.log(updatedAnimal)
+
     const saveFn = this.currentID === 'new'
                   ? this.animal.createAnimal(updatedAnimal)
                   : this.animal.updateAnimal(updatedAnimal)
 
-    saveFn.subscribe(
-      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
-      err => {this.message.error(`Erro: ${err.error.message}`,'Não deu certo')}
-    )
+    // saveFn.subscribe(
+    //   res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
+    //   err => {this.message.error(`Erro: ${err.error.message}`,'Não deu certo')}
+    // )
   }
 
   delete(): void {
