@@ -7,7 +7,7 @@
 
   <li class="timeline__list" *ngFor="let event of timeline">
 
-    <div class="timeline__event" *ngIf="event.id[0]==='T'">
+    <div class="timeline__event" *ngIf="event.event==='Transaction'">
       <div class="timeline__icon-container">
         <svg class="icon timeline__icon">
           <use xlink:href="/assets/svg/sprites.svg#icon-star-o"></use>
@@ -21,7 +21,7 @@
       </div>
     </div>
 
-    <div class="timeline__event" *ngIf="event.id[0]==='W'">
+    <div class="timeline__event" *ngIf="event.event==='Weaning'">
       <div class="timeline__icon-container">
         <svg class="icon timeline__icon">
           <use xlink:href="/assets/svg/sprites.svg#icon-call_split"></use>
@@ -35,7 +35,7 @@
       </div>
     </div>
 
-    <div class="timeline__event" *ngIf="event.id[0]==='M'">
+    <div class="timeline__event" *ngIf="event.event==='mountDam'">
       <div class="timeline__icon-container">
         <svg class="icon timeline__icon">
           <use xlink:href="/assets/svg/sprites.svg#icon-venus-mars"></use>
@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <div class="timeline__event" *ngIf="event.id[0]==='B'">
+    <div class="timeline__event" *ngIf="event.event==='calvingDam'">
       <div class="timeline__icon-container">
         <svg class="icon timeline__icon">
           <use xlink:href="/assets/svg/sprites.svg#icon-calf"></use>
@@ -63,7 +63,7 @@
       </div>
     </div>
 
-    <div class="timeline__event" *ngIf="event.id[0]==='D'">
+    <div class="timeline__event" *ngIf="event.event==='Death'">
       <div class="timeline__icon-container">
         <svg class="icon timeline__icon">
           <use xlink:href="/assets/svg/sprites.svg#icon-add"></use>

@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
 import { Animal } from 'src/app/core/models/animal.model'
+import { BasicEvent } from 'src/app/core/models/events.model'
 
 import { API_URI } from 'src/environments/environment'
 
@@ -36,6 +37,10 @@ export class AnimalDetailService {
             return animal
       })
     )
+  }
+
+  getAnimalEventsById(id: string): Observable<BasicEvent[]>{
+    return this.http.get<BasicEvent[]>(`${API_URI}/cattle/${id}/events`)
   }
 
   getNav(id: string): Observable<any>{
