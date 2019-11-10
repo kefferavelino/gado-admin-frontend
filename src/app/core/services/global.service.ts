@@ -63,15 +63,20 @@ export class GlobalService {
   ]
 
   eventTypes = [
-    {value: 'Calving', display: 'Nascimento', path: '/event/calving-detail/'},
-    {value: 'calvingDam', display: 'Nascimento', path: '/event/calving-detail/'},
-    {value: 'calvingSire', display: 'Nascimento', path: '/event/calving-detail/'},
-    {value: 'Mount', display: 'Monta', path: '/event/mount-detail/'},
-    {value: 'mountDam', display: 'Monta', path: '/event/mount-detail/'},
-    {value: 'mountSire', display: 'Monta', path: '/event/mount-detail/'},
-    {value: 'Weaning', display: 'Desmame', path: '/event/weaning-detail/'},
-    {value: 'Death', display: 'Morte', path: '/event/death-detail/'},
-    {value: 'Transaction', display: 'Transação', path: '/transactions/transaction-detail/'},
+    {value: 'Calving', display: 'Nascimento', path: '/event/calving-detail/', icon: 'calf'},
+    {value: 'calvingSelf', display: 'Nascimento', path: '/event/calving-detail/', icon: 'login'},
+    {value: 'calvingDam', display: 'Parto', path: '/event/calving-detail/', icon: 'calf'},
+    {value: 'calvingSire', display: 'Parto', path: '/event/calving-detail/', icon: 'calf'},
+    {value: 'Mount', display: 'Monta', path: '/event/mount-detail/', icon: 'venus-mars'},
+    {value: 'mountDam', display: 'Monta', path: '/event/mount-detail/', icon: 'venus-mars'},
+    {value: 'mountSire', display: 'Monta', path: '/event/mount-detail/', icon: 'venus-mars'},
+    {value: 'Weaning', display: 'Desmame', path: '/event/weaning-detail/', icon: 'call_split'},
+    {value: 'weaningSelf', display: 'Desmame', path: '/event/weaning-detail/', icon: 'call_split'},
+    {value: 'Death', display: 'Morte', path: '/event/death-detail/', icon: 'plus'},
+    {value: 'deathSelf', display: 'Morte', path: '/event/death-detail/', icon: 'log-out'},
+    {value: 'Transaction', display: 'Transação', path: '/transactions/transaction-detail/',icon: 'dolar'},
+    {value: 'buySelf', display: 'Compra', path: '/transactions/transaction-detail/', icon: 'login'},
+    {value: 'sellSelf', display: 'Venda', path: '/transactions/transaction-detail/', icon: 'log-out'},
     {value: 'Initial', display: 'Inicial', path: '/'},
   ]
 

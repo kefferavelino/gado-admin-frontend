@@ -5,75 +5,21 @@
 
 <div class="timeline" *ngIf="timeline">
 
-  <li class="timeline__list" *ngFor="let event of timeline">
+  <li class="timeline__list" *ngFor="let event of timeline|async">
 
-    <div class="timeline__event" *ngIf="event.event==='Transaction'">
+    <div class="timeline__event" [style.margin-bottom]="5*event.int + 'rem'">
       <div class="timeline__icon-container">
-        <svg class="icon timeline__icon">
-          <use xlink:href="/assets/svg/sprites.svg#icon-star-o"></use>
-        </svg>
+        <button class="timeline__btn btn btn-rnd" (click)="navToEvent(event._id, event.path)">
+          <svg class="icon timeline__icon" >
+            <use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + event.icon"></use>
+          </svg>
+        </button>
       </div>
       <div class="timeline__date">
         {{dateFormat(event.date)}}
       </div>
       <div class="timeline__type">
-        Nascimento
-      </div>
-    </div>
-
-    <div class="timeline__event" *ngIf="event.event==='Weaning'">
-      <div class="timeline__icon-container">
-        <svg class="icon timeline__icon">
-          <use xlink:href="/assets/svg/sprites.svg#icon-call_split"></use>
-        </svg>
-      </div>
-      <div class="timeline__date">
-        {{dateFormat(event.date)}}
-      </div>
-      <div class="timeline__type">
-        Desmama
-      </div>
-    </div>
-
-    <div class="timeline__event" *ngIf="event.event==='mountDam'">
-      <div class="timeline__icon-container">
-        <svg class="icon timeline__icon">
-          <use xlink:href="/assets/svg/sprites.svg#icon-venus-mars"></use>
-        </svg>
-      </div>
-      <div class="timeline__date">
-        {{dateFormat(event.date)}}
-      </div>
-      <div class="timeline__type">
-        Monta
-      </div>
-    </div>
-
-    <div class="timeline__event" *ngIf="event.event==='calvingDam'">
-      <div class="timeline__icon-container">
-        <svg class="icon timeline__icon">
-          <use xlink:href="/assets/svg/sprites.svg#icon-calf"></use>
-        </svg>
-      </div>
-      <div class="timeline__date">
-        {{dateFormat(event.date)}}
-      </div>
-      <div class="timeline__type">
-        Parto
-      </div>
-    </div>
-
-    <div class="timeline__event" *ngIf="event.event==='Death'">
-      <div class="timeline__icon-container">
-        <svg class="icon timeline__icon">
-          <use xlink:href="/assets/svg/sprites.svg#icon-add"></use>
-        </svg>
-      </div>
-      <div class="timeline__date">
-        {{dateFormat(event.date)}}
-      </div>
-      <div class="timeline__type">
-        Morte
+        {{ event.display }}
       </div>
     </div>
 

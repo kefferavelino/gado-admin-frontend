@@ -4,6 +4,7 @@ export interface BasicEvent{
   _id: string
   id?: string
   date: string
+  event?: string
 }
 
 export interface Birth extends BasicEvent{
