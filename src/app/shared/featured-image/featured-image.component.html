@@ -1,0 +1,16 @@
+<div class="image">
+  <button class="btn" (click)="imgModal.show()">
+    <img class="image__img" [src]="images[0]" >
+  </button>
+
+  <button class="image__edit-btn btn btn-rnd" (click)="fileInput.click()">
+    <svg class="image__edit-icon icon">
+      <svg:use xlink:href="/assets/svg/sprites.svg#icon-add_a_photo"></svg:use>
+    </svg>
+  </button>
+  <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file" accept="image/*" >
+</div>
+
+<gadm-modal #imgModal title="Imagens" width="80%">
+  <img class="image__img" [src]="images[0]" >
+</gadm-modal>

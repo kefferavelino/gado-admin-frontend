@@ -34,6 +34,7 @@ import { BoxCollapsibleComponent } from './box-collapsible/box-collapsible.compo
 import { ChartCardComponent } from './chart-card/chart-card.component';
 import { LoadingScreenComponent } from './loading-screen/loading-screen.component';
 import { FeaturedTableComponent } from './featured-table/featured-table.component';
+import { FeaturedImageComponent } from './featured-image/featured-image.component';
 import { ModalComponent } from './modal/modal.component';
 import { FormFieldComponent } from './form-field/form-field.component';
 import { FormFieldDateComponent } from './form-field-date/form-field-date.component';
@@ -83,6 +84,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     FormFieldComponent,
     FormFieldDateComponent,
     DialogBoxComponent,
+    FeaturedImageComponent,
   ],
   exports: [
     ChartsModule,
@@ -112,6 +114,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     ChartCardComponent,
     LoadingScreenComponent,
     FeaturedTableComponent,
+    FeaturedImageComponent,
     ModalComponent,
     FormFieldComponent,
     FormFieldDateComponent,
