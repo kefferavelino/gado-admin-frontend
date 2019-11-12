@@ -8,9 +8,33 @@
       <svg:use xlink:href="/assets/svg/sprites.svg#icon-add_a_photo"></svg:use>
     </svg>
   </button>
-  <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file" accept="image/*" >
+  <input hidden (change)="_uploadImage($event)" #fileInput type="file" id="file" accept="image/*" >
 </div>
 
 <gadm-modal #imgModal title="Imagens" width="80%">
-  <img class="image__img" [src]="images[0]" >
+  <div class="slideshow__container">
+    <div class="slideshow__toolbar">
+      <button (click)="fileInput.click()" class="slideshow__btn btn btn-rnd">
+        <svg class="slideshow__add-icon icon">
+          <svg:use xlink:href="/assets/svg/sprites.svg#icon-add_a_photo"></svg:use>
+        </svg>
+      </button>
+      <button (click)="_deleteImage()" class="slideshow__btn btn btn-rnd">
+        <svg class="slideshow__delete-icon icon">
+          <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
+        </svg>
+      </button>
+    </div>
+
+    <slideshow #slideshow
+      *ngIf="images"
+      [imageUrls]="images"
+      [showDots]="true"
+      dotColor="#000"
+      backgroundSize="contain"
+      height="80%"
+      [hideOnNoSlides]="true"
+      >
+    </slideshow>
+  </div>
 </gadm-modal>

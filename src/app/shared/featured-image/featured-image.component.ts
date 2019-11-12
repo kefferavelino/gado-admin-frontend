@@ -7,30 +7,41 @@ import { Component, EventEmitter, OnInit, OnChanges, Input, Output, ViewChild } 
 })
 export class FeaturedImageComponent implements OnInit, OnChanges {
 
-  @Input() images: string | string[]
-  @Output() fileSelection = new EventEmitter<any>()
-  selectedFile: any
+  @Input() images: any
+  @Output() uploadImage = new EventEmitter<any>()
+  @Output() deleteImage = new EventEmitter<any>()
+  selectedImage: any
 
+  @ViewChild('slideshow', {static: false}) slideshow: any;
   constructor() { }
 
   ngOnInit() {
     if(typeof(this.images) === 'string') this.images = [this.images]
+    this.images.push('/assets/svg/add_a_photo.svg')
   }
 
   ngOnChanges() {
     if(typeof(this.images) === 'string') this.images = [this.images]
+    this.images.push('/assets/svg/add_a_photo.svg')
   }
 
-  editPicture(){
-    console.log('EDIT PICTURE')
-    //this.uploadModal.show()
+  _uploadImage(event: any) {
+    this.selectedImage = event.target.files[0];
+    //console.log(this.selectedImage)
+    this.uploadImage.emit(this.selectedImage)
+    //this.userService.updateProfilePicture(this.user, this.selectedImage)
   }
 
-  onFileSelected(event) {
-    this.selectedFile = event.target.files[0];
-    console.log(this.selectedFile)
-    this.fileSelection.emit(this.selectedFile)
-    //this.userService.updateProfilePicture(this.user, this.selectedFile)
+
+  _deleteImage(){
+    //console.log(this.images[this.slideshow.slideIndex])
+    this.deleteImage.emit(this.slideshow.slideIndex)
+  }
+
+  logIndex(){
+    console.log(this.images[this.slideshow.slideIndex])
+    this.images.splice(this.slideshow.slideIndex, 1)
+    console.log(this.images)
   }
 
 }

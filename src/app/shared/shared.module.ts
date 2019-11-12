@@ -5,6 +5,7 @@ import { ReactiveFormsModule } from '@angular/forms'
 import { FormsModule }   from '@angular/forms';
 
 import { ChartsModule } from 'ng2-charts-x';
+import { SlideshowModule } from 'ng-simple-slideshow';
 
 //angular-material imports
 import { MatTableModule } from '@angular/material/table';
@@ -52,6 +53,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     ReactiveFormsModule,
     FormsModule,
     ChartsModule,
+    SlideshowModule,
     RouterModule,
     MatTableModule,
     MatPaginatorModule,
@@ -88,6 +90,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
   ],
   exports: [
     ChartsModule,
+    SlideshowModule,
     ReactiveFormsModule,
     MatTableModule,
     MatPaginatorModule,
