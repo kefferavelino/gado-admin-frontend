@@ -2,8 +2,7 @@ import { Component, OnInit, OnChanges, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormGroup } from '@angular/forms';
 
-import { Subscription, Observable, of } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { Subscription, Observable } from 'rxjs';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
@@ -53,7 +52,6 @@ export class AnimalMainComponent implements OnInit, OnChanges {
         images
           ? this.animalImagesURL = this.animalImages.map(image => image.imageURL)
           : this.animalImagesURL = [this.defineImg(this.curAnimal.breed)]
-          console.log(this.animalImages)
       }
     )
 
@@ -88,10 +86,9 @@ export class AnimalMainComponent implements OnInit, OnChanges {
     console.log(e)
   }
 
-  uploadImage(file: Blob){
+  uploadImage(file: File){
     this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
       ret => {
-        console.log(ret)
         this.ngOnChanges()
       }
     )
@@ -99,17 +96,14 @@ export class AnimalMainComponent implements OnInit, OnChanges {
 
   deleteImage(imageURL: string){
     if(this.animalImages){
-      console.log('del')
       let image = this.animalImages.filter(image => image.imageURL === imageURL)[0]
       this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
         ret => {
-          console.log(ret)
           this.ngOnChanges()
         }
       )
     } else {
-      console.log('no del')
+      console.log('no file to delete')
     }
-
   }
 }

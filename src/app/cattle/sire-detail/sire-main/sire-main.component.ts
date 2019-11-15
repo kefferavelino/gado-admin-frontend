@@ -1,34 +1,77 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
-import { Observable } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
+import { Subscription, Observable } from 'rxjs';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
+import { SireDetailService } from '../sire-detail.service'
 import { GlobalService } from 'src/app/core/services/global.service';
+
+import { FbImage } from 'src/app/core/services/fb-storage.service'
 
 @Component({
   selector: 'gadm-sire-main',
   templateUrl: './sire-main.component.html',
   styleUrls: ['./sire-main.component.scss']
 })
-export class SireMainComponent implements OnInit {
+export class SireMainComponent implements OnInit, OnChanges {
 
   @Input() curAnimal: Animal
   @Input() animalForm: FormGroup
 
+  animalImages: FbImage[]
+  animalImagesURL: string[]
+
   breedOptions = this.global.breedOptions
   sexOptions = this.global.sexOptions
 
-  constructor(private global: GlobalService) { }
+  private imagesSubscription: Subscription
+
+  constructor(private global: GlobalService,
+              private sireService: SireDetailService) { }
 
   ngOnInit() {
   }
 
-  defineImg(curBreed: string):string{
-    if(!curBreed) return '/assets/img/nelore.png'
-    return '/assets/img/' + this.breedOptions.filter(breed => breed.value === curBreed)[0].img
+  ngOnChanges() {
+    //redefine images based on firebase storage content
+    if(this.imagesSubscription) this.imagesSubscription.unsubscribe()
+    this.imagesSubscription = this.sireService.getAnimalImagesById(this.curAnimal._id).subscribe(
+      (images: FbImage[]) => {
+        this.animalImages = images
+        images
+          ? this.animalImagesURL = this.animalImages.map(image => image.imageURL)
+          : this.animalImagesURL = [this.defineImg(this.curAnimal.breed)]
+      }
+    )
+
+  }
+
+  defineImg(breed: string): string{
+    let imagePath = this.breedOptions.filter(breedOpt => breedOpt.value === breed)[0].img
+    return `/assets/img/${ imagePath||'nelore.png' }`
+  }
+
+  uploadImage(file: File){
+    this.sireService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
+      ret => {
+        this.ngOnChanges()
+      }
+    )
+  }
+
+  deleteImage(imageURL: string){
+    if(this.animalImages){
+      let image = this.animalImages.filter(image => image.imageURL === imageURL)[0]
+      this.sireService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
+        ret => {
+          this.ngOnChanges()
+        }
+      )
+    } else {
+      console.log('no file to delete')
+    }
   }
 
 }

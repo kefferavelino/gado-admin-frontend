@@ -2,9 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { Observable, of } from 'rxjs'
+import { shareReplay } from 'rxjs/operators'
+
 import { Sire } from 'src/app/core/models/animal.model'
 
 import { API_URI } from 'src/environments/environment'
+
+import { FbStorageService, FbImage } from 'src/app/core/services/fb-storage.service'
 
 
 @Injectable({
@@ -14,7 +18,8 @@ export class SireDetailService {
 
   private _initialData: any = {}
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,
+              private fb: FbStorageService) { }
 
   set initialData(data: any){
     this._initialData = data
@@ -40,6 +45,21 @@ export class SireDetailService {
 
   deleteSire(sire: Sire): Observable<Sire>{
     return this.http.delete<Sire>(`${API_URI}sires/${sire._id}`)
+  }
+
+  getAnimalImagesById(id: string): Observable<FbImage[]>{
+    return this.fb.getAllFiles(`cattle/${id}`).pipe(
+      shareReplay(1)
+    )
+  }
+
+  uploadAnimalImage(id: string, image: File): Observable<any>{
+    let path: string = `cattle/${id}/${image.name}`
+    return this.fb.uploadFile(path, image)
+  }
+
+  deleteAnimalImage(imgURL: string): Observable<any>{
+    return this.fb.deleteFile(imgURL)
   }
 
 

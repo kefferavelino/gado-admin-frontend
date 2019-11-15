@@ -2,8 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 import { Observable, of } from 'rxjs'
-import { tap, startWith, shareReplay } from 'rxjs/operators'
-import { map } from 'rxjs/operators'
+import { shareReplay, map } from 'rxjs/operators'
 import { Animal } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
 
@@ -88,8 +87,8 @@ export class AnimalDetailService {
     )
   }
 
-  uploadAnimalImage(id: string, image: Blob): Observable<any>{
-    let path: string = `cattle/${id}/image.name`
+  uploadAnimalImage(id: string, image: File): Observable<any>{
+    let path: string = `cattle/${id}/${image.name}`
     return this.fb.uploadFile(path, image)
   }
 
