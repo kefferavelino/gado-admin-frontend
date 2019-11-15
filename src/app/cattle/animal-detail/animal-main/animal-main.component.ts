@@ -1,8 +1,9 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormGroup } from '@angular/forms';
 
-import { Observable } from 'rxjs';
+import { Subscription, Observable, of } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
@@ -12,20 +13,27 @@ import { GlobalService } from 'src/app/core/services/global.service';
 
 import * as moment from 'moment';
 
+import { FbImage } from 'src/app/core/services/fb-storage.service'
+
 @Component({
   selector: 'gadm-animal-main',
   templateUrl: './animal-main.component.html',
   styleUrls: ['./animal-main.component.scss']
 })
-export class AnimalMainComponent implements OnInit {
+export class AnimalMainComponent implements OnInit, OnChanges {
 
   @Input() curAnimal: Animal
   @Input() animalForm: FormGroup
+
+  animalImages: FbImage[]
+  animalImagesURL: string[]
 
   breedOptions = this.global.breedOptions
   eventTypes = this.global.eventTypes
   filteredDamOptions: Observable<Animal[]>;
   filteredSireOptions: Observable<(Animal|Sire)[]>;
+
+  private imagesSubscription: Subscription
 
   constructor(private global: GlobalService,
               public router: Router,
@@ -33,6 +41,23 @@ export class AnimalMainComponent implements OnInit {
               private animalService: AnimalDetailService) { }
 
   ngOnInit() {
+
+  }
+
+  ngOnChanges() {
+
+    if(this.imagesSubscription) this.imagesSubscription.unsubscribe()
+    this.imagesSubscription = this.animalService.getAnimalImagesById(this.curAnimal._id).subscribe(
+      (images: FbImage[]) => {
+        this.animalImages = images
+        images
+          ? this.animalImagesURL = this.animalImages.map(image => image.imageURL)
+          : this.animalImagesURL = [this.defineImg(this.curAnimal.breed)]
+
+
+      }
+    )
+
   }
 
   displayEventDate(event?: BasicEvent): string | undefined {
@@ -47,10 +72,9 @@ export class AnimalMainComponent implements OnInit {
     return eventType ? this.eventTypes.filter(event => event.value === eventType)[0].display : undefined
   }
 
-  defineImg():string{
-    let imagePath = 'nelore.png'
-    if(this.curAnimal && this.curAnimal.breed) imagePath = this.breedOptions.filter(breed => breed.value === this.curAnimal.breed)[0].img
-    return `/assets/img/${imagePath}`
+  defineImg(breed: string): string{
+    let imagePath = this.breedOptions.filter(breedOpt => breedOpt.value === breed)[0].img
+    return `/assets/img/${ imagePath||'nelore.png' }`
   }
 
   navToEvent(event, eventType){
@@ -61,4 +85,7 @@ export class AnimalMainComponent implements OnInit {
     this.router.navigate(nav, { relativeTo: this.route })
   }
 
+  logE(e){
+    console.log(e)
+  }
 }

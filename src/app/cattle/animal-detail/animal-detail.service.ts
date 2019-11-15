@@ -2,11 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 import { Observable, of } from 'rxjs'
+import { tap, startWith, shareReplay } from 'rxjs/operators'
 import { map } from 'rxjs/operators'
 import { Animal } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
 
 import { API_URI } from 'src/environments/environment'
+
+import { FbStorageService, FbImage } from 'src/app/core/services/fb-storage.service'
 
 import * as moment from 'moment';
 
@@ -21,7 +24,8 @@ export class AnimalDetailService {
     breeder: 'Fazenda Diamante'
   }
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,
+              private fb: FbStorageService) { }
 
   set initialData(data: any){
     this._initialData = {...this._initialData, ...data}
@@ -76,6 +80,20 @@ export class AnimalDetailService {
 
   deleteAnimal(animal: Animal): Observable<Animal>{
     return this.http.delete<Animal>(`${API_URI}cattle/${animal._id}`)
+  }
+
+  getAnimalImagesById(id: string): Observable<FbImage[]>{
+    return this.fb.getAllFiles(`cattle/${id}`).pipe(
+      shareReplay(1)
+    )
+  }
+
+  saveAnimalImage(id: string, image: Blob){
+
+  }
+
+  deleteImage(imgURL: string){
+
   }
 
   private calculateAge(birth:string, outDate?:string){

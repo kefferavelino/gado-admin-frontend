@@ -2,7 +2,14 @@
 
   <div class="main__img-container">
     <!-- <img class="main__img" [src]="defineImg()" > -->
-    <gadm-featured-image class="main__img" [images]="defineImg()"></gadm-featured-image>
+    <gadm-featured-image
+      *ngIf="animalImagesURL"
+      class="main__img"
+      [images]="animalImagesURL"
+      (deleteImage)="logE($event)"
+      (uploadImage)="logE($event)"
+      >
+    </gadm-featured-image>
   </div>
 
   <form class="main__data" [formGroup]="animalForm" *ngIf="animalForm">

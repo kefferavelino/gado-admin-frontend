@@ -16,26 +16,20 @@ export class FeaturedImageComponent implements OnInit, OnChanges {
   constructor() { }
 
   ngOnInit() {
-    if(typeof(this.images) === 'string') this.images = [this.images]
-    this.images.push('/assets/svg/add_a_photo.svg')
   }
 
   ngOnChanges() {
     if(typeof(this.images) === 'string') this.images = [this.images]
-    this.images.push('/assets/svg/add_a_photo.svg')
   }
 
   _uploadImage(event: any) {
     this.selectedImage = event.target.files[0];
-    //console.log(this.selectedImage)
     this.uploadImage.emit(this.selectedImage)
-    //this.userService.updateProfilePicture(this.user, this.selectedImage)
   }
 
 
   _deleteImage(){
-    //console.log(this.images[this.slideshow.slideIndex])
-    this.deleteImage.emit(this.slideshow.slideIndex)
+    this.deleteImage.emit(this.images[this.slideshow.slideIndex])
   }
 
   logIndex(){
