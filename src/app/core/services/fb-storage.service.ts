@@ -27,6 +27,16 @@ export class FbStorageService {
     )
   }
 
+  uploadFile(path: string, file: Blob): Observable<any>{
+    const storageRef = firebase.storage().ref(path)
+    return from(storageRef.put(file))
+  }
+
+  deleteFile(path: string): Observable<any>{
+    const storageRef = firebase.storage().ref(path)
+    return from(storageRef.delete())
+  }
+
   private _addDownloadUrl(ref: firebase.storage.Reference): Observable<FbImage>{
     return from(ref.getDownloadURL()).pipe(
       map(result => {

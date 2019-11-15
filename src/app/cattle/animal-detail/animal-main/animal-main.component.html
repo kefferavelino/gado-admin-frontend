@@ -6,8 +6,8 @@
       *ngIf="animalImagesURL"
       class="main__img"
       [images]="animalImagesURL"
-      (deleteImage)="logE($event)"
-      (uploadImage)="logE($event)"
+      (deleteImage)="deleteImage($event)"
+      (uploadImage)="uploadImage($event)"
       >
     </gadm-featured-image>
   </div>

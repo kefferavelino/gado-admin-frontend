@@ -45,7 +45,7 @@ export class AnimalMainComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-
+    //redefine images based on firebase storage content
     if(this.imagesSubscription) this.imagesSubscription.unsubscribe()
     this.imagesSubscription = this.animalService.getAnimalImagesById(this.curAnimal._id).subscribe(
       (images: FbImage[]) => {
@@ -53,8 +53,7 @@ export class AnimalMainComponent implements OnInit, OnChanges {
         images
           ? this.animalImagesURL = this.animalImages.map(image => image.imageURL)
           : this.animalImagesURL = [this.defineImg(this.curAnimal.breed)]
-
-
+          console.log(this.animalImages)
       }
     )
 
@@ -87,5 +86,30 @@ export class AnimalMainComponent implements OnInit, OnChanges {
 
   logE(e){
     console.log(e)
+  }
+
+  uploadImage(file: Blob){
+    this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
+      ret => {
+        console.log(ret)
+        this.ngOnChanges()
+      }
+    )
+  }
+
+  deleteImage(imageURL: string){
+    if(this.animalImages){
+      console.log('del')
+      let image = this.animalImages.filter(image => image.imageURL === imageURL)[0]
+      this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
+        ret => {
+          console.log(ret)
+          this.ngOnChanges()
+        }
+      )
+    } else {
+      console.log('no del')
+    }
+
   }
 }

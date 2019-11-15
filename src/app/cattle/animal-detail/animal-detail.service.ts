@@ -88,12 +88,13 @@ export class AnimalDetailService {
     )
   }
 
-  saveAnimalImage(id: string, image: Blob){
-
+  uploadAnimalImage(id: string, image: Blob): Observable<any>{
+    let path: string = `cattle/${id}/image.name`
+    return this.fb.uploadFile(path, image)
   }
 
-  deleteImage(imgURL: string){
-
+  deleteAnimalImage(imgURL: string): Observable<any>{
+    return this.fb.deleteFile(imgURL)
   }
 
   private calculateAge(birth:string, outDate?:string){
