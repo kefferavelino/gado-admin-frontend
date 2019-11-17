@@ -30,7 +30,7 @@ dump
 !.vscode/extensions.json
 
 # misc
-.firebase
+/.firebase
 /.sass-cache
 /connect.lock
 /coverage
