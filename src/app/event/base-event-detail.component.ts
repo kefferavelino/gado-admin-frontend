@@ -60,7 +60,10 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // gets current event info by url-param
     this.paramSubscription = this.route.params.pipe(
-      tap(params => this.currentID = params.id),
+      tap(params => {
+        this.currentID = params.id
+        this.isNew = (this.currentID === 'new')
+      }),
       switchMap(params => combineLatest(this.event.getEvent(this.curCollection, params.id), this.event.getNav(this.curCollection, params.id)))
     ).subscribe(([event,nav]) => {
       this.nav = nav

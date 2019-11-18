@@ -44,7 +44,8 @@ export class DeathDetailComponent extends BaseEventDetailComponent {
     ).subscribe(event => {
       //updates dead age
       if(event.date && event.dead){
-        let age = moment(event.date).diff(event.dead.birth, 'years', true).toFixed(2)
+        let age: string
+        if(event.dead.birth) age = moment(event.date).diff(event.dead.birth, 'years', true).toFixed(2)
         this.eventForm.get('age').setValue(age, {emitEvent: false})
       }
     })
