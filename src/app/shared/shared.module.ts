@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms'
 import { FormsModule }   from '@angular/forms';
 
-import { ChartsModule } from 'ng2-charts-x';
+import { ChartsModule } from 'ng2-charts';
 import { SlideshowModule } from 'ng-simple-slideshow';
 
 //angular-material imports
