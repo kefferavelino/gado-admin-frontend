@@ -1,10 +1,15 @@
-import { Component} from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { BaseEventDetailComponent } from '../base-event-detail.component'
 import { Mount, Birth } from 'src/app/core/models/events.model'
+
+import { ActivatedRoute, Router } from '@angular/router'
+import { EventDetailService } from '../event-detail/event-detail.service'
+import { GlobalService } from 'src/app/core/services/global.service';
+import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
 
@@ -16,6 +21,14 @@ import * as moment from 'moment';
 })
 
 export class MountDetailComponent extends BaseEventDetailComponent{
+
+  constructor(protected event: EventDetailService,
+              protected message: MessagingService,
+              protected global: GlobalService,
+              protected router: Router,
+              protected route: ActivatedRoute) {
+    super(event, message, global, router, route)
+  }
 
   curCollection = 'mounts'
 
@@ -35,6 +48,8 @@ export class MountDetailComponent extends BaseEventDetailComponent{
     calving: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
+
+
 
   ngOnInit(){
     super.ngOnInit()

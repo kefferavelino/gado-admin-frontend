@@ -14,7 +14,6 @@ import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
 
-
 export class BaseEventDetailComponent implements OnInit, OnDestroy {
 
   eventSubscription: Subscription
@@ -51,11 +50,11 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   filteredSireOptions: Observable<(Animal|Sire)[]>;
   filteredActiveOptions: Observable<(Animal|Sire)[]>;
 
-  constructor(public event: EventDetailService,
-              public message: MessagingService,
-              public global: GlobalService,
-              public router: Router,
-              public route: ActivatedRoute) { }
+  constructor(protected event: EventDetailService,
+              protected message: MessagingService,
+              protected global: GlobalService,
+              protected router: Router,
+              protected route: ActivatedRoute) { }
 
   ngOnInit() {
     // gets current event info by url-param
