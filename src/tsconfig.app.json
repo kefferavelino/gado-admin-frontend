@@ -5,7 +5,9 @@
     "types": []
   },
   "angularCompilerOptions": {
-    "enableIvy": true
+    "disableTypeScriptVersionCheck": true,
+    "enableIvy": true,
+    "allowEmptyCodegenFiles": true,
   },
   "exclude": [
     "src/test.ts",
