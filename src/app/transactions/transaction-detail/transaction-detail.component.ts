@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
-import { tap, switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { tap, switchMap, startWith, debounceTime, distinctUntilChanged, take } from 'rxjs/operators';
 
 import { Transaction } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
@@ -116,7 +116,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
                   ? this.transaction.createTransaction(updatedTransaction)
                   : this.transaction.updateTransaction(updatedTransaction)
 
-    saveFn.subscribe(
+    saveFn.pipe(take(1)).subscribe(
       res => {
         this.message.success(`Transação do dia ${res.date} atualizada com sucesso`, 'Boa doutor!')
         this.curTransaction = updatedTransaction

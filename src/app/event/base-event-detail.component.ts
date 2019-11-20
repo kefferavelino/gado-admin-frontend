@@ -2,7 +2,7 @@ import { OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
-import { switchMap, startWith, debounceTime, distinctUntilChanged, tap } from 'rxjs/operators';
+import { switchMap, startWith, debounceTime, distinctUntilChanged, tap, take } from 'rxjs/operators';
 
 
 import { BasicEvent } from 'src/app/core/models/events.model'
@@ -123,7 +123,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
                   ? this.event.createEvent(this.curCollection, updatedEvent)
                   : this.event.updateEvent(this.curCollection, updatedEvent)
 
-    saveFn.subscribe(
+    saveFn.pipe(take(1)).subscribe(
       res => {
         this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
         if(this.currentID === 'new') this.refresh()
@@ -133,9 +133,11 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   }
 
   delete(): void{
-    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
+    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação')
+    .pipe(take(1))
+    .subscribe(confirm => {
       if(confirm === true){
-        this.event.deleteEvent(this.curCollection, this.curEvent).subscribe(
+        this.event.deleteEvent(this.curCollection, this.curEvent).pipe(take(1)).subscribe(
           res => {
             this.message.success(`Evento do dia ${this.curEvent.date} removido com sucesso`, 'Boa doutor!')
             this.exit()

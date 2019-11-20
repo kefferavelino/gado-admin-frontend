@@ -23,8 +23,8 @@ export class CattleService extends PaginatorService {
 
   transformData(data: any): any{
     data.map((value: Animal) => {
-      let birth = value.birth ? value.birth : ''
-      let exit = value.exit ? value.exit.date : ''
+      let birth = value.birth ?? ''
+      let exit = value.exit?.date ?? ''
       value.age = this._calculateAge(birth, exit)
     })
     return data

@@ -1,7 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Subscription } from 'rxjs'
+import { Subscription, combineLatest } from 'rxjs'
+import { switchMap, tap, take } from 'rxjs/operators'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -45,25 +46,20 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     obs : new FormControl('')
   })
 
-  constructor(private sire: SireDetailService,
+  constructor(private animal: SireDetailService,
               private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
 
   ngOnInit() {
     // gets current animal info by url-param
-    this.paramSubscription = this.route.params.subscribe(params => {
-      this.currentID = params.id
-      this.cattleSubscription = this.sire.getAnimalById(params.id).subscribe(
-        sire => {
-           this.curAnimal = sire
-           this.refresh()
-        }
-      )
-      //gets prev and next navigation links
-      this.navSubscription = this.sire.getNav(this.currentID).subscribe(nav => {
-        this.nav = nav
-      })
+    this.paramSubscription = this.route.params.pipe(
+      tap(params => this.currentID = params.id),
+      switchMap(params => combineLatest(this.animal.getAnimalById(params.id), this.animal.getNav(params.id)))
+    ).subscribe(([animal,nav]) => {
+      this.nav = nav
+      this.curAnimal = animal
+      this.refresh()
     })
   }
 
@@ -85,23 +81,26 @@ export class SireDetailComponent implements OnInit, OnDestroy {
 
   save(): void{
     var updatedSire = this._correctNullValues(this.animalForm.value)
-    if(updatedSire.birth) updatedSire.birth = this._formatDate(updatedSire.birth)
-    updatedSire.sireType = (updatedSire.sire ? updatedSire.sire.type : 'Sire')
+    //if(updatedSire.birth) updatedSire.birth = this._formatDate(updatedSire.birth)
+    updatedSire.sireType = (updatedSire.sire?.type ?? 'Sire')
+    updatedSire.damType = (updatedSire.dam?.type ?? 'Sire')
 
     const saveFn = this.currentID === 'new'
-                  ? this.sire.createSire(updatedSire)
-                  : this.sire.updateSire(updatedSire)
+                  ? this.animal.createSire(updatedSire)
+                  : this.animal.updateSire(updatedSire)
 
-    saveFn.subscribe(
+    saveFn.pipe(take(1)).subscribe(
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!');},
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
   }
 
   delete(): void {
-    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
+    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação')
+    .pipe(take(1))
+    .subscribe(confirm => {
       if(confirm === true){
-        this.sire.deleteSire(this.curAnimal).subscribe(
+        this.animal.deleteSire(this.curAnimal).pipe(take(1)).subscribe(
           res => {
             this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
             this.exit()

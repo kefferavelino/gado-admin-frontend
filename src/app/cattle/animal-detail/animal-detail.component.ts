@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subscription, combineLatest } from 'rxjs'
-import { switchMap, tap } from 'rxjs/operators'
+import { switchMap, tap, take } from 'rxjs/operators'
 
 import { Animal } from 'src/app/core/models/animal.model'
 
@@ -110,10 +110,10 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   save(): void {
     var updatedAnimal = this._correctNullValues(this.animalForm.value)
-    if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
-    updatedAnimal.sireType = (updatedAnimal.sire ? updatedAnimal.sire.type : 'Cattle')
-    updatedAnimal.damType = (updatedAnimal.dam ? updatedAnimal.dam.type : 'Cattle')
-    if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
+    //if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
+    updatedAnimal.sireType = (updatedAnimal.sire?.type ?? 'Cattle')
+    updatedAnimal.damType = (updatedAnimal.dam?.type ?? 'Cattle')
+    //if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
     //console.log(updatedAnimal)
 
@@ -121,16 +121,18 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
                   ? this.animal.createAnimal(updatedAnimal)
                   : this.animal.updateAnimal(updatedAnimal)
 
-    saveFn.subscribe(
+    saveFn.pipe(take(1)).subscribe(
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
       err => {this.message.error(`Erro: ${err.error.message}`,'Não deu certo')}
     )
   }
 
   delete(): void {
-    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
+    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação')
+    .pipe(take(1))
+    .subscribe(confirm => {
       if(confirm === true){
-        this.animal.deleteAnimal(this.curAnimal).subscribe(
+        this.animal.deleteAnimal(this.curAnimal).pipe(take(1)).subscribe(
           res => {
             this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
             this.exit()
