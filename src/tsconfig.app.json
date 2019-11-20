@@ -6,11 +6,10 @@
   },
   "angularCompilerOptions": {
     "disableTypeScriptVersionCheck": true,
-    "enableIvy": true,
     "allowEmptyCodegenFiles": true,
   },
-  "exclude": [
-    "src/test.ts",
-    "**/*.spec.ts"
+  "files": [
+    "main.ts",
+    "polyfills.ts"
   ]
 }

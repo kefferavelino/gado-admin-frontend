@@ -18,6 +18,7 @@
           "aot": true,
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
+            "aot": true,
             "outputPath": "dist/gado-admin",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -44,6 +45,12 @@
           },
           "configurations": {
             "production": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -142,5 +149,8 @@
       }
     }
   },
-  "defaultProject": "gado-admin"
+  "defaultProject": "gado-admin",
+  "cli": {
+    "analytics": "f9f2fe2a-3d14-4f32-9cc3-e6fe7230efc5"
+  }
 }
