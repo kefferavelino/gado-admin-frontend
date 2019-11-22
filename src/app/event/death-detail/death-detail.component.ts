@@ -8,11 +8,6 @@ import { BaseEventDetailComponent } from '../base-event-detail.component'
 import { Death } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
-import { ActivatedRoute, Router } from '@angular/router'
-import { EventDetailService } from '../event-detail/event-detail.service'
-import { GlobalService } from 'src/app/core/services/global.service';
-import { MessagingService } from 'src/app/core/services/messaging.service'
-
 import * as moment from 'moment';
 
 @Component({
@@ -21,14 +16,6 @@ import * as moment from 'moment';
   styleUrls: ['./death-detail.component.scss']
 })
 export class DeathDetailComponent extends BaseEventDetailComponent {
-
-  constructor(protected event: EventDetailService,
-              protected message: MessagingService,
-              protected global: GlobalService,
-              protected router: Router,
-              protected route: ActivatedRoute) {
-    super(event, message, global, router, route)
-  }
 
   curCollection = 'deaths'
   curEvent: Death

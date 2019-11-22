@@ -9,11 +9,6 @@ import { ModalComponent } from 'src/app/shared/modal/modal.component'
 import { Mount, Birth } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
-import { ActivatedRoute, Router } from '@angular/router'
-import { EventDetailService } from '../event-detail/event-detail.service'
-import { GlobalService } from 'src/app/core/services/global.service';
-import { MessagingService } from 'src/app/core/services/messaging.service'
-
 import * as moment from 'moment';
 
 
@@ -23,14 +18,6 @@ import * as moment from 'moment';
   styleUrls: ['./calving-detail.component.scss']
 })
 export class CalvingDetailComponent extends BaseEventDetailComponent {
-
-  constructor(protected event: EventDetailService,
-              protected message: MessagingService,
-              protected global: GlobalService,
-              protected router: Router,
-              protected route: ActivatedRoute) {
-    super(event, message, global, router, route)
-  }
 
   curCollection = 'calvings'
   curEvent: Birth
