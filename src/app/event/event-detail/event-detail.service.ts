@@ -17,8 +17,7 @@ export class EventDetailService {
 
   private _initialData: any =
   {
-    brand: 'AA',
-    breeder: 'Fazenda Diamante'
+    type: 'INS',
   }
 
   constructor(private http: HttpClient) { }

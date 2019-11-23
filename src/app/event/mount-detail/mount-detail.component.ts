@@ -29,7 +29,7 @@ export class MountDetailComponent extends BaseEventDetailComponent{
     date : new FormControl(undefined),
     dam : new FormControl(undefined),
     sire : new FormControl(undefined),
-    type : new FormControl(undefined),
+    type : new FormControl('INS'),
     confirmed : new FormControl(undefined),
     calving: new FormControl(undefined),
     obs : new FormControl(undefined),
@@ -50,6 +50,17 @@ export class MountDetailComponent extends BaseEventDetailComponent{
 
   logE(event){
     console.log(event)
+  }
+
+  save(): void {
+    //console.log(this.animalForm.value)
+    if(this.currentID === 'new') this.nextEvent = {
+      date: this.eventForm.value.date,
+      sire: this.eventForm.value.sire,
+      type: 'INS'
+    }
+    //console.log(this.eventForm.value)
+    super.save()
   }
 
   navToCalving(calving: Birth): void{

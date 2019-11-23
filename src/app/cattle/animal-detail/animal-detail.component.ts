@@ -57,11 +57,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     obs: new FormControl(undefined),
     firstBirth: new FormControl(undefined),
     countBirth: new FormControl(undefined),
-    weaning: new FormGroup({
-      _id: new FormControl(undefined),
-      date: new FormControl(undefined),
-      weight: new FormControl(undefined)
-    }),
+    weaning: new FormControl(undefined),
     weightHistory: new FormControl(undefined),
     firstMount: new FormControl(undefined),
     type: new FormControl(undefined),
@@ -115,8 +111,6 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     updatedAnimal.damType = (updatedAnimal.dam?.type ?? 'Cattle')
     //if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
-    //console.log(updatedAnimal)
-
     const saveFn = this.currentID === 'new'
                   ? this.animal.createAnimal(updatedAnimal)
                   : this.animal.updateAnimal(updatedAnimal)
@@ -150,11 +144,8 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   private _correctNullValues(obj: any): any{
-    for (let prop in obj) {
-      if(obj[prop] === '' || obj[prop] === null || (obj[prop]._id !== undefined && !obj[prop]._id)){
-        obj[prop] = undefined
-      }
-    }
+    for (let prop in obj)
+      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
     return obj
   }
 

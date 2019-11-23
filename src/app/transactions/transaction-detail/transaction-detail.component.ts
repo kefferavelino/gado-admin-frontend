@@ -25,7 +25,9 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   formSubscription: Subscription
 
   currentID: string
-  curTransaction: Transaction
+  curTransaction: any
+
+  nextTransaction: any
 
   nav: {
     next:string
@@ -94,17 +96,18 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
       this.router.navigate([`/transactions/${curExitUrl}`])
   }
 
-  refresh(): void{
+  refresh(initVal?: any): void{
     //clear FormArray
     this.cattle.clear()
     //pushes new items to array forEach item in curTransaction.cattle
     if(!this.curTransaction.cattle) this.curTransaction.cattle = []
     this.curTransaction.cattle.forEach(item => this.addAnimal())
     this.transactionForm.reset()
-    this.transactionForm.patchValue(this.curTransaction)
+    this.transactionForm.patchValue(initVal || this.curTransaction)
   }
 
   save(): void {
+
     //create variable to update database based on animalForm values
     var updatedTransaction = this._correctNullValues(this.transactionForm.value)
     //correct date values
@@ -112,6 +115,12 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
     if(!updatedTransaction.type) updatedTransaction.type = 'SELL'
     console.log(updatedTransaction)
+    this.nextTransaction = {
+      date: updatedTransaction.date,
+      type: updatedTransaction.type,
+      counterpart: updatedTransaction.counterpart,
+    }
+
     const saveFn = this.currentID === 'new'
                   ? this.transaction.createTransaction(updatedTransaction)
                   : this.transaction.updateTransaction(updatedTransaction)
@@ -120,6 +129,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
       res => {
         this.message.success(`Transação do dia ${res.date} atualizada com sucesso`, 'Boa doutor!')
         this.curTransaction = updatedTransaction
+        if(this.currentID === 'new') this.refresh(this.nextTransaction)
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
@@ -147,9 +157,10 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   addAnimal(){
-    this.cattle.insert(0, new FormGroup({
+    const lastVal = this.cattle.value[this.cattle.value.length - 1]?.value
+    this.cattle.push(new FormGroup({
              animal: new FormControl(undefined, Validators.required),
-             value: new FormControl(undefined, Validators.required)
+             value: new FormControl(lastVal, Validators.required)
            }))
     this._manageFilteredOptions(0)
   }
@@ -160,7 +171,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   private _manageFilteredOptions(index: number){
-    this.filteredAnimalOption.splice(index, 0, this.cattle.at(index).get('animal').valueChanges.pipe(
+    this.filteredAnimalOption.push(this.cattle.at(this.cattle.value.length - 1).get('animal').valueChanges.pipe(
       debounceTime(500),
       distinctUntilChanged(),
       startWith(''),
@@ -192,11 +203,8 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   private _correctNullValues(obj: any): any{
-    for (let prop in obj) {
-      if(obj[prop] === '' || obj[prop] === null || (obj[prop]._id !== undefined && !obj[prop]._id)){
-        obj[prop] = undefined
-      }
-    }
+    for (let prop in obj)
+      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
     return obj
   }
 

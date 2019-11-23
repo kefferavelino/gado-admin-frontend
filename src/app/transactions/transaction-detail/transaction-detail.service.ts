@@ -16,8 +16,7 @@ export class TransactionDetailService {
 
   private _initialData: any =
   {
-    brand: 'AA',
-    breeder: 'Fazenda Diamante'
+    type: 'SELL',
   }
 
   constructor(private http: HttpClient) { }

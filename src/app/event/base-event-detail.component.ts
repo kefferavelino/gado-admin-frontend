@@ -23,6 +23,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   currentID: string
   curEvent: BasicEvent
   curCollection: string
+  nextEvent: any
 
   isNew: boolean
 
@@ -104,9 +105,9 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     if(this.curEvent) this.curEvent = undefined
   }
 
-  refresh(): void{
+  refresh(initVal?: any): void{
     this.eventForm.reset()
-    if(this.curEvent) this.eventForm.patchValue(this.curEvent)
+    this.eventForm.patchValue(initVal || this.curEvent)
   }
 
   exit(): void{
@@ -115,7 +116,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
 
   save(): void{
     //create variable to update database based on animalForm values
-    var updatedEvent = this._correctNullValues(this.eventForm.value)
+    const updatedEvent = this._correctNullValues(this.eventForm.value)
     //correct date values
     //if(updatedEvent.date) updatedEvent.date = this._formatDate(updatedEvent.date)
 
@@ -126,7 +127,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
     saveFn.pipe(take(1)).subscribe(
       res => {
         this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
-        if(this.currentID === 'new') this.refresh()
+        if(this.currentID === 'new') this.refresh(this.nextEvent)
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
@@ -179,11 +180,8 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   }
 
   protected _correctNullValues(obj: any): any{
-    for (let prop in obj) {
-      if(obj[prop] === '' || obj[prop] === null || (obj[prop]._id !== undefined && !obj[prop]._id)){
-        obj[prop] = undefined
-      }
-    }
+    for (let prop in obj)
+      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
     return obj
   }
 }
