@@ -29,7 +29,7 @@
           </svg>
           <div class="animal__tab-title">Linha do Tempo</div>
         </ng-template>
-        <gadm-animal-timeline [(animalForm)]="animalForm" [(curAnimal)]="curAnimal"></gadm-animal-timeline>
+        <gadm-animal-timeline [curAnimal]="curAnimal"></gadm-animal-timeline>
       </mat-tab>
 
       <mat-tab class="animal__tab">
@@ -39,7 +39,7 @@
           </svg>
           <div class="animal__tab-title">Pedigree</div>
         </ng-template>
-        <gadm-animal-genetics></gadm-animal-genetics>
+        <gadm-animal-pedigree [curAnimal]="curAnimal"></gadm-animal-pedigree>
       </mat-tab>
 
       <mat-tab class="animal__tab" *ngIf="curAnimal.category === 'REP' && curAnimal.sex ==='F'">

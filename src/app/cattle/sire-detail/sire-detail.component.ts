@@ -118,11 +118,8 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   private _correctNullValues(obj: any): any{
-    for (let prop in obj) {
-      if(obj[prop] === '' ){
-        obj[prop] = null
-      }
-    }
+    for (let prop in obj)
+      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
     return obj
   }
 }

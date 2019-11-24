@@ -46,6 +46,10 @@ export class AnimalDetailService {
     return this.http.get<BasicEvent[]>(`${API_URI}/cattle/${id}/events`)
   }
 
+  getAnimalPedigreeById(id: string): Observable<any>{
+    return this.http.get(`${API_URI}/cattle/${id}/pedigree`)
+  }
+
   getNav(id: string): Observable<any>{
     if(id === 'new') return of({})
     return this.http.get(`${API_URI}/cattle/${id}/nav`)

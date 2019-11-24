@@ -1,14 +1,13 @@
 import { Component, OnInit, OnChanges, OnDestroy, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 
-import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 import * as moment from 'moment'
 
 import { Animal } from 'src/app/core/models/animal.model'
-import { BasicEvent, Birth, Mount, Death } from 'src/app/core/models/events.model'
+import { BasicEvent } from 'src/app/core/models/events.model'
 
 import { AnimalDetailService } from '../animal-detail.service'
 import { GlobalService } from 'src/app/core/services/global.service';
@@ -21,7 +20,6 @@ import { GlobalService } from 'src/app/core/services/global.service';
 export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() curAnimal: Animal
-  @Input() animalForm: FormGroup
 
   timeline: Observable<BasicEvent[]>
 
@@ -36,13 +34,12 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
   ngOnChanges(){
     this.timeline = this.animal.getAnimalEventsById(this.curAnimal._id).pipe(
       map(events => events.map((event, i, events) => {
-        let interval
+        let interval: number
         if(events[i+1]) interval = this.interval(event.date, events[i+1].date)
         const {value, ...eventDetails}= this.global.eventTypes.filter(eventType => eventType.value === event.event)[0]
         return {...event, ...eventDetails, int: interval}
       }))
     )
-    //this.timeline.subscribe(console.log)
   }
 
   ngOnDestroy(){
