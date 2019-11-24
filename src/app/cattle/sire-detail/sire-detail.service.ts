@@ -5,6 +5,7 @@ import { Observable, of } from 'rxjs'
 import { shareReplay } from 'rxjs/operators'
 
 import { Sire } from 'src/app/core/models/animal.model'
+import { BasicEvent } from 'src/app/core/models/events.model'
 
 import { API_URI } from 'src/environments/environment'
 
@@ -28,6 +29,10 @@ export class SireDetailService {
   getAnimalById(id: string): Observable<Sire>{
     if(id==='new') return of (this._initialData)
     return this.http.get<Sire>(`${API_URI}sires/${id}`)
+  }
+
+  getAnimalEventsById(id: string): Observable<BasicEvent[]>{
+    return this.http.get<BasicEvent[]>(`${API_URI}/sires/${id}/events`)
   }
 
   getNav(id: string): Observable<any>{

@@ -1,0 +1,25 @@
+<gadm-loading-screen *ngIf="!timeline"></gadm-loading-screen>
+
+<div class="timeline" *ngIf="timeline">
+
+  <li class="timeline__list" *ngFor="let event of timeline|async">
+
+    <div class="timeline__event" [style.margin-bottom]="5*event.int + 'rem'">
+      <div class="timeline__icon-container">
+        <button class="timeline__btn btn btn-rnd" (click)="navToEvent(event._id, event.path)">
+          <svg class="icon timeline__icon" >
+            <use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + event.icon"></use>
+          </svg>
+        </button>
+      </div>
+      <div class="timeline__date">
+        {{dateFormat(event.date)}}
+      </div>
+      <div class="timeline__type">
+        {{ event.display }}
+      </div>
+    </div>
+
+  </li>
+
+</div>
