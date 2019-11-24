@@ -13,13 +13,13 @@ import { AnimalMainComponent } from './animal-detail/animal-main/animal-main.com
 import { AnimalBasicsComponent } from './animal-detail/animal-basics/animal-basics.component';
 
 import { AnimalTimelineComponent } from './animal-detail/animal-timeline/animal-timeline.component';
-import { AnimalGeneticsComponent } from './animal-detail/animal-genetics/animal-genetics.component';
 import { AnimalDamHabilityComponent } from './animal-detail/animal-dam-hability/animal-dam-hability.component';
 import { SireMainComponent } from './sire-detail/sire-main/sire-main.component'
 
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { AnimalBirthComponent } from './animal-detail/animal-birth/animal-birth.component';
 import { SireTimelineComponent } from './sire-detail/sire-timeline/sire-timeline.component';
+import { AnimalPedigreeComponent } from './animal-detail/animal-pedigree/animal-pedigree.component';
 
 @NgModule({
   imports: [
@@ -35,12 +35,12 @@ import { SireTimelineComponent } from './sire-detail/sire-timeline/sire-timeline
     SireDetailComponent,
     AnimalMainComponent,
     AnimalTimelineComponent,
-    AnimalGeneticsComponent,
     AnimalDamHabilityComponent,
     SireMainComponent,
     AnimalBasicsComponent,
     AnimalBirthComponent,
-    SireTimelineComponent
+    SireTimelineComponent,
+    AnimalPedigreeComponent
   ],
   exports: [
     AnimalMainComponent,
