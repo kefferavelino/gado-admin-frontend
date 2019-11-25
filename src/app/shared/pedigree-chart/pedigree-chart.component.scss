@@ -1,0 +1,14 @@
+.pedigree{
+  &__node{
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  &__parents{
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    margin-left: 1rem;
+  }
+}

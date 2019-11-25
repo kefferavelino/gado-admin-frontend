@@ -7,13 +7,8 @@ import { Animal } from 'src/app/core/models/animal.model'
 
 import { AnimalDetailService } from '../animal-detail.service'
 
-export interface Pedigree {
-  id: string,
-  name: string,
-  breed: string,
-  sire?: Pedigree,
-  dam?: Pedigree
-}
+import { Pedigree } from 'src/app/shared/pedigree-chart/pedigree-chart.component'
+
 
 @Component({
   selector: 'gadm-animal-pedigree',

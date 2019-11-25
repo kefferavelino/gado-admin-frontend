@@ -1,6 +1,2 @@
 
-<code>
-  <pre *ngIf="pedigree|async as pedigreeS">
-   {{ this.pedigreeS|json }}
-  </pre>
-</code>
+<gadm-pedigree-chart [pedigree]="pedigree|async"></gadm-pedigree-chart>

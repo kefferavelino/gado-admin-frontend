@@ -40,6 +40,7 @@ import { ModalComponent } from './modal/modal.component';
 import { FormFieldComponent } from './form-field/form-field.component';
 import { FormFieldDateComponent } from './form-field-date/form-field-date.component';
 import { DialogBoxComponent } from './dialog-box/dialog-box.component';
+import { PedigreeChartComponent } from './pedigree-chart/pedigree-chart.component';
 
 //directives
 import { ScrollableDirective } from './directives/scrollable.directive';
@@ -87,6 +88,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     FormFieldDateComponent,
     DialogBoxComponent,
     FeaturedImageComponent,
+    PedigreeChartComponent,
   ],
   exports: [
     ChartsModule,
@@ -122,6 +124,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     FormFieldComponent,
     FormFieldDateComponent,
     DialogBoxComponent,
+    PedigreeChartComponent,
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }
