@@ -6,12 +6,12 @@
 
 <div class="pedigree__node" *ngIf="pedigree">
   <div class="pedigree_node-info">{{pedigree.name}} ({{pedigree.breed}})</div>
-  <ul class="pedigree__parents">
-    <li class="pedigree_sire" *ngIf="pedigree.sire">
-      <gadm-pedigree-chart [pedigree]="pedigree.sire"></gadm-pedigree-chart>
+  <ul class="pedigree__parents" *ngIf="pedigree.sire && pedigree.dam">
+    <li class="pedigree__sire" >
+      <gadm-pedigree-chart *ngIf="pedigree.sire" [pedigree]="pedigree.sire"></gadm-pedigree-chart>
     </li>
-    <li class="pedigree_dam" *ngIf="pedigree.dam">
-      <gadm-pedigree-chart [pedigree]="pedigree.dam"></gadm-pedigree-chart>
+    <li class="pedigree__dam" >
+      <gadm-pedigree-chart *ngIf="pedigree.dam" [pedigree]="pedigree.dam"></gadm-pedigree-chart>
     </li>
   </ul>
 </div>
