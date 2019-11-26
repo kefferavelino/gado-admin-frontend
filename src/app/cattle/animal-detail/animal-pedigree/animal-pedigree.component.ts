@@ -34,7 +34,6 @@ export class AnimalPedigreeComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnDestroy(){
-
   }
 
 }
