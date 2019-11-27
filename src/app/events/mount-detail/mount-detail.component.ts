@@ -3,7 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 
 import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
-import { BaseEventDetailComponent } from '../base-event-detail.component'
+import { EventDetailComponent } from '../event-detail/event-detail.component'
 import { Mount, Birth } from 'src/app/core/models/events.model'
 
 import * as moment from 'moment';
@@ -14,7 +14,7 @@ import * as moment from 'moment';
   styleUrls: ['./mount-detail.component.scss']
 })
 
-export class MountDetailComponent extends BaseEventDetailComponent{
+export class MountDetailComponent extends EventDetailComponent{
 
   curCollection = 'mounts'
 
@@ -64,7 +64,7 @@ export class MountDetailComponent extends BaseEventDetailComponent{
   }
 
   navToCalving(calving: Birth): void{
-    let nav = ['/event/calving-detail/', calving._id]
+    let nav = ['/events/calving-detail/', calving._id]
     this.router.navigate(nav)  }
 
   displayCalving(event?: Birth): string | undefined {

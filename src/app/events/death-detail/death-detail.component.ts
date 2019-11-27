@@ -3,7 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs'
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
-import { BaseEventDetailComponent } from '../base-event-detail.component'
+import { EventDetailComponent } from '../event-detail/event-detail.component'
 
 import { Death } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
@@ -15,7 +15,7 @@ import * as moment from 'moment';
   templateUrl: './death-detail.component.html',
   styleUrls: ['./death-detail.component.scss']
 })
-export class DeathDetailComponent extends BaseEventDetailComponent {
+export class DeathDetailComponent extends EventDetailComponent {
 
   curCollection = 'deaths'
   curEvent: Death

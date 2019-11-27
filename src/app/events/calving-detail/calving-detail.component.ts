@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs'
 import { take, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
-import { BaseEventDetailComponent } from '../base-event-detail.component'
+import { EventDetailComponent } from '../event-detail/event-detail.component'
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 import { Mount, Birth } from 'src/app/core/models/events.model'
@@ -17,7 +17,7 @@ import * as moment from 'moment';
   templateUrl: './calving-detail.component.html',
   styleUrls: ['./calving-detail.component.scss']
 })
-export class CalvingDetailComponent extends BaseEventDetailComponent {
+export class CalvingDetailComponent extends EventDetailComponent {
 
   curCollection = 'calvings'
   curEvent: Birth
@@ -144,7 +144,7 @@ export class CalvingDetailComponent extends BaseEventDetailComponent {
   }
 
   navToMount(mount: Mount): void{
-    let nav = ['/event/mount-detail/', mount._id]
+    let nav = ['/events/mount-detail/', mount._id]
     this.router.navigate(nav)
   }
 

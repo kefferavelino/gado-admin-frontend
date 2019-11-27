@@ -75,7 +75,7 @@ export class AnimalBirthComponent implements OnInit {
   navToBirth(calving: BasicEvent | undefined): void {
     let nav: any
     if(calving === null || !calving) nav = ['.'];
-    else nav = ['/event/calving-detail/', calving._id]
+    else nav = ['/events/calving-detail/', calving._id]
     this.router.navigate(nav, { relativeTo: this.route })
   }
 

@@ -1,14 +1,14 @@
 import { Component} from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
-import { BaseEventDetailComponent } from '../base-event-detail.component'
+import { EventDetailComponent } from '../event-detail/event-detail.component'
 
 @Component({
   selector: 'gadm-weaning-detail',
   templateUrl: './weaning-detail.component.html',
   styleUrls: ['./weaning-detail.component.scss']
 })
-export class WeaningDetailComponent extends BaseEventDetailComponent {
+export class WeaningDetailComponent extends EventDetailComponent {
 
   curCollection = 'weanings'
 

@@ -19,10 +19,10 @@ import { eventToolbarButtons, mountColumns, calvingColumns, weaningColumns, deat
 
 @Component({
   selector: 'gadm-event',
-  templateUrl: './event.component.html',
-  styleUrls: ['./event.component.scss']
+  templateUrl: './events.component.html',
+  styleUrls: ['./events.component.scss']
 })
-export class EventComponent implements OnInit, OnDestroy {
+export class EventsComponent implements OnInit, OnDestroy {
 
   constructor(private mounts: MountsService,
               private calvings: CalvingsService,
@@ -87,10 +87,10 @@ export class EventComponent implements OnInit, OnDestroy {
   }
 
   navDetail(event: any){
-    if(this.list === this.calvings) this.router.navigate(['event/calving-detail/' + event._id])
-    if(this.list === this.mounts) this.router.navigate(['event/mount-detail/' + event._id])
-    if(this.list === this.weanings) this.router.navigate(['event/weaning-detail/' + event._id])
-    if(this.list === this.deaths) this.router.navigate(['event/death-detail/' + event._id])
+    if(this.list === this.calvings) this.router.navigate(['events/calving-detail/' + event._id])
+    if(this.list === this.mounts) this.router.navigate(['events/mount-detail/' + event._id])
+    if(this.list === this.weanings) this.router.navigate(['events/weaning-detail/' + event._id])
+    if(this.list === this.deaths) this.router.navigate(['events/death-detail/' + event._id])
   }
 
   logSelection(){
@@ -102,10 +102,10 @@ export class EventComponent implements OnInit, OnDestroy {
   }
 
   new(){
-    if(this.list === this.calvings) this.router.navigate(['event/calving-detail/new'])
-    if(this.list === this.mounts) this.router.navigate(['event/mount-detail/new'])
-    if(this.list === this.weanings) this.router.navigate(['event/weaning-detail/new'])
-    if(this.list === this.deaths) this.router.navigate(['event/death-detail/new'])
+    if(this.list === this.calvings) this.router.navigate(['events/calving-detail/new'])
+    if(this.list === this.mounts) this.router.navigate(['events/mount-detail/new'])
+    if(this.list === this.weanings) this.router.navigate(['events/weaning-detail/new'])
+    if(this.list === this.deaths) this.router.navigate(['events/death-detail/new'])
   }
 
   exportAsExcel(){

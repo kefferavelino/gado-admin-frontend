@@ -8,13 +8,13 @@ import { switchMap, startWith, debounceTime, distinctUntilChanged, tap, take } f
 import { BasicEvent } from 'src/app/core/models/events.model'
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
-import { EventDetailService } from './event-detail/event-detail.service'
+import { EventDetailService } from './event-detail.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
 
-export class BaseEventDetailComponent implements OnInit, OnDestroy {
+export class EventDetailComponent implements OnInit, OnDestroy {
 
   eventSubscription: Subscription
   paramSubscription: Subscription
@@ -111,7 +111,7 @@ export class BaseEventDetailComponent implements OnInit, OnDestroy {
   }
 
   exit(): void{
-    this.router.navigate([`event/${this.curCollection}`])
+    this.router.navigate([`events/${this.curCollection}`])
   }
 
   save(): void{
