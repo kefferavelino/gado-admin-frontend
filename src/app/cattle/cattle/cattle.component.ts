@@ -12,7 +12,6 @@ import { SiresService } from '../sires.service'
 import { CattleService } from '../cattle.service'
 import { CattleActiveService } from '../cattle-active.service'
 import { AnimalDetailService } from '../animal-detail/animal-detail.service'
-import { SireDetailService } from '../sire-detail/sire-detail.service'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -33,7 +32,6 @@ export class CattleComponent implements OnInit, OnDestroy {
               private route: ActivatedRoute,
               private router: Router,
               private animalDetail: AnimalDetailService,
-              private sireDetail: SireDetailService,
             ) { }
 
   list: PaginatorService
@@ -91,7 +89,7 @@ export class CattleComponent implements OnInit, OnDestroy {
 
   new(){
     if(this.list === this.sires) {
-      this.sireDetail.initialData = {sex: 'M', type:'Sire', name:'Novo', breed: 'NE'};
+      this.animalDetail.initialData = {sex: 'M', type:'Sire', name:'Novo', breed: 'NE'};
       this.router.navigate(['cattle/sire-detail/new'])
     }
     else {

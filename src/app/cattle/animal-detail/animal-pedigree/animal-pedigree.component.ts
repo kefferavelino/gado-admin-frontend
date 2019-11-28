@@ -19,6 +19,7 @@ import { Pedigree } from 'src/app/shared/pedigree-chart/pedigree-chart.component
 export class AnimalPedigreeComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() curAnimal: Animal
+  @Input() animalList: string
 
   pedigree: Observable<Pedigree>
 
@@ -30,7 +31,7 @@ export class AnimalPedigreeComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnChanges(){
-    this.pedigree = this.animal.getAnimalPedigreeById(this.curAnimal._id)
+    this.pedigree = this.animal.getAnimalPedigree(this.animalList, this.curAnimal._id)
   }
 
   ngOnDestroy(){

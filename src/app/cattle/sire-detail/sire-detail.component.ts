@@ -6,7 +6,7 @@ import { switchMap, tap, take } from 'rxjs/operators'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
-import { SireDetailService } from './sire-detail.service'
+import { AnimalDetailService } from '../animal-detail/animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
@@ -24,6 +24,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
 
   currentID: string
   curAnimal: Animal|Sire
+  animalList: string = 'sires'
 
   nav: {
     next:string
@@ -46,7 +47,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     obs : new FormControl('')
   })
 
-  constructor(private animal: SireDetailService,
+  constructor(private animal: AnimalDetailService,
               private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
@@ -55,7 +56,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
-      switchMap(params => combineLatest(this.animal.getAnimalById(params.id), this.animal.getNav(params.id)))
+      switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.animal.getNav(this.animalList, params.id)))
     ).subscribe(([animal,nav]) => {
       this.nav = nav
       this.curAnimal = animal
@@ -80,14 +81,13 @@ export class SireDetailComponent implements OnInit, OnDestroy {
   }
 
   save(): void{
-    var updatedSire = this._correctNullValues(this.animalForm.value)
-    //if(updatedSire.birth) updatedSire.birth = this._formatDate(updatedSire.birth)
-    updatedSire.sireType = (updatedSire.sire?.type ?? 'Sire')
-    updatedSire.damType = (updatedSire.dam?.type ?? 'Sire')
+    var updatedAnimal = this._correctNullValues(this.animalForm.value)
+    updatedAnimal.sireType = (updatedAnimal.sire?.type ?? 'Sire')
+    updatedAnimal.damType = (updatedAnimal.dam?.type ?? 'Sire')
 
     const saveFn = this.currentID === 'new'
-                  ? this.animal.createSire(updatedSire)
-                  : this.animal.updateSire(updatedSire)
+                  ? this.animal.createAnimal(this.animalList, updatedAnimal)
+                  : this.animal.updateAnimal(this.animalList, updatedAnimal)
 
     saveFn.pipe(take(1)).subscribe(
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!');},
@@ -100,7 +100,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
-        this.animal.deleteSire(this.curAnimal).pipe(take(1)).subscribe(
+        this.animal.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe(
           res => {
             this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
             this.exit()
@@ -109,12 +109,6 @@ export class SireDetailComponent implements OnInit, OnDestroy {
         )
       }
     })
-  }
-
-  private _formatDate(date: string | moment.Moment|null): string|undefined {
-    if(date === null || date === 'Invalid Date') return undefined
-    else
-      return moment(date).format('YYYY-MM-DD')
   }
 
   private _correctNullValues(obj: any): any{

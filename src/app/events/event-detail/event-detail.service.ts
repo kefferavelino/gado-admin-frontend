@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-
+import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
+import * as moment from 'moment';
+
 import { BasicEvent, Mount } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
-
-import * as moment from 'moment';
 
 import { API_URI } from 'src/environments/environment'
 

@@ -46,7 +46,7 @@ export class AnimalMainComponent implements OnInit, OnChanges {
   ngOnChanges() {
     //redefine images based on firebase storage content
     if(this.imagesSubscription) this.imagesSubscription.unsubscribe()
-    this.imagesSubscription = this.animalService.getAnimalImagesById(this.curAnimal._id).subscribe(
+    this.imagesSubscription = this.animalService.getAnimalImages(this.curAnimal._id).subscribe(
       (images: FbImage[]) => {
         this.animalImages = images
         images

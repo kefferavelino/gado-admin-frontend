@@ -22,8 +22,10 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   paramSubscription: Subscription
   navSubscription: Subscription
 
+
   currentID: string
   curAnimal: Animal
+  animalList: string = 'cattle'
 
   nav: {
     next:string
@@ -76,7 +78,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
-      switchMap(params => combineLatest(this.animal.getAnimalById(params.id), this.animal.getNav(params.id)))
+      switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.animal.getNav(this.animalList, params.id)))
     ).subscribe(([animal,nav]) => {
       this.nav = nav
       this.curAnimal = animal
@@ -106,14 +108,12 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   save(): void {
     var updatedAnimal = this._correctNullValues(this.animalForm.value)
-    //if(updatedAnimal.birth) updatedAnimal.birth = this._formatDate(updatedAnimal.birth)
     updatedAnimal.sireType = (updatedAnimal.sire?.type ?? 'Cattle')
     updatedAnimal.damType = (updatedAnimal.dam?.type ?? 'Cattle')
-    //if(updatedAnimal.weaning) updatedAnimal.weaning.date = this._formatDate(updatedAnimal.weaning.date)
 
     const saveFn = this.currentID === 'new'
-                  ? this.animal.createAnimal(updatedAnimal)
-                  : this.animal.updateAnimal(updatedAnimal)
+                  ? this.animal.createAnimal(this.animalList, updatedAnimal)
+                  : this.animal.updateAnimal(this.animalList, updatedAnimal)
 
     saveFn.pipe(take(1)).subscribe(
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
@@ -126,7 +126,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
-        this.animal.deleteAnimal(this.curAnimal).pipe(take(1)).subscribe(
+        this.animal.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe(
           res => {
             this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
             this.exit()
@@ -135,12 +135,6 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
         )
       }
     })
-  }
-
-  private _formatDate(date: string | moment.Moment|null): string|undefined {
-    if(date === null || date === 'Invalid Date') return undefined
-    else
-      return moment(date).format('YYYY-MM-DD')
   }
 
   private _correctNullValues(obj: any): any{

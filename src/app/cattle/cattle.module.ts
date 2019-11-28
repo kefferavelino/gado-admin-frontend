@@ -18,7 +18,6 @@ import { SireMainComponent } from './sire-detail/sire-main/sire-main.component'
 
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { AnimalBirthComponent } from './animal-detail/animal-birth/animal-birth.component';
-import { SireTimelineComponent } from './sire-detail/sire-timeline/sire-timeline.component';
 import { AnimalPedigreeComponent } from './animal-detail/animal-pedigree/animal-pedigree.component';
 
 @NgModule({
@@ -39,7 +38,6 @@ import { AnimalPedigreeComponent } from './animal-detail/animal-pedigree/animal-
     SireMainComponent,
     AnimalBasicsComponent,
     AnimalBirthComponent,
-    SireTimelineComponent,
     AnimalPedigreeComponent
   ],
   exports: [

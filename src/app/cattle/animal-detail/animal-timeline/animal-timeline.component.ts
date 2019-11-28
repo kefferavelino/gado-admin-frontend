@@ -20,6 +20,7 @@ import { GlobalService } from 'src/app/core/services/global.service';
 export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() curAnimal: Animal
+  @Input() animalList: string
 
   timeline: Observable<BasicEvent[]>
 
@@ -32,7 +33,7 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnChanges(){
-    this.timeline = this.animal.getAnimalEventsById(this.curAnimal._id).pipe(
+    this.timeline = this.animal.getAnimalEvents(this.animalList, this.curAnimal._id).pipe(
       map(events => events.map((event, i, events) => {
         let interval: number
         if(events[i+1]) interval = this.interval(event.date, events[i+1].date)

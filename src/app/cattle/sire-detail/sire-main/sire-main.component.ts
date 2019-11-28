@@ -5,7 +5,7 @@ import { Subscription, Observable } from 'rxjs';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
-import { SireDetailService } from '../sire-detail.service'
+import { AnimalDetailService } from '../../animal-detail/animal-detail.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 
 import { FbImage } from 'src/app/core/services/fb-storage.service'
@@ -29,7 +29,7 @@ export class SireMainComponent implements OnInit, OnChanges {
   private imagesSubscription: Subscription
 
   constructor(private global: GlobalService,
-              private sireService: SireDetailService) { }
+              private animalService: AnimalDetailService) { }
 
   ngOnInit() {
   }
@@ -37,7 +37,7 @@ export class SireMainComponent implements OnInit, OnChanges {
   ngOnChanges() {
     //redefine images based on firebase storage content
     if(this.imagesSubscription) this.imagesSubscription.unsubscribe()
-    this.imagesSubscription = this.sireService.getAnimalImagesById(this.curAnimal._id).subscribe(
+    this.imagesSubscription = this.animalService.getAnimalImages(this.curAnimal._id).subscribe(
       (images: FbImage[]) => {
         this.animalImages = images
         images
@@ -54,7 +54,7 @@ export class SireMainComponent implements OnInit, OnChanges {
   }
 
   uploadImage(file: File){
-    this.sireService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
+    this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
       ret => {
         this.ngOnChanges()
       }
@@ -64,7 +64,7 @@ export class SireMainComponent implements OnInit, OnChanges {
   deleteImage(imageURL: string){
     if(this.animalImages){
       let image = this.animalImages.filter(image => image.imageURL === imageURL)[0]
-      this.sireService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
+      this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
         ret => {
           this.ngOnChanges()
         }
