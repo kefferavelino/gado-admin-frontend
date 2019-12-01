@@ -23,7 +23,7 @@ export class AnimalDetailService {
   }
 
   constructor(private http: HttpClient,
-    private fb: FbStorageService) { }
+              private fb: FbStorageService) { }
 
     set initialData(data: any){
       this._initialData = {...this._initialData, ...data}

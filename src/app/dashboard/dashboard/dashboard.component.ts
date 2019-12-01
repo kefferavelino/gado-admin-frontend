@@ -1,6 +1,6 @@
 import { Component, OnInit, OnChanges } from '@angular/core';
 
-import { DashboardService } from '../../core/services/dashboard.service'
+import { DashboardService } from '../dashboard.service'
 
 import { CattleInfoData } from '../../core/models/cattle-info.model'
 
@@ -21,7 +21,7 @@ export class DashboardComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    this.dashboardItems= this.dashboard.updatedDashboard
+    //this.dashboardItems= this.dashboard.updatedDashboard
   }
 
 }
