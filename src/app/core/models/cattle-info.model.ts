@@ -5,8 +5,8 @@ import { Label, Color } from 'ng2-charts';
 export interface CattleInfoData {
   title: string
   color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4'
-  indexes: Observable<CattleInfoIndexData[]>
-  charts: Observable<CattleInfoChartData[]>
+  indexes: Observable<CattleInfoIndexData[]>|CattleInfoIndexData[]
+  charts: Observable<CattleInfoChartData[]>|CattleInfoChartData[]
 }
 
 export interface CattleInfoIndexData {
@@ -19,7 +19,7 @@ export interface CattleInfoIndexData {
 export interface CattleInfoChartData {
   title: string
   chartType: ChartType
-  chartDataSets: ChartDataSets[] 
+  chartDataSets: ChartDataSets[]
   chartLabels?: Label[]
   chartOptions?: ChartOptions
   chartColors?: Color[]

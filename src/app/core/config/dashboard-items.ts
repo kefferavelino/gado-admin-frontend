@@ -5,32 +5,32 @@ export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Plantel',
     color: 'color0',
-    indexes: of([
+    indexes: [
       <CattleInfoIndexData>{
         title: 'Rebanho Total',
-        value: 490,
+        value: undefined,
         icon: 'icon-cattle',
         color: 'color2'
       },
       <CattleInfoIndexData>{
         title: 'Rebanho Adulto',
-        value: 350,
+        value: undefined,
         icon: 'icon-cattle',
         color: 'color3'
       },
       <CattleInfoIndexData>{
         title: 'Matrizes',
-        value: 254,
+        value: undefined,
         icon: 'icon-venus',
         color: 'color1'
       },
       <CattleInfoIndexData>{
         title: 'Mortalidade',
-        value: 0.035,
+        value: undefined,
         icon: 'icon-plus',
         color: 'color2'
       }
-    ]),
+    ],
     charts: of([
       <CattleInfoChartData>{
         title: 'Raças',
@@ -55,32 +55,32 @@ export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Matrizes',
     color: 'color1',
-    indexes: of([
+    indexes: [
       <CattleInfoIndexData>{
         title: 'Int. entre Partos',
-        value: 1.4,
+        value: undefined,
         icon: 'icon-code',
         color: 'color2'
       },
       <CattleInfoIndexData>{
         title: 'Idade 1 Parto',
-        value: 3.21,
+        value: undefined,
         icon: 'icon-tencent-weibo',
         color: 'color3'
       },
       <CattleInfoIndexData>{
         title: 'Taxa Prenhez',
-        value: 0.67,
+        value: undefined,
         icon: 'icon-venus-mars',
         color: 'color1'
       },
       <CattleInfoIndexData>{
         title: 'Mort. Intrauterina',
-        value: 0.1,
+        value: undefined,
         icon: 'icon-plus',
         color: 'color2'
       }
-    ]),
+    ],
     charts: of([
       <CattleInfoChartData>{
         title: 'Evolução Matrizes',
@@ -122,32 +122,32 @@ export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Bezerros',
     color: 'color2',
-    indexes: of([
+    indexes: [
       <CattleInfoIndexData>{
         title: 'Bezerros',
-        value: 135,
+        value: undefined,
         icon: 'icon-calf',
         color: 'color2'
       },
       <CattleInfoIndexData>{
         title: 'Taxa Natalidade',
-        value: 0.52,
+        value: undefined,
         icon: 'icon-star',
         color: 'color3'
       },
       <CattleInfoIndexData>{
         title: 'Taxa desmame',
-        value: 0.69,
+        value: undefined,
         icon: 'icon-thumbs-up',
         color: 'color1'
       },
       <CattleInfoIndexData>{
         title: 'Mortalidade pre-desmama',
-        value: 0.03,
+        value: undefined,
         icon: 'icon-plus',
         color: 'color2'
       }
-    ]),
+    ],
     charts: of([
       <CattleInfoChartData>{
         title: 'Evolução Bezerros',
@@ -189,32 +189,32 @@ export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Inseminações',
     color: 'color3',
-    indexes: of([
+    indexes: [
       <CattleInfoIndexData>{
         title: 'Matrizes Inseminadas',
-        value: 192,
+        value: undefined,
         icon: 'icon-tencent-weibo',
         color: 'color2'
       },
       <CattleInfoIndexData>{
         title: 'Taxa Serviço',
-        value: 1.25,
+        value: undefined,
         icon: 'icon-settings',
         color: 'color3'
       },
       <CattleInfoIndexData>{
         title: 'Taxa Prenhez',
-        value: 0.71,
+        value: undefined,
         icon: 'icon-calf',
         color: 'color1'
       },
       <CattleInfoIndexData>{
         title: 'Doses por Matriz',
-        value: 1.38,
+        value: undefined,
         icon: 'icon-plus',
         color: 'color2'
       }
-    ]),
+    ],
     charts: of([
       <CattleInfoChartData>{
         title: 'Inseminadas por Raça',

@@ -18,47 +18,24 @@ export class DashboardService {
 
   get updatedDashboard(): CattleInfoData[] {
 
-  const dash = dashboardItems
+    const dash = dashboardItems
 
-    dash[0].indexes = combineLatest(dashboardItems[0].indexes, this.getCattleDash()).pipe(
-      map(([index, live]) => {
-        index[0].value = live.cattle
-        index[1].value = live.adults
-        index[2].value = live.dams
-        index[3].value = live.mortality
-        return index
-      })
-    )
-
-    dash[1].indexes = combineLatest(dashboardItems[1].indexes, this.getDamsDash()).pipe(
-      map(([index, live]) => {
-        index[0].value = live.calfIntervalAvg
-        index[1].value = live.firstCalvingAvg
-        index[2].value = live.pregnancyRate
-        index[3].value = live.abortRate
-        return index
-      })
-    )
-
-    dash[2].indexes = combineLatest(dashboardItems[2].indexes, this.getCalfDash()).pipe(
-      map(([index, live]) => {
-        index[0].value = live.calfCount
-        index[1].value = live.birthRate
-        index[2].value = live.weaningRate
-        index[3].value = live.calfMortality
-        return index
-      })
-    )
-
-    dash[3].indexes = combineLatest(dashboardItems[3].indexes, this.getServiceDash()).pipe(
-      map(([index, live]) => {
-        index[0].value = live.damsIns
-        index[1].value = live.serviceRate
-        index[2].value = live.pregnancyRate
-        index[3].value = live.insPerDam
-        return index
-      })
-    )
+    dash[0].indexes[0].value = this.getData('cattle-count')
+    dash[0].indexes[1].value = this.getData('dams-count')
+    dash[0].indexes[2].value = this.getData('adults-count')
+    dash[0].indexes[3].value = this.getData('mortality')
+    dash[1].indexes[0].value = this.getData('calf-interval')
+    dash[1].indexes[1].value = this.getData('first-calving')
+    dash[1].indexes[2].value = this.getData('pregnancy-rate')
+    dash[1].indexes[3].value = this.getData('abort-rate')
+    dash[2].indexes[0].value = this.getData('calf-count')
+    dash[2].indexes[1].value = this.getData('birth-rate')
+    dash[2].indexes[2].value = this.getData('weaning-rate')
+    dash[2].indexes[3].value = this.getData('calf-mortality')
+    dash[3].indexes[0].value = this.getData('dams-ins')
+    dash[3].indexes[1].value = this.getData('service-rate')
+    dash[3].indexes[2].value = this.getData('pregnancy-rate')
+    dash[3].indexes[3].value = this.getData('ins-per-dam')
 
     return dash
   }
@@ -78,5 +55,10 @@ export class DashboardService {
   getServiceDash(date?: string): Observable<any>{
     const updDate = date ?? moment().format('YYYY-MM-DD')
     return this.http.get(`${API_URI}dashboard/service?date=${updDate}`)
+  }
+
+  getData(dataType:string, date?: string): Observable<any>{
+    const updDate = date ?? moment().format('YYYY-MM-DD')
+    return this.http.get(`${API_URI}dashboard/${dataType}?date=${updDate}`)
   }
 }
