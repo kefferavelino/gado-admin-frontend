@@ -1,4 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
+import { Observable, of } from 'rxjs'
 import { ChartType, ChartDataSets, ChartOptions } from 'chart.js'
 import { Label, Color } from 'ng2-charts';
 
@@ -20,8 +21,8 @@ export class ChartCardComponent implements OnInit {
   };
 
   public chartType:ChartType = 'bar'
-  public chartDataSets: ChartDataSets[] = [{ data: [] }]
-  public chartLabels:Label[] = [];
+  public chartDataSets: Observable<ChartDataSets[]>
+  public chartLabels: Observable<Label[]>;
   public chartColors: Color[] = [{backgroundColor:['#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF']}]
   public chartLegend:boolean = false;
 
@@ -39,17 +40,19 @@ export class ChartCardComponent implements OnInit {
   }
 
   ngOnInit() {
-    //console.log(this.data)
+    // /console.log(this.data)
 
     this.chartType = this.data.chartType;
     this.chartDataSets = this.data.chartDataSets;
-    if(this.data.chartLabels) this.chartLabels = this.data.chartLabels;
+    this.chartLabels = this.data.chartLabels;
+
+    this.chartLabels.subscribe(res => console.log(res))
 
     if(this.data.chartColors) this.chartColors = this.data.chartColors;
     if(this.data.chartLegend) this.chartLegend = this.data.chartLegend;
 
     if(this.data.chartOptions) {
-      this.chartOptions = Object.assign(this.chartOptions, this.data.chartOptions)
+      this.chartOptions = {...this.data.chartOptions}
       //console.log(this.chartOptions)
     };
 

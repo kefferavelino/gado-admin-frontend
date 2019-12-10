@@ -1,6 +1,37 @@
 import { of } from 'rxjs'
 import { CattleInfoData, CattleInfoIndexData, CattleInfoChartData } from '../../core/models/cattle-info.model'
 
+export const chartTypes = {
+  evolutionChart: {
+    chartType: 'line',
+    chartOptions: {
+      scales: {
+        yAxes: [{
+          ticks:{
+            beginAtZero: true
+          }
+        }],
+        xAxes: [{
+           categoryPercentage: 1.0,
+           barPercentage: 1.0
+       }]
+      }
+    }
+  },
+  summaryChart: {
+    chartType: 'bar',
+    chartOptions: {
+      scales: {
+        yAxes: [{
+          ticks:{
+            beginAtZero: true
+          }
+        }]
+      }
+    }
+  }
+}
+
 export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Plantel',
@@ -8,49 +39,45 @@ export const dashboardItems: CattleInfoData[] = [
     indexes: [
       <CattleInfoIndexData>{
         title: 'Rebanho Total',
+        dataSource: 'cattle-count',
         value: undefined,
         icon: 'icon-cattle',
         color: 'color2'
       },
       <CattleInfoIndexData>{
         title: 'Rebanho Adulto',
+        dataSource: 'adults-count',
         value: undefined,
         icon: 'icon-cattle',
         color: 'color3'
       },
       <CattleInfoIndexData>{
         title: 'Matrizes',
+        dataSource: 'dams-count',
         value: undefined,
         icon: 'icon-venus',
         color: 'color1'
       },
       <CattleInfoIndexData>{
         title: 'Mortalidade',
+        dataSource: 'mortality',
         value: undefined,
         icon: 'icon-plus',
         color: 'color2'
       }
     ],
-    charts: of([
+    charts: [
       <CattleInfoChartData>{
-        title: 'Raças',
-        chartType: 'doughnut',
-        chartLabels: ['AA', 'CR', 'NE', 'XXA', 'XX'],
-        chartDataSets: [{ data: [100, 43, 190, 2, 148] }],
-        chartLegend: true,
-        chartOptions: {
-          legend: {
-            position: 'bottom'
-          }
-        }
+        title: 'Evolução do Rebanho',
+        dataSource: 'cattle-count-evolution',
+        dataSourceType: 'evolutionChart'
       },
       <CattleInfoChartData>{
-        title: 'Classes',
-        chartType: 'horizontalBar',
-        chartLabels: ['BA', 'BO', 'GAR', 'NA', 'PSO', 'RUF', 'TO', 'TOR', 'VPA', 'VSO'],
-        chartDataSets: [{ data: [68, 79, 29, 75, 64, 2, 4, 6, 140, 16] }]
+        title: 'Rebanho por Raças',
+        dataSource: 'cattle-count-summary',
+        dataSourceType: 'summaryChart'
       }
-    ])
+    ]
   },
   {
     title: 'Matrizes',
@@ -58,66 +85,45 @@ export const dashboardItems: CattleInfoData[] = [
     indexes: [
       <CattleInfoIndexData>{
         title: 'Int. entre Partos',
+        dataSource: 'calving-interval',
         value: undefined,
         icon: 'icon-code',
         color: 'color2'
       },
       <CattleInfoIndexData>{
         title: 'Idade 1 Parto',
+        dataSource: 'first-calving',
         value: undefined,
         icon: 'icon-tencent-weibo',
         color: 'color3'
       },
       <CattleInfoIndexData>{
         title: 'Taxa Prenhez',
+        dataSource: 'pregnancy-rate',
         value: undefined,
         icon: 'icon-venus-mars',
         color: 'color1'
       },
       <CattleInfoIndexData>{
         title: 'Mort. Intrauterina',
+        dataSource: 'abort-rate',
         value: undefined,
         icon: 'icon-plus',
         color: 'color2'
       }
     ],
-    charts: of([
+    charts: [
       <CattleInfoChartData>{
         title: 'Evolução Matrizes',
-        chartType: 'line',
-        chartLabels: ['2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019'],
-        chartDataSets: [{ data: [200, 205, 198, 230, 230, 180, 200, 201, 230, 230 ] }],
-        chartColors: [{backgroundColor:'#114B5F'}],
-        chartOptions: {
-          scales: {
-            yAxes: [{
-              ticks:{
-                beginAtZero: true
-              }
-            }],
-            xAxes: [{
-               categoryPercentage: 1.0,
-               barPercentage: 1.0
-           }]
-          }
-        }
+        dataSource: 'dams-count-evolution',
+        dataSourceType: 'evolutionChart'
       },
       <CattleInfoChartData>{
-        title: 'Int. Entre Partos X Raça',
-        chartType: 'horizontalBar',
-        chartLabels: ['AA', 'CR', 'NE', 'XXA', 'XX'],
-        chartDataSets: [{ data: [1.1, 1.7, 1.6, 1.05, 1.01] }],
-        chartOptions: {
-          scales: {
-            xAxes: [{
-              ticks:{
-                beginAtZero: true
-              }
-            }]
-          }
-        }
+        title: 'Matrizes por Raças',
+        dataSource: 'dams-count-summary',
+        dataSourceType: 'summaryChart'
       }
-    ])
+    ]
   },
   {
     title: 'Bezerros',
@@ -125,66 +131,45 @@ export const dashboardItems: CattleInfoData[] = [
     indexes: [
       <CattleInfoIndexData>{
         title: 'Bezerros',
+        dataSource: 'calves-count',
         value: undefined,
         icon: 'icon-calf',
         color: 'color2'
       },
       <CattleInfoIndexData>{
         title: 'Taxa Natalidade',
+        dataSource: 'birth-rate',
         value: undefined,
         icon: 'icon-star',
         color: 'color3'
       },
       <CattleInfoIndexData>{
         title: 'Taxa desmame',
+        dataSource: 'weaning-rate',
         value: undefined,
         icon: 'icon-thumbs-up',
         color: 'color1'
       },
       <CattleInfoIndexData>{
         title: 'Mortalidade pre-desmama',
+        dataSource: 'calf-mortality',
         value: undefined,
         icon: 'icon-plus',
         color: 'color2'
       }
     ],
-    charts: of([
+    charts: [
       <CattleInfoChartData>{
         title: 'Evolução Bezerros',
-        chartType: 'line',
-        chartLabels: ['2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019'],
-        chartDataSets: [{ data: [120, 150, 160, 230, 230, 160, 175, 180, 150, 165 ] }],
-        chartColors: [{backgroundColor:'#1A936F'}],
-        chartOptions: {
-          scales: {
-            yAxes: [{
-              ticks:{
-                beginAtZero: true
-              }
-            }],
-            xAxes: [{
-               categoryPercentage: 1.0,
-               barPercentage: 1.0
-           }]
-          }
-        }
+        dataSource: 'calves-count-evolution',
+        dataSourceType: 'evolutionChart'
       },
       <CattleInfoChartData>{
-        title: 'Mort. pre-Desmama X Raça',
-        chartType: 'horizontalBar',
-        chartLabels: ['AA', 'CR', 'NE', 'XXA', 'XX'],
-        chartDataSets: [{ data: [0.4, 0.1, 0.06, 0.4, 0.33] }],
-        chartOptions: {
-          scales: {
-            xAxes: [{
-              ticks:{
-                beginAtZero: true
-              }
-            }]
-          }
-        }
+        title: 'Bezerros por Raças',
+        dataSource: 'calves-count-summary',
+        dataSourceType: 'summaryChart'
       }
-    ])
+    ]
   },
   {
     title: 'Inseminações',
@@ -192,51 +177,44 @@ export const dashboardItems: CattleInfoData[] = [
     indexes: [
       <CattleInfoIndexData>{
         title: 'Matrizes Inseminadas',
+        dataSource: 'dams-ins',
         value: undefined,
         icon: 'icon-tencent-weibo',
         color: 'color2'
       },
       <CattleInfoIndexData>{
-        title: 'Taxa Serviço',
-        value: undefined,
-        icon: 'icon-settings',
-        color: 'color3'
-      },
-      <CattleInfoIndexData>{
-        title: 'Taxa Prenhez',
+        title: 'Nascimentos',
+        dataSource: 'calvings',
         value: undefined,
         icon: 'icon-calf',
         color: 'color1'
       },
       <CattleInfoIndexData>{
+        title: 'Taxa Serviço',
+        dataSource: 'service-rate',
+        value: undefined,
+        icon: 'icon-settings',
+        color: 'color3'
+      },
+      <CattleInfoIndexData>{
         title: 'Doses por Matriz',
+        dataSource: 'ins-per-dam',
         value: undefined,
         icon: 'icon-plus',
         color: 'color2'
       }
     ],
-    charts: of([
+    charts: [
       <CattleInfoChartData>{
-        title: 'Inseminadas por Raça',
-        chartType: 'bar',
-        chartLabels: ['CR', 'NE', 'XXA', 'XX'],
-        chartDataSets: [{ data: [62, 60, 10, 60] }],
-        chartOptions: {
-          scales: {
-            yAxes: [{
-              ticks:{
-                beginAtZero: true
-              }
-            }]
-          }
-        }
+        title: 'Matrizes Inseminadas',
+        dataSource: 'dams-ins-evolution',
+        dataSourceType: 'evolutionChart'
       },
       <CattleInfoChartData>{
-        title: 'Taxa de Prenhez por Raça',
-        chartType: 'horizontalBar',
-        chartLabels: ['CR', 'NE', 'XXA', 'XX'],
-        chartDataSets: [{ data: [.8, 0.89, 0.6, .72] }],
+        title: 'Inseminadas por Raças',
+        dataSource: 'dams-ins-summary',
+        dataSourceType: 'summaryChart'
       }
-    ])
+    ]
   }
 ]

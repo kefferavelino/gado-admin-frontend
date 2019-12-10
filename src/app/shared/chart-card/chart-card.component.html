@@ -2,16 +2,22 @@
 
   <h4 class='chart__title'>{{data.title}}</h4>
 
-  <div class='chart__container'>
+  <div class='chart__container' *ngIf="chartDataSets|async as dataset$">
+  <ng-container *ngIf="chartLabels|async as label$">
     <canvas class='chart__canvas'
             baseChart
-            [datasets]="chartDataSets"
-            [labels]="chartLabels"
+            [datasets]="dataset$"
+            [labels]="label$.labels"
             [options]="chartOptions"
             [legend]="chartLegend"
             [chartType]="chartType"
             [colors] = "chartColors"
             (chartHover)="chartHovered($event)"
             (chartClick)="chartClicked($event)"></canvas>
+  </ng-container>
   </div>
+  <!-- <ng-template #loadingBlock>
+    <gadm-loading-screen class='chart__loading'></gadm-loading-screen>
+  </ng-template> -->
+
 </div>

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of, combineLatest } from 'rxjs'
 import { map } from 'rxjs/operators'
-import { dashboardItems } from '../core/config/dashboard-items'
+import { dashboardItems, chartTypes } from '../core/config/dashboard-items'
 import * as moment from 'moment'
 
 import { CattleInfoData, CattleInfoIndexData } from '../core/models/cattle-info.model'
@@ -18,47 +18,55 @@ export class DashboardService {
 
   get updatedDashboard(): CattleInfoData[] {
 
-    const dash = dashboardItems
+    let dash = dashboardItems
 
-    dash[0].indexes[0].value = this.getData('cattle-count')
-    dash[0].indexes[1].value = this.getData('dams-count')
-    dash[0].indexes[2].value = this.getData('adults-count')
-    dash[0].indexes[3].value = this.getData('mortality')
-    dash[1].indexes[0].value = this.getData('calf-interval')
-    dash[1].indexes[1].value = this.getData('first-calving')
-    dash[1].indexes[2].value = this.getData('pregnancy-rate')
-    dash[1].indexes[3].value = this.getData('abort-rate')
-    dash[2].indexes[0].value = this.getData('calf-count')
-    dash[2].indexes[1].value = this.getData('birth-rate')
-    dash[2].indexes[2].value = this.getData('weaning-rate')
-    dash[2].indexes[3].value = this.getData('calf-mortality')
-    dash[3].indexes[0].value = this.getData('dams-ins')
-    dash[3].indexes[1].value = this.getData('service-rate')
-    dash[3].indexes[2].value = this.getData('pregnancy-rate')
-    dash[3].indexes[3].value = this.getData('ins-per-dam')
+    dash = dash.map(section => {
 
+      section.indexes = section.indexes.map(index => {
+        index.value = this.getMetrics(index.dataSource)
+        return index
+      })
+
+      section.charts = section.charts.map(chart => {
+        const baseChart = chartTypes[chart.dataSourceType]
+        chart = {...baseChart, ...chart}
+        chart.chartLabels = this._getLabels(this.getCharts(chart.dataSource))
+        chart.chartDataSets = this._getDataSet(this.getCharts(chart.dataSource))
+        return chart
+      })
+
+      return section
+    })
     return dash
   }
 
-  getCattleDash(date?: string): Observable<any>{
+  getMetrics(dataType:string, date?: string): Observable<any>{
     const updDate = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}dashboard/cattle?date=${updDate}`)
-  }
-  getDamsDash(date?: string): Observable<any>{
-    const updDate = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}dashboard/dams?date=${updDate}`)
-  }
-  getCalfDash(date?: string): Observable<any>{
-    const updDate = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}dashboard/calf?date=${updDate}`)
-  }
-  getServiceDash(date?: string): Observable<any>{
-    const updDate = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}dashboard/service?date=${updDate}`)
+    return this.http.get(`${API_URI}metrics/${dataType}?date=${updDate}`)
   }
 
-  getData(dataType:string, date?: string): Observable<any>{
-    const updDate = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}dashboard/${dataType}?date=${updDate}`)
+  getCharts(dataType:string, date?: string, summarizeBy?:string): Observable<any>{
+    date = date ?? moment().format('YYYY-MM-DD')
+    return summarizeBy
+      ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`)
+      : this.http.get(`${API_URI}charts/${dataType}?date=${date}`)
+  }
+
+  private _getLabels(backendData: Observable<any>): Observable<any>{
+    return backendData.pipe(
+      map(data => {
+        console.log(Object.keys(data))
+        return {'labels': Object.keys(data)}
+      })
+    )
+  }
+
+  private _getDataSet(backendData: Observable<any>): Observable<any[]>{
+    return backendData.pipe(
+      map(data => {
+        console.log([{'data': Object.values(data)}])
+        return [{'data': Object.values(data)}]
+      })
+    )
   }
 }

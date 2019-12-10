@@ -5,8 +5,8 @@
     <gadm-index-card class="cattle-info__index" *ngFor="let index of indexes" [data]="index"></gadm-index-card>
   </div>
 
-  <div *ngIf="!(cattleCharts|async)">Loading...</div>
-  <div class="cattle-info__charts" *ngIf="(cattleCharts|async) as charts">
+  <div *ngIf="!(cattleCharts)">Loading...</div>
+  <div class="cattle-info__charts" *ngIf="(cattleCharts) as charts">
     <gadm-chart-card class="cattle-chart" *ngFor="let chart of charts" [data]="chart"></gadm-chart-card>
   </div>
 </div>
