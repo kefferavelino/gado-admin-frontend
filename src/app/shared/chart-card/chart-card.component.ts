@@ -46,7 +46,7 @@ export class ChartCardComponent implements OnInit {
     this.chartDataSets = this.data.chartDataSets;
     this.chartLabels = this.data.chartLabels;
 
-    this.chartLabels.subscribe(res => console.log(res))
+    //this.chartLabels.subscribe(res => console.log(res))
 
     if(this.data.chartColors) this.chartColors = this.data.chartColors;
     if(this.data.chartLegend) this.chartLegend = this.data.chartLegend;

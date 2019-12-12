@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of, combineLatest } from 'rxjs'
-import { map } from 'rxjs/operators'
+import { map, retry } from 'rxjs/operators'
 import { dashboardItems, chartTypes } from '../core/config/dashboard-items'
 import * as moment from 'moment'
 
@@ -42,20 +42,20 @@ export class DashboardService {
 
   getMetrics(dataType:string, date?: string): Observable<any>{
     const updDate = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}metrics/${dataType}?date=${updDate}`)
+    return this.http.get(`${API_URI}metrics/${dataType}?date=${updDate}`).pipe(retry(3))
   }
 
   getCharts(dataType:string, date?: string, summarizeBy?:string): Observable<any>{
     date = date ?? moment().format('YYYY-MM-DD')
     return summarizeBy
-      ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`)
-      : this.http.get(`${API_URI}charts/${dataType}?date=${date}`)
+      ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`).pipe(retry(3))
+      : this.http.get(`${API_URI}charts/${dataType}?date=${date}`).pipe(retry(3))
   }
 
   private _getLabels(backendData: Observable<any>): Observable<any>{
     return backendData.pipe(
       map(data => {
-        console.log(Object.keys(data))
+        //console.log(Object.keys(data))
         return {'labels': Object.keys(data)}
       })
     )
@@ -64,7 +64,7 @@ export class DashboardService {
   private _getDataSet(backendData: Observable<any>): Observable<any[]>{
     return backendData.pipe(
       map(data => {
-        console.log([{'data': Object.values(data)}])
+        //console.log([{'data': Object.values(data)}])
         return [{'data': Object.values(data)}]
       })
     )

@@ -2,8 +2,8 @@
 
   <h4 class='chart__title'>{{data.title}}</h4>
 
-  <div class='chart__container' *ngIf="chartDataSets|async as dataset$">
-  <ng-container *ngIf="chartLabels|async as label$">
+  <div class='chart__container' *ngIf="chartDataSets|async as dataset$; else loadingBlock">
+  <ng-container *ngIf="chartLabels|async as label$; else loadingBlock">
     <canvas class='chart__canvas'
             baseChart
             [datasets]="dataset$"
@@ -16,8 +16,10 @@
             (chartClick)="chartClicked($event)"></canvas>
   </ng-container>
   </div>
-  <!-- <ng-template #loadingBlock>
-    <gadm-loading-screen class='chart__loading'></gadm-loading-screen>
-  </ng-template> -->
+  <ng-template #loadingBlock >
+    <div class="chart__loading">
+      <div class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>
+    </div>
+  </ng-template>
 
 </div>
