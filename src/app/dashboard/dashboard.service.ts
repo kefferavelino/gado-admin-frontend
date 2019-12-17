@@ -30,13 +30,29 @@ export class DashboardService {
         return metric
       })
 
-      section.charts = section.charts.map(chart => {
-        const baseChart = chartTypes[chart.dataSourceType]
-        chart = {...baseChart, ...chart}
-        chart.chartLabels = this._getLabels(this.getCharts(chart.dataSource))
-        chart.chartDataSets = this._getDataSet(this.getCharts(chart.dataSource))
-        return chart
-      })
+      const baseHistChart = chartTypes.evolutionChart
+      const baseSumChart = chartTypes.summaryChart
+      const histDataSource = `${section.metrics[0].dataSource}-evolution`
+      const sumDataSource = `${section.metrics[0].dataSource}-summary`
+
+      section.charts = [
+        {
+          title: 'Historico',
+          dataSource: histDataSource,
+          dataSourceType: 'evolutionChart',
+          chartLabels: this._getLabels(this.getCharts(histDataSource)),
+          chartDataSets: this._getDataSet(this.getCharts(histDataSource)),
+          ...baseHistChart
+        },
+        {
+          title: 'Detalhado',
+          dataSource: sumDataSource,
+          dataSourceType: 'summaryChart',
+          chartLabels: this._getLabels(this.getCharts(sumDataSource)),
+          chartDataSets: this._getDataSet(this.getCharts(sumDataSource)),
+          ...baseSumChart
+        },
+      ]
 
       return section
     })

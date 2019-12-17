@@ -1,13 +1,14 @@
 import { CattleInfoData, CattleInfoChartData } from '../../core/models/cattle-info.model'
+import { ChartType } from 'chart.js'
 
 export const chartTypes = {
   evolutionChart: {
-    chartType: 'line',
+    chartType: <ChartType>'line',
     chartOptions: {
       scales: {
         yAxes: [{
           ticks:{
-            beginAtZero: true
+            beginAtZero: false
           }
         }],
         xAxes: [{
@@ -18,7 +19,7 @@ export const chartTypes = {
     }
   },
   summaryChart: {
-    chartType: 'bar',
+    chartType: <ChartType>'bar',
     chartOptions: {
       scales: {
         yAxes: [{
@@ -125,16 +126,6 @@ export const dashboardItems: CattleInfoData[] = [
       metrics['mortality'],
     ],
     charts: [
-      <CattleInfoChartData>{
-        title: 'Evolução do Rebanho',
-        dataSource: 'cattle-count-evolution',
-        dataSourceType: 'evolutionChart'
-      },
-      <CattleInfoChartData>{
-        title: 'Rebanho por Raças',
-        dataSource: 'cattle-count-summary',
-        dataSourceType: 'summaryChart'
-      }
     ]
   },
   {
@@ -147,16 +138,6 @@ export const dashboardItems: CattleInfoData[] = [
       metrics['abortRate'],
     ],
     charts: [
-      <CattleInfoChartData>{
-        title: 'Evolução Matrizes',
-        dataSource: 'dams-count-evolution',
-        dataSourceType: 'evolutionChart'
-      },
-      <CattleInfoChartData>{
-        title: 'Matrizes por Raças',
-        dataSource: 'dams-count-summary',
-        dataSourceType: 'summaryChart'
-      }
     ]
   },
   {
@@ -169,16 +150,6 @@ export const dashboardItems: CattleInfoData[] = [
       metrics['calfMortality'],
     ],
     charts: [
-      <CattleInfoChartData>{
-        title: 'Evolução Bezerros',
-        dataSource: 'calves-count-evolution',
-        dataSourceType: 'evolutionChart'
-      },
-      <CattleInfoChartData>{
-        title: 'Bezerros por Raças',
-        dataSource: 'calves-count-summary',
-        dataSourceType: 'summaryChart'
-      }
     ]
   },
   {
@@ -191,16 +162,6 @@ export const dashboardItems: CattleInfoData[] = [
       metrics['insPerDam'],
     ],
     charts: [
-      <CattleInfoChartData>{
-        title: 'Matrizes Inseminadas',
-        dataSource: 'dams-ins-evolution',
-        dataSourceType: 'evolutionChart'
-      },
-      <CattleInfoChartData>{
-        title: 'Inseminadas por Raças',
-        dataSource: 'dams-ins-summary',
-        dataSourceType: 'summaryChart'
-      }
     ]
   }
 ]
