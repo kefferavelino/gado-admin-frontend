@@ -11,13 +11,15 @@ export const eventToolbarButtons = [
     'name': 'edit',
     'icon': 'icon-mode_edit',
     'action': 'logSelection',
-    'tooltip': 'Editar'
+    'tooltip': 'Editar',
+    'disabled': true,
   },
   {
     'name': 'delete',
     'icon': 'icon-delete',
     'action': 'logSelection',
-    'tooltip': 'Deletar'
+    'tooltip': 'Deletar',
+    'disabled': true,
   },
   {
     'name': 'download',

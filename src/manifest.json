@@ -1,11 +1,11 @@
 {
   "name": "gado-admin",
-  "short_name": "gadmin",
+  "short_name": "GadoAdmin",
   "theme_color": "#1976d2",
   "background_color": "#fafafa",
   "display": "fullscreen",
   "scope": "/",
-  "start_url": "/",
+  "start_url": "/dashboard/dashboard",
   "icons": [
     {
       "src": "assets/icons/icon-72x72.png",

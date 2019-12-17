@@ -6,6 +6,7 @@ import { FormsModule }   from '@angular/forms';
 
 import { ChartsModule } from 'ng2-charts';
 import { SlideshowModule } from 'ng-simple-slideshow';
+import { Ng2ImgMaxModule } from 'ng2-img-max';
 
 //angular-material imports
 import { MatTableModule } from '@angular/material/table';
@@ -55,6 +56,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     FormsModule,
     ChartsModule,
     SlideshowModule,
+    Ng2ImgMaxModule,
     RouterModule,
     MatTableModule,
     MatPaginatorModule,

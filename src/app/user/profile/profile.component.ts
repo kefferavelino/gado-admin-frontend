@@ -1,6 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { Observable } from 'rxjs'
+import { take } from 'rxjs/operators'
 import { Router } from '@angular/router'
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+
+import { Ng2ImgMaxService } from 'ng2-img-max'
 
 import { UserService } from '../../core/services/user.service'
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
@@ -29,7 +33,8 @@ export class ProfileComponent implements OnInit {
   @ViewChild('uploadModal', {static: false}) uploadModal: ModalComponent
 
   constructor(private router: Router,
-              private userService: UserService) { }
+              private userService: UserService,
+              private ng2ImgMaxService: Ng2ImgMaxService) { }
 
   ngOnInit() {
     this.userService.user.subscribe(user => {
@@ -57,9 +62,10 @@ export class ProfileComponent implements OnInit {
   }
 
   onFileSelected(event) {
-    this.selectedFile = event.target.files[0];
-    console.log(this.selectedFile)
-    this.userService.updateProfilePicture(this.user, this.selectedFile)
+    this.ng2ImgMaxService.resizeImage(event.target.files[0], 300, 300).pipe(take(1)).subscribe(
+      resizedImage => this.userService.updateProfilePicture(this.user, resizedImage)
+    )
+
   }
 
 }
