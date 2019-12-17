@@ -14,6 +14,8 @@ import { API_URI } from 'src/environments/environment'
 })
 export class DashboardService {
 
+  private colors = ['color1', 'color2', 'color3', 'color4', 'color0', ]
+
   constructor(private http: HttpClient) { }
 
   get updatedDashboard(): CattleInfoData[] {
@@ -22,9 +24,10 @@ export class DashboardService {
 
     dash = dash.map(section => {
 
-      section.indexes = section.indexes.map(index => {
-        index.value = this.getMetrics(index.dataSource)
-        return index
+      section.metrics = section.metrics.map((metric,i, arr) => {
+        metric.value = this.getMetrics(metric.dataSource)
+        metric.color = this.colors[i%5]
+        return metric
       })
 
       section.charts = section.charts.map(chart => {
@@ -37,6 +40,7 @@ export class DashboardService {
 
       return section
     })
+
     return dash
   }
 

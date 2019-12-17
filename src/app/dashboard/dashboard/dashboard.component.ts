@@ -21,7 +21,6 @@ export class DashboardComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    //this.dashboardItems= this.dashboard.updatedDashboard
   }
 
 }

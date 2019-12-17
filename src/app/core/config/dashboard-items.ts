@@ -1,5 +1,4 @@
-import { of } from 'rxjs'
-import { CattleInfoData, CattleInfoIndexData, CattleInfoChartData } from '../../core/models/cattle-info.model'
+import { CattleInfoData, CattleInfoChartData } from '../../core/models/cattle-info.model'
 
 export const chartTypes = {
   evolutionChart: {
@@ -32,39 +31,98 @@ export const chartTypes = {
   }
 }
 
+export const metrics = {
+  cattleCount: {
+    title: 'Rebanho Total',
+    dataSource: 'cattle-count',
+    icon: 'icon-cattle',
+  },
+  adultsCount: {
+    title: 'Rebanho Adulto',
+    dataSource: 'adults-count',
+    icon: 'icon-cattle',
+  },
+  damsCount: {
+    title: 'Matrizes',
+    dataSource: 'dams-count',
+    icon: 'icon-venus',
+  },
+  calvesCount: {
+    title: 'Bezerros',
+    dataSource: 'calves-count',
+    icon: 'icon-calf',
+  },
+  mortality: {
+    title: 'Mortalidade',
+    dataSource: 'mortality',
+    icon: 'icon-plus',
+  },
+  calfMortality: {
+    title: 'Mortalidade pre-desmama',
+    dataSource: 'calf-mortality',
+    icon: 'icon-plus',
+  },
+  calvingInterval: {
+    title: 'Int. entre Partos',
+    dataSource: 'calving-interval',
+    icon: 'icon-code',
+  },
+  firstCalving: {
+    title: 'Idade 1 Parto',
+    dataSource: 'first-calving',
+    icon: 'icon-tencent-weibo',
+  },
+  pregnancyRate : {
+    title: 'Taxa Prenhez',
+    dataSource: 'pregnancy-rate',
+    icon: 'icon-venus-mars',
+  },
+  abortRate: {
+    title: 'Mort. Intrauterina',
+    dataSource: 'abort-rate',
+    icon: 'icon-plus',
+  },
+  birthRate: {
+    title: 'Taxa Natalidade',
+    dataSource: 'birth-rate',
+    icon: 'icon-star',
+  },
+  weaningRate: {
+    title: 'Taxa desmame',
+    dataSource: 'weaning-rate',
+    icon: 'icon-thumbs-up',
+  },
+  damsIns: {
+    title: 'Matrizes Inseminadas',
+    dataSource: 'dams-ins',
+    icon: 'icon-tencent-weibo',
+  },
+  calvings: {
+    title: 'Nascimentos',
+    dataSource: 'calvings',
+    icon: 'icon-calf',
+  },
+  serviceRate: {
+    title: 'Taxa Serviço',
+    dataSource: 'service-rate',
+    icon: 'icon-settings',
+  },
+  insPerDam: {
+    title: 'Doses por Matriz',
+    dataSource: 'ins-per-dam',
+    icon: 'icon-plus',
+  }
+}
+
 export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Plantel',
     color: 'color0',
-    indexes: [
-      <CattleInfoIndexData>{
-        title: 'Rebanho Total',
-        dataSource: 'cattle-count',
-        value: undefined,
-        icon: 'icon-cattle',
-        color: 'color2'
-      },
-      <CattleInfoIndexData>{
-        title: 'Rebanho Adulto',
-        dataSource: 'adults-count',
-        value: undefined,
-        icon: 'icon-cattle',
-        color: 'color3'
-      },
-      <CattleInfoIndexData>{
-        title: 'Matrizes',
-        dataSource: 'dams-count',
-        value: undefined,
-        icon: 'icon-venus',
-        color: 'color1'
-      },
-      <CattleInfoIndexData>{
-        title: 'Mortalidade',
-        dataSource: 'mortality',
-        value: undefined,
-        icon: 'icon-plus',
-        color: 'color2'
-      }
+    metrics: [
+      metrics['cattleCount'],
+      metrics['damsCount'],
+      metrics['adultsCount'],
+      metrics['mortality'],
     ],
     charts: [
       <CattleInfoChartData>{
@@ -82,35 +140,11 @@ export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Matrizes',
     color: 'color1',
-    indexes: [
-      <CattleInfoIndexData>{
-        title: 'Int. entre Partos',
-        dataSource: 'calving-interval',
-        value: undefined,
-        icon: 'icon-code',
-        color: 'color2'
-      },
-      <CattleInfoIndexData>{
-        title: 'Idade 1 Parto',
-        dataSource: 'first-calving',
-        value: undefined,
-        icon: 'icon-tencent-weibo',
-        color: 'color3'
-      },
-      <CattleInfoIndexData>{
-        title: 'Taxa Prenhez',
-        dataSource: 'pregnancy-rate',
-        value: undefined,
-        icon: 'icon-venus-mars',
-        color: 'color1'
-      },
-      <CattleInfoIndexData>{
-        title: 'Mort. Intrauterina',
-        dataSource: 'abort-rate',
-        value: undefined,
-        icon: 'icon-plus',
-        color: 'color2'
-      }
+    metrics: [
+      metrics['calvingInterval'],
+      metrics['firstCalving'],
+      metrics['pregnancyRate'],
+      metrics['abortRate'],
     ],
     charts: [
       <CattleInfoChartData>{
@@ -128,35 +162,11 @@ export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Bezerros',
     color: 'color2',
-    indexes: [
-      <CattleInfoIndexData>{
-        title: 'Bezerros',
-        dataSource: 'calves-count',
-        value: undefined,
-        icon: 'icon-calf',
-        color: 'color2'
-      },
-      <CattleInfoIndexData>{
-        title: 'Taxa Natalidade',
-        dataSource: 'birth-rate',
-        value: undefined,
-        icon: 'icon-star',
-        color: 'color3'
-      },
-      <CattleInfoIndexData>{
-        title: 'Taxa desmame',
-        dataSource: 'weaning-rate',
-        value: undefined,
-        icon: 'icon-thumbs-up',
-        color: 'color1'
-      },
-      <CattleInfoIndexData>{
-        title: 'Mortalidade pre-desmama',
-        dataSource: 'calf-mortality',
-        value: undefined,
-        icon: 'icon-plus',
-        color: 'color2'
-      }
+    metrics: [
+      metrics['calvesCount'],
+      metrics['birthRate'],
+      metrics['weaningRate'],
+      metrics['calfMortality'],
     ],
     charts: [
       <CattleInfoChartData>{
@@ -174,35 +184,11 @@ export const dashboardItems: CattleInfoData[] = [
   {
     title: 'Inseminações',
     color: 'color3',
-    indexes: [
-      <CattleInfoIndexData>{
-        title: 'Matrizes Inseminadas',
-        dataSource: 'dams-ins',
-        value: undefined,
-        icon: 'icon-tencent-weibo',
-        color: 'color2'
-      },
-      <CattleInfoIndexData>{
-        title: 'Nascimentos',
-        dataSource: 'calvings',
-        value: undefined,
-        icon: 'icon-calf',
-        color: 'color1'
-      },
-      <CattleInfoIndexData>{
-        title: 'Taxa Serviço',
-        dataSource: 'service-rate',
-        value: undefined,
-        icon: 'icon-settings',
-        color: 'color3'
-      },
-      <CattleInfoIndexData>{
-        title: 'Doses por Matriz',
-        dataSource: 'ins-per-dam',
-        value: undefined,
-        icon: 'icon-plus',
-        color: 'color2'
-      }
+    metrics: [
+      metrics['damsIns'],
+      metrics['calvings'],
+      metrics['serviceRate'],
+      metrics['insPerDam'],
     ],
     charts: [
       <CattleInfoChartData>{

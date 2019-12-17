@@ -31,7 +31,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { ContentHeaderComponent } from './content-header/content-header.component';
 import { MarketCardComponent } from './market-card/market-card.component';
 import { WeatherCardComponent } from './weather-card/weather-card.component';
-import { IndexCardComponent } from './index-card/index-card.component';
+import { MetricCardComponent } from './metric-card/metric-card.component';
 import { BoxCollapsibleComponent } from './box-collapsible/box-collapsible.component';
 import { ChartCardComponent } from './chart-card/chart-card.component';
 import { LoadingScreenComponent } from './loading-screen/loading-screen.component';
@@ -78,7 +78,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     ContentHeaderComponent,
     MarketCardComponent,
     WeatherCardComponent,
-    IndexCardComponent,
+    MetricCardComponent,
     BoxCollapsibleComponent,
     ChartCardComponent,
     LoadingScreenComponent,
@@ -116,7 +116,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     ContentHeaderComponent,
     MarketCardComponent,
     WeatherCardComponent,
-    IndexCardComponent,
+    MetricCardComponent,
     BoxCollapsibleComponent,
     ChartCardComponent,
     LoadingScreenComponent,

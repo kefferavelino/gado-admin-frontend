@@ -15,8 +15,8 @@ import { CattleInfoIndexData,CattleInfoChartData } from '../../core/models/cattl
 export class CattleInfoComponent implements OnInit {
 
   //currentNow: string = '2018-01-12'
-  @Input() cattleIndexes: Observable<CattleInfoIndexData[]>
-  @Input() cattleCharts: Observable<CattleInfoChartData[]>
+  @Input() cattleMetrics: CattleInfoIndexData[]
+  @Input() cattleCharts: CattleInfoChartData[]
 
   constructor() { }
 

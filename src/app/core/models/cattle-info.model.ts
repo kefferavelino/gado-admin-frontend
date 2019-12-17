@@ -4,17 +4,17 @@ import { Label, Color } from 'ng2-charts';
 
 export interface CattleInfoData {
   title: string
-  color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4'
-  indexes: CattleInfoIndexData[]
+  color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4' | string
+  metrics: CattleInfoIndexData[]
   charts: CattleInfoChartData[]
 }
 
 export interface CattleInfoIndexData {
   title: string
   dataSource: string
-  value: Observable<number> | number
+  value?: Observable<number> | number
   icon: string
-  color: 'color0' | 'color1' | 'color2' | 'color3' | 'color4'
+  color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4' | string
 }
 
 export interface CattleInfoChartData {

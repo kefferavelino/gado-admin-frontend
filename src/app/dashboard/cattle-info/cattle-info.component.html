@@ -1,8 +1,8 @@
 <div class="cattle-info">
 
-  <div *ngIf="!(cattleIndexes)">Loading...</div>
-  <div class="cattle-info__indexes" *ngIf="(cattleIndexes) as indexes">
-    <gadm-index-card class="cattle-info__index" *ngFor="let index of indexes" [data]="index"></gadm-index-card>
+  <div *ngIf="!(cattleMetrics)">Loading...</div>
+  <div class="cattle-info__metrics" *ngIf="(cattleMetrics) as metrics">
+    <gadm-metric-card class="cattle-info__metric" *ngFor="let metric of metrics" [data]="metric"></gadm-metric-card>
   </div>
 
   <div *ngIf="!(cattleCharts)">Loading...</div>

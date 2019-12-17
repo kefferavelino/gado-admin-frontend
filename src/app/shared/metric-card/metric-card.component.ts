@@ -3,11 +3,11 @@ import { Component, OnInit, Input } from '@angular/core';
 import { CattleInfoIndexData } from  '../../core/models/cattle-info.model';
 
 @Component({
-  selector: 'gadm-index-card',
-  templateUrl: './index-card.component.html',
-  styleUrls: ['./index-card.component.scss']
+  selector: 'gadm-metric-card',
+  templateUrl: './metric-card.component.html',
+  styleUrls: ['./metric-card.component.scss']
 })
-export class IndexCardComponent implements OnInit {
+export class MetricCardComponent implements OnInit {
 
   @Input() data: CattleInfoIndexData;
 

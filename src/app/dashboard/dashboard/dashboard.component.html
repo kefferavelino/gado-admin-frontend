@@ -4,7 +4,7 @@
   <gadm-market-info></gadm-market-info>
 
   <gadm-box-collapsible class="dashboard__info" *ngFor="let item of dashboardItems" [title]="item.title" [color]="item.color">
-    <gadm-cattle-info [cattleIndexes]="item.indexes" [cattleCharts]="item.charts"></gadm-cattle-info>
+    <gadm-cattle-info [cattleMetrics]="item.metrics" [cattleCharts]="item.charts"></gadm-cattle-info>
   </gadm-box-collapsible>
 
 </div>
