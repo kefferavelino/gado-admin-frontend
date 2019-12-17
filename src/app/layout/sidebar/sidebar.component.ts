@@ -17,5 +17,8 @@ export class SidebarComponent implements OnInit {
   ngOnInit() {
   }
 
+  onLinkClick(menu){
+    console.log(menu)
+  }
 
 }

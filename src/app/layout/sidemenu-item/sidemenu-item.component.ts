@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'gadm-sidemenu-item',
@@ -11,6 +11,8 @@ export class SidemenuItemComponent implements OnInit {
   @Input() secondaryMenu = false;
   @Input() open = true;
 
+  @Output() link = new EventEmitter()
+
   constructor() { }
 
   ngOnInit() {
@@ -22,7 +24,13 @@ export class SidemenuItemComponent implements OnInit {
     } else {
       return 0;
     }
-
   }
 
+  emitClick(){
+    this.link.emit(this.menu)
+  }
+
+  onLinkClick(menu){
+    this.link.emit(this.menu)
+  }
 }

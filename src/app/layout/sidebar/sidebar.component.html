@@ -5,7 +5,7 @@
 </div>
 
 
-<input type="checkbox" class="nav-collapse__checkbox sidebar__toggle-cb" id="navi-toggle" [(ngModel)]="sidebarShown">
+<input #sidenavCheck type="checkbox" class="nav-collapse__checkbox sidebar__toggle-cb" id="navi-toggle" [(ngModel)]="sidebarShown">
 <label for="navi-toggle" class="nav-collapse__btn sidebar__toggle">
   <span class="nav-collapse__btn-icon">
   </span>
@@ -14,6 +14,12 @@
 
 <nav class="sidebar__nav">
   <div class="sidebar__nav--container">
-      <gadm-sidemenu-item class="sidebar__nav--menu" *ngFor="let menu of sideMenu" [menu]="menu"> </gadm-sidemenu-item>
+    <gadm-sidemenu-item
+      *ngFor="let menu of sideMenu"
+      class="sidebar__nav--menu"
+      [menu]="menu"
+      (link)="sidenavCheck.click()"
+      #menuComp>
+    </gadm-sidemenu-item>
   </div>
 </nav>
