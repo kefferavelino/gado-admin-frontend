@@ -1,10 +1,10 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter } from '@angular/core';
 
 import { Observable } from 'rxjs'
 
 import 'moment/locale/pt-br';
 
-import { CattleInfoIndexData,CattleInfoChartData } from '../../core/models/cattle-info.model'
+import { CattleInfoIndexData,CattleInfoChartData,CattleInfoData } from '../../core/models/cattle-info.model'
 
 
 @Component({
@@ -14,14 +14,22 @@ import { CattleInfoIndexData,CattleInfoChartData } from '../../core/models/cattl
 })
 export class CattleInfoComponent implements OnInit {
 
-  //currentNow: string = '2018-01-12'
-  @Input() cattleMetrics: CattleInfoIndexData[]
-  @Input() cattleCharts: CattleInfoChartData[]
+  @Input() cattleInfo: CattleInfoData
 
   constructor() { }
 
   ngOnInit() {
+    this.cattleInfo.activeMetric.subscribe(
+      //res => console.log(res.dataSource)
+    )
+  }
 
+  logE(e){
+    console.log(e)
+  }
+
+  emitMetric(metric){
+    this.cattleInfo.activeMetric.next(metric)
   }
 
 

@@ -1,12 +1,21 @@
 <div class="cattle-info">
 
-  <div *ngIf="!(cattleMetrics)">Loading...</div>
-  <div class="cattle-info__metrics" *ngIf="(cattleMetrics) as metrics">
-    <gadm-metric-card class="cattle-info__metric" *ngFor="let metric of metrics" [data]="metric"></gadm-metric-card>
+  <div *ngIf="!(cattleInfo.metrics)">Loading...</div>
+  <div class="cattle-info__metrics" *ngIf="(cattleInfo.metrics) as metrics">
+    <gadm-metric-card
+      class="cattle-info__metric"
+      *ngFor="let metric of metrics"
+      [data]="metric"
+      (click)="emitMetric(metric)">
+    </gadm-metric-card>
   </div>
 
-  <div *ngIf="!(cattleCharts)">Loading...</div>
-  <div class="cattle-info__charts" *ngIf="(cattleCharts) as charts">
-    <gadm-chart-card class="cattle-chart" *ngFor="let chart of charts" [data]="chart"></gadm-chart-card>
+  <div *ngIf="!(cattleInfo.charts)">Loading...</div>
+  <div class="cattle-info__charts" *ngIf="(cattleInfo.charts) as charts">
+    <gadm-chart-card
+      class="cattle-chart"
+      *ngFor="let chart of charts"
+      [data]="chart">
+    </gadm-chart-card>
   </div>
 </div>
