@@ -4,6 +4,7 @@
   display: grid;
   grid-template-columns: 1fr 4fr;
 
+
   @media only screen and (max-width: $bp-4){
     grid-template-columns: 1fr;
   }
@@ -19,7 +20,17 @@
   }
 
   &__metric {
-    // background-color: orangered;
+    &.active{
+      box-shadow: $shadow-elevation-8;
+    }
+  }
+
+  &__charts-container{
+
+  }
+
+  &__charts-title{
+    margin-left: 1.5rem;
   }
 
   &__charts {

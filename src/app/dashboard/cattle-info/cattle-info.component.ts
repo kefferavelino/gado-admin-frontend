@@ -15,13 +15,12 @@ import { CattleInfoIndexData,CattleInfoChartData,CattleInfoData } from '../../co
 export class CattleInfoComponent implements OnInit {
 
   @Input() cattleInfo: CattleInfoData
+  activeMetric: CattleInfoIndexData
 
   constructor() { }
 
   ngOnInit() {
-    this.cattleInfo.activeMetric.subscribe(
-      //res => console.log(res.dataSource)
-    )
+    this.activeMetric = this.cattleInfo.activeMetric.getValue()
   }
 
   logE(e){
@@ -30,6 +29,7 @@ export class CattleInfoComponent implements OnInit {
 
   emitMetric(metric){
     this.cattleInfo.activeMetric.next(metric)
+    this.activeMetric = this.cattleInfo.activeMetric.getValue()
   }
 
 

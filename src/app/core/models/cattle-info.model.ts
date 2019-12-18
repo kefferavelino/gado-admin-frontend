@@ -1,4 +1,4 @@
-import { Observable, Subject } from 'rxjs'
+import { Observable, BehaviorSubject } from 'rxjs'
 import { ChartType, ChartDataSets, ChartOptions } from 'chart.js'
 import { Label, Color } from 'ng2-charts';
 
@@ -7,7 +7,7 @@ export interface CattleInfoData {
   color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4' | string
   metrics: CattleInfoIndexData[]
   charts: CattleInfoChartData[]
-  activeMetric?: Subject<CattleInfoIndexData>
+  activeMetric?: BehaviorSubject<CattleInfoIndexData>
 }
 
 export interface CattleInfoIndexData {
@@ -16,6 +16,7 @@ export interface CattleInfoIndexData {
   value?: Observable<number> | number
   icon: string
   color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4' | string
+  active?: boolean
 }
 
 export interface CattleInfoChartData {

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, Subject } from 'rxjs'
+import { Observable, BehaviorSubject } from 'rxjs'
 import { map, retry, switchMap, startWith, tap } from 'rxjs/operators'
 
 import { dashboardItems, chartTypes } from '../core/config/dashboard-items'
@@ -25,13 +25,14 @@ export class DashboardService {
     let dash = dashboardItems
     dash = dash.map(section => {
 
-      section.metrics = section.metrics.map((metric,i, arr) => {
+      section.metrics = section.metrics.map((metric, i, arr) => {
         metric.value = this.getMetrics(metric.dataSource)
         metric.color = this.colors[i%5]
+        metric.active = i === 0
         return metric
       })
 
-      section.activeMetric = new Subject<CattleInfoIndexData>()
+      section.activeMetric = new BehaviorSubject<CattleInfoIndexData>(section.metrics[0])
 
       const baseHistChart = chartTypes.evolutionChart
       const baseSumChart = chartTypes.summaryChart
@@ -46,12 +47,10 @@ export class DashboardService {
           //chartLabels: this._getLabels(this.getCharts(histDataSource)),
           //chartDataSets: this._getDataSet(this.getCharts(histDataSource)),
           chartLabels: section.activeMetric.pipe(
-            startWith(section.metrics[0]),
             map((value) => `${value.dataSource}-evolution`),
             switchMap(histDataSource => this._getLabels(this.getCharts(histDataSource)))
           ),
           chartDataSets: section.activeMetric.pipe(
-            startWith(section.metrics[0]),
             map(value => `${value.dataSource}-evolution`),
             switchMap(histDataSource => this._getDataSet(this.getCharts(histDataSource)))
           ),
@@ -62,12 +61,10 @@ export class DashboardService {
           dataSource: sumDataSource,
           dataSourceType: 'summaryChart',
           chartLabels: section.activeMetric.pipe(
-            startWith(section.metrics[0]),
             map((value) => `${value.dataSource}-summary`),
             switchMap(sumDataSource => this._getLabels(this.getCharts(sumDataSource)))
           ),
           chartDataSets: section.activeMetric.pipe(
-            startWith(section.metrics[0]),
             map(value => `${value.dataSource}-summary`),
             switchMap(sumDataSource => this._getDataSet(this.getCharts(sumDataSource)))
           ),
