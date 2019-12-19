@@ -19,7 +19,8 @@
       <gadm-chart-card
         class="cattle-chart"
         *ngFor="let chart of charts"
-        [data]="chart">
+        [data]="chart"
+        (summaryBy)="emitSummarizeBy($event)">
       </gadm-chart-card>
     </div>
   </div>

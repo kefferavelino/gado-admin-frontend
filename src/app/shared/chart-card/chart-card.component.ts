@@ -1,4 +1,6 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { FormControl } from '@angular/forms';
+
 import { Observable, of } from 'rxjs'
 import { ChartType, ChartDataSets, ChartOptions } from 'chart.js'
 import { Label, Color } from 'ng2-charts';
@@ -13,6 +15,18 @@ import { CattleInfoChartData } from  '../../core/models/cattle-info.model';
 export class ChartCardComponent implements OnInit {
 
   @Input() data: CattleInfoChartData;
+  summaryOptions = [
+    {value: 'breed', display: 'Raça'},
+    {value: 'sex', display: 'Sexo'},
+    {value: 'class', display: 'Classe'},
+    {value: 'lot', display: 'Lote'},
+    {value: 'breeder', display: 'Criador'},
+    {value: 'brand', display: 'Marca'},
+  ]
+
+  @Output() summaryBy = new EventEmitter<string>()
+
+  summaryByForm = new FormControl('breed')
 
   public chartOptions: ChartOptions = <ChartOptions>{
     scaleShowVerticalLines: false,
@@ -41,20 +55,22 @@ export class ChartCardComponent implements OnInit {
 
   ngOnInit() {
     // /console.log(this.data)
+    //this.summaryByForm.setValue({value: 'breed', display: 'Raça'})
 
     this.chartType = this.data.chartType;
     this.chartDataSets = this.data.chartDataSets;
     this.chartLabels = this.data.chartLabels;
-
-    //this.chartLabels.subscribe(res => console.log(res))
 
     if(this.data.chartColors) this.chartColors = this.data.chartColors;
     if(this.data.chartLegend) this.chartLegend = this.data.chartLegend;
 
     if(this.data.chartOptions) {
       this.chartOptions = {...this.data.chartOptions}
-      //console.log(this.chartOptions)
-    };
+    }
+
+    this.summaryByForm.valueChanges.subscribe(
+      value => this.summaryBy.emit(value)
+    )
 
   }
 

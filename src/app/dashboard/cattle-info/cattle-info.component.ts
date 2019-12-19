@@ -32,5 +32,9 @@ export class CattleInfoComponent implements OnInit {
     this.activeMetric = this.cattleInfo.activeMetric.getValue()
   }
 
+  emitSummarizeBy(summarizeBy){
+    this.cattleInfo.activeMetric.next({...this.activeMetric, summarizeBy})
+  }
+
 
 }

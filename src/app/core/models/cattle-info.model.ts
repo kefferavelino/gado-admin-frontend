@@ -15,6 +15,8 @@ export interface CattleInfoIndexData {
   dataSource: string
   value?: Observable<number> | number
   icon: string
+  date?: string
+  summarizeBy?: string
   color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4' | string
   active?: boolean
 }
@@ -24,6 +26,8 @@ export interface CattleInfoChartData {
   chartType: ChartType
   dataSource: string
   dataSourceType: 'evolutionChart'|'summaryChart'
+  date?: string
+  summarizeBy?: string
   chartDataSets: Observable<ChartDataSets[]>
   chartLabels?: Observable<Label[]>
   chartOptions?: ChartOptions

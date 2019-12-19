@@ -30,13 +30,38 @@
 
 
   &__title {
+    height: 6.5rem;
     min-width: 0;
+    display: flex;
+    align-items: center;
+    &--suffix {
+      display: flex;
+      align-items: center;
+    }
+
+    &--option {
+      padding-top: 9px;
+      width: 40%;
+
+      @media only screen and (max-width: $bp-3){
+        padding-top: 6px;
+      }
+
+      @media only screen and (max-width: $bp-2){
+        padding-top: 5px;
+      }
+    }
   }
 
   &__canvas{
     display: block;
   }
 }
+
+
+/*
+/  loading indicator
+*/
 
 .lds-ellipsis {
   display: inline-block;
@@ -53,6 +78,7 @@
   background: $color-grey-light-2;
   animation-timing-function: cubic-bezier(0, 1, 1, 0);
 }
+
 .lds-ellipsis div:nth-child(1) {
   left: 8px;
   animation: lds-ellipsis1 0.6s infinite;
@@ -92,4 +118,12 @@
   100% {
     transform: translate(24px, 0);
   }
+}
+
+::ng-deep .mat-form-field{
+  font-weight: inherit;
+  line-height: inherit;
+}
+::ng-deep .mat-select-value{
+  color: inherit;
 }

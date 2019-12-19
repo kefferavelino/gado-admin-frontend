@@ -47,12 +47,10 @@ export class DashboardService {
           //chartLabels: this._getLabels(this.getCharts(histDataSource)),
           //chartDataSets: this._getDataSet(this.getCharts(histDataSource)),
           chartLabels: section.activeMetric.pipe(
-            map((value) => `${value.dataSource}-evolution`),
-            switchMap(histDataSource => this._getLabels(this.getCharts(histDataSource)))
+            switchMap(value => this._getLabels(this.getCharts(`${value.dataSource}-evolution`)))
           ),
           chartDataSets: section.activeMetric.pipe(
-            map(value => `${value.dataSource}-evolution`),
-            switchMap(histDataSource => this._getDataSet(this.getCharts(histDataSource)))
+            switchMap(value => this._getDataSet(this.getCharts(`${value.dataSource}-evolution`)))
           ),
           ...baseHistChart
         },
@@ -61,12 +59,10 @@ export class DashboardService {
           dataSource: sumDataSource,
           dataSourceType: 'summaryChart',
           chartLabels: section.activeMetric.pipe(
-            map((value) => `${value.dataSource}-summary`),
-            switchMap(sumDataSource => this._getLabels(this.getCharts(sumDataSource)))
+            switchMap(value => this._getLabels(this.getCharts(`${value.dataSource}-summary`, value.date, value.summarizeBy)))
           ),
           chartDataSets: section.activeMetric.pipe(
-            map(value => `${value.dataSource}-summary`),
-            switchMap(sumDataSource => this._getDataSet(this.getCharts(sumDataSource)))
+            switchMap(value => this._getDataSet(this.getCharts(`${value.dataSource}-summary`, value.date, value.summarizeBy)))
           ),
           ...baseSumChart
         },

@@ -1,6 +1,17 @@
 <div class="chart">
 
-  <h4 class='chart__title'>{{data.title}}</h4>
+  <h4 class='chart__title'>{{data.title}}
+    <span class='chart__title--suffix' *ngIf="data.dataSourceType === 'summaryChart'">
+      <span>&nbsp;por&nbsp;</span>
+      <gadm-form-field
+        class="chart__title--option"
+        [formControl]="summaryByForm"
+        type="select"
+        [options]="summaryOptions"
+        optDisplay="display"
+      ></gadm-form-field>
+    </span>
+  </h4>
 
   <div class='chart__container' *ngIf="chartDataSets|async as dataset$; else loadingBlock">
   <ng-container *ngIf="chartLabels|async as label$; else loadingBlock">
