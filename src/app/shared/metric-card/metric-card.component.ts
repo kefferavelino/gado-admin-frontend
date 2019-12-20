@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 
-import { CattleInfoIndexData } from  '../../core/models/cattle-info.model';
+import { CattleInfoMetricsData } from  '../../core/models/cattle-info.model';
 
 @Component({
   selector: 'gadm-metric-card',
@@ -9,7 +9,7 @@ import { CattleInfoIndexData } from  '../../core/models/cattle-info.model';
 })
 export class MetricCardComponent implements OnInit {
 
-  @Input() data: CattleInfoIndexData;
+  @Input() data: CattleInfoMetricsData;
 
   constructor() { }
 

@@ -3,7 +3,7 @@ import { of } from 'rxjs'
 
 import { dashboardItems } from '../../core/config/dashboard-items'
 
-import { CattleInfoData, CattleInfoIndexData } from '../../core/models/cattle-info.model'
+import { CattleInfoData, CattleInfoMetricsData } from '../../core/models/cattle-info.model'
 
 @Injectable({
   providedIn: 'root'
@@ -73,25 +73,25 @@ get updatedDashboard(): CattleInfoData[] {
   //         ),
   //         map(([cattle, adultCattle, dams, deathRate]) => {
   //           return [
-  //             <CattleInfoIndexData>{
+  //             <CattleInfoMetricsData>{
   //               title: 'Rebanho Total',
   //               value: cattle.length,
   //               icon: 'icon-cattle',
   //               color: 'color2'
   //             },
-  //             <CattleInfoIndexData>{
+  //             <CattleInfoMetricsData>{
   //               title: 'Rebanho Adulto',
   //               value: adultCattle.length,
   //               icon: 'icon-cattle',
   //               color: 'color3'
   //             },
-  //             <CattleInfoIndexData>{
+  //             <CattleInfoMetricsData>{
   //               title: 'Matrizes',
   //               value: dams.length,
   //               icon: 'icon-venus',
   //               color: 'color1'
   //             },
-  //             <CattleInfoIndexData>{
+  //             <CattleInfoMetricsData>{
   //               title: 'Mortalidade',
   //               value: deathRate,
   //               icon: 'icon-plus',
@@ -110,25 +110,25 @@ get updatedDashboard(): CattleInfoData[] {
   //         ),
   //         map(([calvingIntervalAverage, firstCalvingAgeAverage, pregnancyEffectivenessRate]) => {
   //           return [
-  //             <CattleInfoIndexData>{
+  //             <CattleInfoMetricsData>{
   //               title: 'Int. entre Partos',
   //               value: calvingIntervalAverage,
   //               icon: 'icon-code',
   //               color: 'color2'
   //             },
-  //             <CattleInfoIndexData>{
+  //             <CattleInfoMetricsData>{
   //               title: 'Idade 1 Parto',
   //               value: firstCalvingAgeAverage,
   //               icon: 'icon-cattle',
   //               color: 'color3'
   //             },
-  //             <CattleInfoIndexData>{
+  //             <CattleInfoMetricsData>{
   //               title: 'Taxa Prenhez',
   //               value: pregnancyEffectivenessRate,
   //               icon: 'icon-venus',
   //               color: 'color1'
   //             },
-  //             <CattleInfoIndexData>{
+  //             <CattleInfoMetricsData>{
   //               title: 'Mort. Intrauterina',
   //               value: 0.1,
   //               icon: 'icon-plus',
@@ -147,25 +147,25 @@ get updatedDashboard(): CattleInfoData[] {
   //           ),
   //           map(([calves, calvingRate, calfDeathsRate]) => {
   //             return [
-  //               <CattleInfoIndexData>{
+  //               <CattleInfoMetricsData>{
   //                 title: 'Bezerros',
   //                 value: calves.length,
   //                 icon: 'icon-calf',
   //                 color: 'color2'
   //               },
-  //               <CattleInfoIndexData>{
+  //               <CattleInfoMetricsData>{
   //                 title: 'Taxa Natalidade',
   //                 value: calvingRate,
   //                 icon: 'icon-star',
   //                 color: 'color3'
   //               },
-  //               <CattleInfoIndexData>{
+  //               <CattleInfoMetricsData>{
   //                 title: 'Taxa Desmame',
   //                 value: 0.69,
   //                 icon: 'icon-venus',
   //                 color: 'color1'
   //               },
-  //               <CattleInfoIndexData>{
+  //               <CattleInfoMetricsData>{
   //                 title: 'Mortalidade pré-desmama',
   //                 value: calfDeathsRate,
   //                 icon: 'icon-plus',
@@ -185,25 +185,25 @@ get updatedDashboard(): CattleInfoData[] {
   //             ),
   //             map(([inseminatedCows, serviceRate, pregnancyEffectivenessRate, shotPerDam]) => {
   //               return [
-  //                 <CattleInfoIndexData>{
+  //                 <CattleInfoMetricsData>{
   //                   title: 'Matrizes Inseminaas',
   //                   value: inseminatedCows.length,
   //                   icon: 'icon-tencent-weibo',
   //                   color: 'color2'
   //                 },
-  //                 <CattleInfoIndexData>{
+  //                 <CattleInfoMetricsData>{
   //                   title: 'Taxa de Serviço',
   //                   value: serviceRate,
   //                   icon: 'icon-settings',
   //                   color: 'color3'
   //                 },
-  //                 <CattleInfoIndexData>{
+  //                 <CattleInfoMetricsData>{
   //                   title: 'Taxa de Prenhez',
   //                   value: pregnancyEffectivenessRate,
   //                   icon: 'icon-calf',
   //                   color: 'color1'
   //                 },
-  //                 <CattleInfoIndexData>{
+  //                 <CattleInfoMetricsData>{
   //                   title: 'Doses por Matrizes',
   //                   value: shotPerDam,
   //                   icon: 'icon-plus',

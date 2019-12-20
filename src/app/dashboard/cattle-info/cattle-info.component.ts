@@ -4,7 +4,7 @@ import { Observable } from 'rxjs'
 
 import 'moment/locale/pt-br';
 
-import { CattleInfoIndexData,CattleInfoChartData,CattleInfoData } from '../../core/models/cattle-info.model'
+import { CattleInfoMetricsData,CattleInfoChartData,CattleInfoData } from '../../core/models/cattle-info.model'
 
 
 @Component({
@@ -15,7 +15,7 @@ import { CattleInfoIndexData,CattleInfoChartData,CattleInfoData } from '../../co
 export class CattleInfoComponent implements OnInit {
 
   @Input() cattleInfo: CattleInfoData
-  activeMetric: CattleInfoIndexData
+  activeMetric: CattleInfoMetricsData
 
   constructor() { }
 
@@ -33,7 +33,8 @@ export class CattleInfoComponent implements OnInit {
   }
 
   emitSummarizeBy(summarizeBy){
-    this.cattleInfo.activeMetric.next({...this.activeMetric, summarizeBy})
+    this.activeMetric = {...this.activeMetric, summarizeBy}
+    this.cattleInfo.activeMetric.next(this.activeMetric)
   }
 
 

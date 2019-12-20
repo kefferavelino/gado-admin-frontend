@@ -1,4 +1,4 @@
-import { CattleInfoData, CattleInfoChartData } from '../../core/models/cattle-info.model'
+import { CattleInfoData, CattleInfoChartData, MarketInfoData } from '../../core/models/cattle-info.model'
 import { ChartType } from 'chart.js'
 
 export const chartTypes = {
@@ -30,6 +30,30 @@ export const chartTypes = {
       }
     }
   }
+}
+
+export const commodities = {
+  calf: {
+    title: 'Bezerro-SP',
+    unit: 'cabeça',
+    dataSource: '5dfd4ceabe6f4ea0680dbca6',
+    source: 'Cepea/ESALQ-USP',
+    icon: 'calf'
+  },
+  cattle: {
+    title: 'Boi Gordo',
+    unit: '@',
+    dataSource: '5dfd4ceabe6f4ea0680dbca7',
+    source: 'Cepea/ESALQ-USP',
+    icon: 'logo-angus'
+  },
+  sugar: {
+    title: 'Açúcar-SP',
+    unit: 'sc de 50kg',
+    dataSource: '5dfd4ceabe6f4ea0680dbca8',
+    source: 'Cepea/ESALQ-USP',
+    icon: 'cane'
+  },
 }
 
 export const metrics = {
@@ -114,6 +138,12 @@ export const metrics = {
     icon: 'icon-plus',
   }
 }
+
+export const marketInfo: MarketInfoData[] = [
+  commodities['calf'],
+  commodities['cattle'],
+  commodities['sugar'],
+]
 
 export const dashboardItems: CattleInfoData[] = [
   {

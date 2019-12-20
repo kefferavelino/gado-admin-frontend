@@ -3,10 +3,10 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs'
 import { map, retry, switchMap, startWith, tap } from 'rxjs/operators'
 
-import { dashboardItems, chartTypes } from '../core/config/dashboard-items'
+import { dashboardItems, chartTypes, marketInfo } from '../core/config/dashboard-items'
 import * as moment from 'moment'
 
-import { CattleInfoData, CattleInfoIndexData } from '../core/models/cattle-info.model'
+import { CattleInfoData, CattleInfoMetricsData, MarketInfoData } from '../core/models/cattle-info.model'
 
 import { API_URI } from 'src/environments/environment'
 
@@ -20,6 +20,14 @@ export class DashboardService {
 
   constructor(private http: HttpClient) { }
 
+  get updatedMarketInfo(): MarketInfoData[] {
+    return marketInfo.map(info => {
+      info.value = this.getCommodityPrice(info.dataSource).pipe(map(res => res.price))
+      info.trend = this.getCommodityPrice(info.dataSource).pipe(map(res => res.trend))
+      return info
+    })
+  }
+
   get updatedDashboard(): CattleInfoData[] {
 
     let dash = dashboardItems
@@ -32,7 +40,7 @@ export class DashboardService {
         return metric
       })
 
-      section.activeMetric = new BehaviorSubject<CattleInfoIndexData>(section.metrics[0])
+      section.activeMetric = new BehaviorSubject<CattleInfoMetricsData>(section.metrics[0])
 
       const baseHistChart = chartTypes.evolutionChart
       const baseSumChart = chartTypes.summaryChart
@@ -84,6 +92,10 @@ export class DashboardService {
     return summarizeBy
       ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`).pipe(retry(3))
       : this.http.get(`${API_URI}charts/${dataType}?date=${date}`).pipe(retry(3))
+  }
+
+  getCommodityPrice(commodity: string): Observable<any>{
+    return this.http.get(`${API_URI}market/${commodity}`).pipe(retry(3))
   }
 
   private _getLabels(backendData: Observable<any>): Observable<any>{

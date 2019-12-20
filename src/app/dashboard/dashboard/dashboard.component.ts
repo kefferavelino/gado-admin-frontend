@@ -2,7 +2,7 @@ import { Component, OnInit, OnChanges } from '@angular/core';
 
 import { DashboardService } from '../dashboard.service'
 
-import { CattleInfoData } from '../../core/models/cattle-info.model'
+import { CattleInfoData, MarketInfoData } from '../../core/models/cattle-info.model'
 
 @Component({
   selector: 'gadm-dashboard',
@@ -11,13 +11,15 @@ import { CattleInfoData } from '../../core/models/cattle-info.model'
 })
 export class DashboardComponent implements OnInit, OnChanges {
 
-  public dashboardItems:CattleInfoData[]
+  public dashboardItems: CattleInfoData[]
+  public marketInfo: MarketInfoData[]
   public test: number;
 
   constructor(private dashboard: DashboardService) { }
 
   ngOnInit() {
     this.dashboardItems= this.dashboard.updatedDashboard
+    this.marketInfo = this.dashboard.updatedMarketInfo
   }
 
   ngOnChanges() {

@@ -1,40 +1,21 @@
-<div class="market-info">
-  <gadm-market-card class="market-info__card"
-    icon="icon-calf"
-    title="Bezerro"
-    value="1267.36"
-    source = "Cepea/ESALQ-USP"
-    trend = "up"
-    color = "color1"
-  >
-  </gadm-market-card>
+<div class="market-info" *ngIf="marketInfo">
 
   <gadm-market-card class="market-info__card"
-    icon="icon-logo-angus"
-    title="Boi Gordo (@)"
-    value="151.15"
-    source = "Cepea/ESALQ-USP"
-    trend = "down"
-    color = "color2"
+    *ngFor="let commodity of marketInfo, let i=index"
+    [icon]="'icon-'+ commodity.icon"
+    [title]="commodity.title"
+    [value]="(commodity.value|async) || '0'"
+    [source] = "commodity.source"
+    [trend] = "(commodity.trend|async)"
+    [color] = "colors[i%5]"
   >
-  </gadm-market-card>
-
-  <gadm-market-card class="market-info__card"
-    icon="icon-cane"
-    title="ATR (R$/kg)"
-    value="0.5671"
-    source = "UDOP"
-    trend = "flat"
-    color="color3"
-  >
-
   </gadm-market-card>
 
   <gadm-weather-card class="market-info__card"
   icon="icon-cloudy"
-  title="Nublado"
-  rainValue="5"
-  tempValue="29"
+  title="-"
+  rainValue="-"
+  tempValue="-"
   source = "openweather"
   >
 
