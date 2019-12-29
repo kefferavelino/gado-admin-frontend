@@ -52,10 +52,8 @@ export class DashboardService {
           title: 'Historico',
           dataSource: histDataSource,
           dataSourceType: 'evolutionChart',
-          //chartLabels: this._getLabels(this.getCharts(histDataSource)),
-          //chartDataSets: this._getDataSet(this.getCharts(histDataSource)),
           chartLabels: section.activeMetric.pipe(
-            switchMap(value => this._getLabels(this.getCharts(`${value.dataSource}-evolution`)))
+            switchMap(value => this._getDateLabels(this.getCharts(`${value.dataSource}-evolution`)))
           ),
           chartDataSets: section.activeMetric.pipe(
             switchMap(value => this._getDataSet(this.getCharts(`${value.dataSource}-evolution`)))
@@ -98,10 +96,23 @@ export class DashboardService {
     return this.http.get(`${API_URI}market/${commodity}`).pipe(retry(3))
   }
 
+  getCommodityPriceEvolution(commodity: string, span?: string, granularity?: number): Observable<any>{
+    span = span ?? '1 month'
+    granularity = granularity ?? 20
+    return this.http.get(`${API_URI}market/${commodity}/evolution?span=${span}&granularity=${granularity}`).pipe(retry(3))
+  }
+
   private _getLabels(backendData: Observable<any>): Observable<any>{
     return backendData.pipe(
       map(data => {
         return {'labels': Object.keys(data)}
+      })
+    )
+  }
+  private _getDateLabels(backendData: Observable<any>): Observable<any>{
+    return backendData.pipe(
+      map(data => {
+        return {'labels': Object.keys(data).map(date => moment(date).format('L'))}
       })
     )
   }

@@ -37,7 +37,11 @@ export class ChartCardComponent implements OnInit {
   public chartType:ChartType = 'bar'
   public chartDataSets: Observable<ChartDataSets[]>
   public chartLabels: Observable<Label[]>;
-  public chartColors: Color[] = [{backgroundColor:['#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF']}]
+  public chartColors: Color[] = [
+    { backgroundColor:[
+      '#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF'
+    ]}
+  ]
   public chartLegend:boolean = false;
 
   // events

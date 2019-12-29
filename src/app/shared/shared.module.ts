@@ -22,6 +22,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from '@angular/material/button';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatDialogModule } from '@angular/material/dialog';
 
@@ -71,6 +72,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     MatCheckboxModule,
     MatIconModule,
     MatButtonModule,
+    MatButtonToggleModule,
     MatAutocompleteModule,
     MatDialogModule,
   ],
@@ -109,6 +111,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     MatCheckboxModule,
     MatIconModule,
     MatButtonModule,
+    MatButtonToggleModule,
     MatAutocompleteModule,
     MatDialogModule,
     ScrollableDirective,

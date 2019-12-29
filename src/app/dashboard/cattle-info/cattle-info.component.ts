@@ -1,10 +1,7 @@
-import { Component, OnInit, Input, EventEmitter } from '@angular/core';
-
-import { Observable } from 'rxjs'
-
+import { Component, OnInit, Input } from '@angular/core';
 import 'moment/locale/pt-br';
 
-import { CattleInfoMetricsData,CattleInfoChartData,CattleInfoData } from '../../core/models/cattle-info.model'
+import { CattleInfoMetricsData, CattleInfoData } from '../../core/models/cattle-info.model'
 
 
 @Component({
