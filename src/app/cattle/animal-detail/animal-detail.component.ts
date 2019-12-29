@@ -50,6 +50,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     name: new FormControl(undefined),
     sire: new FormControl(undefined),
     sireType: new FormControl(undefined, Validators.required),
+    damType: new FormControl(undefined, Validators.required),
     dam: new FormControl(undefined),
     active: new FormControl(undefined, Validators.required),
     entry: new FormControl(undefined),
@@ -110,7 +111,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     var updatedAnimal = this._correctNullValues(this.animalForm.value)
     updatedAnimal.sireType = (updatedAnimal.sire?.type ?? 'Cattle')
     updatedAnimal.damType = (updatedAnimal.dam?.type ?? 'Cattle')
-
+    console.log(updatedAnimal)
     const saveFn = this.currentID === 'new'
                   ? this.animal.createAnimal(this.animalList, updatedAnimal)
                   : this.animal.updateAnimal(this.animalList, updatedAnimal)

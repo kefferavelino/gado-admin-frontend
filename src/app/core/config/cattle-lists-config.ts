@@ -13,7 +13,7 @@ export const cattleToolbarButtons = [
     'icon': 'icon-mode_edit',
     'action': 'logSelection',
     'tooltip': 'Editar',
-    'disabled': true,
+    'disabled': false,
   },
   {
     'name': 'delete',
