@@ -20,7 +20,8 @@
         class="cattle-chart"
         *ngFor="let chart of charts"
         [data]="chart"
-        (summaryBy)="emitSummarizeBy($event)">
+        (summaryBy)="emitSummarizeBy($event)"
+        (span)="emitSpan($event)">
       </gadm-chart-card>
     </div>
   </div>

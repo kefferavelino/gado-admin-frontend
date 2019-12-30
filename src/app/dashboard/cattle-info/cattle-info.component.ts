@@ -43,5 +43,11 @@ export class CattleInfoComponent implements OnInit {
     this.cattleInfo.activeMetric.next(this.activeMetric)
   }
 
+  emitSpan(span){
+    console.log(span)
+    this.activeMetric = {...this.activeMetric, span}
+    this.cattleInfo.activeMetric.next(this.activeMetric)
+  }
+
 
 }

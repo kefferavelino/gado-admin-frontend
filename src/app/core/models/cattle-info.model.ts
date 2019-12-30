@@ -19,6 +19,7 @@ export interface CattleInfoMetricsData {
   summarizeBy?: string
   color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4' | string
   active?: boolean
+  span?: string
 }
 
 export interface CattleInfoChartData {

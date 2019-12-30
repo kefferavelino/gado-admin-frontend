@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, combineLatest } from 'rxjs'
-import { map, retry, switchMap, startWith, tap } from 'rxjs/operators'
+import { map, retry, switchMap, distinctUntilKeyChanged, tap } from 'rxjs/operators'
 
 import { dashboardItems, chartTypes, marketInfo } from '../core/config/dashboard-items'
 import * as moment from 'moment'
@@ -54,6 +54,8 @@ export class DashboardService {
       section.charts = [
         //history chart
         section.activeMetric.pipe(
+          map(({summarizeBy, ...rest}) => rest),
+          distinctUntilKeyChanged('span'),
           switchMap(metric => {
             return combineLatest(
               this._getDateLabels(this.getCharts(`${metric.dataSource}-evolution`)),
@@ -75,6 +77,7 @@ export class DashboardService {
 
         //summary chart
         section.activeMetric.pipe(
+          distinctUntilKeyChanged('summarizeBy'),
           switchMap(metric => {
             return combineLatest(
               this._getLabels(this.getCharts(`${metric.dataSource}-summary`, metric.date, metric.summarizeBy)),

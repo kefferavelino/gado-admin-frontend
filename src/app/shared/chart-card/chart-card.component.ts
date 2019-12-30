@@ -29,6 +29,8 @@ export class ChartCardComponent implements OnInit, OnDestroy {
     {value: 'brand', display: 'Marca'},
   ]
   @Output() summaryBy = new EventEmitter<string>()
+  @Output() span = new EventEmitter<string>()
+  
   summaryByForm = new FormControl('breed')
 
   public default = {
@@ -57,7 +59,10 @@ export class ChartCardComponent implements OnInit, OnDestroy {
   }
 
   constructor() {
+  }
 
+  emitSpan(span){
+    this.span.emit(span)
   }
 
   ngOnInit() {
@@ -65,6 +70,7 @@ export class ChartCardComponent implements OnInit, OnDestroy {
       value => this.summaryBy.emit(value)
     )
   }
+
   ngOnDestroy() {
     if(this.formSubscription) this.formSubscription.unsubscribe()
   }

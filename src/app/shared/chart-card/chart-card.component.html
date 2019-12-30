@@ -13,6 +13,30 @@
     </span>
   </h4>
 
+  <mat-button-toggle-group #group="matButtonToggleGroup"
+    (change)="emitSpan($event.value)"
+    value="1 month"
+    *ngIf="data$.dataSourceType === 'evolutionChart'">
+    <mat-button-toggle value="1 week">
+      semana
+    </mat-button-toggle>
+    <mat-button-toggle value="1 month">
+      mês
+    </mat-button-toggle>
+    <mat-button-toggle value="6 months">
+      semestre
+    </mat-button-toggle>
+    <mat-button-toggle value="1 year">
+      ano
+    </mat-button-toggle>
+    <mat-button-toggle value="10 years">
+      década
+    </mat-button-toggle>
+    <mat-button-toggle value="max">
+      máx
+    </mat-button-toggle>
+  </mat-button-toggle-group>
+
   <div class='chart__container' >
     <canvas class='chart__canvas'
             baseChart

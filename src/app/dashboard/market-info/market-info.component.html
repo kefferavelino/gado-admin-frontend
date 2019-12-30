@@ -24,7 +24,7 @@
 </div>
 
 <gadm-modal #marketModal title="Histórico" width="60%">
-  <mat-button-toggle-group #group="matButtonToggleGroup" (change)="emitSpan($event.value)" value="1 month">
+  <!-- <mat-button-toggle-group #group="matButtonToggleGroup" (change)="emitSpan($event.value)" value="1 month">
     <mat-button-toggle value="1 week">
       semana
     </mat-button-toggle>
@@ -43,11 +43,12 @@
     <mat-button-toggle value="max">
       máx
     </mat-button-toggle>
-  </mat-button-toggle-group>
+  </mat-button-toggle-group> -->
 
   <gadm-chart-card
     class="history-chart"
     [data]="activeChart"
+    (span)="emitSpan($event)"
     >
   </gadm-chart-card>
 
