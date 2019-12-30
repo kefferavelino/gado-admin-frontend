@@ -14,6 +14,15 @@ export class CattleInfoComponent implements OnInit {
   @Input() cattleInfo: CattleInfoData
   activeMetric: CattleInfoMetricsData
 
+  private colorsDictionary = {
+    color1: '#114B5F',
+    color2: '#1A936F',
+    color3: '#88D498',
+    color4: '#C6DABF',
+    color5: '#F3E9D2',
+    color0: '#222d32',
+  }
+
   constructor() { }
 
   ngOnInit() {

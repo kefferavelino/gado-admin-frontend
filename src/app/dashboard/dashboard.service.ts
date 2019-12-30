@@ -17,6 +17,14 @@ import { API_URI } from 'src/environments/environment'
 export class DashboardService {
 
   private colors = ['color1', 'color2', 'color3', 'color4', 'color0', ]
+  private colorsDictionary = {
+    color1: '#114B5F',
+    color2: '#1A936F',
+    color3: '#88D498',
+    color4: '#C6DABF',
+    color5: '#F3E9D2',
+    color0: '#222d32',
+  }
 
   constructor(private http: HttpClient) { }
 
@@ -58,7 +66,8 @@ export class DashboardService {
           chartDataSets: section.activeMetric.pipe(
             switchMap(value => this._getDataSet(this.getCharts(`${value.dataSource}-evolution`)))
           ),
-          ...baseHistChart
+          ...baseHistChart,
+          chartColors: [{backgroundColor: '#114B5F'}]
         },
         {
           title: 'Detalhado',

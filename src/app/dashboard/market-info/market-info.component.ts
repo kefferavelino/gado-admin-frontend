@@ -52,8 +52,8 @@ export class MarketInfoComponent implements OnInit {
              barPercentage: 1.0
          }]
         }
-      }
-
+      },
+      chartColors: [{backgroundColor: '#114B5F'}]
     }
   }
 

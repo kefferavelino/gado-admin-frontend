@@ -14,6 +14,9 @@ import { CattleInfoChartData } from  '../../core/models/cattle-info.model';
 })
 export class ChartCardComponent implements OnInit {
 
+  private colors = ['#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF']
+
+
   @Input() data: CattleInfoChartData;
   summaryOptions = [
     {value: 'breed', display: 'Raça'},
@@ -38,9 +41,7 @@ export class ChartCardComponent implements OnInit {
   public chartDataSets: Observable<ChartDataSets[]>
   public chartLabels: Observable<Label[]>;
   public chartColors: Color[] = [
-    { backgroundColor:[
-      '#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF','#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF'
-    ]}
+    { backgroundColor:[...this.colors]}
   ]
   public chartLegend:boolean = false;
 
@@ -64,7 +65,6 @@ export class ChartCardComponent implements OnInit {
     this.chartType = this.data.chartType;
     this.chartDataSets = this.data.chartDataSets;
     this.chartLabels = this.data.chartLabels;
-
     if(this.data.chartColors) this.chartColors = this.data.chartColors;
     if(this.data.chartLegend) this.chartLegend = this.data.chartLegend;
 
