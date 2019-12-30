@@ -28,33 +28,33 @@ export class MarketInfoComponent implements OnInit {
   constructor(private dashboard: DashboardService) { }
 
   ngOnInit() {
-    this.activeMetric = new BehaviorSubject(this.marketInfo[0])
-    this.activeChart = {
-      ...chartTypes.evolutionChart,
-      title: this.activeMetric.getValue().title,
-      dataSource: undefined,
-      dataSourceType: 'evolutionChart',
-      chartLabels: this.activeMetric.pipe(
-        switchMap(value => this._getLabels(this.dashboard.getCommodityPriceEvolution(value.dataSource, value.span, value.granularitty)))
-      ),
-      chartDataSets: this.activeMetric.pipe(
-        switchMap(value => this._getDataSet(this.dashboard.getCommodityPriceEvolution(value.dataSource, value.span, value.granularitty)))
-      ),
-      chartOptions: {
-        scales: {
-          yAxes: [{
-            ticks:{
-              beginAtZero: true
-            }
-          }],
-          xAxes: [{
-             categoryPercentage: 1.0,
-             barPercentage: 1.0
-         }]
-        }
-      },
-      chartColors: [{backgroundColor: '#114B5F'}]
-    }
+    // this.activeMetric = new BehaviorSubject(this.marketInfo[0])
+    // this.activeChart = {
+    //   ...chartTypes.evolutionChart,
+    //   title: this.activeMetric.getValue().title,
+    //   dataSource: undefined,
+    //   dataSourceType: 'evolutionChart',
+    //   chartLabels: this.activeMetric.pipe(
+    //     switchMap(value => this._getLabels(this.dashboard.getCommodityPriceEvolution(value.dataSource, value.span, value.granularitty)))
+    //   ),
+    //   chartDataSets: this.activeMetric.pipe(
+    //     switchMap(value => this._getDataSet(this.dashboard.getCommodityPriceEvolution(value.dataSource, value.span, value.granularitty)))
+    //   ),
+    //   chartOptions: {
+    //     scales: {
+    //       yAxes: [{
+    //         ticks:{
+    //           beginAtZero: true
+    //         }
+    //       }],
+    //       xAxes: [{
+    //          categoryPercentage: 1.0,
+    //          barPercentage: 1.0
+    //      }]
+    //     }
+    //   },
+    //   chartColors: [{backgroundColor: '#114B5F'}]
+    // }
   }
 
   logE(e){

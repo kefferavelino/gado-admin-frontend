@@ -1,7 +1,7 @@
-<div class="chart">
+<div class="chart" *ngIf="data|async as data$; else loadingBlock">
 
-  <h4 class='chart__title'>{{data.title}}
-    <span class='chart__title--suffix' *ngIf="data.dataSourceType === 'summaryChart'">
+  <h4 class='chart__title'>{{data$.title}}
+    <span class='chart__title--suffix' *ngIf="data$.dataSourceType === 'summaryChart'">
       <span>&nbsp;por&nbsp;</span>
       <gadm-form-field
         class="chart__title--option"
@@ -13,24 +13,29 @@
     </span>
   </h4>
 
-  <div class='chart__container' *ngIf="chartDataSets|async as dataset$; else loadingBlock">
-  <ng-container *ngIf="chartLabels|async as label$; else loadingBlock">
+  <div class='chart__container' >
     <canvas class='chart__canvas'
             baseChart
-            [datasets]="dataset$"
-            [labels]="label$.labels"
-            [options]="chartOptions"
-            [legend]="chartLegend"
-            [chartType]="chartType"
-            [colors] = "chartColors"
+            [datasets]="data$.chartDataSets || default.datasets"
+            [labels]="data$.chartLabels || default.labels"
+            [options]="data$.chartOptions || default.options"
+            [legend]="data$.chartLegend || default.legend"
+            [chartType]="data$.chartType || default.type"
+            [colors] = "data$.chartColors || default.colors"
             (chartHover)="chartHovered($event)"
-            (chartClick)="chartClicked($event)"></canvas>
-  </ng-container>
+            (chartClick)="chartClicked($event)">
+    </canvas>
   </div>
-  <ng-template #loadingBlock >
+
+  <ng-template #loadingBlock>
     <div class="chart__loading">
       <div class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>
     </div>
   </ng-template>
 
 </div>
+<ng-template #loadingBlock>
+  <div class="chart__loading">
+    <div class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>
+  </div>
+</ng-template>

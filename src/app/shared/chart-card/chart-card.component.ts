@@ -1,9 +1,7 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, Output, EventEmitter } from '@angular/core';
 import { FormControl } from '@angular/forms';
 
-import { Observable, of } from 'rxjs'
-import { ChartType, ChartDataSets, ChartOptions } from 'chart.js'
-import { Label, Color } from 'ng2-charts';
+import { Observable, Subscription } from 'rxjs'
 
 import { CattleInfoChartData } from  '../../core/models/cattle-info.model';
 
@@ -12,12 +10,16 @@ import { CattleInfoChartData } from  '../../core/models/cattle-info.model';
   templateUrl: './chart-card.component.html',
   styleUrls: ['./chart-card.component.scss']
 })
-export class ChartCardComponent implements OnInit {
+export class ChartCardComponent implements OnInit, OnDestroy {
 
   private colors = ['#222d32', '#114B5F', '#1A936F', '#88D498', '#C6DABF']
 
 
-  @Input() data: CattleInfoChartData;
+  @Input() data: Observable<CattleInfoChartData>;
+
+  formSubscription: Subscription
+
+  //summaryBy options
   summaryOptions = [
     {value: 'breed', display: 'Raça'},
     {value: 'sex', display: 'Sexo'},
@@ -26,28 +28,28 @@ export class ChartCardComponent implements OnInit {
     {value: 'breeder', display: 'Criador'},
     {value: 'brand', display: 'Marca'},
   ]
-
   @Output() summaryBy = new EventEmitter<string>()
-
   summaryByForm = new FormControl('breed')
 
-  public chartOptions: ChartOptions = <ChartOptions>{
-    scaleShowVerticalLines: false,
-    responsive: true,
-    maintainAspectRatio: false
-  };
+  public default = {
+    options: {
+      scaleShowVerticalLines: false,
+      responsive: true,
+      maintainAspectRatio: false
+    },
+    type: 'bar',
+    datasets: [],
+    labels: [],
+    colors: [
+      { backgroundColor:[...this.colors, ...this.colors, ...this.colors]}
+    ],
+    legend: false,
 
-  public chartType:ChartType = 'bar'
-  public chartDataSets: Observable<ChartDataSets[]>
-  public chartLabels: Observable<Label[]>;
-  public chartColors: Color[] = [
-    { backgroundColor:[...this.colors]}
-  ]
-  public chartLegend:boolean = false;
+  }
 
   // events
   public chartClicked(e:any):void {
-    // console.log(e);
+    //console.log(e);
   }
 
   public chartHovered(e:any):void {
@@ -59,23 +61,12 @@ export class ChartCardComponent implements OnInit {
   }
 
   ngOnInit() {
-    // /console.log(this.data)
-    //this.summaryByForm.setValue({value: 'breed', display: 'Raça'})
-
-    this.chartType = this.data.chartType;
-    this.chartDataSets = this.data.chartDataSets;
-    this.chartLabels = this.data.chartLabels;
-    if(this.data.chartColors) this.chartColors = this.data.chartColors;
-    if(this.data.chartLegend) this.chartLegend = this.data.chartLegend;
-
-    if(this.data.chartOptions) {
-      this.chartOptions = {...this.data.chartOptions}
-    }
-
-    this.summaryByForm.valueChanges.subscribe(
+    this.formSubscription = this.summaryByForm.valueChanges.subscribe(
       value => this.summaryBy.emit(value)
     )
-
+  }
+  ngOnDestroy() {
+    if(this.formSubscription) this.formSubscription.unsubscribe()
   }
 
 }

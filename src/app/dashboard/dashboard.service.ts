@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs'
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs'
 import { map, retry, switchMap, startWith, tap } from 'rxjs/operators'
 
 import { dashboardItems, chartTypes, marketInfo } from '../core/config/dashboard-items'
@@ -50,37 +50,47 @@ export class DashboardService {
 
       section.activeMetric = new BehaviorSubject<CattleInfoMetricsData>(section.metrics[0])
 
-      const baseHistChart = chartTypes.evolutionChart
-      const baseSumChart = chartTypes.summaryChart
-      const histDataSource = `${section.metrics[0].dataSource}-evolution`
-      const sumDataSource = `${section.metrics[0].dataSource}-summary`
-
       section.charts = [
-        {
-          title: 'Historico',
-          dataSource: histDataSource,
-          dataSourceType: 'evolutionChart',
-          chartLabels: section.activeMetric.pipe(
-            switchMap(value => this._getDateLabels(this.getCharts(`${value.dataSource}-evolution`)))
-          ),
-          chartDataSets: section.activeMetric.pipe(
-            switchMap(value => this._getDataSet(this.getCharts(`${value.dataSource}-evolution`)))
-          ),
-          ...baseHistChart,
-          chartColors: [{backgroundColor: '#114B5F'}]
-        },
-        {
-          title: 'Detalhado',
-          dataSource: sumDataSource,
-          dataSourceType: 'summaryChart',
-          chartLabels: section.activeMetric.pipe(
-            switchMap(value => this._getLabels(this.getCharts(`${value.dataSource}-summary`, value.date, value.summarizeBy)))
-          ),
-          chartDataSets: section.activeMetric.pipe(
-            switchMap(value => this._getDataSet(this.getCharts(`${value.dataSource}-summary`, value.date, value.summarizeBy)))
-          ),
-          ...baseSumChart
-        },
+        //history chart
+        section.activeMetric.pipe(
+          switchMap(metric => {
+            return combineLatest(
+              this._getDateLabels(this.getCharts(`${metric.dataSource}-evolution`)),
+              this._getDataSet(this.getCharts(`${metric.dataSource}-evolution`))
+            )
+          },
+          (metric, [labels, datasets]) => {
+            return {
+              ...chartTypes.evolutionChart,
+              title: 'Historico',
+              dataSource: metric.dataSource,
+              dataSourceType: 'evolutionChart',
+              chartLabels: labels,
+              chartDataSets: datasets,
+              chartColors: [{backgroundColor: this.colorsDictionary[metric.color]}]
+            }
+          })
+
+        ),
+        //summary chart
+        section.activeMetric.pipe(
+          switchMap(metric => {
+            return combineLatest(
+              this._getLabels(this.getCharts(`${metric.dataSource}-summary`, metric.date, metric.summarizeBy)),
+              this._getDataSet(this.getCharts(`${metric.dataSource}-summary`, metric.date, metric.summarizeBy))
+            )
+          },
+          (metric, [labels, datasets]) => {
+            return {
+              ...chartTypes.summaryChart,
+              title: 'Detalhado',
+              dataSource: metric.dataSource,
+              dataSourceType: 'summaryChart',
+              chartLabels: labels,
+              chartDataSets: datasets,
+            }
+          })
+        ),
       ]
 
       return section
@@ -114,14 +124,14 @@ export class DashboardService {
   private _getLabels(backendData: Observable<any>): Observable<any>{
     return backendData.pipe(
       map(data => {
-        return {'labels': Object.keys(data)}
+        return Object.keys(data)
       })
     )
   }
   private _getDateLabels(backendData: Observable<any>): Observable<any>{
     return backendData.pipe(
       map(data => {
-        return {'labels': Object.keys(data).map(date => moment(date).format('L'))}
+        return Object.keys(data).map(date => moment(date).format('L'))
       })
     )
   }

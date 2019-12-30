@@ -6,7 +6,7 @@ export interface CattleInfoData {
   title: string
   color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4' | string
   metrics: CattleInfoMetricsData[]
-  charts: CattleInfoChartData[]
+  charts: Observable<CattleInfoChartData>[]
   activeMetric?: BehaviorSubject<CattleInfoMetricsData>
 }
 
@@ -28,8 +28,8 @@ export interface CattleInfoChartData {
   dataSourceType: 'evolutionChart'|'summaryChart'
   date?: string
   summarizeBy?: string
-  chartDataSets: Observable<ChartDataSets[]>
-  chartLabels?: Observable<Label[]>
+  chartDataSets: ChartDataSets[]
+  chartLabels?: Label[]
   chartOptions?: ChartOptions
   chartColors?: Color[]
   chartLegend?: boolean
