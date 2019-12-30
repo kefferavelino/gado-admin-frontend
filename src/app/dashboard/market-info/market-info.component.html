@@ -7,7 +7,7 @@
     [value]="(commodity.value|async) || '0'"
     [source] = "commodity.source"
     [trend] = "(commodity.trend|async)"
-    [color] = "colors[i%5]"
+    [color] = "commodity.color"
     (click)="emitMetric(commodity)"
   >
   </gadm-market-card>
@@ -24,7 +24,7 @@
 </div>
 
 <gadm-modal #marketModal title="Histórico" width="60%">
-  <mat-button-toggle-group #group="matButtonToggleGroup" (change)="emitSpan($event.value)">
+  <mat-button-toggle-group #group="matButtonToggleGroup" (change)="emitSpan($event.value)" value="1 month">
     <mat-button-toggle value="1 week">
       semana
     </mat-button-toggle>
@@ -45,9 +45,13 @@
     </mat-button-toggle>
   </mat-button-toggle-group>
 
-  <!-- <gadm-chart-card
-    class="dashboard__history-chart"
+  <gadm-chart-card
+    class="history-chart"
     [data]="activeChart"
     >
-  </gadm-chart-card> -->
+  </gadm-chart-card>
+
+  <footer class="history-chart__footer">
+    Fonte: {{activeMetric.getValue().source}}
+  </footer>
 </gadm-modal>

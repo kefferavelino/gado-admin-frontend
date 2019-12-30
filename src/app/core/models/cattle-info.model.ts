@@ -43,4 +43,5 @@ export interface MarketInfoData {
   value?: Observable<string>
   icon: string
   trend?: Observable<string> | string
+  color?: 'color0' | 'color1' | 'color2' | 'color3' | 'color4' | string
 }

@@ -17,7 +17,7 @@ import { API_URI } from 'src/environments/environment'
 export class DashboardService {
 
   private colors = ['color1', 'color2', 'color3', 'color4', 'color0', ]
-  private colorsDictionary = {
+  public colorsDictionary = {
     color1: '#114B5F',
     color2: '#1A936F',
     color3: '#88D498',
@@ -29,9 +29,10 @@ export class DashboardService {
   constructor(private http: HttpClient) { }
 
   get updatedMarketInfo(): MarketInfoData[] {
-    return marketInfo.map(info => {
+    return marketInfo.map((info, i) => {
       info.value = this.getCommodityPrice(info.dataSource).pipe(map(res => res.price))
       info.trend = this.getCommodityPrice(info.dataSource).pipe(map(res => res.trend))
+      info.color = this.colors[i%5]
       return info
     })
   }
@@ -41,7 +42,7 @@ export class DashboardService {
     let dash = dashboardItems
     dash = dash.map(section => {
 
-      section.metrics = section.metrics.map((metric, i, arr) => {
+      section.metrics = section.metrics.map((metric, i) => {
         metric.value = this.getMetrics(metric.dataSource)
         metric.color = this.colors[i%5]
         metric.active = i === 0
@@ -70,8 +71,8 @@ export class DashboardService {
               chartColors: [{backgroundColor: this.colorsDictionary[metric.color]}]
             }
           })
-
         ),
+
         //summary chart
         section.activeMetric.pipe(
           switchMap(metric => {

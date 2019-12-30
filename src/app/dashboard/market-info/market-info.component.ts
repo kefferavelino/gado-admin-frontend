@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, ViewChild } from '@angular/core';
-import { Observable, BehaviorSubject } from 'rxjs'
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs'
 import { map, switchMap } from 'rxjs/operators'
 
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
@@ -20,7 +20,7 @@ export class MarketInfoComponent implements OnInit {
   @Input() marketInfo: MarketInfoData[]
   activeMetric: BehaviorSubject<any>
   @ViewChild('marketModal', {static: false}) marketModal: ModalComponent
-  activeChart: CattleInfoChartData
+  activeChart: Observable<CattleInfoChartData>
 
 
   colors = ['color1', 'color2', 'color3', 'color4', 'color0', ]
@@ -28,33 +28,27 @@ export class MarketInfoComponent implements OnInit {
   constructor(private dashboard: DashboardService) { }
 
   ngOnInit() {
-    // this.activeMetric = new BehaviorSubject(this.marketInfo[0])
-    // this.activeChart = {
-    //   ...chartTypes.evolutionChart,
-    //   title: this.activeMetric.getValue().title,
-    //   dataSource: undefined,
-    //   dataSourceType: 'evolutionChart',
-    //   chartLabels: this.activeMetric.pipe(
-    //     switchMap(value => this._getLabels(this.dashboard.getCommodityPriceEvolution(value.dataSource, value.span, value.granularitty)))
-    //   ),
-    //   chartDataSets: this.activeMetric.pipe(
-    //     switchMap(value => this._getDataSet(this.dashboard.getCommodityPriceEvolution(value.dataSource, value.span, value.granularitty)))
-    //   ),
-    //   chartOptions: {
-    //     scales: {
-    //       yAxes: [{
-    //         ticks:{
-    //           beginAtZero: true
-    //         }
-    //       }],
-    //       xAxes: [{
-    //          categoryPercentage: 1.0,
-    //          barPercentage: 1.0
-    //      }]
-    //     }
-    //   },
-    //   chartColors: [{backgroundColor: '#114B5F'}]
-    // }
+    this.activeMetric = new BehaviorSubject(this.marketInfo[0])
+
+    this.activeChart = this.activeMetric.pipe(
+      switchMap(metric => {
+        return combineLatest(
+          this._getDateLabels(this.dashboard.getCommodityPriceEvolution(metric.dataSource, metric.span, metric.granularitty)),
+          this._getDataSet(this.dashboard.getCommodityPriceEvolution(metric.dataSource, metric.span, metric.granularitty))
+        )
+      },
+      (metric, [labels, datasets]) => {
+        return {
+          ...chartTypes.evolutionChart,
+          title: metric.title,
+          dataSource: metric.dataSource,
+          dataSourceType: 'evolutionChart',
+          chartLabels: labels,
+          chartDataSets: datasets,
+          chartColors: [{backgroundColor: this.dashboard.colorsDictionary[metric.color]}]
+        }
+      })
+    )
   }
 
   logE(e){
@@ -62,21 +56,19 @@ export class MarketInfoComponent implements OnInit {
   }
 
   emitMetric(metric){
-    this.activeMetric.next(metric)
+    const span = this.activeMetric.getValue().span
+    this.activeMetric.next({...metric, span})
     this.marketModal.show()
   }
 
   emitSpan(span){
-    this.activeMetric.next({
-      ...this.activeMetric.getValue(),
-      span
-    })
+    this.activeMetric.next({...this.activeMetric.getValue(), span})
   }
 
-  private _getLabels(backendData: Observable<any>): Observable<any>{
+  private _getDateLabels(backendData: Observable<any>): Observable<any>{
     return backendData.pipe(
       map(data => {
-        const dates = {'labels': data.values.map(val => moment(val.date).format('L'))}
+        const dates = data.values.map(val => moment(val.date).format('L'))
         return dates
       })
     )
