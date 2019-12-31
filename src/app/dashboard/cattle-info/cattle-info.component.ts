@@ -34,7 +34,9 @@ export class CattleInfoComponent implements OnInit {
   }
 
   emitMetric(metric){
-    this.cattleInfo.activeMetric.next(metric)
+    const summarizeBy = this.cattleInfo.activeMetric.getValue().summarizeBy
+    const span = this.cattleInfo.activeMetric.getValue().span
+    this.cattleInfo.activeMetric.next({...metric, span, summarizeBy})
     this.activeMetric = this.cattleInfo.activeMetric.getValue()
   }
 
