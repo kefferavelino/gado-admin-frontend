@@ -37,7 +37,7 @@
     </mat-button-toggle>
   </mat-button-toggle-group>
 
-  <div class='chart__container' >
+  <div class='chart__container' *ngIf="data$.chartLabels && data$.chartDataSets; else loadingBlock">
     <canvas class='chart__canvas'
             baseChart
             [datasets]="data$.chartDataSets || default.datasets"

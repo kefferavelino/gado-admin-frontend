@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, combineLatest } from 'rxjs'
-import { map, retry, switchMap, distinctUntilChanged, tap } from 'rxjs/operators'
+import { map, retry, mergeMap, distinctUntilChanged, tap, startWith } from 'rxjs/operators'
 
 import { dashboardItems, chartTypes, marketInfo } from '../core/config/dashboard-items'
 import * as moment from 'moment'
@@ -55,10 +55,11 @@ export class DashboardService {
         //history chart
         section.activeMetric.pipe(
           distinctUntilChanged((cur, next) => cur.dataSource === next.dataSource && cur.span === next.span),
-          switchMap(metric => {
+          mergeMap(metric => {
             return combineLatest(
               this._getLabels(this.getCharts(`${metric.dataSource}-evolution`, undefined, undefined, metric.span)),
-              this._getDataSet(this.getCharts(`${metric.dataSource}-evolution`, undefined, undefined, metric.span))            )
+              this._getDataSet(this.getCharts(`${metric.dataSource}-evolution`, undefined, undefined, metric.span))
+            ).pipe(startWith([undefined, undefined]))
           },
           (metric, [labels, datasets]) => {
             return {
@@ -70,17 +71,17 @@ export class DashboardService {
               chartDataSets: datasets,
               chartColors: [{backgroundColor: this.colorsDictionary[metric.color]}]
             }
-          })
+          }),
         ),
 
         //summary chart
         section.activeMetric.pipe(
           distinctUntilChanged((cur, next) => cur.dataSource === next.dataSource && cur.summarizeBy === next.summarizeBy),
-          switchMap(metric => {
+          mergeMap(metric => {
             return combineLatest(
               this._getLabels(this.getCharts(`${metric.dataSource}-summary`, metric.date, metric.summarizeBy)),
               this._getDataSet(this.getCharts(`${metric.dataSource}-summary`, metric.date, metric.summarizeBy))
-            )
+            ).pipe(startWith([undefined, undefined]))
           },
           (metric, [labels, datasets]) => {
             return {

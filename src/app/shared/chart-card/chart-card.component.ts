@@ -30,7 +30,7 @@ export class ChartCardComponent implements OnInit, OnDestroy {
   ]
   @Output() summaryBy = new EventEmitter<string>()
   @Output() span = new EventEmitter<string>()
-  
+
   summaryByForm = new FormControl('breed')
 
   public default = {
@@ -40,7 +40,7 @@ export class ChartCardComponent implements OnInit, OnDestroy {
       maintainAspectRatio: false
     },
     type: 'bar',
-    datasets: [],
+    datasets: [{data: []}],
     labels: [],
     colors: [
       { backgroundColor:[...this.colors, ...this.colors, ...this.colors]}
