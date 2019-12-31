@@ -20,6 +20,7 @@ export class FeaturedImageComponent implements OnInit, OnChanges {
   constructor(private ng2ImgMaxService: Ng2ImgMaxService) { }
 
   ngOnInit() {
+    console.log(this.images)
   }
 
   ngOnChanges() {

@@ -77,9 +77,10 @@ export class CattleComponent implements OnInit, OnDestroy {
 
     this.scrollSubscription = this.layoutService.scroll.subscribe((e: string) => {
       if(e == 'bottom') {
-        this.list.more(5)
+        this.list.more(10)
       }
     })
+
   }
 
   ngOnDestroy(){
@@ -107,8 +108,8 @@ export class CattleComponent implements OnInit, OnDestroy {
   }
 
   navDetail(animal: Animal|Sire){
-    if(this.list === this.sires) this.router.navigate(['cattle/sire-detail/' + animal._id])
-    else this.router.navigate(['cattle/animal-detail/' + animal._id])
+    if(this.list === this.sires) this.router.navigate(['cattle/sire-detail/' + animal._id], { state: { list: this.list.constructor.name } })
+    else this.router.navigate(['cattle/animal-detail/' + animal._id], { state: { list: this.list.constructor.name } })
   }
 
   exportAsExcel(){

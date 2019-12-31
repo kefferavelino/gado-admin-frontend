@@ -31,7 +31,7 @@
     "firebase": "^6.3.3",
     "jquery": "^3.4.1",
     "moment": "^2.24.0",
-    "ng-simple-slideshow": "^1.3.0-beta.7",
+    "ng-simple-slideshow": "^1.3.0-beta.9",
     "ng2-charts": "^2.3.0",
     "ng2-img-max": "^2.1.18",
     "ngx-perfect-scrollbar": "^8.0.0",

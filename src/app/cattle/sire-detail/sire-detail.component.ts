@@ -6,6 +6,7 @@ import { switchMap, tap, take } from 'rxjs/operators'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
+import { SiresService } from '../sires.service'
 import { AnimalDetailService } from '../animal-detail/animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
@@ -31,7 +32,6 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     prev:string
   }
 
-  sires: (Sire|Animal)[]
   //initialize forms
   animalForm = new FormGroup({
     _id : new FormControl(''),
@@ -47,7 +47,8 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     obs : new FormControl('')
   })
 
-  constructor(private animal: AnimalDetailService,
+  constructor(private sires: SiresService,
+              private animal: AnimalDetailService,
               private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
@@ -62,6 +63,8 @@ export class SireDetailComponent implements OnInit, OnDestroy {
       this.curAnimal = animal
       this.refresh()
     })
+
+    console.log(history.state.list)
   }
 
   ngOnDestroy(){

@@ -45,4 +45,4 @@ import { AnimalPedigreeComponent } from './animal-detail/animal-pedigree/animal-
     AnimalBasicsComponent
   ]
 })
-export class CattleModule { }
+export class CattleModule {}

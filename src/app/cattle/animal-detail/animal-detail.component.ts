@@ -87,6 +87,9 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
       this.curAnimal = animal
       this.refresh()
     })
+
+    const list = history.state.list
+    console.log(list)
   }
 
   ngOnDestroy(){
