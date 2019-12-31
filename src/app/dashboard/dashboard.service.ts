@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, combineLatest } from 'rxjs'
-import { map, retry, switchMap, distinctUntilKeyChanged, tap } from 'rxjs/operators'
+import { map, retry, switchMap, distinctUntilChanged, tap } from 'rxjs/operators'
 
 import { dashboardItems, chartTypes, marketInfo } from '../core/config/dashboard-items'
 import * as moment from 'moment'
@@ -54,13 +54,11 @@ export class DashboardService {
       section.charts = [
         //history chart
         section.activeMetric.pipe(
-          map(({summarizeBy, ...rest}) => rest),
-          distinctUntilKeyChanged('span'),
+          distinctUntilChanged((cur, next) => cur.dataSource === next.dataSource && cur.span === next.span),
           switchMap(metric => {
             return combineLatest(
-              this._getDateLabels(this.getCharts(`${metric.dataSource}-evolution`)),
-              this._getDataSet(this.getCharts(`${metric.dataSource}-evolution`))
-            )
+              this._getLabels(this.getCharts(`${metric.dataSource}-evolution`, undefined, undefined, metric.span)),
+              this._getDataSet(this.getCharts(`${metric.dataSource}-evolution`, undefined, undefined, metric.span))            )
           },
           (metric, [labels, datasets]) => {
             return {
@@ -77,7 +75,7 @@ export class DashboardService {
 
         //summary chart
         section.activeMetric.pipe(
-          distinctUntilKeyChanged('summarizeBy'),
+          distinctUntilChanged((cur, next) => cur.dataSource === next.dataSource && cur.summarizeBy === next.summarizeBy),
           switchMap(metric => {
             return combineLatest(
               this._getLabels(this.getCharts(`${metric.dataSource}-summary`, metric.date, metric.summarizeBy)),
@@ -104,15 +102,19 @@ export class DashboardService {
   }
 
   getMetrics(dataType:string, date?: string): Observable<any>{
-    const updDate = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}metrics/${dataType}?date=${updDate}`).pipe(retry(3))
+    date = date ?? moment().format('YYYY-MM-DD')
+    return this.http.get(`${API_URI}metrics/${dataType}?date=${date}`).pipe(retry(3))
   }
 
-  getCharts(dataType:string, date?: string, summarizeBy?:string): Observable<any>{
+  getCharts(dataType:string, date?: string, summarizeBy?:string, span?: string, granularity?:number): Observable<any>{
     date = date ?? moment().format('YYYY-MM-DD')
+    span = span ?? '1 month'
+    granularity = granularity ?? 10
     return summarizeBy
-      ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`).pipe(retry(3))
-      : this.http.get(`${API_URI}charts/${dataType}?date=${date}`).pipe(retry(3))
+            ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`).pipe(retry(3))
+            : this.http.get(`${API_URI}charts/${dataType}?date=${date}&span=${span}`).pipe(retry(3))
+
+
   }
 
   getCommodityPrice(commodity: string): Observable<any>{
