@@ -49,6 +49,7 @@ import { ScrollableDirective } from './directives/scrollable.directive';
 
 //pipes
 import { DynamicPipe } from './pipes/dynamic.pipe';
+import { SlideshowComponent } from './slideshow/slideshow.component';
 
 @NgModule({
   imports: [
@@ -93,6 +94,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     DialogBoxComponent,
     FeaturedImageComponent,
     PedigreeChartComponent,
+    SlideshowComponent,
   ],
   exports: [
     ChartsModule,
@@ -130,6 +132,7 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
     FormFieldDateComponent,
     DialogBoxComponent,
     PedigreeChartComponent,
+    SlideshowComponent,
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }

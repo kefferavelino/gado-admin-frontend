@@ -12,7 +12,9 @@
 </div>
 
 <gadm-modal #imgModal title="Imagens" width="80%">
+
   <div class="slideshow__container">
+
     <div class="slideshow__toolbar">
       <button (click)="fileInput.click()" class="slideshow__btn btn btn-rnd">
         <svg class="slideshow__add-icon icon">
@@ -26,14 +28,12 @@
       </button>
     </div>
 
-    <slideshow 
+    <gadm-slideshow
+      #slideshow
+      class="slideshow__slideshow"
       [imageUrls]="images"
-      [showDots]="true"
-      dotColor="#000"
-      backgroundSize="contain"
-      height="80%"
-      [hideOnNoSlides]="true"
       >
-    </slideshow>
+    </gadm-slideshow>
+
   </div>
 </gadm-modal>

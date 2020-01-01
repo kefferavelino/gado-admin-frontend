@@ -11857,11 +11857,6 @@
       "integrity": "sha512-iyam8fBuCUpWeKPGpaNMetEocMt364qkCsfL9JuhjXX6dRnguRVOfk2GZaDpPjcOKiiXCPINZC1GczQ7iTq3Zw==",
       "dev": true
     },
-    "ng-simple-slideshow": {
-      "version": "1.3.0-beta.9",
-      "resolved": "https://registry.npmjs.org/ng-simple-slideshow/-/ng-simple-slideshow-1.3.0-beta.9.tgz",
-      "integrity": "sha512-pYaSjAYJwASbpE5QS0GBRyGpTLi/8TgjsoSgSn9hwi+AN9lUZeQJHXOajUotedEI1tArxGiaul8UL7K9Rh/lNw=="
-    },
     "ng2-charts": {
       "version": "2.3.0",
       "resolved": "https://registry.npmjs.org/ng2-charts/-/ng2-charts-2.3.0.tgz",
@@ -11883,8 +11878,7 @@
       "dependencies": {
         "exif-js": {
           "version": "2.3.0",
-          "resolved": "https://registry.npmjs.org/exif-js/-/exif-js-2.3.0.tgz",
-          "integrity": "sha1-nRCBm/Vx+HOBPnZAJBJVq5zhqBQ="
+          "resolved": "github:ammuench/exif-js#53b0c7c1951a23d255e37ed0a883462218a71b6f"
         }
       }
     },
@@ -11899,8 +11893,7 @@
       "dependencies": {
         "exif-js": {
           "version": "2.3.0",
-          "resolved": "https://registry.npmjs.org/exif-js/-/exif-js-2.3.0.tgz",
-          "integrity": "sha1-nRCBm/Vx+HOBPnZAJBJVq5zhqBQ="
+          "resolved": "github:ammuench/exif-js#53b0c7c1951a23d255e37ed0a883462218a71b6f"
         }
       }
     },

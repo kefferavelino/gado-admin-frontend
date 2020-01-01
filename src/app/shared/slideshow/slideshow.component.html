@@ -1,0 +1,27 @@
+<!-- Slideshow container -->
+<div class="slideshow">
+
+  <!-- Full-width images with number and caption text -->
+  <div class="slideshow__slide fade"
+    *ngFor="let url of imageUrls, let i=index"
+    [class.active]="i === slideIndex"
+    [style.background-image]="'url('+ url +')'">
+    <div class="slideshow__numbertext">{{i + 1}} / {{imageUrls.length}}</div>
+    <!-- <img class="slideshow__img" [src]="url"> -->
+    <div class="slideshow__text">caption text</div>
+  </div>
+
+  <!-- Next and previous buttons -->
+  <a class="slideshow__prev" (click)="plusSlides(-1)">&#10094;</a>
+  <a class="slideshow__next" (click)="plusSlides(1)">&#10095;</a>
+</div>
+<br>
+
+<!-- The dots/circles -->
+<div style="text-align:center">
+  <span class="slideshow__dot"
+    *ngFor="let url of imageUrls, let i=index"
+    [class.active]="i === slideIndex"
+    (click)="currentSlide(i)">
+  </span>
+</div>

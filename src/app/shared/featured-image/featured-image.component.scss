@@ -6,6 +6,7 @@
 
   &__img{
     width: 100%;
+    height: auto;
   }
 
   &__edit-btn{
@@ -28,12 +29,21 @@
     padding: 2rem;
     height: 60vh;
     position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 0;
   }
 
   &__toolbar{
     display: flex;
     align-items: center;
     justify-content: flex-end;
+  }
+
+  &__slideshow{
+    display: grid;
+    grid-template-rows: 1fr;
+    min-height: 0;
   }
 
   &__btn{
