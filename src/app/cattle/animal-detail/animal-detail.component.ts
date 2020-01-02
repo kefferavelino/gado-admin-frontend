@@ -6,6 +6,10 @@ import { switchMap, tap, take } from 'rxjs/operators'
 
 import { Animal } from 'src/app/core/models/animal.model'
 
+import { PaginatorService } from '../../core/services/paginator.service'
+import { CattleService } from '../cattle.service'
+import { CattleActiveService } from '../cattle-active.service'
+
 import { AnimalDetailService } from './animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
@@ -72,24 +76,36 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     })
   })
 
-  constructor(private animal: AnimalDetailService,
+  constructor(private cattle: CattleService,
+              private cattleActive: CattleActiveService,
+              private animal: AnimalDetailService,
               private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
 
+  list: PaginatorService
+
   ngOnInit() {
+    //set paginator service to be used
+    this.list = this[history.state.list] ?? this['cattleActive']
+
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
-      switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.animal.getNav(this.animalList, params.id)))
+      //switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.animal.getNav(this.animalList, params.id)))
+      switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.list.getNav(params.id))),
+      //tap(([animal, nav]) => console.log(nav))
     ).subscribe(([animal,nav]) => {
       this.nav = nav
       this.curAnimal = animal
       this.refresh()
     })
 
-    const list = history.state.list
-    console.log(list)
+
+
+    //console.log(this.list)
+    //this.list?.data?.subscribe(data => console.log(data))
+    //console.log(this.list)
   }
 
   ngOnDestroy(){

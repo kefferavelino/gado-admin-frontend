@@ -18,8 +18,8 @@ interface QueryConfig {
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { Observable, BehaviorSubject, Subject } from 'rxjs';
-import { shareReplay, scan, take, tap, startWith, switchMap} from 'rxjs/operators'
+import { Observable, BehaviorSubject, Subject, of } from 'rxjs';
+import { shareReplay, scan, take, tap, startWith, switchMap, map} from 'rxjs/operators'
 import { API_URI } from '../../../environments/environment'
 
 @Injectable({
@@ -28,8 +28,8 @@ import { API_URI } from '../../../environments/environment'
 export class PaginatorService {
 
   // Source data
-  private _done = new BehaviorSubject(false);
-  private _loading = new BehaviorSubject(false);
+  private _done = new BehaviorSubject(false)
+  private _loading = new BehaviorSubject(false)
   private _data = new BehaviorSubject([]);
   private _reset = new Subject();
   private _dataLength: number
@@ -37,11 +37,16 @@ export class PaginatorService {
   public query: QueryConfig;
 
   // Observable data
-  public data: Observable<any>;
-  public done: Observable<boolean> = this._done.asObservable();
-  public loading: Observable<boolean> = this._loading.asObservable();
+  public data: Observable<any>
+  public nav : Observable<any>
+  public done: Observable<boolean> = this._done.asObservable()
+  public loading: Observable<boolean> = this._loading.asObservable()
 
   constructor(private http: HttpClient) { }
+
+  get name(){
+    return 'paginator'
+  }
 
   // Initial query sets options and defines the Observable
   // passing opts will override the defaults
@@ -70,8 +75,23 @@ export class PaginatorService {
     // Create the observable array for consumption in components
     this.data = this._reset.pipe(
       startWith(this._accumulator(this._data)),
-      switchMap(() => this._accumulator(this._data))
+      switchMap(() => this._accumulator(this._data)),
     )
+  }
+
+  getNav(id: string): Observable<any>{
+    if(this.data) {
+      return this.data.pipe(
+        map(list => {
+          const i = list.findIndex(item => item._id === id)
+          const prev = list[i-1]?._id
+          const next = list[i+1]?._id
+          return {prev, next}
+        })
+      )
+    } else {
+      return of({})
+    }
   }
 
 
@@ -188,7 +208,8 @@ export class PaginatorService {
       scan( (acc, val) => {
         return this.query.prepend ? val.concat(acc) : acc.concat(val)
       }, []),
-      shareReplay(1)
+      shareReplay(1),
+      tap(data => console.log(data))
     )
   }
 

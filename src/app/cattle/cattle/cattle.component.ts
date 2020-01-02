@@ -108,8 +108,8 @@ export class CattleComponent implements OnInit, OnDestroy {
   }
 
   navDetail(animal: Animal|Sire){
-    if(this.list === this.sires) this.router.navigate(['cattle/sire-detail/' + animal._id], { state: { list: this.list.constructor.name } })
-    else this.router.navigate(['cattle/animal-detail/' + animal._id], { state: { list: this.list.constructor.name } })
+    if(this.list === this.sires) this.router.navigate(['cattle/sire-detail/' + animal._id], { state: { list: this.list.name } })
+    else this.router.navigate(['cattle/animal-detail/' + animal._id], { state: { list: this.list.name } })
   }
 
   exportAsExcel(){

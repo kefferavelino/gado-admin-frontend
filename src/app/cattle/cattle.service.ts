@@ -17,6 +17,10 @@ export class CattleService extends PaginatorService {
     super(http)
   }
 
+  get name(){
+    return 'cattle'
+  }
+
   init(field: string, opts?: any){
     super.init('cattle', field, { select: 'handlingId sex birth breed class lot',...opts})
   }

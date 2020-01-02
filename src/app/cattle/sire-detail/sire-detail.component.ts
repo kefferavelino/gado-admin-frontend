@@ -6,6 +6,7 @@ import { switchMap, tap, take } from 'rxjs/operators'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
+import { PaginatorService } from '../../core/services/paginator.service'
 import { SiresService } from '../sires.service'
 import { AnimalDetailService } from '../animal-detail/animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
@@ -53,11 +54,16 @@ export class SireDetailComponent implements OnInit, OnDestroy {
               private router: Router,
               private route: ActivatedRoute) { }
 
+  list: PaginatorService
+
   ngOnInit() {
+    //set paginator service to be used
+    this.list = this[history.state.list] ?? this['sires']
+
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
-      switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.animal.getNav(this.animalList, params.id)))
+      switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.list.getNav(params.id)))
     ).subscribe(([animal,nav]) => {
       this.nav = nav
       this.curAnimal = animal

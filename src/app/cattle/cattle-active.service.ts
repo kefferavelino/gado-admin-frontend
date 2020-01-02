@@ -14,6 +14,10 @@ export class CattleActiveService extends CattleService {
     super(http)
   }
 
+  get name(){
+    return 'cattleActive'
+  }
+
   init(field: string, opts?: any){
     super.init(field, {initialFilter: {fieldPath:'active', opStr:'', value:true}, ...opts})
   }

@@ -5,7 +5,6 @@ import { ReactiveFormsModule } from '@angular/forms'
 import { FormsModule }   from '@angular/forms';
 
 import { ChartsModule } from 'ng2-charts';
-import { SlideshowModule } from 'ng-simple-slideshow';
 import { Ng2ImgMaxModule } from 'ng2-img-max';
 
 //angular-material imports
@@ -57,7 +56,6 @@ import { SlideshowComponent } from './slideshow/slideshow.component';
     ReactiveFormsModule,
     FormsModule,
     ChartsModule,
-    SlideshowModule,
     Ng2ImgMaxModule,
     RouterModule,
     MatTableModule,
@@ -98,7 +96,6 @@ import { SlideshowComponent } from './slideshow/slideshow.component';
   ],
   exports: [
     ChartsModule,
-    SlideshowModule,
     ReactiveFormsModule,
     MatTableModule,
     MatPaginatorModule,

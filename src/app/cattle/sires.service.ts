@@ -15,6 +15,10 @@ export class SiresService extends PaginatorService{
     super(http)
    }
 
+   get name(){
+     return 'sires'
+   }
+
    init(field: string, opts?: any){
      super.init('sires', field, { select: 'handlingId name birth breed breeder obs',...opts})
    }

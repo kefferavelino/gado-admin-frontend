@@ -25,11 +25,11 @@ export class FrameDetailComponent implements OnInit {
   }
 
   navPrev():void{
-    if(this.nav && this.nav.prev) this.router.navigate(['../', this.nav.prev], { relativeTo: this.route })
+    if(this.nav?.prev) this.router.navigate(['../', this.nav.prev], { relativeTo: this.route })
   }
 
   navNext():void{
-    if(this.nav && this.nav.next) this.router.navigate(['../', this.nav.next], { relativeTo: this.route })
+    if(this.nav?.next) this.router.navigate(['../', this.nav.next], { relativeTo: this.route })
   }
 
 }
