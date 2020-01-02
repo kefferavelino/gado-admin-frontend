@@ -15,23 +15,23 @@ interface QueryConfig {
   prepend: boolean // prepend to source?
 }
 
-import { Injectable } from '@angular/core';
+//import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 import { Observable, BehaviorSubject, Subject, of } from 'rxjs';
-import { shareReplay, scan, take, tap, startWith, switchMap, map} from 'rxjs/operators'
+import { shareReplay, share, scan, take, tap, startWith, switchMap, map} from 'rxjs/operators'
 import { API_URI } from '../../../environments/environment'
 
-@Injectable({
-  providedIn: 'root'
-})
-export class PaginatorService {
+// @Injectable({
+//   providedIn: 'root'
+// })
+export abstract class PaginatorService {
 
   // Source data
   private _done = new BehaviorSubject(false)
   private _loading = new BehaviorSubject(false)
   private _data = new BehaviorSubject([]);
-  private _reset = new Subject();
+  private _reset = new Subject;
   private _dataLength: number
 
   public query: QueryConfig;
@@ -42,7 +42,8 @@ export class PaginatorService {
   public done: Observable<boolean> = this._done.asObservable()
   public loading: Observable<boolean> = this._loading.asObservable()
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+  }
 
   get name(){
     return 'paginator'
@@ -51,7 +52,6 @@ export class PaginatorService {
   // Initial query sets options and defines the Observable
   // passing opts will override the defaults
   init(path: string, field: string, opts?: any) {
-
     this.query = {
       path,
       field,
@@ -65,18 +65,21 @@ export class PaginatorService {
 
     //clear subject
     this._done.next(false)
+    this._data.next([])
 
     //clear data length
     this._dataLength = 0
     const first = this.buildQuery(this.query)
 
-    this.mapAndUpdate(first)
-
     // Create the observable array for consumption in components
-    this.data = this._reset.pipe(
-      startWith(this._accumulator(this._data)),
-      switchMap(() => this._accumulator(this._data)),
+    this.data = this._reset.asObservable().pipe(
+      startWith(this._accumulator(this._data, 'startWith')),
+      switchMap(_ => this._accumulator(this._data, 'switchMap')),
+      shareReplay(1)
     )
+
+
+    this.mapAndUpdate(first)
   }
 
   getNav(id: string): Observable<any>{
@@ -86,6 +89,7 @@ export class PaginatorService {
           const i = list.findIndex(item => item._id === id)
           const prev = list[i-1]?._id
           const next = list[i+1]?._id
+          if(!next) this.more(10)
           return {prev, next}
         })
       )
@@ -97,7 +101,6 @@ export class PaginatorService {
 
   //resets data
   reset(field: string, opts?: any){
-
     this.query = {
       path: this.query.path,
       field,
@@ -112,7 +115,7 @@ export class PaginatorService {
     //clear subject
     this._done.next(false)
     this._data.next([])
-    this._reset.next()
+    this._reset.next('reset function')
 
     //clear data length
     this._dataLength = 0
@@ -124,12 +127,12 @@ export class PaginatorService {
 
   // Retrieves additional data from firestore
   more(limit: number) {
-
     //gets current data lenght to skip
     const skip = this._dataLength
 
     //build new query using limit provided and calculated skip
     const more = this.buildQuery(this.query, limit, skip)
+
     this.mapAndUpdate(more)
   }
 
@@ -150,7 +153,6 @@ export class PaginatorService {
 
   //build Query with specified parameters
   private buildQuery(query: QueryConfig, limit: number = this.query.limit ,skip: number = 0): string{
-
     var quer = `${this.query.path}\?`
 
     //sort options
@@ -178,40 +180,35 @@ export class PaginatorService {
 
   // Maps the snapshot to usable format the updates source
   private mapAndUpdate(qString: string) {
-
     if (this._done.value || this._loading.value) { return };
 
     // loading
     this._loading.next(true)
 
-    //console.log(API_URI + qString)
+
 
     this.http.get<any[]>(API_URI + qString).pipe(
-      tap(arr => {
-        this._data.next(this.transformData(arr))
-
-        //update _dataLength
-        this._dataLength = this._dataLength + arr.length
-        this._loading.next(false)
-
-        // no more values, mark done
-        if (!arr.length) {
-          this._done.next(true)
-        }
-      }),
       take(1)
-    ).subscribe()
+    ).subscribe(arr => {
+      this._data.next(this.transformData(arr))
+
+      //update _dataLength
+      this._dataLength = this._dataLength + arr.length
+      this._loading.next(false)
+
+      // no more values, mark done
+      if (!arr.length) {
+        this._done.next(true)
+      }
+    })
   }
 
-  private _accumulator(_data: BehaviorSubject<any[]>): Observable<any[]>{
-    return _data.asObservable().pipe(
+  private _accumulator(_data: BehaviorSubject<any[]>, parent?): Observable<any[]>{
+    return _data.pipe(
       scan( (acc, val) => {
         return this.query.prepend ? val.concat(acc) : acc.concat(val)
       }, []),
       shareReplay(1),
-      tap(data => console.log(data))
     )
   }
-
-
 }
