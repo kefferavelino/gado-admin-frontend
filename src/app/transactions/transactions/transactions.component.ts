@@ -48,7 +48,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       this.list = (curUrl === 'buyings' ? this.buyings : this.sellings)
 
       //initialize service and configure views
-      !this.list.data ? this.list.init('-date', {limit: 20, reverse:false}) : this.list.reset('-date', {limit: 20, reverse:false})
+      !this.list.data ? this.list.init('-date', {limit: 20, reverse:false}) : undefined //
       this.buttons = transactionsToolbarButtons
       this.columns = transactionsColumns
     })
