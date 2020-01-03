@@ -25,8 +25,6 @@
   /* Modal Content/Box */
   &__content {
     background-color: $color-background;
-    //margin: 5% auto; /* 15% from the top and centered */
-    padding: 2rem;
     width: 60%; /* Could be more or less, depending on screen size */
     max-height: 90vh;
     overflow: auto;
@@ -39,21 +37,38 @@
   }
 
   &__header {
+    width: 100%;
     display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 1rem;
+    border-bottom: $border-light
   }
 
   &__title {
     margin-right: auto;
   }
+  //
+  // &__close {
+  //   color: #aaa;
+  //   font-size: 28px;
+  //   font-weight: bold;
+  // }
 
-  &__close {
-    color: #aaa;
-    font-size: 28px;
-    font-weight: bold;
+  &__close-btn{
+    background-color: lighten($color-5, 10);
+    padding: .5rem;
+    height: 3.5rem;
+    width: 3.5rem;
+    margin-left: auto;
+  }
+
+  &__close-icon{
+    fill: $color-grey-light-3;
   }
 
   &__body {
-
+  padding-top: 3rem;
   }
 
 

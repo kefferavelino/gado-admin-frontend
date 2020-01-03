@@ -2,16 +2,22 @@
 <div id="modal" class="modal" [ngClass]="isOpen ? 'open' : 'close'" (click)="closeByClickOutside($event.target.id)">
 
   <!-- Modal content -->
-  <div class="modal__content" [style.min-width]=width>
+  <gadm-box-collapsible class="modal__content" [style.min-width]=width collapsible="false"
+  >
     <div class="modal__header">
       <h2 class="modal__title">
         {{ title }}
       </h2>
-      <span class="modal__close close" (click)="close()">&times;</span>
+      <!-- <span class="modal__close close" (click)="close()">&times;</span> -->
+      <button class="btn btn-rnd modal__close-btn" (click)="close()">
+        <svg class="modal__close-icon icon">
+          <svg:use xlink:href="/assets/svg/sprites.svg#icon-close"></svg:use>
+        </svg>
+      </button>
     </div>
     <div class="modal__body">
       <ng-content></ng-content>
     </div>
-  </div>
+  </gadm-box-collapsible>
 
 </div>
