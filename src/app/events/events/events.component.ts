@@ -77,7 +77,7 @@ export class EventsComponent implements OnInit, OnDestroy {
     })
 
     this.scrollSubscription = this.layoutService.scroll.subscribe(e => {
-      if(e == 'bottom') this.list.more(5)
+      if(e == 'bottom') this.list.more(10)
     })
   }
 
@@ -87,10 +87,10 @@ export class EventsComponent implements OnInit, OnDestroy {
   }
 
   navDetail(event: any){
-    if(this.list === this.calvings) this.router.navigate(['events/calving-detail/' + event._id])
-    if(this.list === this.mounts) this.router.navigate(['events/mount-detail/' + event._id])
-    if(this.list === this.weanings) this.router.navigate(['events/weaning-detail/' + event._id])
-    if(this.list === this.deaths) this.router.navigate(['events/death-detail/' + event._id])
+    if(this.list === this.calvings) this.router.navigate(['events/calving-detail/' + event._id], { state: { list: this.list.name } })
+    if(this.list === this.mounts) this.router.navigate(['events/mount-detail/' + event._id], { state: { list: this.list.name } })
+    if(this.list === this.weanings) this.router.navigate(['events/weaning-detail/' + event._id], { state: { list: this.list.name } })
+    if(this.list === this.deaths) this.router.navigate(['events/death-detail/' + event._id], { state: { list: this.list.name } })
   }
 
   logSelection(){

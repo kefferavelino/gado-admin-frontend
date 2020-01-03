@@ -13,6 +13,10 @@ export class CalvingsService extends PaginatorService{
     super(http)
    }
 
+   get name(){
+     return 'calvings'
+   }
+
    init(field: string, opts?: any){
      super.init('calvings', field, opts)
    }

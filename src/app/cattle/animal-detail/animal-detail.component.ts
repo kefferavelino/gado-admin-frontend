@@ -76,14 +76,14 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     })
   })
 
+  list: PaginatorService
+
   constructor(private cattle: CattleService,
               private cattleActive: CattleActiveService,
               private animal: AnimalDetailService,
               private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
-
-  list: PaginatorService
 
   ngOnInit() {
     //set paginator service to be used
@@ -100,12 +100,6 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
       this.curAnimal = animal
       this.refresh()
     })
-
-
-
-    //console.log(this.list)
-    //this.list?.data?.subscribe(data => console.log(data))
-    //console.log(this.list)
   }
 
   ngOnDestroy(){

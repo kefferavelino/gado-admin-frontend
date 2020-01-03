@@ -70,7 +70,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   navDetail(transaction: Transaction){
-    this.router.navigate([`transactions/transaction-detail/${transaction._id}`])
+    this.router.navigate([`transactions/transaction-detail/${transaction._id}`], { state: { list: this.list.name } })
   }
 
   logSelection(){

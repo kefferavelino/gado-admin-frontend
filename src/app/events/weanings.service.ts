@@ -12,7 +12,11 @@ export class WeaningsService extends PaginatorService{
   constructor(http: HttpClient) {
     super(http)
   }
-  
+
+  get name(){
+    return 'weanings'
+  }
+
   init(field: string, opts?: any){
     super.init('weanings', field, opts)
   }

@@ -15,6 +15,10 @@ export class SellingsService extends PaginatorService {
     super(http)
   }
 
+  get name(){
+    return 'sellings'
+  }
+
   init(field: string, opts?: any){
     super.init('transactions', field, { initialFilter: {fieldPath:'type', opStr:'', value:'SELL'}, ...opts})
   }

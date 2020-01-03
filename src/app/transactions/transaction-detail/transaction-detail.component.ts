@@ -7,6 +7,9 @@ import { tap, switchMap, startWith, debounceTime, distinctUntilChanged, take } f
 import { Transaction } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
+import { PaginatorService } from '../../core/services/paginator.service'
+import { BuyingsService } from '../buyings.service'
+import { SellingsService } from '../sellings.service'
 import { TransactionDetailService } from './transaction-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
@@ -54,17 +57,22 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   })
 
   filteredAnimalOption: Observable<Animal[]>[] = []
+  list: PaginatorService
 
-  constructor(private transaction: TransactionDetailService,
+  constructor(private buyings: BuyingsService,
+              private sellings: SellingsService,
+              private transaction: TransactionDetailService,
               private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
 
   ngOnInit() {
+    //set paginator service to be used
+    this.list = this[history.state.list] ?? this['sellings']
     // gets current transaction info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
-      switchMap(params => combineLatest(this.transaction.getTransactionById(params.id), this.transaction.getNav(params.id)))
+      switchMap(params => combineLatest(this.transaction.getTransactionById(params.id), this.list.getNav(params.id)))
     ).subscribe(([transaction,nav]) => {
       this.nav = nav
       this.curTransaction = transaction

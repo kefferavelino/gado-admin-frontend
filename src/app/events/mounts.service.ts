@@ -13,6 +13,10 @@ export class MountsService extends PaginatorService{
     super(http)
    }
 
+   get name(){
+     return 'mounts'
+   }
+
    init(field: string, opts?: any){
      super.init('mounts', field, opts)
    }

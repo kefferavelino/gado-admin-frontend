@@ -11,16 +11,20 @@ export class DeathsService extends PaginatorService{
 
   constructor(http: HttpClient) {
     super(http)
-   }
+  }
 
-   init(field: string, opts?: any){
-     super.init('deaths', field, opts)
-   }
+  get name(){
+    return 'deaths'
+  }
 
-   transformData(data: any): any{
-     data.map(value => {
-       value.age = Math.round(value.age*100)/100
-     })
-     return data
-   }
+  init(field: string, opts?: any){
+    super.init('deaths', field, opts)
+  }
+
+  transformData(data: any): any{
+    data.map(value => {
+      value.age = Math.round(value.age*100)/100
+    })
+    return data
+  }
 }

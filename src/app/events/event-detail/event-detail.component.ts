@@ -8,6 +8,11 @@ import { switchMap, startWith, debounceTime, distinctUntilChanged, tap, take } f
 import { BasicEvent } from 'src/app/core/models/events.model'
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
+import { PaginatorService } from '../../core/services/paginator.service'
+import { CalvingsService } from '../calvings.service'
+import { MountsService } from '../mounts.service'
+import { WeaningsService } from '../weanings.service'
+import { DeathsService } from '../deaths.service'
 import { EventDetailService } from './event-detail.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
@@ -44,27 +49,35 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     obs : new FormControl(undefined),
   })
 
-
   //dams and sires for autocomplete
   filteredDamOptions: Observable<Animal[]>;
   filteredCalfOptions: Observable<Animal[]>;
   filteredSireOptions: Observable<(Animal|Sire)[]>;
   filteredActiveOptions: Observable<(Animal|Sire)[]>;
 
-  constructor(protected event: EventDetailService,
+  list: PaginatorService
+
+  constructor(private mounts: MountsService,
+              private calvings: CalvingsService,
+              private weanings: WeaningsService,
+              private deaths: DeathsService,
+              protected event: EventDetailService,
               protected message: MessagingService,
               protected global: GlobalService,
               protected router: Router,
               protected route: ActivatedRoute) { }
 
   ngOnInit() {
+    //set paginator service to be used
+    this.list = this[history.state.list] ?? this['mounts']
+
     // gets current event info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => {
         this.currentID = params.id
         this.isNew = (this.currentID === 'new')
       }),
-      switchMap(params => combineLatest(this.event.getEvent(this.curCollection, params.id), this.event.getNav(this.curCollection, params.id)))
+      switchMap(params => combineLatest(this.event.getEvent(this.curCollection, params.id), this.list.getNav(params.id)))
     ).subscribe(([event,nav]) => {
       this.nav = nav
       this.curEvent = event
