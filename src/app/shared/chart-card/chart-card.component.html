@@ -13,6 +13,7 @@
     </span>
   </h4>
 
+<ng-container *ngIf="!hideSpanSelector">
   <mat-button-toggle-group #group="matButtonToggleGroup"
     (change)="emitSpan($event.value)"
     value="1 month"
@@ -36,6 +37,8 @@
       máx
     </mat-button-toggle>
   </mat-button-toggle-group>
+</ng-container>
+
 
   <div class='chart__container' *ngIf="data$.chartLabels && data$.chartDataSets; else loadingBlock">
     <canvas class='chart__canvas'
