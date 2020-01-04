@@ -33,7 +33,7 @@ export class MarketInfoComponent implements OnInit {
     this.activeChart = this.activeMetric.pipe(
       switchMap(metric => {
         return combineLatest(
-          this._getDateLabels(this.dashboard.getCommodityPriceEvolution(metric.dataSource, metric.span, metric.granularitty)),
+          this._getLabels(this.dashboard.getCommodityPriceEvolution(metric.dataSource, metric.span, metric.granularitty)),
           this._getDataSet(this.dashboard.getCommodityPriceEvolution(metric.dataSource, metric.span, metric.granularitty))
         )
       },
@@ -65,10 +65,10 @@ export class MarketInfoComponent implements OnInit {
     this.activeMetric.next({...this.activeMetric.getValue(), span})
   }
 
-  private _getDateLabels(backendData: Observable<any>): Observable<any>{
+  private _getLabels(backendData: Observable<any>): Observable<any>{
     return backendData.pipe(
       map(data => {
-        const dates = data.values.map(val => moment(val.date).format('L'))
+        const dates = data.values.map(val => val.date)
         return dates
       })
     )

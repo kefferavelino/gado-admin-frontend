@@ -12,8 +12,9 @@ export const chartTypes = {
           }
         }],
         xAxes: [{
-           categoryPercentage: 1.0,
-           barPercentage: 1.0
+          type: 'time',
+          //categoryPercentage: 1.0,
+          //barPercentage: 1.0
        }]
       }
     }

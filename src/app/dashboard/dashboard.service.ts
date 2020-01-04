@@ -135,6 +135,7 @@ export class DashboardService {
       })
     )
   }
+  
   private _getDateLabels(backendData: Observable<any>): Observable<any>{
     return backendData.pipe(
       map(data => {
