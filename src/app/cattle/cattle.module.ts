@@ -13,7 +13,7 @@ import { AnimalMainComponent } from './animal-detail/animal-main/animal-main.com
 import { AnimalBasicsComponent } from './animal-detail/animal-basics/animal-basics.component';
 
 import { AnimalTimelineComponent } from './animal-detail/animal-timeline/animal-timeline.component';
-import { AnimalDamHabilityComponent } from './animal-detail/animal-dam-hability/animal-dam-hability.component';
+import { AnimalDamPerformanceComponent } from './animal-detail/animal-dam-performance/animal-dam-performance.component';
 import { SireMainComponent } from './sire-detail/sire-main/sire-main.component'
 
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
@@ -34,7 +34,7 @@ import { AnimalPedigreeComponent } from './animal-detail/animal-pedigree/animal-
     SireDetailComponent,
     AnimalMainComponent,
     AnimalTimelineComponent,
-    AnimalDamHabilityComponent,
+    AnimalDamPerformanceComponent,
     SireMainComponent,
     AnimalBasicsComponent,
     AnimalBirthComponent,
