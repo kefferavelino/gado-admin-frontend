@@ -110,7 +110,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   exit(): void{
-    if(this.curAnimal.active){
+    if(history.state.list==='cattleActive'){
       this.router.navigate(['/cattle/active'])
     } else {
       this.router.navigate(['/cattle/inactive'])
