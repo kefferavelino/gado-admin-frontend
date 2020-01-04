@@ -1,0 +1,20 @@
+@import "variables";
+
+.performance {
+  padding: 3rem;
+
+  &__metric{
+    display: flex;
+  }
+
+  &__charts{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 1rem;
+
+
+    @media only screen and (max-width: $bp-4){
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -31,7 +31,7 @@ export class AnimalDetailService {
 
     getAnimal(animalList: string, id: string): Observable<Animal>{
       if(id === 'new') return of(<Animal>this._initialData)
-      return this.http.get<Animal>(`${API_URI}${animalList}/${id}?populate=dam&populate=sire&populate=weaning&populate=entry&populate=exit`)
+      return this.http.get<Animal>(`${API_URI}${animalList}/${id}?populate=dam&populate=sire&populate=weaning&populate=entry&populate=exit&populate=calvings&populate=mounts`)
       .pipe(
         map(animal => {
           animal.age = this._calculateAge(animal.birth, animal.exit?.date)

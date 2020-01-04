@@ -1,3 +1,30 @@
-<p>
-  animal-dam-performance works!
-</p>
+<!-- <pre>
+  {{curAnimal|json}}
+</pre> -->
+
+<div class="performance">
+
+  <div class="performance__metric" *ngFor="let metric of metrics">
+    <h4 class="performance__title">{{metric.title}}</h4>
+    <h4 class="performance__value">&nbsp;{{metric.value | number:'1.0-0'}}</h4>
+  </div>
+
+  <div class="performance__charts">
+    <gadm-chart-card
+      class="history-chart"
+      [data]="calvingIntervalChart"
+      hideSpanSelector="true"
+      >
+    </gadm-chart-card>
+
+    <gadm-chart-card
+      class="history-chart"
+      [data]="insPerCalvingChart"
+      hideSpanSelector="true"
+      >
+    </gadm-chart-card>
+  </div>
+
+
+
+</div>
