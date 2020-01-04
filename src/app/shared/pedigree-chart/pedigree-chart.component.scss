@@ -7,6 +7,15 @@
     align-items: center;
   }
 
+  &__link{
+    cursor: pointer;
+    transition: all .4s;
+    &:hover{
+      color: $color-1;
+      text-decoration: underline;
+    }
+  }
+
   &__parents{
     display: grid;
     position: relative;

@@ -5,7 +5,9 @@
 </code> -->
 
 <div class="pedigree__node" *ngIf="pedigree">
-  <div class="pedigree_node-info">{{pedigree.name}} ({{pedigree.breed}})</div>
+  <div class="pedigree__node-info">
+    <a class="pedigree__link" (click)="navToAnimal(pedigree)">{{pedigree.name}} ({{pedigree.breed}})</a>
+  </div>
   <ul class="pedigree__parents" *ngIf="pedigree.sire && pedigree.dam">
     <li class="pedigree__sire" >
       <gadm-pedigree-chart *ngIf="pedigree.sire" [pedigree]="pedigree.sire"></gadm-pedigree-chart>
