@@ -16,6 +16,7 @@ export class ChartCardComponent implements OnInit, OnDestroy {
 
 
   @Input() data: Observable<CattleInfoChartData>;
+  @Input() hideSpanSelector: boolean
 
   formSubscription: Subscription
 

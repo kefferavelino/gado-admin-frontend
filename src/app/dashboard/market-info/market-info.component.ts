@@ -1,14 +1,12 @@
 import { Component, OnInit, Input, ViewChild } from '@angular/core';
-import { Observable, BehaviorSubject, combineLatest } from 'rxjs'
-import { map, switchMap } from 'rxjs/operators'
+import { Observable, BehaviorSubject, of } from 'rxjs'
+import { mergeMap, startWith } from 'rxjs/operators'
 
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
 import { DashboardService } from '../dashboard.service'
 
 import { MarketInfoData, CattleInfoChartData } from '../../core/models/cattle-info.model'
 import { chartTypes } from '../../core/config/dashboard-items'
-
-import * as moment from 'moment'
 
 @Component({
   selector: 'gadm-market-info',
@@ -31,10 +29,15 @@ export class MarketInfoComponent implements OnInit {
     this.activeMetric = new BehaviorSubject(this.marketInfo[0])
 
     this.activeChart = this.activeMetric.pipe(
-      switchMap(metric => {
-        return combineLatest(
-          this._getLabels(this.dashboard.getCommodityPriceEvolution(metric.dataSource, metric.span, metric.granularitty)),
-          this._getDataSet(this.dashboard.getCommodityPriceEvolution(metric.dataSource, metric.span, metric.granularitty))
+      mergeMap(metric => {
+        return this.dashboard.getCommodityPriceEvolution(metric.dataSource, metric.span, metric.granularitty).pipe(
+          mergeMap(chart => {
+            return of([
+              this._getLabels(chart),
+              this._getDataSet(chart)
+            ])
+          }),
+          startWith([undefined, undefined])
         )
       },
       (metric, [labels, datasets]) => {
@@ -65,22 +68,12 @@ export class MarketInfoComponent implements OnInit {
     this.activeMetric.next({...this.activeMetric.getValue(), span})
   }
 
-  private _getLabels(backendData: Observable<any>): Observable<any>{
-    return backendData.pipe(
-      map(data => {
-        const dates = data.values.map(val => val.date)
-        return dates
-      })
-    )
+  private _getLabels(backendData){
+    return backendData.values.map(val => val.date)
   }
 
-  private _getDataSet(backendData: Observable<any>): Observable<any[]>{
-    return backendData.pipe(
-      map(data => {
-        const values = [{'data': data.values.map(val => val.value)}]
-        return values
-      })
-    )
+  private _getDataSet(backendData) {
+    return [{'data': backendData.values.map(val => val.value)}]
   }
 
 }

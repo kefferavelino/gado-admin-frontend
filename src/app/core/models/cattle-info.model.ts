@@ -26,7 +26,7 @@ export interface CattleInfoChartData {
   title: string
   chartType: ChartType
   dataSource: string
-  dataSourceType: 'evolutionChart'|'summaryChart'
+  dataSourceType: 'evolutionChart'|'summaryChart'| string
   date?: string
   summarizeBy?: string
   chartDataSets: ChartDataSets[]
