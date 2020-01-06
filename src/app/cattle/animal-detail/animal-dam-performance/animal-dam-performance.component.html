@@ -4,12 +4,8 @@
 
 <div class="performance">
 
-  <!-- <div class="performance__metric" *ngFor="let metric of metrics">
-    <h4 class="performance__title">{{metric.title}}</h4>
-    <h4 class="performance__value">&nbsp;{{metric.value | number:'1.0-2'}}</h4>
-  </div> -->
 
-  <table class="performance__table">
+  <table class="performance__table" *ngIf="globalMetrics">
     <tr>
       <th></th>
       <th>Matriz</th>
@@ -18,10 +14,16 @@
     </tr>
 
     <tr *ngFor="let metric of metrics">
-      <td>{{metric.title}}</td>
-      <td class="performance__metric">{{metric.value | number:'1.0-2'}}</td>
-      <td class="performance__metric">10</td>
-      <td class="performance__metric">10</td>
+      <td class="performance__title">{{metric.title}}</td>
+      <td class="performance__metric">{{(metric.value | number:'1.0-2') || '-'}}</td>
+      <td class="performance__metric"
+          [class.better]="metric.better && metric.better(metric.value, metric.breed)"
+          [class.worse]="metric.better && !metric.better(metric.value, metric.breed)"
+      >{{(metric.breed | number:'1.0-2') || '-'}}</td>
+      <td class="performance__metric"
+          [class.better]="metric.better && metric.better(metric.value, metric.total)"
+          [class.worse]="metric.better && !metric.better(metric.value, metric.total)"
+      >{{(metric.total | number:'1.0-2') || '-'}}</td>
     </tr>
   </table>
 

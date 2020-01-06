@@ -1,57 +1,83 @@
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
-import { Observable, combineLatest, of } from 'rxjs'
-import { map, switchMap } from 'rxjs/operators'
-import * as moment from 'moment';
+import { Component, OnInit, OnChanges, OnDestroy, Input } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+import { Observable, Subscription, of, combineLatest } from 'rxjs'
+import { retry } from 'rxjs/operators'
 
 import { chartTypes } from '../../../core/config/dashboard-items'
 
 import { CattleInfoChartData } from '../../../core/models/cattle-info.model'
 
-import { Animal, Sire } from 'src/app/core/models/animal.model'
+import { API_URI } from 'src/environments/environment'
 
 @Component({
   selector: 'gadm-animal-dam-performance',
   templateUrl: './animal-dam-performance.component.html',
   styleUrls: ['./animal-dam-performance.component.scss']
 })
-export class AnimalDamPerformanceComponent implements OnInit, OnChanges {
+export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() curAnimal: any
 
   calvingIntervalChart: Observable<CattleInfoChartData>
   insPerCalvingChart: Observable<CattleInfoChartData>
 
+  metricsSubscription: Subscription
 
   metrics = []
+  globalMetrics: any
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
   ngOnInit() {
+    this.metricsSubscription = combineLatest(
+      this._getMetrics('first-calving-summary'),
+      this._getMetrics('calving-interval-summary'),
+      this._getMetrics('ins-per-calving-summary')
+    ).subscribe(([firstCalving, calvingInterval, insPerCalving]) => {
+      this.globalMetrics = {firstCalving, calvingInterval, insPerCalving}
+      this.ngOnChanges()
+    })
+  }
 
+  ngOnDestroy(){
 
   }
 
   ngOnChanges(){
     this.metrics = [
       {
+        title: 'Idade: ',
+        value: this.curAnimal.age,
+      },
+      {
         title: 'Qtde de Partos: ',
-        value: this.curAnimal.calvingCount
+        value: this.curAnimal.calvingCount,
       },
       {
         title: 'Qtde de Inseminações: ',
-        value: this.curAnimal.insCount
+        value: this.curAnimal.insCount,
       },
       {
         title: 'Idade Primeiro Parto: ',
-        value: this.curAnimal.firstCalvingAge
+        value: this.curAnimal.firstCalvingAge,
+        breed: this.globalMetrics?.firstCalving[this.curAnimal.breed],
+        total: this.globalMetrics?.firstCalving.total,
+        better: (cur, ref) => cur < ref,
       },
       {
         title: 'Intervalo entre Partos: ',
-        value: [...this.curAnimal.calvingInterval].pop().value
+        value: [...this.curAnimal.calvingInterval].pop().value,
+        breed: this.globalMetrics?.calvingInterval[this.curAnimal.breed],
+        total: this.globalMetrics?.calvingInterval.total,
+        better: (cur, ref) => cur < ref,
       },
       {
         title: 'Inseminações por Parto: ',
-        value: [...this.curAnimal.insPerCalving].pop().value
+        value: [...this.curAnimal.insPerCalving].pop().value,
+        breed: this.globalMetrics?.insPerCalving[this.curAnimal.breed],
+        total: this.globalMetrics?.insPerCalving.total,
+        better: (cur, ref) => cur < ref,
       },
     ]
 
@@ -78,7 +104,9 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges {
     })
   }
 
-  private _firstCalvingAge(){
-    
+
+
+  private _getMetrics(dataType): Observable<any>{
+    return this.http.get(`${API_URI}charts/${dataType}?summarize=breed`).pipe(retry(3))
   }
 }

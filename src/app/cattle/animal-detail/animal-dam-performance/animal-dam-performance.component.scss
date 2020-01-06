@@ -11,13 +11,24 @@
   }
 
   th, td {
-
     border: $border-light;
+    padding: .6rem;
+  }
+
+  &__title{
+    font-weight: bold;
   }
 
   &__metric{
     text-align: center;
-    width: 15%;
+    width: 20%;
+    font-weight: bold;
+    &.better{
+      color: green;
+    }
+    &.worse{
+      color: red;
+    }
   }
 
 
