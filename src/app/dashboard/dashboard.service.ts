@@ -42,6 +42,7 @@ export class DashboardService {
       metric.value = this.getMetrics(metric.dataSource).pipe(shareReplay(1),)
       metric.color = this.colors[i%5]
       metric.active = i === 0
+      metric.summarizeBy = 'breed'
       return metric
     })
     section.activeMetric = new BehaviorSubject<CattleInfoMetricsData>(section.metrics[0])
@@ -115,7 +116,15 @@ export class DashboardService {
     span = span ?? '1 month'
     granularity = granularity ?? 10
     return summarizeBy
-    ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`).pipe(retry(3), shareReplay(1))
+    ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`).pipe(
+      retry(3),
+      map((chart:any) => {
+        const {total, ...summaryChart} = chart
+        return summaryChart
+      }),
+      shareReplay(1),
+
+    )
     : this.http.get(`${API_URI}charts/${dataType}?date=${date}&span=${span}`).pipe(retry(3), shareReplay(1))
 
 

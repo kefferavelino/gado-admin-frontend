@@ -4,10 +4,26 @@
 
 <div class="performance">
 
-  <div class="performance__metric" *ngFor="let metric of metrics">
+  <!-- <div class="performance__metric" *ngFor="let metric of metrics">
     <h4 class="performance__title">{{metric.title}}</h4>
-    <h4 class="performance__value">&nbsp;{{metric.value | number:'1.0-0'}}</h4>
-  </div>
+    <h4 class="performance__value">&nbsp;{{metric.value | number:'1.0-2'}}</h4>
+  </div> -->
+
+  <table class="performance__table">
+    <tr>
+      <th></th>
+      <th>Matriz</th>
+      <th>Raça</th>
+      <th>Fazenda</th>
+    </tr>
+
+    <tr *ngFor="let metric of metrics">
+      <td>{{metric.title}}</td>
+      <td class="performance__metric">{{metric.value | number:'1.0-2'}}</td>
+      <td class="performance__metric">10</td>
+      <td class="performance__metric">10</td>
+    </tr>
+  </table>
 
   <div class="performance__charts">
     <gadm-chart-card

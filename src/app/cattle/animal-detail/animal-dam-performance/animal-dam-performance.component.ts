@@ -29,52 +29,56 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges {
   ngOnInit() {
 
 
-    }
+  }
 
-    ngOnChanges(){
-      this.metrics = [
-        {
-          title: 'Qtde de Partos: ',
-          value: this.curAnimal.calvingCount
-        },
-        {
-          title: 'Qtde de Inseminações: ',
-          value: this.curAnimal.insCount
-        },
-        {
-          title: 'Idade Primeiro Parto: ',
-          value: this.curAnimal.firstCalvingAge
-        },
-        {
-          title: 'Intervalo entre Partos: ',
-          value: [...this.curAnimal.calvingInterval].pop().value
-        },
-        {
-          title: 'Inseminações por Parto: ',
-          value: [...this.curAnimal.insPerCalving].pop().value
-        },
-      ]
+  ngOnChanges(){
+    this.metrics = [
+      {
+        title: 'Qtde de Partos: ',
+        value: this.curAnimal.calvingCount
+      },
+      {
+        title: 'Qtde de Inseminações: ',
+        value: this.curAnimal.insCount
+      },
+      {
+        title: 'Idade Primeiro Parto: ',
+        value: this.curAnimal.firstCalvingAge
+      },
+      {
+        title: 'Intervalo entre Partos: ',
+        value: [...this.curAnimal.calvingInterval].pop().value
+      },
+      {
+        title: 'Inseminações por Parto: ',
+        value: [...this.curAnimal.insPerCalving].pop().value
+      },
+    ]
 
-      this.calvingIntervalChart =
-           of({
-            ...chartTypes.evolutionChart,
-            title: 'Intervalo entre Partos: ',
-            dataSource: 'self',
-            dataSourceType: 'evolutionChart',
-            chartLabels: [...this.curAnimal.calvingInterval].map(val => val.date),
-            chartDataSets: [{data: [...this.curAnimal.calvingInterval].map(val => val.value)}],
-            chartColors: [{backgroundColor: '#114B5F'}]
-          })
+    this.calvingIntervalChart =
+    of({
+      ...chartTypes.evolutionChart,
+      title: 'Intervalo entre Partos: ',
+      dataSource: 'self',
+      dataSourceType: 'evolutionChart',
+      chartLabels: [...this.curAnimal.calvingInterval].map(val => val.date),
+      chartDataSets: [{data: [...this.curAnimal.calvingInterval].map(val => val.value)}],
+      chartColors: [{backgroundColor: '#114B5F'}]
+    })
 
-      this.insPerCalvingChart =
-           of({
-            ...chartTypes.evolutionChart,
-            title: 'Inseminações por Parto: ',
-            dataSource: 'self',
-            dataSourceType: 'evolutionChart',
-            chartLabels: [...this.curAnimal.insPerCalving].map(val => val.date),
-            chartDataSets: [{data: [...this.curAnimal.insPerCalving].map(val => val.value)}],
-            chartColors: [{backgroundColor: '#1A936F'}]
-          })
-    }
+    this.insPerCalvingChart =
+    of({
+      ...chartTypes.evolutionChart,
+      title: 'Inseminações por Parto: ',
+      dataSource: 'self',
+      dataSourceType: 'evolutionChart',
+      chartLabels: [...this.curAnimal.insPerCalving].map(val => val.date),
+      chartDataSets: [{data: [...this.curAnimal.insPerCalving].map(val => val.value)}],
+      chartColors: [{backgroundColor: '#1A936F'}]
+    })
+  }
+
+  private _firstCalvingAge(){
+    
+  }
 }

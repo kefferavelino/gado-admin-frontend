@@ -3,9 +3,24 @@
 .performance {
   padding: 3rem;
 
-  &__metric{
-    display: flex;
+
+  &__table{
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
   }
+
+  th, td {
+
+    border: $border-light;
+  }
+
+  &__metric{
+    text-align: center;
+    width: 15%;
+  }
+
+
 
   &__charts{
     display: grid;
