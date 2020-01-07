@@ -109,6 +109,7 @@ export abstract class PaginatorService {
       prepend: this.query.prepend,
       filters: this.query.filters,
       initialFilter: this.query.initialFilter,
+      select: this.query.select,
       ...opts
     }
 
@@ -138,12 +139,12 @@ export abstract class PaginatorService {
 
   // Reorder
   reorder(field: string, direction: 'asc'|'desc'){
-    this.reset(field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend, initialFilter: this.query.initialFilter})
+    this.reset(field, {limit: this.query.limit, direction: direction, prepend: this.query.prepend, initialFilter: this.query.initialFilter, select: this.query.select})
   }
 
   //Filter data
   filter(filters: FilterConfig[]){
-    this.reset(this.query.field, {limit: this.query.limit, prepend: this.query.prepend, initialFilter: this.query.initialFilter, filters: filters})
+    this.reset(this.query.field, {limit: this.query.limit, prepend: this.query.prepend, initialFilter: this.query.initialFilter, filters: filters, select: this.query.select})
   }
 
   //transform fetched data (to be used when extended)
@@ -173,7 +174,6 @@ export abstract class PaginatorService {
 
     //apply limits
     quer = quer + `&limit=${limit}&skip=${skip}`
-
     return quer
 
   }

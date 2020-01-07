@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, OnDestroy, Input, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { DatePipe, CurrencyPipe, DecimalPipe
- } from '@angular/common'
+} from '@angular/common'
 
 import { Subscription } from 'rxjs'
 import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -56,10 +56,11 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
       let query = []
       for(let key in value){
         if(value[key] !== '') {
-            query.push({
+          const values = value[key].replace(/\s/g, '').split(',')
+          query.push({
             fieldPath: key,
             opStr: '__regex',
-            value: `/${value[key]}/i`
+            value: `/${values.join('|')}/i`,
           })
         }
       }
@@ -88,22 +89,22 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
     return properties.reduce((prev, curr) => prev && prev[curr], obj)
   }
 
-/** Whether the number of selected elements matches the total number of rows. */
-isAllSelected() {
-  const numSelected = this.selection.selected.length;
-  const numRows = this.data.length;
-  return numSelected == numRows;
-}
+  /** Whether the number of selected elements matches the total number of rows. */
+  isAllSelected() {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.data.length;
+    return numSelected == numRows;
+  }
 
-/** Selects all rows if they are not all selected; otherwise clear selection. */
-masterToggle() {
-  this.isAllSelected() ?
-      this.selection.clear() :
-      this.data.forEach(row => this.selection.select(row));
-}
+  /** Selects all rows if they are not all selected; otherwise clear selection. */
+  masterToggle() {
+    this.isAllSelected() ?
+    this.selection.clear() :
+    this.data.forEach(row => this.selection.select(row));
+  }
 
-logSel(){
-  console.log(this.selection.selected)
-}
+  logSel(){
+    console.log(this.selection.selected)
+  }
 
 }
