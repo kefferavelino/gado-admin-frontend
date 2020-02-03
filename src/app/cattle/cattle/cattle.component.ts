@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs'
 import * as XLSX from 'xlsx';
 
 import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
+import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 import { PaginatorService } from '../../core/services/paginator.service'
 import { LayoutService } from '../../core/services/layout.service'
@@ -37,12 +38,14 @@ export class CattleComponent implements OnInit, OnDestroy {
   list: PaginatorService
   buttons: any
   columns: any
+  selection: any[] = []
 
   urlSubscription: Subscription
   scrollSubscription: Subscription
 
 
   @ViewChild(FeaturedTableComponent, {static: false}) cattleList: FeaturedTableComponent
+  @ViewChild('multiEditModal', {static: false}) multiEditModal: ModalComponent
 
   ngOnInit() {
 
@@ -100,7 +103,8 @@ export class CattleComponent implements OnInit, OnDestroy {
   }
 
   logSelection(){
-    console.log(this.cattleList.selection.selected)
+    this.selection = this.cattleList.selection.selected
+    this.multiEditModal.show()
   }
 
   log(e:any){

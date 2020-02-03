@@ -155,7 +155,6 @@ export class CalvingDetailComponent extends EventDetailComponent {
 
   newMount = (mount?: string) => {
     this._patchMountByCalving(this.mountForm, this.eventForm)
-    console.log(this.mountForm.value)
     this.mountModal.show()
   }
 

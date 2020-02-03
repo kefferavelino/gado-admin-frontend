@@ -5,14 +5,14 @@
       "name": "cattle",
       "urls": [
         "https://gado-admin-backend.herokuapp.com/api/cattle",
-        "https://gado-admin-backend.herokuapp.com/api/cattle/**",
+        "https://gado-admin-backend.herokuapp.com/api/cattle/**"
       ],
       "cacheConfig": {
         "strategy": "freshness",
         "maxSize": 5000,
         "maxAge": "3d"
       }
-    },
+    }
   ],
   "assetGroups": [
     {

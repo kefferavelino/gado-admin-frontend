@@ -14,3 +14,7 @@
   <gadm-loading-screen *ngIf="!list"></gadm-loading-screen>
 
 </gadm-frame-lists>
+
+<gadm-modal #multiEditModal state="" title="Edição múltipla" width="60%">
+  <gadm-multi-edit [selection]="selection"></gadm-multi-edit>
+</gadm-modal>
