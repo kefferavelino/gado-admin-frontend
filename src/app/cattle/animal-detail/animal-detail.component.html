@@ -42,7 +42,7 @@
         <gadm-animal-pedigree [curAnimal]="curAnimal" [animalList]="animalList"></gadm-animal-pedigree>
       </mat-tab>
 
-      <mat-tab class="animal__tab" *ngIf="curAnimal.category === 'REP' && curAnimal.sex ==='F'">
+      <mat-tab class="animal__tab" *ngIf="curAnimal.firstCalving && curAnimal.sex ==='F'">
         <ng-template mat-tab-label class="animal__tab-label">
           <svg class="animal__tab-icon icon">
             <svg:use xlink:href="/assets/svg/sprites.svg#icon-calf"></svg:use>

@@ -67,17 +67,17 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestr
       },
       {
         title: 'Intervalo entre Partos: ',
-        value: [...this.curAnimal.calvingInterval].pop().value,
+        value: this.curAnimal.calvingInterval ? [...this.curAnimal.calvingInterval].pop().value : null,
         breed: this.globalMetrics?.calvingInterval[this.curAnimal.breed],
         total: this.globalMetrics?.calvingInterval.total,
-        better: (cur, ref) => cur < ref,
+        better: (cur, ref) => cur && (cur < ref),
       },
       {
         title: 'Inseminações por Parto: ',
-        value: [...this.curAnimal.insPerCalving].pop().value,
+        value: this.curAnimal.insPerCalving ? [...this.curAnimal.insPerCalving].pop().value: null,
         breed: this.globalMetrics?.insPerCalving[this.curAnimal.breed],
         total: this.globalMetrics?.insPerCalving.total,
-        better: (cur, ref) => cur < ref,
+        better: (cur, ref) => cur && (cur < ref),
       },
     ]
 
@@ -87,8 +87,8 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestr
       title: 'Intervalo entre Partos: ',
       dataSource: 'self',
       dataSourceType: 'evolutionChart',
-      chartLabels: [...this.curAnimal.calvingInterval].map(val => val.date),
-      chartDataSets: [{data: [...this.curAnimal.calvingInterval].map(val => val.value)}],
+      chartLabels: this.curAnimal.calvingInterval ? [...this.curAnimal.calvingInterval].map(val => val.date) : null,
+      chartDataSets: [{data: this.curAnimal.calvingInterval && [...this.curAnimal.calvingInterval].map(val => val.value)}],
       chartColors: [{backgroundColor: '#114B5F'}]
     })
 
