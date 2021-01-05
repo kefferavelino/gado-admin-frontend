@@ -157,8 +157,10 @@ export abstract class PaginatorService {
     var quer = `${this.query.path}\?`
 
     //sort options
-    if(query.field)
-      quer = quer + `&sort=${this.query.direction=='desc'?'-':''}${this.query.field}`
+    if(query.field){
+      let sortParam = query.field.split(" ").map(val => this.query.direction=='desc' ? `-${val}`: val).join(' ')
+      quer = quer + `&sort=${sortParam}`
+    }
 
     //initial filter
     if(query.initialFilter)

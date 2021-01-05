@@ -54,7 +54,7 @@ export class EventsComponent implements OnInit, OnDestroy {
       }
 
       else if (curUrl == 'calvings') {
-        if(!this.calvings.data) this.calvings.init('date', {limit: 20, direction: 'desc'})
+        if(!this.calvings.data) this.calvings.init('date calf.handlingId', {limit: 20, direction: 'desc'})
         //else this.calvings.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.calvings
         this.columns = calvingColumns
