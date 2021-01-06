@@ -15,9 +15,6 @@ import { DialogBoxComponent } from 'src/app/shared/dialog-box/dialog-box.compone
   ],
   declarations: [
   ],
-  entryComponents:[
-    DialogBoxComponent,
-  ],
   providers: [
     AuthService
   ]
