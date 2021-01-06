@@ -13,7 +13,7 @@ import { switchMap, map } from 'rxjs/operators';
 })
 export class AuthService {
 
-  user: Observable<firebase.User>;
+  user: Observable<any>;
 
   constructor(
     private afAuth: AngularFireAuth,
@@ -26,7 +26,6 @@ export class AuthService {
 
   login(email: string, password: string) {
     this.afAuth
-    .auth
     .signInWithEmailAndPassword(email, password)
     .then(value => {
       console.log('Nice, it worked!');
@@ -38,7 +37,7 @@ export class AuthService {
   }
 
   logout(){
-    this.afAuth.auth.signOut().then(() => {
+    this.afAuth.signOut().then(() => {
         this.router.navigate(['/login']);
     });
   }

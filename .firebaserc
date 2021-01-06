@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "gado-admin"
+  },
+  "targets": {
+    "gado-admin": {
+      "hosting": {
+        "gado-admin": [
+          "gado-admin"
+        ]
+      }
+    }
   }
 }
