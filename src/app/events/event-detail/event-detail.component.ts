@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy } from '@angular/core';
+import { OnInit, OnDestroy, Directive } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
@@ -19,6 +19,7 @@ import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
 
+@Directive()
 export class EventDetailComponent implements OnInit, OnDestroy {
 
   eventSubscription: Subscription
