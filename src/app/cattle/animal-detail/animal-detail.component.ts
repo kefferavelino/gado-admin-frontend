@@ -109,6 +109,10 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     if(this.curAnimal) this.curAnimal = undefined
   }
 
+  callFByName(functionName: string){
+    this[functionName]()
+  }
+
   exit(): void{
     if(history.state.list==='cattleActive'){
       this.router.navigate(['/cattle/active'])

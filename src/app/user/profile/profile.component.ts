@@ -43,6 +43,10 @@ export class ProfileComponent implements OnInit {
     })
   }
 
+  callFByName(functionName: string){
+    this[functionName]()
+  }
+
   refresh(){
     console.log('REFRESH')
     this.userService.getAllPictures(this.user.uid)

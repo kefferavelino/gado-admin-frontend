@@ -16,6 +16,10 @@ export class ConfigComponent implements OnInit {
   ngOnInit() {
   }
 
+  callFByName(functionName: string){
+    this[functionName]()
+  }
+
   refresh(){
     console.log('REFRESH')
   }

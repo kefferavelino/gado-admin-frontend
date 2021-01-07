@@ -80,6 +80,10 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     if(this.curAnimal) this.curAnimal = undefined
   }
 
+  callFByName(functionName: string){
+    this[functionName]()
+  }
+
   exit(): void{
     this.router.navigate(['cattle/sires'])
   }

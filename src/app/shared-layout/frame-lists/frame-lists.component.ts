@@ -8,7 +8,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 export class FrameListsComponent implements OnInit {
 
   @Input() buttons: any
-  @Output() action = new EventEmitter<any>()
+  @Output() action = new EventEmitter<string>()
 
   constructor() { }
 

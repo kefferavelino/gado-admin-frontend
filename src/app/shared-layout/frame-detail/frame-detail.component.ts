@@ -18,7 +18,7 @@ export class FrameDetailComponent implements OnInit {
     prev:string
   }
   @Input() inactive: boolean = false
-  @Output() action = new EventEmitter<any>()
+  @Output() action = new EventEmitter<string>()
 
   ngOnInit() {
 

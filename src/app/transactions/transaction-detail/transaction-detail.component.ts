@@ -99,6 +99,10 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     if(this.curTransaction) this.curTransaction = undefined
   }
 
+  callFByName(functionName: string){
+    this[functionName]()
+  }
+
   exit(): void{
       let curExitUrl: string = (this.curTransaction.type === 'SELL' ? 'sellings' : 'buyings')
       this.router.navigate([`/transactions/${curExitUrl}`])

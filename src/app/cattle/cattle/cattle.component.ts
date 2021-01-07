@@ -91,6 +91,10 @@ export class CattleComponent implements OnInit, OnDestroy {
     if(this.urlSubscription) this.urlSubscription.unsubscribe()
   }
 
+  callFByName(functionName: string){
+    this[functionName]()
+  }
+
   new(){
     if(this.list === this.sires) {
       this.animalDetail.initialData = {sex: 'M', type:'Sire', name:'Novo', breed: 'NE'};

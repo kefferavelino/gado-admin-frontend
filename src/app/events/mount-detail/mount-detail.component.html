@@ -1,7 +1,7 @@
 <gadm-frame-detail
   *ngIf="curEvent"
   [header]="'Monta dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
-  (action)="this[$event]()"
+  (action)="callFByName($event)"
   [nav]="nav"
   >
 

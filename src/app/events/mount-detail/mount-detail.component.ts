@@ -21,7 +21,7 @@ export class MountDetailComponent extends EventDetailComponent{
   //types from GlobalService
   mountTypes = this.global.mountTypes
   pregnancyCheck = this.global.pregnancyCheck
-
+  
   //eventForm definition
   eventForm = new FormGroup({
     _id : new FormControl(undefined),

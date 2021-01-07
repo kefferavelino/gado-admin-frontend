@@ -119,6 +119,10 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     if(this.curEvent) this.curEvent = undefined
   }
 
+  callFByName(functionName: string){
+    this[functionName]()
+  }
+
   refresh(initVal?: any): void{
     this.eventForm.reset()
     this.eventForm.patchValue(initVal || this.curEvent)

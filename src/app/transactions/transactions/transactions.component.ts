@@ -65,6 +65,10 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     if(this.urlSubscription) this.urlSubscription.unsubscribe()
   }
 
+  callFByName(functionName: string){
+    this[functionName]()
+  }
+
   new(){
     this.router.navigate(['transactions/transaction-detail/new'])
   }

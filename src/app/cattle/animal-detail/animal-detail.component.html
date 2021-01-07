@@ -2,7 +2,7 @@
 <gadm-frame-detail
   *ngIf="curAnimal"
   [header]="curAnimal.handlingId + ' (' + curAnimal.breed +')'"
-  (action)="this[$event]()"
+  (action)="callFByName($event)"
   [inactive]="!curAnimal.active"
   [nav]="nav"
   >
