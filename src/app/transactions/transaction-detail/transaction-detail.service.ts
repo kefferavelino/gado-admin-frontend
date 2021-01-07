@@ -6,6 +6,7 @@ import { map } from 'rxjs/operators'
 import { Transaction } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
+import * as moment from 'moment';
 
 import { API_URI } from 'src/environments/environment'
 
@@ -17,6 +18,7 @@ export class TransactionDetailService {
   private _initialData: any =
   {
     type: 'SELL',
+    date: moment().format('YYYY-MM-DD')
   }
 
   constructor(private http: HttpClient) { }

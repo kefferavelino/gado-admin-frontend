@@ -182,6 +182,17 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     this.filteredAnimalOption.splice(index, 1)
   }
 
+  navToAnimalbyIndex(index: number){
+    this.navToAnimal(this.cattle.at(index).value.animal)
+  }
+
+  navToAnimal(animal: Animal | undefined):string[]{
+    let nav:any
+    if(animal === null || !animal) return ['.'];
+    else nav = ['/cattle/animal-detail/', animal._id]
+    this.router.navigate(nav)
+  }
+
   private _manageFilteredOptions(index: number){
     this.filteredAnimalOption.push(this.cattle.at(this.cattle.value.length - 1).get('animal').valueChanges.pipe(
       debounceTime(500),
@@ -195,7 +206,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   displayFn = (animal: Animal | undefined) => {
     return animal
           // ? (animal.name ? animal.name : animal.id) + ' (' + animal.breed + ') ' + `- ${animal.age} anos`
-          ? `${animal.name} (${animal.breed}) | ${animal.sex} | ${this._calculateAge(animal.birth, this.curTransaction.date)} anos`
+          ? `${animal.name} (${animal.breed}) | ${animal.sex} | ${this._calculateAge(animal.birth, this.transactionForm.value.date)} anos`
           : undefined;
   }
 

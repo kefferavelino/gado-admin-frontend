@@ -63,7 +63,7 @@
                   {{dam.name}} ({{dam.breed}})
                 </mat-option>
               </mat-autocomplete>
-              <button class="main__btn" mat-button matSuffix mat-icon-button [routerLink]="['.']" >
+              <button class="main__btn" mat-button matSuffix mat-icon-button (click)="navToAnimalbyIndex(i)" >
                 <svg class="data--icon icon" matSuffix>
                   <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
                 </svg>
