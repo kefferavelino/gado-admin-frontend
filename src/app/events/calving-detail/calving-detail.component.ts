@@ -7,7 +7,6 @@ import { EventDetailComponent } from '../event-detail/event-detail.component'
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 import { Mount, Birth } from 'src/app/core/models/events.model'
-import { Animal } from 'src/app/core/models/animal.model'
 
 import * as moment from 'moment';
 
@@ -117,25 +116,27 @@ export class CalvingDetailComponent extends EventDetailComponent {
     ).subscribe(calf =>{
       if(this.isNew) this.newCalf(calf)
     })
-
   }
 
   ngOnDestroy(){
     this.eventFormSubscription.unsubscribe()
   }
 
-  refresh(): void{
+  refresh(initVal?: any): void{
     this.eventForm.reset()
-    this.eventForm.patchValue(this.curEvent)
+    this.eventForm.patchValue(initVal || this.curEvent)
     if(this.curEvent.dam)
       this.mountOptions = this.event.getAllMountsByDam(this.curEvent.dam._id)
 
   }
 
   save(): void {
-    //console.log(this.animalForm.value)
-    if(this.currentID === 'new') this.eventForm.get('calf').setValue(this.animalForm.value, {emitEvent: false})
-    //console.log(this.eventForm.value)
+    if(this.currentID === 'new') {
+      this.eventForm.get('calf').setValue(this.animalForm.value, {emitEvent: false})
+      // this.nextEvent = {
+      //   date: this.eventForm.value.date,
+      // }
+    }
     super.save()
   }
 
@@ -149,12 +150,12 @@ export class CalvingDetailComponent extends EventDetailComponent {
   }
 
   newCalf = (calf?: string) => {
-    this._patchAnimalByEvent(this.animalForm, this.eventForm)
+    this._patchAnimalByEvent()
     this.cattleModal.show()
   }
 
   newMount = (mount?: string) => {
-    this._patchMountByCalving(this.mountForm, this.eventForm)
+    this._patchMountByCalving()
     this.mountModal.show()
   }
 
@@ -167,24 +168,29 @@ export class CalvingDetailComponent extends EventDetailComponent {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.type} | ${event.sire.name}` : undefined;
   }
 
-  private _patchAnimalByEvent(animalForm: FormGroup, eventForm: FormGroup): void {
-    let patchValue = eventForm.value
+  private _patchAnimalByEvent(): void {
+    let patchValue = this.eventForm.getRawValue()
     patchValue._id = 'new'
-    if(patchValue.calf) patchValue.handlingId = patchValue.calf.padStart(6, "0")
-    if(patchValue.calf) patchValue.name = patchValue.calf.padStart(6, "0")
+    if(patchValue.calf) {
+      patchValue.handlingId = patchValue.calf.padStart(6, "0")
+      patchValue.name = patchValue.calf.padStart(6, "0")
+    }
     if(patchValue.date) patchValue.birth = patchValue.date
-    if(patchValue.sire) patchValue.sireType = patchValue.sire.type
+    if(patchValue.sire) {
+      patchValue.sireType = patchValue.sire.type
+      patchValue.breed = patchValue.sire.breed === 'NE' ? 'NE' : 'XX'
+    }
     if(patchValue.dam) patchValue.damType = patchValue.dam.type
 
-    animalForm.patchValue(patchValue)
+    this.animalForm.patchValue(patchValue)
   }
 
-  private _patchMountByCalving(mountForm: FormGroup, eventForm: FormGroup): void {
-    let patchValue = eventForm.value
+  private _patchMountByCalving(): void {
+    let patchValue = this.eventForm.getRawValue()
     patchValue.confirmed = true
     patchValue.type = 'MN'
-    if(moment(patchValue.date).isValid()) patchValue.date = moment(patchValue.date).subtract(283, 'days').format('YYYY-MM-DD')
-    mountForm.patchValue(patchValue)
+    if(moment(this.eventForm.value.date).isValid()) patchValue.date = moment(this.eventForm.value.date).subtract(283, 'days').format('YYYY-MM-DD')
+    this.mountForm.patchValue(patchValue)
   }
 
 

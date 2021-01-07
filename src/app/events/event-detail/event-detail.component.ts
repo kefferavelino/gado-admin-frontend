@@ -29,7 +29,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   currentID: string
   curEvent: BasicEvent
   curCollection: string
-  nextEvent: any
+  nextEvent: any = {}
 
   isNew: boolean
 
@@ -133,11 +133,8 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   }
 
   save(): void{
-    //create variable to update database based on animalForm values
     const updatedEvent = this._correctNullValues(this.eventForm.value)
-    //correct date values
-    //if(updatedEvent.date) updatedEvent.date = this._formatDate(updatedEvent.date)
-
+    this.nextEvent.date = this.eventForm.value.date ?? moment()
     const saveFn = this.currentID === 'new'
                   ? this.event.createEvent(this.curCollection, updatedEvent)
                   : this.event.updateEvent(this.curCollection, updatedEvent)

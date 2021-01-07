@@ -17,6 +17,7 @@ export class EventDetailService {
   private _initialData: any =
   {
     type: 'INS',
+    date: moment().format('YYYY-MM-DD')
   }
 
   constructor(private http: HttpClient) { }

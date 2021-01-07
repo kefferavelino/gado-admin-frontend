@@ -4,7 +4,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { EventDetailComponent } from '../event-detail/event-detail.component'
-import { Mount, Birth } from 'src/app/core/models/events.model'
+import { Birth } from 'src/app/core/models/events.model'
 
 import * as moment from 'moment';
 
@@ -21,12 +21,12 @@ export class MountDetailComponent extends EventDetailComponent{
   //types from GlobalService
   mountTypes = this.global.mountTypes
   pregnancyCheck = this.global.pregnancyCheck
-  
+
   //eventForm definition
   eventForm = new FormGroup({
     _id : new FormControl(undefined),
-    id : new FormControl(undefined),
-    date : new FormControl(undefined),
+    id : new FormControl('undefined'),
+    date : new FormControl(moment().format('YYYY-MM-DD')),
     dam : new FormControl(undefined),
     sire : new FormControl(undefined),
     type : new FormControl('INS'),
@@ -46,20 +46,19 @@ export class MountDetailComponent extends EventDetailComponent{
       startWith(''),
       switchMap(value => this.event.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
     );
+    console.log(this.eventForm.value)
   }
 
-  logE(event){
+  logE(event: any){
     console.log(event)
   }
 
   save(): void {
-    //console.log(this.animalForm.value)
     if(this.currentID === 'new') this.nextEvent = {
-      date: this.eventForm.value.date,
+      //date: this.eventForm.value.date,
       sire: this.eventForm.value.sire,
       type: 'INS'
     }
-    //console.log(this.eventForm.value)
     super.save()
   }
 

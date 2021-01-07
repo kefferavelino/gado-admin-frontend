@@ -54,13 +54,6 @@ export class DeathDetailComponent extends EventDetailComponent {
   ngOnDestroy(){
   }
 
-  refresh(): void{
-    this.eventForm.reset()
-    this.curEvent.age = this._roundAge(this.curEvent.age)
-    this.eventForm.patchValue(this.curEvent)
-  }
-
-
   private _roundAge(age: number){
     return Math.round(age*100)/100
   }
