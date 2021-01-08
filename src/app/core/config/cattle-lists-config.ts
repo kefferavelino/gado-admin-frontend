@@ -6,7 +6,6 @@ export const cattleToolbarButtons = [
     'icon': 'icon-plus',
     'action': 'new',
     'tooltip': 'Adicionar',
-    'disabled': true,
   },
   {
     'name': 'edit',

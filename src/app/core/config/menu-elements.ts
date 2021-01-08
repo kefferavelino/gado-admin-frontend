@@ -20,16 +20,16 @@ export const sideMenu = [
                 'open': false,
             },
             {
-                'name': 'Inativo',
+                'name': 'Arquivo',
                 'link': '/cattle/inactive',
                 'icon': 'icon-cattle-arq',
                 'chip': false,
                 'open': false,
             },
             {
-                'name': 'Reprodutores',
+                'name': 'Externo',
                 'link': '/cattle/sires',
-                'icon': 'icon-cattle-rep',
+                'icon': 'icon-cattle-ext',
                 'chip': false,
                 'open': false,
             }

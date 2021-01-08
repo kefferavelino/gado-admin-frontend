@@ -46,6 +46,7 @@ export class CattleComponent implements OnInit, OnDestroy {
 
   @ViewChild(FeaturedTableComponent, {static: false}) cattleList: FeaturedTableComponent
   @ViewChild('multiEditModal', {static: false}) multiEditModal: ModalComponent
+  @ViewChild('newModal', {static: false}) newModal: ModalComponent
 
   ngOnInit() {
 
@@ -101,8 +102,9 @@ export class CattleComponent implements OnInit, OnDestroy {
       this.router.navigate(['cattle/sire-detail/new'])
     }
     else {
-      this.animalDetail.initialData = {type:'Cattle', name:'Novo', breed: 'NE'};
-      this.router.navigate(['cattle/animal-detail/new'])
+      this.newModal.show()
+      //this.animalDetail.initialData = {type:'Cattle', name:'Novo', breed: 'NE'};
+      //this.router.navigate(['cattle/animal-detail/new'])
     }
   }
 
