@@ -9,17 +9,18 @@ import { LandingPageComponent } from 'src/app/unguarded/landing-page/landing-pag
 
 import { LoginComponent } from 'src/app/unguarded/login/login.component'
 
-import { canActivate, customClaims } from '@angular/fire/auth-guard';
+import { canActivate, customClaims, redirectUnauthorizedTo, redirectLoggedInTo } from '@angular/fire/auth-guard';
 
 //Auth Guards
 const redirectNonAdminToLogin = () => pipe(customClaims, map(claims => claims.hasOwnProperty('admin') || ['login']));
-
+const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['login']);
+const redirectLoggedInToDefault = () => redirectLoggedInTo(['']);
 //Routes
 const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
-    ...canActivate(redirectNonAdminToLogin),
+    ...canActivate(redirectUnauthorizedToLogin),
     children: [
       {path:'', redirectTo: 'dashboard', pathMatch: 'full'},
       {path:'dashboard', loadChildren: () => import('../dashboard/dashboard.module').then(m => m.DashboardModule)},
@@ -32,6 +33,7 @@ const routes: Routes = [
   {
     path: '',
     component: LandingPageComponent,
+    ...canActivate(redirectLoggedInToDefault),
     children: [
       {path:'', redirectTo: 'login', pathMatch: 'full'},
       {path:'login', component: LoginComponent}
