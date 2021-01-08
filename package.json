@@ -44,6 +44,7 @@
     "@angular/cli": "^11.0.6",
     "@angular/compiler-cli": "^11.0.6",
     "@types/chart.js": "^2.9.29",
+    "firebase-admin": "^9.4.2",
     "firebase-tools": "^9.1.1",
     "jasmine-core": "~3.6.0",
     "jasmine-spec-reporter": "^6.0.0",

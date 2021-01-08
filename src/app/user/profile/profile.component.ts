@@ -28,6 +28,7 @@ export class ProfileComponent implements OnInit {
     email: new FormControl(undefined, Validators.required),
     photoURL: new FormControl(undefined),
     role: new FormControl(undefined, Validators.required),
+    properties: new FormControl(undefined)
   })
 
   @ViewChild('uploadModal', {static: false}) uploadModal: ModalComponent

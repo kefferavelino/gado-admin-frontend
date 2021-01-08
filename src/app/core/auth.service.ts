@@ -7,6 +7,8 @@ import { AngularFirestore, AngularFirestoreDocument } from '@angular/fire/firest
 import { Observable, of } from 'rxjs';
 import { switchMap, map } from 'rxjs/operators';
 
+import { MessagingService } from 'src/app/core/services/messaging.service'
+
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +21,7 @@ export class AuthService {
     private afAuth: AngularFireAuth,
     private afs: AngularFirestore,
     private router: Router,
+    private message: MessagingService,
   ) {
       this.user = this.afAuth.authState
     }
@@ -33,6 +36,7 @@ export class AuthService {
     })
     .catch(err => {
       console.log('Something went wrong:',err.message);
+      this.message.error(`Erro: ${err.message}`,'Não deu certo')
     });
   }
 

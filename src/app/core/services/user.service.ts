@@ -29,7 +29,7 @@ export class UserService {
 
   getUserByUid(uid: string): Observable<User>{
     return this.afs.doc<User>(`users/${uid}`).valueChanges().pipe(
-      map(curUser => {return {uid: uid, ...curUser}})
+      map(curUser => {console.log(curUser); return {uid: uid, ...curUser}})
     )
   }
 

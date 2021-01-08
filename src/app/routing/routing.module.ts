@@ -1,19 +1,25 @@
 import { NgModule } from '@angular/core';
-
 import { Routes, RouterModule } from '@angular/router';
+
+import { pipe } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
 
 import { LayoutComponent } from 'src/app/layout/layout/layout.component'
 import { LandingPageComponent } from 'src/app/unguarded/landing-page/landing-page.component'
 
 import { LoginComponent } from 'src/app/unguarded/login/login.component'
 
-import { AuthGuardService } from 'src/app/core/auth-guard.service';
+import { canActivate, customClaims } from '@angular/fire/auth-guard';
 
+//Auth Guards
+const redirectNonAdminToLogin = () => pipe(customClaims, map(claims => claims.hasOwnProperty('admin') || ['login']));
+
+//Routes
 const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
-    canActivate: [AuthGuardService],
+    ...canActivate(redirectNonAdminToLogin),
     children: [
       {path:'', redirectTo: 'dashboard', pathMatch: 'full'},
       {path:'dashboard', loadChildren: () => import('../dashboard/dashboard.module').then(m => m.DashboardModule)},
