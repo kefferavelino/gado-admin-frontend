@@ -1,6 +1,6 @@
 {
   "name": "gado-admin",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -8,7 +8,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "deploy": "ng build --prod && firebase deploy --only hosting"
+    "deploy": "ng build --prod && firebase deploy --only hosting:gado-admin"
   },
   "private": true,
   "dependencies": {
