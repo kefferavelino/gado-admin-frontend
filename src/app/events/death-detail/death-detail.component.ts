@@ -32,6 +32,7 @@ export class DeathDetailComponent extends EventDetailComponent {
     dead : new FormControl(undefined),
     cause : new FormControl(undefined),
     age : new FormControl(undefined),
+    property: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
 

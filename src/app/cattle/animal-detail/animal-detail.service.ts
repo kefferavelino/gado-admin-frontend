@@ -4,6 +4,8 @@ import { Observable, of } from 'rxjs'
 import { shareReplay, map } from 'rxjs/operators'
 import * as moment from 'moment';
 
+import { FarmService } from 'src/app/core/services/farm.service';
+
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
 
@@ -19,10 +21,12 @@ export class AnimalDetailService {
   private _initialData: any =
   {
     brand: 'AA',
-    breeder: 'Fazenda Diamante'
+    breeder: 'Fazenda Diamante',
+    property: this.farmService.activeFarm.uid,
   }
 
   constructor(private http: HttpClient,
+              private farmService: FarmService,
               private fb: FbStorageService) { }
 
     set initialData(data: any){

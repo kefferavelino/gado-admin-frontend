@@ -35,7 +35,7 @@ export class UserMenuComponent implements OnInit {
 
   ngOnInit() {
     this.currentUser = userFake;
-    this.userService.user.subscribe(user => this.user = user)
+    this.user = this.userService.user
   }
 
   closeMenu() {

@@ -32,6 +32,7 @@ export class MountDetailComponent extends EventDetailComponent{
     type : new FormControl('INS'),
     confirmed : new FormControl(undefined),
     calving: new FormControl(undefined),
+    property: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
 

@@ -51,6 +51,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
     active: new FormControl(true, Validators.required),
     entry: new FormControl(undefined),
     exit: new FormControl(undefined),
+    property: new FormControl(undefined),
     obs: new FormControl(undefined),
     type: new FormControl('Cattle', Validators.required),
     sisbov: new FormGroup({
@@ -67,6 +68,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
     sire : new FormControl(undefined),
     type : new FormControl(undefined),
     confirmed : new FormControl(undefined),
+    property: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
 
@@ -80,6 +82,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
     calf : new FormControl(undefined),
     mount: new FormControl(undefined),
     gestation: new FormControl(0),
+    property: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
 

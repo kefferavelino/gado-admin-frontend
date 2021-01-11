@@ -2,11 +2,9 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router'
 
 import { AngularFireAuth } from '@angular/fire/auth';
-import { AngularFirestore, AngularFirestoreDocument } from '@angular/fire/firestore';
+import { AngularFirestore } from '@angular/fire/firestore';
 
-import { Observable, of } from 'rxjs';
-import { switchMap, map } from 'rxjs/operators';
-
+import { Observable } from 'rxjs';
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 

@@ -73,7 +73,8 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     sisbov: new FormGroup({
       id: new FormControl(undefined),
       date: new FormControl(undefined),
-    })
+    }),
+    property: new FormControl(undefined),
   })
 
   list: PaginatorService

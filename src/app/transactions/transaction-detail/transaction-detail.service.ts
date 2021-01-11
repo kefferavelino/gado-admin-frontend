@@ -3,10 +3,11 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
+import * as moment from 'moment';
+
+import { FarmService } from 'src/app/core/services/farm.service';
 import { Transaction } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
-
-import * as moment from 'moment';
 
 import { API_URI } from 'src/environments/environment'
 
@@ -18,10 +19,12 @@ export class TransactionDetailService {
   private _initialData: any =
   {
     type: 'SELL',
-    date: moment().format('YYYY-MM-DD')
+    date: moment().format('YYYY-MM-DD'),
+    property: this.farmService.activeFarm.uid,
   }
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,
+              private farmService: FarmService) { }
 
   set initialData(data: any){
     this._initialData = {...this._initialData, ...data}

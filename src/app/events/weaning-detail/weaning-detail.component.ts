@@ -19,6 +19,7 @@ export class WeaningDetailComponent extends EventDetailComponent {
     date : new FormControl(undefined),
     dam : new FormControl(undefined),
     calf : new FormControl(undefined),
+    property: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
 

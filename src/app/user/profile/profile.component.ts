@@ -38,10 +38,8 @@ export class ProfileComponent implements OnInit {
               private ng2ImgMaxService: Ng2ImgMaxService) { }
 
   ngOnInit() {
-    this.userService.user.subscribe(user => {
-      this.user = user
-      this.userForm.setValue(user)
-    })
+      this.user = this.userService.user
+      this.userForm.setValue(this.user)
   }
 
   callFByName(functionName: string){

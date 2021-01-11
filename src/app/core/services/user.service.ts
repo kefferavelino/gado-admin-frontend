@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { AngularFirestore, AngularFirestoreDocument } from '@angular/fire/firestore';
+import { AngularFirestore } from '@angular/fire/firestore';
 
 import { AngularFireStorage } from '@angular/fire/storage';
-import { Observable, combineLatest, of } from 'rxjs';
+import { Observable, BehaviorSubject } from 'rxjs';
 import { map, mergeMap, finalize } from 'rxjs/operators';
 
 import { AuthService} from '../auth.service'
@@ -14,22 +14,26 @@ import { User } from '../models/user.model'
 })
 export class UserService {
 
-  constructor(private auth: AuthService,
-              private afs: AngularFirestore,
+  private _user = new BehaviorSubject(undefined)
+
+  constructor(private afs: AngularFirestore,
               private storage: AngularFireStorage) { }
 
-  get user(): Observable<User>{
-     let uid = this.auth.user.pipe(map(user => user ? user.uid : null))
-     return uid.pipe(
-       mergeMap(uid => {
-         return this.getUserByUid(uid)
-       })
-     )
+  setUser(user: User) {
+    this._user.next(user)
+  }
+
+  get user(): User {
+    return this._user.value
+  }
+
+  initializeUser(uid: string){
+    this.getUserByUid(uid).subscribe(user => this._user.next(user))
   }
 
   getUserByUid(uid: string): Observable<User>{
     return this.afs.doc<User>(`users/${uid}`).valueChanges().pipe(
-      map(curUser => {console.log(curUser); return {uid: uid, ...curUser}})
+      map(curUser => {return {uid: uid, ...curUser}})
     )
   }
 
@@ -56,11 +60,5 @@ export class UserService {
   getAllPictures(uid: string){
   }
 
-
-
-  // getProfileUrl(uid: string): Observable<string>{
-  //   const ref = this.storage.ref(`users/${uid}/profile.jpg`);
-  //   return ref.getDownloadURL();
-  // }
 
 }

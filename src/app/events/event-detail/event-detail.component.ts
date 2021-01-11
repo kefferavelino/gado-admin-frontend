@@ -2,12 +2,13 @@ import { OnInit, OnDestroy, Directive } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
-import { switchMap, startWith, debounceTime, distinctUntilChanged, tap, take } from 'rxjs/operators';
+import { mergeMap, switchMap, startWith, debounceTime, distinctUntilChanged, tap, take } from 'rxjs/operators';
 
 
 import { BasicEvent } from 'src/app/core/models/events.model'
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
+import { FarmService } from 'src/app/core/services/farm.service';
 import { PaginatorService } from '../../core/services/paginator.service'
 import { CalvingsService } from '../calvings.service'
 import { MountsService } from '../mounts.service'
@@ -47,6 +48,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     type : new FormControl(undefined),
     confirmed : new FormControl(undefined),
     calving: new FormControl(undefined),
+    property: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
 
@@ -58,7 +60,8 @@ export class EventDetailComponent implements OnInit, OnDestroy {
 
   list: PaginatorService
 
-  constructor(private mounts: MountsService,
+  constructor(private farm: FarmService,
+              private mounts: MountsService,
               private calvings: CalvingsService,
               private weanings: WeaningsService,
               private deaths: DeathsService,

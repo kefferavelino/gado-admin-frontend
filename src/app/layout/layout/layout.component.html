@@ -1,13 +1,13 @@
-<div class="container" scrollable (scrollPosition)="layoutService.scrollHandler($event)">
+<div class="container" scrollable (scrollPosition)="layoutService.scrollHandler($event)" *ngIf="setUpReady">
   <!-- <perfect-scrollbar class="constainer__scrollbar"> -->
     <div class="home">
 
-      <gadm-header class="home__header" [class.open]="sidebar.sidebarShown"></gadm-header>
+      <gadm-header class="home__header" [class.open]="sidebar?.sidebarShown"></gadm-header>
 
-      <gadm-sidebar class="home__sidebar" [class.open]="sidebar.sidebarShown"></gadm-sidebar>
+      <gadm-sidebar class="home__sidebar" [class.open]="sidebar?.sidebarShown"></gadm-sidebar>
 
 
-      <main class="home__main" [class.open]="sidebar.sidebarShown">
+      <main class="home__main" [class.open]="sidebar?.sidebarShown">
           <router-outlet class="home__main-content"></router-outlet>
       </main>
 

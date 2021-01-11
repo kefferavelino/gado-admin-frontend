@@ -53,6 +53,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     cattle: new FormArray ([]),
     total: new FormControl(undefined),
     lotSize: new FormControl(undefined),
+    property: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
 
