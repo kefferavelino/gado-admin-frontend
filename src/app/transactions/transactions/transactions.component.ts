@@ -70,7 +70,8 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   new(){
-    this.router.navigate(['transactions/transaction-detail/new'])
+    const type = this.list === this.sellings ? 'selling' : 'buying'
+    this.router.navigate([`transactions/transaction-detail/new/${type}`])
   }
 
   navDetail(transaction: Transaction){

@@ -28,6 +28,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   formSubscription: Subscription
 
   currentID: string
+  currentType: string
   curTransaction: any
 
   nextTransaction: any
@@ -48,7 +49,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     id : new FormControl(undefined),
     date : new FormControl(undefined, Validators.required),
     counterpart : new FormControl(undefined, Validators.required),
-    type : new FormControl('SELL', Validators.required),
+    type : new FormControl(undefined, Validators.required),
     transactionValue : new FormControl(undefined),
     cattle: new FormArray ([]),
     total: new FormControl(undefined),
@@ -72,11 +73,15 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     this.list = this[history.state.list] ?? this['sellings']
     // gets current transaction info by url-param
     this.paramSubscription = this.route.params.pipe(
-      tap(params => this.currentID = params.id),
+      tap(params => {
+        this.currentID = params.id
+        this.currentType = params.type === 'buying' ? 'BUY' : 'SELL'
+      }),
       switchMap(params => combineLatest(this.transaction.getTransactionById(params.id), this.list.getNav(params.id)))
     ).subscribe(([transaction,nav]) => {
       this.nav = nav
       this.curTransaction = transaction
+      this.curTransaction.type = this.currentType
       this.refresh()
     })
 
@@ -123,8 +128,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
     //create variable to update database based on animalForm values
     var updatedTransaction = this._correctNullValues(this.transactionForm.value)
-    //correct date values
-    //if(updatedTransaction.date) updatedTransaction.date = this._formatDate(updatedTransaction.date)
 
     if(!updatedTransaction.type) updatedTransaction.type = 'SELL'
     console.log(updatedTransaction)

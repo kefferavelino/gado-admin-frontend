@@ -9,7 +9,7 @@ const routes: Routes = [
   {path: '', redirectTo: 'sellings', pathMatch: 'full'},
   {path:'sellings', component: TransactionsComponent},
   {path:'buyings', component: TransactionsComponent},
-  {path:'transaction-detail/:id', component: TransactionDetailComponent},
+  {path:'transaction-detail/:id/:type', component: TransactionDetailComponent},
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],

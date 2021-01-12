@@ -27,7 +27,7 @@ export class TransactionDetailService {
   constructor(private http: HttpClient,
               private farmService: FarmService) { }
 
-  set initialData(data: any){
+  setInitialData(data: any){
     this._initialData = {...this._initialData, ...data}
   }
 
