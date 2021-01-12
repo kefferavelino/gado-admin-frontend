@@ -11,8 +11,6 @@ export class MultiEditComponent implements OnInit {
 
   constructor() { }
 
-
-
   ngOnInit() {
     //console.log(this.selection)
   }

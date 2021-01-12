@@ -1,0 +1,58 @@
+@import 'variables';
+@import 'mixins';
+
+.add-options {
+
+  &__body {
+    background-color: $color-white;
+    // position: absolute;
+    // top: calc(#{$header-h} - 1rem);
+    // right: 2.5rem;
+    // min-width: 25rem;
+    // box-shadow: $shadow-elevation-8;
+    // z-index: 5;
+    //
+    // transform: scale(0);
+    // transform-origin: top right;
+    // visibility: hidden;
+    //
+    // transition: all .4s $aceleration-1;
+    //
+    // &.open {
+    //   transform: scale(1);
+    //   visibility: visible;
+    // }
+  }
+
+  &__options {
+
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    transition: all .2s;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-grey-light-2;
+    }
+  }
+
+  &__name {
+    flex:1;
+    font-size: 2rem;
+  }
+
+  &__icon {
+    height: 3rem;
+    width: 3rem;
+  }
+
+  &__option-logout{
+    margin-top: 3rem;
+    border-top: $border-light;
+    background-color: $color-grey-light-1;
+  }
+}

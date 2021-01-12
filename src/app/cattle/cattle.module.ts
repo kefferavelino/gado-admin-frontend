@@ -20,6 +20,7 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { AnimalBirthComponent } from './animal-detail/animal-birth/animal-birth.component';
 import { AnimalPedigreeComponent } from './animal-detail/animal-pedigree/animal-pedigree.component';
 import { MultiEditComponent } from './cattle/multi-edit/multi-edit.component';
+import { AddOptionsComponent } from './cattle/add-options/add-options.component';
 
 @NgModule({
   imports: [
@@ -40,7 +41,8 @@ import { MultiEditComponent } from './cattle/multi-edit/multi-edit.component';
     AnimalBasicsComponent,
     AnimalBirthComponent,
     AnimalPedigreeComponent,
-    MultiEditComponent
+    MultiEditComponent,
+    AddOptionsComponent
   ],
   exports: [
     AnimalMainComponent,
