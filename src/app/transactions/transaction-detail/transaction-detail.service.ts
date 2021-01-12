@@ -22,6 +22,7 @@ export class TransactionDetailService {
     date: moment().format('YYYY-MM-DD'),
     property: this.farmService.activeFarm.uid,
   }
+  private queryProperties = this.farmService.visibleFarms.join(',')
 
   constructor(private http: HttpClient,
               private farmService: FarmService) { }
@@ -54,7 +55,7 @@ export class TransactionDetailService {
 
   getAnimalOptions(filter: string, additional: Animal[] = []): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?filter=${filter}`).pipe(
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?properties=${this.queryProperties}&filter=${filter}`).pipe(
         map(options => [...options, ...additional.filter(animal => {
           //filter additional cattle that matches filter
           if(!animal) return false

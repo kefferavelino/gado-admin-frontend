@@ -22,6 +22,7 @@ export class EventDetailService {
     date: moment().format('YYYY-MM-DD'),
     property: this.farmService.activeFarm.uid,
   }
+  private queryProperties = this.farmService.visibleFarms.join(',')
 
   constructor(private http: HttpClient,
               private farmService: FarmService) { }
@@ -53,31 +54,31 @@ export class EventDetailService {
   }
 
   getAllDams(): Observable<Animal[]>{
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?properties=${this.queryProperties}`)
   }
 
   getFilteredDams(filter: string, date: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?filter=${filter}&date=${date}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?properties=${this.queryProperties}&filter=${filter}&date=${date}`)
   }
 
   getFilteredCows(filter: string, date: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/cows?filter=${filter}&date=${date}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/cows?properties=${this.queryProperties}&filter=${filter}&date=${date}`)
   }
 
   getFilteredActive(filter: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?filter=${filter}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?properties=${this.queryProperties}&filter=${filter}`)
   }
 
   getAllSires(): Observable<Animal[]>{
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?properties=${this.queryProperties}`)
   }
 
   getFilteredSires(filter: string, date: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?filter=${filter}&date=${date}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?properties=${this.queryProperties}&filter=${filter}&date=${date}`)
   }
 
   getAnimalById(id: string): Observable<Animal>{

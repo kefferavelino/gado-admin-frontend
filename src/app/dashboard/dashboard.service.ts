@@ -8,6 +8,8 @@ import * as moment from 'moment'
 
 import { CattleInfoMetricsData } from '../core/models/cattle-info.model'
 
+import { FarmService } from 'src/app/core/services/farm.service';
+
 import { API_URI } from 'src/environments/environment'
 
 @Injectable({
@@ -25,8 +27,11 @@ export class DashboardService {
     color5: '#F3E9D2',
     color0: '#222d32',
   }
+  private queryProperties = this.farmService.visibleFarms.join(',')
 
-  constructor(private http: HttpClient) { }
+
+  constructor(private http: HttpClient,
+              private farmService: FarmService) { }
 
   public updatedMarketInfo =  marketInfo.map((info, i) => {
     info.value = this.getCommodityPrice(info.dataSource).pipe(map(res => res.price), shareReplay(1))
@@ -108,7 +113,7 @@ export class DashboardService {
 
   getMetrics(dataType:string, date?: string): Observable<any>{
     date = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}metrics/${dataType}?date=${date}`).pipe(retry(3), shareReplay(1))
+    return this.http.get(`${API_URI}metrics/${dataType}?properties=${this.queryProperties}&date=${date}`).pipe(retry(3), shareReplay(1))
   }
 
   getCharts(dataType:string, date?: string, summarizeBy?:string, span?: string, granularity?:number): Observable<any>{
@@ -116,7 +121,7 @@ export class DashboardService {
     span = span ?? '1 month'
     granularity = granularity ?? 10
     return summarizeBy
-    ? this.http.get(`${API_URI}charts/${dataType}?date=${date}&summarize=${summarizeBy}`).pipe(
+    ? this.http.get(`${API_URI}charts/${dataType}?properties=${this.queryProperties}&date=${date}&summarize=${summarizeBy}`).pipe(
       retry(3),
       map((chart:any) => {
         const {total, ...summaryChart} = chart
@@ -125,7 +130,7 @@ export class DashboardService {
       shareReplay(1),
 
     )
-    : this.http.get(`${API_URI}charts/${dataType}?date=${date}&span=${span}`).pipe(retry(3), shareReplay(1))
+    : this.http.get(`${API_URI}charts/${dataType}?properties=${this.queryProperties}&date=${date}&span=${span}`).pipe(retry(3), shareReplay(1))
 
 
   }

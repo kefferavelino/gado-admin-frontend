@@ -17,6 +17,7 @@ export class FarmService {
 
   private _farms = new BehaviorSubject(undefined)
   private _activeFarm = new BehaviorSubject(undefined)
+  private _visibleFarms = new BehaviorSubject(undefined)
 
   constructor(private user: UserService,
               private afs: AngularFirestore,
@@ -37,9 +38,17 @@ export class FarmService {
   setFarms(farms: Farm[]){
     this._farms.next(farms)
   }
+  get visibleFarms(): string[]{
+    return this._visibleFarms.value
+  }
+
+  setVisibleFarms(visibleFarms: string[]){
+    this._visibleFarms.next(visibleFarms)
+  }
 
   initializeFarms(farms){
     this.setActiveFarm(farms[0])
+    this.setVisibleFarms(farms.map(farm => farm.uid))
     this.setFarms(farms)
   }
 
