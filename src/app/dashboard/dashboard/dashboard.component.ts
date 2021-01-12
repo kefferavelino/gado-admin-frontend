@@ -19,8 +19,6 @@ export class DashboardComponent implements OnInit, OnChanges {
               private farm: FarmService) { }
 
   ngOnInit() {
-    console.log(this.farm.activeFarm)
-    console.log(this.farm.farms)
     this.dashboardItems= this.dashboard.updatedDashboard
     this.marketInfo = this.dashboard.updatedMarketInfo
   }
