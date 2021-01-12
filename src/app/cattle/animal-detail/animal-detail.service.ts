@@ -36,7 +36,7 @@ export class AnimalDetailService {
 
     getAnimal(animalList: string, id: string): Observable<Animal>{
       if(id === 'new') return of(<Animal>this._initialData)
-      return this.http.get<Animal>(`${API_URI}${animalList}/${id}?populate=dam&populate=sire&populate=weaning&populate=entry&populate=exit&populate=calvings&populate=mounts`)
+      return this.http.get<Animal>(`${API_URI}${animalList}/${id}?properties=${this.queryProperties}&populate=dam&populate=sire&populate=weaning&populate=entry&populate=exit&populate=calvings&populate=mounts`)
       .pipe(
         map(animal => {
           animal.age = this._calculateAge(animal.birth, animal.exit?.date)
@@ -46,16 +46,16 @@ export class AnimalDetailService {
     }
 
     getAnimalEvents(animalList: string, id: string): Observable<BasicEvent[]>{
-      return this.http.get<BasicEvent[]>(`${API_URI}${animalList}/${id}/events`)
+      return this.http.get<BasicEvent[]>(`${API_URI}${animalList}/${id}/events?properties=${this.queryProperties}`)
     }
 
     getAnimalPedigree(animalList: string, id: string): Observable<any>{
-      return this.http.get(`${API_URI}${animalList}/${id}/pedigree`)
+      return this.http.get(`${API_URI}${animalList}/${id}/pedigree?properties=${this.queryProperties}`)
     }
 
     getNav(animalList: string, id: string): Observable<any>{
       if(id === 'new') return of({})
-      return this.http.get(`${API_URI}${animalList}/${id}/nav`)
+      return this.http.get(`${API_URI}${animalList}/${id}/nav?properties=${this.queryProperties}`)
     }
 
     getAllDams(): Observable<Animal[]>{

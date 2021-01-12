@@ -33,12 +33,12 @@ export class TransactionDetailService {
 
   getTransactionById(id: string): Observable<Transaction>{
     if(id === 'new') return of(this._initialData)
-    return this.http.get<Transaction>(`${API_URI}transactions/${id}?populate=cattle.animal,handlingId name breed birth age sex`)
+    return this.http.get<Transaction>(`${API_URI}transactions/${id}?properties=${this.queryProperties}&populate=cattle.animal,handlingId name breed birth age sex`)
   }
 
   getNav(id: string): Observable<any>{
     if(id === 'new') return of({})
-    return this.http.get(`${API_URI}transactions/${id}/nav`)
+    return this.http.get(`${API_URI}transactions/${id}/nav?properties=${this.queryProperties}`)
   }
 
   updateTransaction(transaction: Transaction): Observable<any>{

@@ -33,12 +33,12 @@ export class EventDetailService {
 
   getEvent(eventList: string, id: string): Observable<any>{
     if(id === 'new') return of(this._initialData)
-    return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
+    return this.http.get(`${API_URI}${eventList}/${id}?properties=${this.queryProperties}&populate=calving&populate=mount`)
   }
 
   getNav(eventList: string, id: string): Observable<any>{
     if(id === 'new') return of({})
-    return this.http.get(`${API_URI}${eventList}/${id}/nav`)
+    return this.http.get(`${API_URI}${eventList}/${id}/nav?properties=${this.queryProperties}`)
   }
 
   updateEvent(eventList: string, event: BasicEvent): Observable<any>{
@@ -82,12 +82,12 @@ export class EventDetailService {
   }
 
   getAnimalById(id: string): Observable<Animal>{
-    return this.http.get<Animal>(`${API_URI}/cattle/${id}`).pipe(
+    return this.http.get<Animal>(`${API_URI}/cattle/${id}?properties=${this.queryProperties}`).pipe(
     )
   }
 
   getAllMountsByDam(damId: string): Observable<Mount[]>{
-    return this.http.get<any[]>(`${API_URI}cattle/${damId}/events`).pipe(
+    return this.http.get<any[]>(`${API_URI}cattle/${damId}/events?properties=${this.queryProperties}`).pipe(
       map(events => {
         return events.filter(event => event.event === 'mountDam').sort((a,b) => -a.date.localeCompare(b.date))
       })
