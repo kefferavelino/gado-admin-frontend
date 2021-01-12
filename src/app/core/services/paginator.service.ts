@@ -20,6 +20,7 @@ import { HttpClient } from '@angular/common/http';
 
 import { Observable, BehaviorSubject, Subject, of } from 'rxjs';
 import { shareReplay, share, scan, take, tap, startWith, switchMap, map} from 'rxjs/operators'
+import { FarmService } from 'src/app/core/services/farm.service';
 import { API_URI } from '../../../environments/environment'
 
 // @Injectable({
@@ -42,8 +43,10 @@ export abstract class PaginatorService {
   public done: Observable<boolean> = this._done.asObservable()
   public loading: Observable<boolean> = this._loading.asObservable()
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient,
+              private farmService: FarmService) { }
+
+  private queryProperties = this.farmService.visibleFarms.join(',')
 
   get name(){
     return 'paginator'
@@ -170,6 +173,8 @@ export abstract class PaginatorService {
     for(let filter of query.filters){
       quer = quer + `&${filter.fieldPath}${filter.opStr}=${filter.value}`
     }
+
+    quer = quer + `&property__in=${this.queryProperties}`
 
     if(query.select)
     quer = quer + `&select=${this.query.select}`

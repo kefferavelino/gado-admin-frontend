@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 import { CattleService } from './cattle.service'
+import { FarmService } from 'src/app/core/services/farm.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,8 +11,9 @@ import { CattleService } from './cattle.service'
 
 export class CattleActiveService extends CattleService {
 
-  constructor(http: HttpClient) {
-    super(http)
+  constructor(http: HttpClient,
+              farmService: FarmService) {
+    super(http, farmService)
   }
 
   get name(){
