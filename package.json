@@ -1,6 +1,6 @@
 {
-  "name": "gado-admin",
-  "version": "2.0.0",
+  "name": "gado-admin-frontend",
+  "version": "2.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -57,5 +57,17 @@
     "ts-node": "^9.1.1",
     "tslint": "~6.1.0",
     "typescript": "^4.0.5"
-  }
+  },
+  "description": "This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 6.0.8.",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kefferavelino/gado-admin-frontend.git"
+  },
+  "author": "Roberto Keffer Avelino Neto",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kefferavelino/gado-admin-frontend/issues"
+  },
+  "homepage": "https://github.com/kefferavelino/gado-admin-frontend#readme"
 }
