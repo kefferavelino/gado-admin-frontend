@@ -52,11 +52,37 @@
     height: 4rem;
   }
 
-  &__add-icon{
-    fill: $color-0;
+}
+
+.cropper{
+  &__container{
+    padding: 2rem;
+    height: 100%;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    min-height: 0;
   }
 
-  &__delete-icon{
-    fill: red;
+  &__toolbar{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
+
+  &__img{
+    height: 100%;
+  }
+
+  &__btn{
+    padding: .5rem;
+    width: 4rem;
+    height: 4rem;
+  }
+
 }
+
+::ng-deep .red .icon{
+    fill: red
+  }

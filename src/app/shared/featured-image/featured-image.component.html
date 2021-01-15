@@ -3,12 +3,10 @@
     <img class="image__img" [src]="images[0]" >
   </button>
 
-  <button class="image__edit-btn btn btn-rnd" (click)="fileInput.click()">
-    <svg class="image__edit-icon icon">
-      <svg:use xlink:href="/assets/svg/sprites.svg#icon-add_a_photo"></svg:use>
-    </svg>
-  </button>
-  <input hidden (change)="_uploadImage($event)" #fileInput type="file" id="file" accept="image/*" >
+  <gadm-btn-icon icon="add_a_photo" class="image__edit-btn" (click)="fileInput.click()"></gadm-btn-icon>
+
+  <input hidden (change)="fileChangeEvent($event)" #fileInput type="file" id="file" accept="image/*" >
+
 </div>
 
 <gadm-modal #imgModal title="Imagens" width="80%">
@@ -16,16 +14,8 @@
   <div class="slideshow__container">
 
     <div class="slideshow__toolbar">
-      <button (click)="fileInput.click()" class="slideshow__btn btn btn-rnd">
-        <svg class="slideshow__add-icon icon">
-          <svg:use xlink:href="/assets/svg/sprites.svg#icon-add_a_photo"></svg:use>
-        </svg>
-      </button>
-      <button (click)="_deleteImage()" class="slideshow__btn btn btn-rnd">
-        <svg class="slideshow__delete-icon icon">
-          <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
-        </svg>
-      </button>
+      <gadm-btn-icon icon="add_a_photo" class="slideshow__btn" (click)="fileInput.click()"></gadm-btn-icon>
+      <gadm-btn-icon icon="delete_forever" class="slideshow__btn red" (click)="_deleteImage()"></gadm-btn-icon>
     </div>
 
     <gadm-slideshow
@@ -34,6 +24,44 @@
       [imageUrls]="images"
       >
     </gadm-slideshow>
+
+  </div>
+</gadm-modal>
+
+<gadm-modal #newImgModal title="Adicionar Imagem" width="80%">
+
+  <div class="cropper__container">
+
+    <div class="cropper__toolbar">
+      <gadm-btn-icon icon="zoom_in" class="cropper__btn" (click)="zoomIn()"></gadm-btn-icon>
+      <gadm-btn-icon icon="zoom_out" class="cropper__btn" (click)="zoomOut()" ></gadm-btn-icon>
+      <gadm-btn-icon icon="zoom_out_map" class="cropper__btn" (click)="resetImage()" ></gadm-btn-icon>
+      <gadm-btn-icon icon="rotate_left" class="cropper__btn" (click)="rotateLeft()" ></gadm-btn-icon>
+      <gadm-btn-icon icon="rotate_right" class="cropper__btn" (click)="rotateRight()" ></gadm-btn-icon>
+      <gadm-btn-icon icon="arrows-v" class="cropper__btn" (click)="flipVertical()" ></gadm-btn-icon>
+      <gadm-btn-icon icon="arrows-h" class="cropper__btn" (click)="flipHorizontal()" ></gadm-btn-icon>
+      <gadm-btn-icon icon="save" class="cropper__btn" (click)="_uploadImage()"></gadm-btn-icon>
+    </div>
+
+    <image-cropper
+      class="cropper__img"
+      [imageChangedEvent]="imageChangedEvent"
+      [maintainAspectRatio]="false"
+      [aspectRatio]="4 / 3"
+      [resizeToWidth]="256"
+      [cropperMinWidth]="128"
+      [onlyScaleDown]="true"
+      [roundCropper]="false"
+      [canvasRotation]="canvasRotation"
+      [transform]="transform"
+      [alignImage]="'left'"
+      [style.display]="showCropper ? null : 'none'"
+      format="png"
+      (imageCropped)="imageCropped($event)"
+      (imageLoaded)="imageLoaded()"
+      (cropperReady)="cropperReady($event)"
+      (loadImageFailed)="loadImageFailed()"
+  ></image-cropper>
 
   </div>
 </gadm-modal>

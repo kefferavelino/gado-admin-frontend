@@ -8,6 +8,7 @@
   transition: all .2s $aceleration-1;
   border-radius: 2px;
   border-top: 3px solid $color-1;
+  height:100%;
 
   @media only screen and (max-width: $bp-3){
     padding: 0 0.5rem 1rem 0.5rem;
@@ -50,6 +51,7 @@
   &__content{
     transition: max-height .4s;
     overflow: hidden;
+      height:100%;;
 
     &.hidden{
       max-height: 0;

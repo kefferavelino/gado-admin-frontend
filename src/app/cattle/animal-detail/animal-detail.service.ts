@@ -90,12 +90,13 @@ export class AnimalDetailService {
 
     getAnimalImages(id: string): Observable<FbImage[]>{
       return this.fb.getAllFiles(`cattle/${id}`).pipe(
-        shareReplay(1)
+        shareReplay(1),
+        map(images => images?.reverse())
       )
     }
 
     uploadAnimalImage(id: string, image: File): Observable<any>{
-      let path: string = `cattle/${id}/${image.name}`
+      let path: string = `cattle/${id}/${moment().format()}`
       return this.fb.uploadFile(path, image)
     }
 

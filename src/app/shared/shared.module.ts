@@ -6,6 +6,7 @@ import { FormsModule }   from '@angular/forms';
 
 import { ChartsModule } from 'ng2-charts';
 import { Ng2ImgMaxModule } from 'ng2-img-max';
+import { ImageCropperModule } from 'ngx-image-cropper';
 
 //angular-material imports
 import { MatTableModule } from '@angular/material/table';
@@ -49,6 +50,7 @@ import { ScrollableDirective } from './directives/scrollable.directive';
 //pipes
 import { DynamicPipe } from './pipes/dynamic.pipe';
 import { SlideshowComponent } from './slideshow/slideshow.component';
+import { BtnIconComponent } from './btn-icon/btn-icon.component';
 
 @NgModule({
   imports: [
@@ -57,6 +59,7 @@ import { SlideshowComponent } from './slideshow/slideshow.component';
     FormsModule,
     ChartsModule,
     Ng2ImgMaxModule,
+    ImageCropperModule,
     RouterModule,
     MatTableModule,
     MatPaginatorModule,
@@ -93,6 +96,7 @@ import { SlideshowComponent } from './slideshow/slideshow.component';
     FeaturedImageComponent,
     PedigreeChartComponent,
     SlideshowComponent,
+    BtnIconComponent,
   ],
   exports: [
     ChartsModule,

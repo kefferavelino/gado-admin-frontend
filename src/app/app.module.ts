@@ -1,4 +1,5 @@
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule  } from '@angular/platform-browser/animations';
+import { HammerModule  } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms'
 import { HttpClientModule } from "@angular/common/http";
@@ -48,6 +49,7 @@ registerLocaleData(localePt, 'pt');
   ],
   imports: [
     BrowserAnimationsModule,
+    HammerModule,
     ReactiveFormsModule,
     HttpClientModule,
     CoreModule,
