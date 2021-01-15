@@ -115,3 +115,7 @@
 ::ng-deep .mat-tab-label {
   min-width: 72px !important;
 }
+
+::ng-deep .red .icon {
+  fill: red;
+}

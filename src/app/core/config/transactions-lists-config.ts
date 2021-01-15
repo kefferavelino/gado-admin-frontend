@@ -3,25 +3,25 @@ import { DatePipe, CurrencyPipe } from '@angular/common'
 export const transactionsToolbarButtons = [
   {
     'name': 'add',
-    'icon': 'icon-plus',
+    'icon': 'plus',
     'action': 'new',
     'tooltip': 'Adicionar'
   },
   {
     'name': 'edit',
-    'icon': 'icon-mode_edit',
+    'icon': 'mode_edit',
     'action': 'logSelection',
     'tooltip': 'Editar'
   },
   {
     'name': 'delete',
-    'icon': 'icon-delete',
+    'icon': 'delete',
     'action': 'logSelection',
     'tooltip': 'Deletar'
   },
   {
     'name': 'download',
-    'icon': 'icon-cloud_download',
+    'icon': 'cloud_download',
     'action': 'exportAsExcel',
     'tooltip': 'Exportar para Excel'
   }

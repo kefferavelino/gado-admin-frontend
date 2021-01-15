@@ -134,6 +134,7 @@ import { BtnIconComponent } from './btn-icon/btn-icon.component';
     DialogBoxComponent,
     PedigreeChartComponent,
     SlideshowComponent,
+    BtnIconComponent,
   ],
   providers: [
     { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }

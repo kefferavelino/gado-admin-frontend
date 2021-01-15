@@ -5,7 +5,15 @@
 
     <div class="frame__header">
       <div class="frame__toolbar">
-        <button *ngFor="let button of buttons"
+
+        <gadm-btn-icon
+                *ngFor="let button of buttons"
+                class="frame__toolbar-btn color1"
+                (click)="action.emit(button.action)"
+                [disabled]="!!button.disabled"
+                [icon]="button.icon">
+        </gadm-btn-icon>
+        <!-- <button *ngFor="let button of buttons"
                 class="btn btn-rnd frame__toolbar-btn"
                 (click)="action.emit(button.action)"
                 [disabled]="!!button.disabled">
@@ -14,7 +22,7 @@
             <use [attr.xlink:href]="'/assets/svg/sprites.svg#' + button.icon"></use>
           </svg>
 
-        </button>
+        </button> -->
       </div>
     </div>
 

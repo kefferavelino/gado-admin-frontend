@@ -1,6 +1,6 @@
 @import 'variables';
 
-.frame {
+::ng-deep .frame {
   padding: 2rem;
 
   @media only screen and (max-width: $bp-3){
@@ -43,5 +43,8 @@
   &__toolbar-icon{
     fill: $color-1;
   }
+}
 
+::ng-deep .color1 .icon{
+  fill: $color-1;
 }

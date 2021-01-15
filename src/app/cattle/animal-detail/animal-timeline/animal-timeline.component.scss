@@ -4,7 +4,7 @@ $left-margin: 20%;
 $timeline-width: 1.5px;
 $timeline-color: $color-3;
 
-.timeline{
+::ng-deep .timeline{
   height: 100%;
   position: relative;
   padding: 3rem;
@@ -41,7 +41,7 @@ $timeline-color: $color-3;
     }
   }
 
-  &__icon{
+  &__btn .icon{
     padding: 1rem;
     width: 4rem;
     height: 4rem;

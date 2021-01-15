@@ -11,16 +11,8 @@
 
       <!-- nav -->
       <div class="frame__toolbar">
-        <button class="btn btn-rnd frame__nav-btn" (click)="navPrev()" *ngIf="nav">
-          <svg class="frame__btn-icon icon">
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_before"></svg:use>
-          </svg>
-        </button>
-        <button class="btn btn-rnd frame__nav-btn" (click)="navNext()" *ngIf="nav">
-          <svg class="frame__btn-icon icon">
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-navigate_next"></svg:use>
-          </svg>
-        </button>
+        <gadm-btn-icon icon="navigate_before" class="frame__nav-btn" (click)="navPrev()" *ngIf="nav"></gadm-btn-icon>
+        <gadm-btn-icon icon="navigate_next" class="frame__nav-btn" (click)="navNext()" *ngIf="nav"></gadm-btn-icon>
       </div>
 
       <h3 *ngIf="inactive" class="frame__inactive">
@@ -28,11 +20,8 @@
       </h3>
 
       <!-- delete button -->
-      <button class="btn btn-rnd frame__del-btn" (click)="action.emit('delete')" *ngIf="!noDelBtn">
-        <svg class="frame__del-icon icon">
-          <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
-        </svg>
-      </button>
+      <gadm-btn-icon icon="delete" class="frame__del-btn red" (click)="action.emit('delete')" *ngIf="!noDelBtn"></gadm-btn-icon>
+
 
     </div>
 
