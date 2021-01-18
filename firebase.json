@@ -1,5 +1,7 @@
 {
   "hosting": {
+    "site": "gado-admin",
+    "app": "gado-admin",
     "public": "dist/gado-admin",
     "ignore": [
       "firebase.json",
