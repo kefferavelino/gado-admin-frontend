@@ -136,13 +136,13 @@ export class DashboardService {
   }
 
   getCommodityPrice(commodity: string): Observable<any>{
-    return this.http.get(`${API_URI}market/${commodity}`).pipe(retry(3), shareReplay(1))
+    return this.http.get(`${API_URI}market/${commodity}?properties=${this.queryProperties}`).pipe(retry(3), shareReplay(1))
   }
 
   getCommodityPriceEvolution(commodity: string, span?: string, granularity?: number): Observable<any>{
     span = span ?? '1 month'
     granularity = granularity ?? 20
-    return this.http.get(`${API_URI}market/${commodity}/evolution?span=${span}&granularity=${granularity}`).pipe(retry(3),shareReplay(1))
+    return this.http.get(`${API_URI}market/${commodity}/evolution?properties=${this.queryProperties}&span=${span}&granularity=${granularity}`).pipe(retry(3),shareReplay(1))
   }
 
   private _getLabels(backendData){
