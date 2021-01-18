@@ -31,6 +31,8 @@ import { AuthGuardService } from './core/auth-guard.service';
 import {LOCALE_ID} from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
+import { httpInterceptorProviders } from './core/interceptors/index'
+
 
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
@@ -76,7 +78,8 @@ registerLocaleData(localePt, 'pt');
     {
       provide: PERFECT_SCROLLBAR_CONFIG,
       useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG
-    }
+    },
+    httpInterceptorProviders
   ],
   bootstrap: [AppComponent]
 })
