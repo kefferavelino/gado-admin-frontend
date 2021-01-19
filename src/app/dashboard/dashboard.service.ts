@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, of } from 'rxjs'
-import { map, retry, mergeMap, distinctUntilChanged, startWith, shareReplay } from 'rxjs/operators'
+import { map, retry, mergeMap, distinctUntilChanged, startWith } from 'rxjs/operators'
 
 import { dashboardItems, chartTypes, marketInfo } from '../core/config/dashboard-items'
 import * as moment from 'moment'
@@ -30,8 +30,8 @@ export class DashboardService {
   constructor(private http: HttpClient) { }
 
   public updatedMarketInfo =  marketInfo.map((info, i) => {
-    info.value = this.getCommodityPrice(info.dataSource).pipe(map(res => res.price), shareReplay(1))
-    info.trend = this.getCommodityPrice(info.dataSource).pipe(map(res => res.trend), shareReplay(1))
+    info.value = this.getCommodityPrice(info.dataSource).pipe(map(res => res.price))
+    info.trend = this.getCommodityPrice(info.dataSource).pipe(map(res => res.trend))
     info.color = this.colors[i%5]
     return info
   })
@@ -40,7 +40,7 @@ export class DashboardService {
   public updatedDashboard = dashboardItems.map(section => {
 
     section.metrics = section.metrics.map((metric, i) => {
-      metric.value = this.getMetrics(metric.dataSource).pipe(shareReplay(1),)
+      metric.value = this.getMetrics(metric.dataSource)
       metric.color = this.colors[i%5]
       metric.active = i === 0
       metric.summarizeBy = 'breed'
@@ -73,7 +73,6 @@ export class DashboardService {
             chartColors: [{backgroundColor: this.colorsDictionary[metric.color]}]
           }
         }),
-        shareReplay(1),
       ),
 
       //summary chart
@@ -100,7 +99,6 @@ export class DashboardService {
             chartDataSets: datasets,
           }
         }),
-        shareReplay(1),
       ),
     ]
     return section
@@ -109,7 +107,7 @@ export class DashboardService {
 
   getMetrics(dataType:string, date?: string): Observable<any>{
     date = date ?? moment().format('YYYY-MM-DD')
-    return this.http.get(`${API_URI}metrics/${dataType}?date=${date}`).pipe(retry(3), shareReplay(1))
+    return this.http.get(`${API_URI}metrics/${dataType}?date=${date}`).pipe(retry(3))
   }
 
   getCharts(dataType:string, date?: string, summarizeBy?:string, span?: string, granularity?:number): Observable<any>{
@@ -123,22 +121,20 @@ export class DashboardService {
         const {total, ...summaryChart} = chart
         return summaryChart
       }),
-      shareReplay(1),
-
     )
-    : this.http.get(`${API_URI}charts/${dataType}?date=${date}&span=${span}`).pipe(retry(3), shareReplay(1))
+    : this.http.get(`${API_URI}charts/${dataType}?date=${date}&span=${span}`).pipe(retry(3))
 
 
   }
 
   getCommodityPrice(commodity: string): Observable<any>{
-    return this.http.get(`${API_URI}market/${commodity}`).pipe(retry(3), shareReplay(1))
+    return this.http.get(`${API_URI}market/${commodity}`).pipe(retry(3))
   }
 
   getCommodityPriceEvolution(commodity: string, span?: string, granularity?: number): Observable<any>{
     span = span ?? '1 month'
     granularity = granularity ?? 20
-    return this.http.get(`${API_URI}market/${commodity}/evolution?span=${span}&granularity=${granularity}`).pipe(retry(3),shareReplay(1))
+    return this.http.get(`${API_URI}market/${commodity}/evolution?span=${span}&granularity=${granularity}`).pipe(retry(3))
   }
 
   private _getLabels(backendData){

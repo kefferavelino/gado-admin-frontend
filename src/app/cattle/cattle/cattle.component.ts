@@ -53,9 +53,10 @@ export class CattleComponent implements OnInit, OnDestroy {
     this.urlSubscription = this.route.url.subscribe(url => {
 
       let curUrl = url.toString()
+      console.log('ngOnInit')
 
       if(curUrl == 'active') {
-        if(!this.cattleActive.data) this.cattleActive.init('birth', {limit: 20, reverse: false})
+        this.cattleActive.init('birth', {limit: 20, reverse: false})
         //else this.cattleActive.reset('birth', {limit: 20, reverse: false})
         this.buttons = cattleToolbarButtons
         this.list = this.cattleActive
@@ -63,7 +64,7 @@ export class CattleComponent implements OnInit, OnDestroy {
       }
 
       else if (curUrl == 'inactive') {
-        if(!this.cattle.data) this.cattle.init('birth', {limit: 20, reverse: false})
+        this.cattle.init('birth', {limit: 20, reverse: false})
         //else this.cattle.reset('birth', {limit: 20, reverse: false})
         this.buttons = cattleToolbarButtons
         this.list = this.cattle
@@ -71,7 +72,7 @@ export class CattleComponent implements OnInit, OnDestroy {
       }
 
       else {
-        if(!this.sires.data) this.sires.init('-birth', {limit: 20, direction: 'asc'})
+        this.sires.init('-birth', {limit: 20, direction: 'asc'})
         //else this.sires.reset('-id', {limit: 20, direction: 'asc'})
         this.buttons = siresToolbarButtons
         this.list = this.sires

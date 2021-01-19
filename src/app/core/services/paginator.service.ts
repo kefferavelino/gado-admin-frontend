@@ -66,6 +66,8 @@ export abstract class PaginatorService {
       ...opts
     }
 
+    this.queryProperties = this.farmService.visibleFarms.join(',')
+
     //clear subject
     this._done.next(false)
     this._data.next([])
@@ -78,10 +80,10 @@ export abstract class PaginatorService {
     this.data = this._reset.asObservable().pipe(
       startWith(this._accumulator(this._data, 'startWith')),
       switchMap(_ => this._accumulator(this._data, 'switchMap')),
-      shareReplay(1)
+
     )
 
-
+    console.log(first)
     this.mapAndUpdate(first)
   }
 
@@ -215,7 +217,7 @@ export abstract class PaginatorService {
       scan( (acc, val) => {
         return this.query.prepend ? val.concat(acc) : acc.concat(val)
       }, []),
-      shareReplay(1),
+      //shareReplay(1),
     )
   }
 }
