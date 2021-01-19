@@ -22,7 +22,6 @@ export class EventDetailService {
     date: moment().format('YYYY-MM-DD'),
     property: this.farmService.activeFarm.uid,
   }
-  private queryProperties = this.farmService.visibleFarms.join(',')
 
   constructor(private http: HttpClient,
               private farmService: FarmService) { }
@@ -33,12 +32,12 @@ export class EventDetailService {
 
   getEvent(eventList: string, id: string): Observable<any>{
     if(id === 'new') return of(this._initialData)
-    return this.http.get(`${API_URI}${eventList}/${id}?properties=${this.queryProperties}&populate=calving&populate=mount`)
+    return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
   }
 
   getNav(eventList: string, id: string): Observable<any>{
     if(id === 'new') return of({})
-    return this.http.get(`${API_URI}${eventList}/${id}/nav?properties=${this.queryProperties}`)
+    return this.http.get(`${API_URI}${eventList}/${id}/nav`)
   }
 
   updateEvent(eventList: string, event: BasicEvent): Observable<any>{
@@ -54,40 +53,40 @@ export class EventDetailService {
   }
 
   getAllDams(): Observable<Animal[]>{
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?properties=${this.queryProperties}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams`)
   }
 
   getFilteredDams(filter: string, date: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?properties=${this.queryProperties}&filter=${filter}&date=${date}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?filter=${filter}&date=${date}`)
   }
 
   getFilteredCows(filter: string, date: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/cows?properties=${this.queryProperties}&filter=${filter}&date=${date}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/cows?filter=${filter}&date=${date}`)
   }
 
   getFilteredActive(filter: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?properties=${this.queryProperties}&filter=${filter}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/actives?filter=${filter}`)
   }
 
   getAllSires(): Observable<Animal[]>{
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?properties=${this.queryProperties}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires`)
   }
 
   getFilteredSires(filter: string, date: string): Observable<Animal[]>{
     if(filter === '') return of([])
-    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?properties=${this.queryProperties}&filter=${filter}&date=${date}`)
+    return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?filter=${filter}&date=${date}`)
   }
 
   getAnimalById(id: string): Observable<Animal>{
-    return this.http.get<Animal>(`${API_URI}/cattle/${id}?properties=${this.queryProperties}`).pipe(
+    return this.http.get<Animal>(`${API_URI}/cattle/${id}`).pipe(
     )
   }
 
   getAllMountsByDam(damId: string): Observable<Mount[]>{
-    return this.http.get<any[]>(`${API_URI}cattle/${damId}/events?properties=${this.queryProperties}`).pipe(
+    return this.http.get<any[]>(`${API_URI}cattle/${damId}/events`).pipe(
       map(events => {
         return events.filter(event => event.event === 'mountDam').sort((a,b) => -a.date.localeCompare(b.date))
       })

@@ -24,7 +24,6 @@ export class AnimalDetailService {
     breeder: 'Fazenda Diamante',
     property: this.farmService.activeFarm.uid,
   }
-  private queryProperties = this.farmService.visibleFarms.join(',')
 
   constructor(private http: HttpClient,
               private farmService: FarmService,
@@ -34,9 +33,10 @@ export class AnimalDetailService {
       this._initialData = {...this._initialData, ...data}
     }
 
+
     getAnimal(animalList: string, id: string): Observable<Animal>{
       if(id === 'new') return of(<Animal>this._initialData)
-      return this.http.get<Animal>(`${API_URI}${animalList}/${id}?properties=${this.queryProperties}&populate=dam&populate=sire&populate=weaning&populate=entry&populate=exit&populate=calvings&populate=mounts`)
+      return this.http.get<Animal>(`${API_URI}${animalList}/${id}?populate=dam&populate=sire&populate=weaning&populate=entry&populate=exit&populate=calvings&populate=mounts`)
       .pipe(
         map(animal => {
           animal.age = this._calculateAge(animal.birth, animal.exit?.date)
@@ -46,34 +46,34 @@ export class AnimalDetailService {
     }
 
     getAnimalEvents(animalList: string, id: string): Observable<BasicEvent[]>{
-      return this.http.get<BasicEvent[]>(`${API_URI}${animalList}/${id}/events?properties=${this.queryProperties}`)
+      return this.http.get<BasicEvent[]>(`${API_URI}${animalList}/${id}/events`)
     }
 
     getAnimalPedigree(animalList: string, id: string): Observable<any>{
-      return this.http.get(`${API_URI}${animalList}/${id}/pedigree?properties=${this.queryProperties}`)
+      return this.http.get(`${API_URI}${animalList}/${id}/pedigree`)
     }
 
     getNav(animalList: string, id: string): Observable<any>{
       if(id === 'new') return of({})
-      return this.http.get(`${API_URI}${animalList}/${id}/nav?properties=${this.queryProperties}`)
+      return this.http.get(`${API_URI}${animalList}/${id}/nav`)
     }
 
     getAllDams(): Observable<Animal[]>{
-      return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?properties=${this.queryProperties}`)
+      return this.http.get<Animal[]>(`${API_URI}autocomplete/dams`)
     }
 
     getFilteredDams(filter: string): Observable<Animal[]>{
       if(filter === '') return of([])
-      return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?properties=${this.queryProperties}&filter=${filter}`)
+      return this.http.get<Animal[]>(`${API_URI}autocomplete/dams?filter=${filter}`)
     }
 
     getAllSires(): Observable<Animal[]>{
-      return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?properties=${this.queryProperties}`)
+      return this.http.get<Animal[]>(`${API_URI}autocomplete/sires`)
     }
 
     getFilteredSires(filter: string): Observable<Animal[]>{
       if(filter === '') return of([])
-      return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?properties=${this.queryProperties}&filter=${filter}`)
+      return this.http.get<Animal[]>(`${API_URI}autocomplete/sires?filter=${filter}`)
     }
 
     updateAnimal(animalList: string, animal: Animal|Sire): Observable<Animal|Sire>{

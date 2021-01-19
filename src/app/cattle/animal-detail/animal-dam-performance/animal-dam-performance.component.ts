@@ -7,7 +7,6 @@ import { retry } from 'rxjs/operators'
 import { chartTypes } from '../../../core/config/dashboard-items'
 
 import { CattleInfoChartData } from '../../../core/models/cattle-info.model'
-import { FarmService } from 'src/app/core/services/farm.service';
 
 import { API_URI } from 'src/environments/environment'
 
@@ -20,8 +19,6 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestr
 
   @Input() curAnimal: any
 
-  private queryProperties = this.farmService.visibleFarms.join(',')
-
   calvingIntervalChart: Observable<CattleInfoChartData>
   insPerCalvingChart: Observable<CattleInfoChartData>
 
@@ -30,8 +27,7 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestr
   metrics = []
   globalMetrics: any
 
-  constructor(private http: HttpClient,
-              private farmService: FarmService) { }
+  constructor(private http: HttpClient) { }
 
   ngOnInit() {
     this.metricsSubscription = combineLatest(
@@ -111,6 +107,6 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestr
 
 
   private _getMetrics(dataType): Observable<any>{
-    return this.http.get(`${API_URI}charts/${dataType}?properties=${this.queryProperties}&summarize=breed`).pipe(retry(3))
+    return this.http.get(`${API_URI}charts/${dataType}?summarize=breed`).pipe(retry(3))
   }
 }

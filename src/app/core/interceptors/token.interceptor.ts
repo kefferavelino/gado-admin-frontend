@@ -26,19 +26,11 @@ export class TokenInterceptor implements HttpInterceptor {
             if (!this.authService.user) {
                 throw new Error('Cannot send request to registered endpoint if the user is not authenticated.');
             }
-            console.log(token)
             // inject the header
             headers = headers.append('Authorization', `Bearer ${token}`);
             return next.handle(req.clone({ headers: headers }));
         }
       )
     );
-
-
-    // //console.log(userToken)
-    // const modifiedReq = req.clone({
-    //   headers: req.headers.set('Authorization', `Bearer ${userToken}`),
-    // });
-    // return next.handle(modifiedReq);
   }
 }

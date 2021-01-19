@@ -19,7 +19,7 @@ interface QueryConfig {
 import { HttpClient } from '@angular/common/http';
 
 import { Observable, BehaviorSubject, Subject, of } from 'rxjs';
-import { shareReplay, share, scan, take, tap, startWith, switchMap, map} from 'rxjs/operators'
+import { shareReplay, scan, take, startWith, switchMap, map} from 'rxjs/operators'
 import { FarmService } from 'src/app/core/services/farm.service';
 import { API_URI } from '../../../environments/environment'
 
