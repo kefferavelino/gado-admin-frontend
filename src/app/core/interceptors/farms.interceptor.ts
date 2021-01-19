@@ -21,7 +21,6 @@ export class FarmsInterceptor implements HttpInterceptor {
       newReq = req.clone({
         setParams: {properties: visibleFarms.join(',')}
       })
-      console.log(req.params)
     }
 
     return next.handle(newReq);

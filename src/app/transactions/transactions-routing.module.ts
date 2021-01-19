@@ -10,6 +10,7 @@ const routes: Routes = [
   {path:'sellings', component: TransactionsComponent},
   {path:'buyings', component: TransactionsComponent},
   {path:'transaction-detail/:id/:type', component: TransactionDetailComponent},
+  {path:'transaction-detail/:id', component: TransactionDetailComponent},
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],
