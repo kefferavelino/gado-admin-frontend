@@ -38,17 +38,18 @@ export class SireDetailComponent implements OnInit, OnDestroy {
 
   //initialize forms
   animalForm = new FormGroup({
-    _id : new FormControl(''),
-    id : new FormControl(''),
-    sex : new FormControl('', Validators.required),
-    handlingId : new FormControl('', Validators.required),
-    name : new FormControl('', Validators.required),
-    breed : new FormControl('', Validators.required),
-    breeder : new FormControl(''),
-    source : new FormControl(''),
-    birth : new FormControl(''),
-    type : new FormControl(''),
-    obs : new FormControl('')
+    _id : new FormControl(undefined),
+    id : new FormControl(undefined),
+    sex : new FormControl(undefined, Validators.required),
+    handlingId : new FormControl(undefined, Validators.required),
+    name : new FormControl(undefined, Validators.required),
+    breed : new FormControl(undefined, Validators.required),
+    breeder : new FormControl(undefined),
+    source : new FormControl(undefined),
+    birth : new FormControl(undefined),
+    type : new FormControl(undefined),
+    obs : new FormControl(undefined),
+    property: new FormControl(undefined),
   })
 
   constructor(private sires: SiresService,
@@ -66,7 +67,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
-      switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.list.getNav(params.id)))
+      switchMap(params => combineLatest([this.animal.getAnimal(this.animalList, params.id), this.list.getNav(params.id)]))
     ).subscribe(([animal,nav]) => {
       this.nav = nav
       this.curAnimal = animal
@@ -124,7 +125,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
             this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
             this.exit()
           },
-          err => this.message.error(`Erro: ${err.error.message}`,'Não deu certo')
+          err => this.message.error(`Erro: ${err.error?.message}`,'Não deu certo')
         )
       }
     })

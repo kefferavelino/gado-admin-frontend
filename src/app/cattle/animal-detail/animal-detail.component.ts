@@ -144,7 +144,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
     this.saveSubscription = saveFn.pipe(take(1)).subscribe(
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
-      err => {this.message.error(`Erro: ${err.error.message}`,'Não deu certo')}
+      err => {this.message.error(`Erro: ${err.error?.message}`,'Não deu certo')}
     )
   }
 

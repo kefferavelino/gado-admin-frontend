@@ -85,7 +85,6 @@ export abstract class PaginatorService {
 
     )
 
-    console.log(first)
     this.mapAndUpdate(first)
   }
 
