@@ -25,6 +25,9 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   cattleSubscription: Subscription
   paramSubscription: Subscription
   navSubscription: Subscription
+  saveSubscription: Subscription
+  messageSubscription: Subscription
+  deleteSubscription: Subscription
 
 
   currentID: string
@@ -104,9 +107,12 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(){
-    if(this.cattleSubscription) this.cattleSubscription.unsubscribe()
-    if(this.paramSubscription) this.paramSubscription.unsubscribe()
-    if(this.navSubscription) this.navSubscription.unsubscribe()
+    this.cattleSubscription?.unsubscribe()
+    this.paramSubscription?.unsubscribe()
+    this.navSubscription?.unsubscribe()
+    this.saveSubscription?.unsubscribe()
+    this.messageSubscription?.unsubscribe()
+    this.deleteSubscription?.unsubscribe()
     if(this.curAnimal) this.curAnimal = undefined
   }
 
@@ -136,18 +142,18 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
                   ? this.animal.createAnimal(this.animalList, updatedAnimal)
                   : this.animal.updateAnimal(this.animalList, updatedAnimal)
 
-    saveFn.pipe(take(1)).subscribe(
+    this.saveSubscription = saveFn.pipe(take(1)).subscribe(
       res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
       err => {this.message.error(`Erro: ${err.error.message}`,'Não deu certo')}
     )
   }
 
   delete(): void {
-    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação')
+    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação')
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
-        this.animal.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe(
+        this.deleteSubscription = this.animal.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe(
           res => {
             this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
             this.exit()

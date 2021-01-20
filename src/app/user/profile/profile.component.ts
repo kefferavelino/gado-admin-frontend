@@ -1,5 +1,5 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { Observable } from 'rxjs'
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Subscription } from 'rxjs'
 import { take } from 'rxjs/operators'
 import { Router } from '@angular/router'
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -16,7 +16,7 @@ import { User } from 'src/app/core/models/user.model'
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
-export class ProfileComponent implements OnInit {
+export class ProfileComponent implements OnInit, OnDestroy {
 
   user: User
   selectedFile: any
@@ -38,9 +38,15 @@ export class ProfileComponent implements OnInit {
               private ng2ImgMaxService: Ng2ImgMaxService) { }
 
   ngOnInit() {
-      this.user = this.userService.user
-      this.userForm.setValue(this.user)
+    this.user = this.userService.user
+    this.userForm.setValue(this.user)
   }
+
+  ngOnDestroy(){
+    this.updateSubscription?.unsubscribe()
+  }
+
+  updateSubscription: Subscription
 
   callFByName(functionName: string){
     this[functionName]()
@@ -65,7 +71,7 @@ export class ProfileComponent implements OnInit {
   }
 
   onFileSelected(event) {
-    this.ng2ImgMaxService.resizeImage(event.target.files[0], 300, 300).pipe(take(1)).subscribe(
+    this.updateSubscription = this.ng2ImgMaxService.resizeImage(event.target.files[0], 300, 300).pipe(take(1)).subscribe(
       resizedImage => this.userService.updateProfilePicture(this.user, resizedImage)
     )
 

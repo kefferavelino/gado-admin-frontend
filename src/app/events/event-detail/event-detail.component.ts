@@ -116,9 +116,9 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(){
-    if(this.eventSubscription) this.eventSubscription.unsubscribe()
-    if(this.paramSubscription) this.paramSubscription.unsubscribe()
-    if(this.navSubscription) this.navSubscription.unsubscribe()
+    this.eventSubscription?.unsubscribe()
+    this.paramSubscription?.unsubscribe()
+    this.navSubscription?.unsubscribe()
     if(this.curEvent) this.curEvent = undefined
   }
 

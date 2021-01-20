@@ -123,6 +123,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
 
   ngOnDestroy(){
     this.eventFormSubscription.unsubscribe()
+    super.ngOnDestroy()
   }
 
   refresh(initVal?: any): void{

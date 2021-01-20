@@ -73,7 +73,7 @@ export class ChartCardComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if(this.formSubscription) this.formSubscription.unsubscribe()
+    this.formSubscription?.unsubscribe()
   }
 
 }

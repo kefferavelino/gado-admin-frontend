@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, OnDestroy, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 import { Subscription, Observable } from 'rxjs';
@@ -15,7 +15,7 @@ import { FbImage } from 'src/app/core/services/fb-storage.service'
   templateUrl: './sire-main.component.html',
   styleUrls: ['./sire-main.component.scss']
 })
-export class SireMainComponent implements OnInit, OnChanges {
+export class SireMainComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() curAnimal: Animal
   @Input() animalForm: FormGroup
@@ -27,6 +27,8 @@ export class SireMainComponent implements OnInit, OnChanges {
   sexOptions = this.global.sexOptions
 
   private imagesSubscription: Subscription
+  private uploadSubscription: Subscription
+  private deleteSubscription: Subscription
 
   constructor(private global: GlobalService,
               private animalService: AnimalDetailService) { }
@@ -48,13 +50,20 @@ export class SireMainComponent implements OnInit, OnChanges {
 
   }
 
+  ngOnDestroy(){
+    this.imagesSubscription?.unsubscribe()
+    this.uploadSubscription?.unsubscribe()
+    this.deleteSubscription?.unsubscribe()
+
+  }
+
   defineImg(breed: string): string{
     let imagePath = this.breedOptions.filter(breedOpt => breedOpt.value === breed)[0].img
     return `/assets/img/${ imagePath||'nelore.png' }`
   }
 
   uploadImage(file: File){
-    this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
+    this.uploadSubscription = this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
       ret => {
         this.ngOnChanges()
       }
@@ -64,7 +73,7 @@ export class SireMainComponent implements OnInit, OnChanges {
   deleteImage(imageURL: string){
     if(this.animalImages){
       let image = this.animalImages.filter(image => image.imageURL === imageURL)[0]
-      this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
+      this.deleteSubscription = this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
         ret => {
           this.ngOnChanges()
         }

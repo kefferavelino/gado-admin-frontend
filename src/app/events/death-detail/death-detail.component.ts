@@ -53,6 +53,8 @@ export class DeathDetailComponent extends EventDetailComponent {
   }
 
   ngOnDestroy(){
+    this.eventFormSubscription?.unsubscribe()
+    super.ngOnDestroy()
   }
 
   private _roundAge(age: number){

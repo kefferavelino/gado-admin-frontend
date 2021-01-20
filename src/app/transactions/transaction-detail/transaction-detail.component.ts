@@ -26,6 +26,8 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   paramSubscription: Subscription
   navSubscription: Subscription
   formSubscription: Subscription
+  messageSubscription: Subscription
+  deleteSubscription: Subscription
 
   currentID: string
   currentType: string
@@ -98,10 +100,12 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(){
-    if(this.transactionSubscription) this.transactionSubscription.unsubscribe()
-    if(this.paramSubscription) this.paramSubscription.unsubscribe()
-    if(this.navSubscription) this.navSubscription.unsubscribe()
-    if(this.formSubscription) this.formSubscription.unsubscribe()
+    this.transactionSubscription?.unsubscribe()
+    this.paramSubscription?.unsubscribe()
+    this.navSubscription?.unsubscribe()
+    this.formSubscription?.unsubscribe()
+    this.messageSubscription?.unsubscribe()
+    this.deleteSubscription?.unsubscribe()
     if(this.curTransaction) this.curTransaction = undefined
   }
 
@@ -154,9 +158,9 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   delete(): void {
-    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
+    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
       if(confirm === true){
-        this.transaction.deleteTransaction(this.curTransaction).subscribe(
+        this.deleteSubscription = this.transaction.deleteTransaction(this.curTransaction).subscribe(
           res => {
             this.message.success(`Transação do dia ${this.curTransaction.date} removido com sucesso`, 'Boa doutor!')
             this.exit()

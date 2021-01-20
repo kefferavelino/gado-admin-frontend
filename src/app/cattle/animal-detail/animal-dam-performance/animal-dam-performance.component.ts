@@ -41,7 +41,7 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestr
   }
 
   ngOnDestroy(){
-
+    this.metricsSubscription?.unsubscribe()
   }
 
   ngOnChanges(){

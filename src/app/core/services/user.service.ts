@@ -2,10 +2,8 @@ import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/firestore';
 
 import { AngularFireStorage } from '@angular/fire/storage';
-import { Observable, BehaviorSubject } from 'rxjs';
-import { map, mergeMap, finalize } from 'rxjs/operators';
-
-import { AuthService} from '../auth.service'
+import { Observable, BehaviorSubject, Subscription } from 'rxjs';
+import { map, finalize } from 'rxjs/operators';
 
 import { User } from '../models/user.model'
 
@@ -15,6 +13,10 @@ import { User } from '../models/user.model'
 export class UserService {
 
   private _user = new BehaviorSubject(undefined)
+
+  userSubscription: Subscription
+  snapshotSubscription: Subscription
+  urlSubscription: Subscription
 
   constructor(private afs: AngularFirestore,
               private storage: AngularFireStorage) { }
@@ -28,7 +30,7 @@ export class UserService {
   }
 
   initializeUser(uid: string){
-    this.getUserByUid(uid).subscribe(user => this._user.next(user))
+    this.userSubscription = this.getUserByUid(uid).subscribe(user => this._user.next(user))
   }
 
   getUserByUid(uid: string): Observable<User>{
@@ -37,7 +39,7 @@ export class UserService {
     )
   }
 
-  updateUser(user: User){
+  updateUser(user: User): Promise<void>{
     return this.afs.doc<User>(`users/${user.uid}`).update(user)
   }
 
@@ -45,10 +47,10 @@ export class UserService {
     const ref = this.storage.ref(`users/${user.uid}/profile.jpg`)
     let url: Observable<string>
 
-    ref.put(picture).snapshotChanges().pipe(
+    this.snapshotSubscription = ref.put(picture).snapshotChanges().pipe(
       finalize(() => {
         url = ref.getDownloadURL()
-        url.subscribe(url =>{
+        this.urlSubscription = url.subscribe(url =>{
           let updatedUser = {...user, photoURL: url}
           console.log(updatedUser)
           this.updateUser(updatedUser)
@@ -58,6 +60,12 @@ export class UserService {
   }
 
   getAllPictures(uid: string){
+  }
+
+  clearSubscriptions(){
+    this.userSubscription?.unsubscribe()
+    this.snapshotSubscription?.unsubscribe()
+    this.urlSubscription?.unsubscribe()
   }
 
 

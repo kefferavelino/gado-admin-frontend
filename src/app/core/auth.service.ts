@@ -6,7 +6,10 @@ import { AngularFirestore } from '@angular/fire/firestore';
 
 import { Observable, from } from 'rxjs';
 import { switchMap,  } from 'rxjs/operators';
+
 import { MessagingService } from 'src/app/core/services/messaging.service'
+import { UserService } from 'src/app/core/services/user.service';
+
 import firebase from 'firebase/app';
 
 @Injectable({
@@ -21,6 +24,7 @@ export class AuthService {
     private afs: AngularFirestore,
     private router: Router,
     private message: MessagingService,
+    private userService: UserService
   ) {
       this.user = this.afAuth.authState
     }
@@ -40,6 +44,7 @@ export class AuthService {
   }
 
   logout(){
+    this.userService.clearSubscriptions()
     this.afAuth.signOut().then(() => {
         this.router.navigate(['/login']);
     });

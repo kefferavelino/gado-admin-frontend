@@ -82,8 +82,8 @@ export class EventsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(){
-    if(this.scrollSubscription){this.scrollSubscription.unsubscribe()}
-    if(this.urlSubscription) this.urlSubscription.unsubscribe()
+    this.scrollSubscription?.unsubscribe()
+    this.urlSubscription?.unsubscribe()
   }
 
   callFByName(functionName: string){

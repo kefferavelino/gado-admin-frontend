@@ -56,7 +56,7 @@ export class AnimalBirthComponent implements OnInit {
   }
 
   ngOnDestroy(){
-    this.animalSubscription.unsubscribe()
+    this.animalSubscription?.unsubscribe()
   }
 
   displayFn(parent?: Animal | Sire): string | undefined {

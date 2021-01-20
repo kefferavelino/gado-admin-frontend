@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
+import { switchMap, startWith, debounceTime, distinctUntilChanged, take } from 'rxjs/operators';
 
 import { MountDetailComponent } from '../../mount-detail/mount-detail.component'
 import { Mount } from 'src/app/core/models/events.model'
@@ -15,6 +16,8 @@ export class MountDetailInlineComponent extends MountDetailComponent {
 
   @Input() eventForm: FormGroup
   @Output() onSave = new EventEmitter<any>()
+
+  saveSubscription: Subscription
 
   ngOnInit(){
     if(this.eventForm.get('dam'))
@@ -42,7 +45,7 @@ export class MountDetailInlineComponent extends MountDetailComponent {
 
     const saveFn =  this.event.createEvent(this.curCollection, updatedEvent)
 
-    saveFn.subscribe(
+    this.saveSubscription = saveFn.pipe(take(1)).subscribe(
       res => {
         this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
         this.onSave.emit(res)

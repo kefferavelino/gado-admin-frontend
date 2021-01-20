@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 
-import { switchMap, mergeMap, map } from 'rxjs/operators';
-import { of, combineLatest } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
+import { Subscription, combineLatest } from 'rxjs';
 
 import { SidebarComponent } from '../sidebar/sidebar.component'
 
@@ -21,7 +21,8 @@ import { Farm } from 'src/app/core/models/farm.model'
 })
 export class LayoutComponent implements OnInit {
 
-   setUpReady: boolean
+  setUpReady: boolean
+  farmsSubscription: Subscription
 
   constructor(public layoutService: LayoutService,
               private userService: UserService,
@@ -44,7 +45,7 @@ export class LayoutComponent implements OnInit {
       })
     )
 
-    combineLatest(getUser$, getFarms$).subscribe(([user,farms]) => {
+    this.farmsSubscription = combineLatest([getUser$, getFarms$]).subscribe(([user,farms]) => {
       this.userService.setUser(user)
       this.farmService.initializeFarms(farms)
       this.setUpReady = true
@@ -52,6 +53,7 @@ export class LayoutComponent implements OnInit {
   }
 
   ngOnDestroy() {
+    this.farmsSubscription?.unsubscribe()
   }
 
 }

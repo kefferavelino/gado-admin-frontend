@@ -18,8 +18,8 @@ interface QueryConfig {
 //import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { Observable, BehaviorSubject, Subject, of } from 'rxjs';
-import { shareReplay, scan, take, startWith, switchMap, map} from 'rxjs/operators'
+import { Observable, BehaviorSubject, Subject, Subscription, of } from 'rxjs';
+import { scan, take, startWith, switchMap, map} from 'rxjs/operators'
 import { FarmService } from 'src/app/core/services/farm.service';
 import { API_URI } from '../../../environments/environment'
 
@@ -47,6 +47,8 @@ export abstract class PaginatorService {
               private farmService: FarmService) { }
 
   private queryProperties = this.farmService.visibleFarms.join(',')
+
+  httpSubscription: Subscription
 
   get name(){
     return 'paginator'
@@ -196,7 +198,7 @@ export abstract class PaginatorService {
 
 
 
-    this.http.get<any[]>(API_URI + qString).pipe(
+    this.httpSubscription = this.http.get<any[]>(API_URI + qString).pipe(
       take(1)
     ).subscribe(arr => {
       this._data.next(this.transformData(arr))

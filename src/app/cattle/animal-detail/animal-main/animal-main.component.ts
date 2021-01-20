@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, OnDestroy, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormGroup } from '@angular/forms';
 
@@ -19,7 +19,7 @@ import { FbImage } from 'src/app/core/services/fb-storage.service'
   templateUrl: './animal-main.component.html',
   styleUrls: ['./animal-main.component.scss']
 })
-export class AnimalMainComponent implements OnInit, OnChanges {
+export class AnimalMainComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() curAnimal: Animal
   @Input() animalForm: FormGroup
@@ -33,6 +33,8 @@ export class AnimalMainComponent implements OnInit, OnChanges {
   filteredSireOptions: Observable<(Animal|Sire)[]>;
 
   private imagesSubscription: Subscription
+  private updloadSubscription: Subscription
+  private deleteSubscription: Subscription
 
   constructor(private global: GlobalService,
               public router: Router,
@@ -54,7 +56,12 @@ export class AnimalMainComponent implements OnInit, OnChanges {
           : this.animalImagesURL = [this.defineImg(this.curAnimal.breed)]
       }
     )
+  }
 
+  ngOnDestroy(){
+    this.imagesSubscription?.unsubscribe()
+    this.updloadSubscription?.unsubscribe()
+    this.deleteSubscription?.unsubscribe()
   }
 
   displayEventDate(event?: BasicEvent): string | undefined {
@@ -87,7 +94,7 @@ export class AnimalMainComponent implements OnInit, OnChanges {
   }
 
   uploadImage(file: File){
-    this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
+    this.updloadSubscription = this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
       ret => {
         this.ngOnChanges()
       }
@@ -97,7 +104,7 @@ export class AnimalMainComponent implements OnInit, OnChanges {
   deleteImage(imageURL: string){
     if(this.animalImages){
       let image = this.animalImages.filter(image => image.imageURL === imageURL)[0]
-      this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
+      this.deleteSubscription = this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
         ret => {
           this.ngOnChanges()
         }

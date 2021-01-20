@@ -71,7 +71,7 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(){
-    if(this.filterSubscription)this.filterSubscription.unsubscribe()
+    this.filterSubscription?.unsubscribe()
   }
 
   emitItem(item) {
