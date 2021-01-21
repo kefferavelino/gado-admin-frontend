@@ -21,6 +21,7 @@ import { AnimalBirthComponent } from './animal-detail/animal-birth/animal-birth.
 import { AnimalPedigreeComponent } from './animal-detail/animal-pedigree/animal-pedigree.component';
 import { MultiEditComponent } from './cattle/multi-edit/multi-edit.component';
 import { AddOptionsComponent } from './cattle/add-options/add-options.component';
+import { AddMultipleComponent } from './add-multiple/add-multiple.component';
 
 @NgModule({
   imports: [
@@ -42,7 +43,8 @@ import { AddOptionsComponent } from './cattle/add-options/add-options.component'
     AnimalBirthComponent,
     AnimalPedigreeComponent,
     MultiEditComponent,
-    AddOptionsComponent
+    AddOptionsComponent,
+    AddMultipleComponent
   ],
   exports: [
     AnimalMainComponent,

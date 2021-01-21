@@ -1,0 +1,10 @@
+.line{
+  display: grid;
+  grid-template-columns: 1fr 1fr 5rem 5rem 1fr;
+  grid-gap: 1rem;
+}
+
+::ng-deep .mat-form-field-infix {
+    width: 50% !important;
+    border-top: 0;
+}

@@ -56,6 +56,7 @@ export interface Animal extends BasicAnimal{
   firstBirth?:string
   countBirth?:number
   calvingInterval?:number
+  property: string
 }
 
 export interface Dam extends Animal {

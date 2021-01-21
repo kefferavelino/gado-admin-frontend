@@ -13,8 +13,6 @@ import { CattleActiveService } from '../cattle-active.service'
 import { AnimalDetailService } from './animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
-import * as moment from 'moment';
-
 @Component({
   selector: 'gadm-animal-detail',
   templateUrl: './animal-detail.component.html',
@@ -137,28 +135,28 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     var updatedAnimal = this._correctNullValues(this.animalForm.value)
     updatedAnimal.sireType = (updatedAnimal.sire?.type ?? 'Cattle')
     updatedAnimal.damType = (updatedAnimal.dam?.type ?? 'Cattle')
-    console.log(updatedAnimal)
+    //console.log(updatedAnimal)
     const saveFn = this.currentID === 'new'
                   ? this.animal.createAnimal(this.animalList, updatedAnimal)
                   : this.animal.updateAnimal(this.animalList, updatedAnimal)
 
     this.saveSubscription = saveFn.pipe(take(1)).subscribe(
-      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa doutor!')},
-      err => {this.message.error(`Erro: ${err.error?.message}`,'Não deu certo')}
+      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
+      err => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
     )
   }
 
   delete(): void {
-    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação')
+    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro? Não da pra desfazer a cagada depois, hein!', 'Confirmação')
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
         this.deleteSubscription = this.animal.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe(
           res => {
-            this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa doutor!')
+            this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa!')
             this.exit()
           },
-          err => this.message.error(`Erro: ${err.error.message}`,'Não deu certo')
+          err => this.message.error(`Erro: ${err.error.message}`,'Deu cagada!')
         )
       }
     })

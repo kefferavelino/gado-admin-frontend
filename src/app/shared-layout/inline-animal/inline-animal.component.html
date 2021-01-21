@@ -1,0 +1,38 @@
+<form class="line" [formGroup]="animalForm" *ngIf="animalForm">
+  <gadm-form-field
+    class="line__id"
+    formControlName="handlingId"
+    type="input"
+    placeholder="No. Manejo"
+    suffixIcon="price-tag"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__id"
+    formControlName="name"
+    type="input"
+    placeholder="Nome"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__sex"
+    formControlName="sex"
+    type="select"
+    placeholder="Sexo"
+    [options]="sexOptions"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__breed"
+    formControlName="breed"
+    type="select"
+    placeholder="Raça"
+    [options]="breedOptions"
+  ></gadm-form-field>
+
+  <gadm-form-field-date
+    class="line__birth"
+    formControlName="birth"
+    placeholder="Nascimento"
+  ></gadm-form-field-date>
+</form>

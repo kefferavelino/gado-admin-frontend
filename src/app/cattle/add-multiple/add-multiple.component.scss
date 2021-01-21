@@ -1,0 +1,20 @@
+.container{
+  padding: 2rem;
+
+  &__add-btn{
+    margin-bottom: 3rem;
+  }
+
+  &__line{
+    display:flex;
+    align-items: center;
+
+    &--del-btn{
+      width: 3rem;
+      height: 3rem;
+      margin-left:1rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+}

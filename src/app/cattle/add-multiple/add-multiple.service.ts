@@ -1,0 +1,40 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, combineLatest } from 'rxjs'
+
+import { FarmService } from 'src/app/core/services/farm.service';
+import { Animal, Sire } from 'src/app/core/models/animal.model'
+import { API_URI } from 'src/environments/environment'
+
+import * as moment from 'moment'
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AddMultipleService {
+
+  initialData: any
+
+  constructor(private http: HttpClient,
+              private farmService: FarmService) {
+
+                this.initialData = {
+                  property: this.farmService.activeFarm.uid,
+                  breeder: this.farmService.activeFarm.name,
+                  active: true,
+                  type: 'Cattle',
+                  entryDate: moment().format('YYYY-MM-DD'),
+                  entryType: 'Initial',
+                }
+              }
+
+
+  createAnimal(animal: Animal): Observable<Animal>{
+    return this.http.post<Animal>(`${API_URI}cattle`, animal)
+  }
+
+  addMultipleCattle(cattle: Animal[]): Observable<Animal>[]{
+    return cattle.map( animal => this.createAnimal({...animal, ...this.initialData}) )
+  }
+
+}

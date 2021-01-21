@@ -5,6 +5,7 @@ export interface BasicEvent{
   id?: string
   date: string
   event?: string
+  property: string
 }
 
 export interface Birth extends BasicEvent{
