@@ -26,7 +26,6 @@
   &__content {
     background-color: $color-background;
     width: 60%; /* Could be more or less, depending on screen size */
-    height: 100%;
     max-height: 90vh;
     overflow: auto;
     @media only screen and (max-width: $bp-4){
