@@ -21,6 +21,7 @@ export class AddMultipleService {
                 this.initialData = {
                   property: this.farmService.activeFarm.uid,
                   breeder: this.farmService.activeFarm.name,
+                  brand: this.farmService.activeFarm.brand,
                   active: true,
                   type: 'Cattle',
                   entryDate: moment().format('YYYY-MM-DD'),
