@@ -74,9 +74,9 @@ export class GlobalService {
     {value: 'weaningSelf', display: 'Desmame', path: '/events/weaning-detail/', icon: 'call_split'},
     {value: 'Death', display: 'Morte', path: '/events/death-detail/', icon: 'plus'},
     {value: 'deathSelf', display: 'Morte', path: '/events/death-detail/', icon: 'log-out'},
-    {value: 'Transaction', display: 'Transação', path: '/transactions/transaction-detail/',icon: 'dolar'},
-    {value: 'buySelf', display: 'Compra', path: '/transactions/transaction-detail/', icon: 'login'},
-    {value: 'sellSelf', display: 'Venda', path: '/transactions/transaction-detail/', icon: 'log-out'},
+    {value: 'Transaction', display: 'Transação', path: '/transactions/transaction-detail/selling/',icon: 'dolar'},
+    {value: 'buySelf', display: 'Compra', path: '/transactions/transaction-detail/buying/', icon: 'login'},
+    {value: 'sellSelf', display: 'Venda', path: '/transactions/transaction-detail/selling/', icon: 'log-out'},
     {value: 'Initial', display: 'Inicial', path: '/'},
   ]
 

@@ -71,11 +71,12 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   new(){
     const type = this.list === this.sellings ? 'selling' : 'buying'
-    this.router.navigate([`transactions/transaction-detail/new/${type}`])
+    this.router.navigate([`transactions/transaction-detail/${type}/new`])
   }
 
   navDetail(transaction: Transaction){
-    this.router.navigate([`transactions/transaction-detail/${transaction._id}`], { state: { list: this.list.name } })
+    const type = this.list === this.sellings ? 'selling' : 'buying'
+    this.router.navigate([`transactions/transaction-detail/${type}/${transaction._id}`], { state: { list: this.list.name } })
   }
 
   logSelection(){
