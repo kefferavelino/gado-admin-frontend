@@ -53,7 +53,6 @@ export class CattleComponent implements OnInit, OnDestroy {
     this.urlSubscription = this.route.url.subscribe(url => {
 
       let curUrl = url.toString()
-      console.log('ngOnInit')
 
       if(curUrl == 'active') {
         this.cattleActive.init('birth', {limit: 20, reverse: false})

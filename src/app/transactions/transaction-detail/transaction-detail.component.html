@@ -63,6 +63,7 @@
                   {{dam.name}} ({{dam.breed}})
                 </mat-option>
               </mat-autocomplete>
+
               <button class="main__btn" mat-button matSuffix mat-icon-button (click)="navToAnimalbyIndex(i)" >
                 <svg class="data--icon icon" matSuffix>
                   <svg:use xlink:href="/assets/svg/sprites.svg#icon-file-text"></svg:use>
@@ -76,11 +77,7 @@
           </div>
 
           <div class="data--animal-actions">
-            <button class="btn" mat-icon-button (click)="delAnimal(i)">
-              <svg class="data--icon-del icon" matSuffix>
-                <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
-              </svg>
-            </button>
+            <gadm-btn-icon class="data--icon-del red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
           </div>
 
         </div>
@@ -105,11 +102,7 @@
           </div>
 
           <div class="data--animal-actions">
-            <button class="btn" mat-icon-button (click)="delAnimal(i)">
-              <svg class="data--icon-del icon" matSuffix>
-                <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
-              </svg>
-            </button>
+            <gadm-btn-icon class="data--icon-del red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
           </div>
 
         </div>

@@ -47,28 +47,28 @@ export class EventsComponent implements OnInit, OnDestroy {
       let curUrl = url.toString()
 
       if(curUrl == 'mounts') {
-        if(!this.mounts.data) this.mounts.init('date', {limit: 20, direction: 'desc'})
+        this.mounts.init('date', {limit: 20, direction: 'desc'})
         //else this.mounts.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.mounts
         this.columns = mountColumns
       }
 
       else if (curUrl == 'calvings') {
-        if(!this.calvings.data) this.calvings.init('date calf.handlingId', {limit: 20, direction: 'desc'})
+        this.calvings.init('date calf.handlingId', {limit: 20, direction: 'desc'})
         //else this.calvings.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.calvings
         this.columns = calvingColumns
       }
 
       else if (curUrl == 'weanings') {
-        if(!this.weanings.data) this.weanings.init('date', {limit: 20, direction: 'desc'})
+        this.weanings.init('date', {limit: 20, direction: 'desc'})
         //else this.weanings.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.weanings
         this.columns = weaningColumns
       }
 
       else if (curUrl == 'deaths') {
-        if(!this.deaths.data) this.deaths.init('date', {limit: 20, direction: 'desc'})
+        this.deaths.init('date', {limit: 20, direction: 'desc'})
         //else this.deaths.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.deaths
         this.columns = deathColumns
