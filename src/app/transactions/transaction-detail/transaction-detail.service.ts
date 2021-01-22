@@ -23,6 +23,18 @@ export class TransactionDetailService {
     property: this.farmService.activeFarm.uid,
   }
 
+  private _initialAnimal: any = {
+      property: this.farmService.activeFarm.uid,
+      active: true,
+      type: 'Cattle',
+      entryDate: moment().format('YYYY-MM-DD'),
+      entryType: 'Transaction',
+  }
+
+  get activeFarm(){
+    return this.farmService.activeFarm
+  }
+
   constructor(private http: HttpClient,
               private farmService: FarmService) { }
 
@@ -32,7 +44,7 @@ export class TransactionDetailService {
 
   getTransactionById(id: string): Observable<Transaction>{
     if(id === 'new') return of(this._initialData)
-    return this.http.get<Transaction>(`${API_URI}transactions/${id}?populate=cattle.animal,handlingId name breed birth age sex`)
+    return this.http.get<Transaction>(`${API_URI}transactions/${id}?populate=cattle.animal,handlingId name breed birth age sex property active type`)
   }
 
   getNav(id: string): Observable<any>{
@@ -62,5 +74,11 @@ export class TransactionDetailService {
         })
       ])
     )
+  }
+
+  private _correctNullValues(obj: any): any{
+    for (let prop in obj)
+      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
+    return obj
   }
 }

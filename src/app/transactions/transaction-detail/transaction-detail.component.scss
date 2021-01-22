@@ -33,6 +33,12 @@
     grid-column: 1/2;
   }
 
+  &--type{
+    grid-column: 2/3;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
   &--counterpart{
     grid-column: 1/5;
   }

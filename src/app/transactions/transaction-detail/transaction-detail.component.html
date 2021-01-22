@@ -1,6 +1,6 @@
 <gadm-frame-detail
   *ngIf="curTransaction"
-  [header]="'Transação dia: ' + (curTransaction.date|date:'dd/MM/yyyy')"
+  [header]=" displayType(curTransaction.type) + ' dia: ' + (curTransaction.date|date:'dd/MM/yyyy')"
   (action)="callFByName($event)"
   [nav]="nav"
   >
@@ -48,7 +48,7 @@
         placeholder="Valor Total"
       ></gadm-form-field>
 
-      <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction" title="Gado Negociado">
+      <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction?.type==='SELL'" title="Gado Negociado">
 
         <button mat-raised-button class="data--add-btn" (click)="addAnimal()">Adicionar</button>
 
@@ -69,6 +69,35 @@
                 </svg>
               </button>
             </mat-form-field>
+
+            <mat-form-field class="data--animal-value">
+              <input matInput placeholder="Valor" formControlName="value">
+            </mat-form-field>
+          </div>
+
+          <div class="data--animal-actions">
+            <button class="btn" mat-icon-button (click)="delAnimal(i)">
+              <svg class="data--icon-del icon" matSuffix>
+                <svg:use xlink:href="/assets/svg/sprites.svg#icon-delete"></svg:use>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      </gadm-box-collapsible>
+
+      <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction?.type==='BUY'" title="Gado Negociado">
+
+        <button mat-raised-button class="data--add-btn" (click)="addAnimal()">Adicionar</button>
+
+        <div  class="data--animal-row" *ngFor="let animal of cattle.controls; let i=index">
+
+          <div [formGroupName]="i" class="data--animal">
+
+            <gadm-inline-animal
+              class="data--animal-detail"
+              [animalForm]="animal.controls.animal"
+            ></gadm-inline-animal>
 
             <mat-form-field class="data--animal-value">
               <input matInput placeholder="Valor" formControlName="value">

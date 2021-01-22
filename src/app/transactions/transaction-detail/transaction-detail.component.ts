@@ -14,6 +14,7 @@ import { TransactionDetailService } from './transaction-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
+import * as _ from 'lodash'
 
 @Component({
   selector: 'gadm-transaction-detail',
@@ -131,7 +132,13 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   save(): void {
 
     //create variable to update database based on animalForm values
-    var updatedTransaction = this._correctNullValues(this.transactionForm.value)
+    let updatedTransaction = this._correctNullValues(this.transactionForm.value)
+    updatedTransaction.cattle = updatedTransaction.cattle.map(animal => {
+      return {
+        animal : this._correctNullValues(animal.animal),
+        value: animal.value
+      }
+    })
 
     if(!updatedTransaction.type) updatedTransaction.type = 'SELL'
     console.log(updatedTransaction)
@@ -153,8 +160,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
     )
-
-
   }
 
   delete(): void {
@@ -178,11 +183,32 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
   addAnimal(){
     const lastVal = this.cattle.value[this.cattle.value.length - 1]?.value
-    this.cattle.push(new FormGroup({
-             animal: new FormControl(undefined, Validators.required),
-             value: new FormControl(lastVal, Validators.required)
-           }))
-    this._manageFilteredOptions(0)
+
+    if (this.curTransaction.type === 'SELL'){
+      this.cattle.push(new FormGroup({
+               animal: new FormControl(undefined, Validators.required),
+               value: new FormControl(lastVal, Validators.required)
+             }))
+      this._manageFilteredOptions(0)
+    }
+    else {
+      const lastAnimal = this.cattle.value.slice(-1).pop()?.animal
+      this.cattle.push(new FormGroup({
+               animal: new FormGroup({
+                         _id: new FormControl(undefined),
+                         handlingId: new FormControl(undefined, Validators.required),
+                         name: new FormControl('', Validators.required),
+                         sex: new FormControl(lastAnimal?.sex, Validators.required),
+                         breed: new FormControl(lastAnimal?.breed, Validators.required),
+                         birth: new FormControl(lastAnimal?.birth, Validators.required),
+                         property: new FormControl(this.transaction.activeFarm.uid),
+                         active: new FormControl(true),
+                         type: new FormControl('Cattle'),
+                       }),
+               value: new FormControl(lastVal, Validators.required)
+             }))
+      //console.log(this.cattle.value)
+    }
   }
 
   delAnimal(index: number){
@@ -218,6 +244,10 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
           : undefined;
   }
 
+  displayType(type: 'SELL'|'BUY'): string {
+    return this.transactionType.filter(transaction => transaction.value === type)[0].display
+  }
+
   //Private functions
   private _calculateAge(birth:string, outDate?:string){
     if (!outDate) {
@@ -234,9 +264,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   }
 
   private _correctNullValues(obj: any): any{
-    for (let prop in obj)
-      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
-    return obj
+    return _.pickBy(obj, _.identity)
   }
 
 }
