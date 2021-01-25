@@ -27,6 +27,10 @@ export class FarmService {
     return this._activeFarm.value
   }
 
+  get activeFarm$(): Observable<Farm>{
+    return this._activeFarm.value
+  }
+
   setActiveFarm(farm: Farm){
     this._activeFarm.next(farm)
   }
@@ -35,10 +39,19 @@ export class FarmService {
     return this._farms.value
   }
 
+  get farms$(): Observable<Farm[]>{
+    return this._farms
+  }
+
   setFarms(farms: Farm[]){
     this._farms.next(farms)
   }
+
   get visibleFarms(): string[]{
+    return this._visibleFarms.value
+  }
+
+  get visibleFarms$(): Observable<string[]>{
     return this._visibleFarms.value
   }
 

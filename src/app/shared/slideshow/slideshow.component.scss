@@ -86,11 +86,11 @@
   /* The dots/bullets/indicators */
   &__dot {
     cursor: pointer;
-    height: .5rem;
-    width: 4rem;
+    height: 1rem;
+    width: 1rem;
     margin: 0 2px;
     background-color: #bbb;
-    //border-radius: 50%;
+    border-radius: 50%;
     display: inline-block;
     transition: background-color 0.6s ease;
 

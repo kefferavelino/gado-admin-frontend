@@ -5,21 +5,12 @@
 
 <div class="profile">
 
-  <!-- <div class="profile__picture">
-    <img class="profile__picture--img" [src]="user?.photoURL || 'assets/img/User.png'" >
-    <button class="profile__picture--edit-btn btn btn-rnd" (click)="fileInput.click()">
-      <svg class="profile__picture--edit-icon icon">
-        <svg:use xlink:href="/assets/svg/sprites.svg#icon-mode_edit"></svg:use>
-      </svg>
-    </button>
-    <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file" accept="image/*" >
-  </div> -->
   <div class="profile__picture">
     <gadm-featured-image
       class="profile__picture--img"
       [aspectRatio]="1/1"
       [roundCropper]="true"
-      [images]="profileImagesURL"
+      [images]="[(this.user$|async)?.photoURL] || ['assets/img/User.png']"
       (deleteImage)="deleteImage($event)"
       (uploadImage)="uploadImage($event)"
       >
@@ -41,6 +32,10 @@
       type="input"
       placeholder="E-mail"
     ></gadm-form-field>
+
+    <hr>
+
+    
 
 
   </form>
