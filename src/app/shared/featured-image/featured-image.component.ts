@@ -14,6 +14,8 @@ import { ImageCroppedEvent } from 'ngx-image-cropper';
 export class FeaturedImageComponent implements OnInit, OnChanges {
 
   @Input() images: any
+  @Input() aspectRatio: number
+  @Input() roundCropper: boolean
   @Output() uploadImage = new EventEmitter<any>()
   @Output() deleteImage = new EventEmitter<any>()
   //selectedImage: any

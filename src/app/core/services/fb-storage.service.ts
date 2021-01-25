@@ -28,7 +28,7 @@ export class FbStorageService {
     )
   }
 
-  uploadFile(path: string, file: File): Observable<any>{
+  uploadFile(path: string, file: File): Observable<firebase.storage.UploadTaskSnapshot>{
     const storageRef = firebase.storage().ref(path)
     return from(storageRef.put(file))
   }

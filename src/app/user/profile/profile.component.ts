@@ -19,7 +19,7 @@ import { User } from 'src/app/core/models/user.model'
 export class ProfileComponent implements OnInit, OnDestroy {
 
   user: User
-  selectedFile: any
+  profileImagesURL: string[]
 
   //initialize forms
   userForm = new FormGroup({
@@ -39,6 +39,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.user = this.userService.user
+    this.profileImagesURL = [this.user?.photoURL] || ['assets/img/User.png']
     this.userForm.setValue(this.user)
   }
 
@@ -70,11 +71,20 @@ export class ProfileComponent implements OnInit, OnDestroy {
     this.uploadModal.show()
   }
 
-  onFileSelected(event) {
-    this.updateSubscription = this.ng2ImgMaxService.resizeImage(event.target.files[0], 300, 300).pipe(take(1)).subscribe(
-      resizedImage => this.userService.updateProfilePicture(this.user, resizedImage)
-    )
+  // onFileSelected(event) {
+  //   this.updateSubscription = this.ng2ImgMaxService.resizeImage(event.target.files[0], 300, 300).pipe(take(1)).subscribe(
+  //     resizedImage => this.userService.updateProfilePicture(this.user, resizedImage)
+  //   )
+  // }
+
+  deleteImage(event){
 
   }
-
+  uploadImage(event){
+    this.updateSubscription = this.userService.updateProfilePicture(this.user, event).subscribe(
+      ret => {
+        this.ngOnInit()
+      }
+    )
+  }
 }

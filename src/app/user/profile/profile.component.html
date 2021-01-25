@@ -4,7 +4,8 @@
 >
 
 <div class="profile">
-  <div class="profile__picture">
+
+  <!-- <div class="profile__picture">
     <img class="profile__picture--img" [src]="user?.photoURL || 'assets/img/User.png'" >
     <button class="profile__picture--edit-btn btn btn-rnd" (click)="fileInput.click()">
       <svg class="profile__picture--edit-icon icon">
@@ -12,8 +13,18 @@
       </svg>
     </button>
     <input hidden (change)="onFileSelected($event)" #fileInput type="file" id="file" accept="image/*" >
+  </div> -->
+  <div class="profile__picture">
+    <gadm-featured-image
+      class="profile__picture--img"
+      [aspectRatio]="1/1"
+      [roundCropper]="true"
+      [images]="profileImagesURL"
+      (deleteImage)="deleteImage($event)"
+      (uploadImage)="uploadImage($event)"
+      >
+    </gadm-featured-image>
   </div>
-
 
   <form class="profile__data" [formGroup]="userForm" *ngIf="userForm">
     <gadm-form-field
@@ -31,20 +42,8 @@
       placeholder="E-mail"
     ></gadm-form-field>
 
-    <gadm-form-field
-      readonly
-      class="profile__data--role"
-      formControlName="role"
-      type="input"
-      placeholder="Perfil"
-    ></gadm-form-field>
-  </form>
 
-  <gadm-modal #uploadModal title="Incluir nova foto" width="60%">
-    <div class="upload">
-      teste
-    </div>
-  </gadm-modal>
+  </form>
 
 </div>
 

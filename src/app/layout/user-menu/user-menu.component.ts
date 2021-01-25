@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, HostListener, ElementRef } from '@angular/core';
 import { userFake } from '../../core/services/user-fake'
+import { BehaviorSubject } from 'rxjs';
 
 import { AuthService } from '../../core/auth.service'
 import { UserService } from '../../core/services/user.service'
@@ -16,6 +17,7 @@ export class UserMenuComponent implements OnInit {
   isOpen: boolean = false;
 
   user: User
+  user$: BehaviorSubject<User>
 
   @Input() currentUser = null;
   @HostListener('document:click', ['$event', '$event.target'])
@@ -36,6 +38,7 @@ export class UserMenuComponent implements OnInit {
   ngOnInit() {
     this.currentUser = userFake;
     this.user = this.userService.user
+    this.user$ = this.userService.user$
   }
 
   closeMenu() {

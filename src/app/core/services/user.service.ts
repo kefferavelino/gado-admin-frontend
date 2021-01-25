@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/firestore';
 
 import { AngularFireStorage } from '@angular/fire/storage';
-import { Observable, BehaviorSubject, Subscription } from 'rxjs';
-import { map, finalize } from 'rxjs/operators';
+import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';
+import { map, finalize, switchMap } from 'rxjs/operators';
 
 import { User } from '../models/user.model'
 
@@ -29,6 +29,10 @@ export class UserService {
     return this._user.value
   }
 
+  get user$(): BehaviorSubject<User> {
+    return this._user
+  }
+
   initializeUser(uid: string){
     this.userSubscription = this.getUserByUid(uid).subscribe(user => this._user.next(user))
   }
@@ -43,20 +47,15 @@ export class UserService {
     return this.afs.doc<User>(`users/${user.uid}`).update(user)
   }
 
-  updateProfilePicture(user:User, picture: Blob){
+  updateProfilePicture(user:User, picture: Blob): Observable<any>{
     const ref = this.storage.ref(`users/${user.uid}/profile.jpg`)
     let url: Observable<string>
 
-    this.snapshotSubscription = ref.put(picture).snapshotChanges().pipe(
-      finalize(() => {
-        url = ref.getDownloadURL()
-        this.urlSubscription = url.subscribe(url =>{
-          let updatedUser = {...user, photoURL: url}
-          console.log(updatedUser)
-          this.updateUser(updatedUser)
-        })
-      })
-    ).subscribe()
+    return ref.put(picture).snapshotChanges().pipe(
+      finalize(() => {}),
+      switchMap(snapshot => ref.getDownloadURL()),
+      switchMap(url => from( this.updateUser({...user, photoURL: url})))
+      )
   }
 
   getAllPictures(uid: string){
