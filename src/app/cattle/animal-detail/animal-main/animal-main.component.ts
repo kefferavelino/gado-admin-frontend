@@ -113,4 +113,8 @@ export class AnimalMainComponent implements OnInit, OnChanges, OnDestroy {
       console.log('no file to delete')
     }
   }
+
+  addWeight(){
+    console.log('TODO - add weight')
+  }
 }

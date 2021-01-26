@@ -100,6 +100,7 @@
         type="input"
         placeholder="Peso"
         suffixIcon="weight"
+        readonly="true"
       ></gadm-form-field>
 
       <gadm-form-field
@@ -107,7 +108,10 @@
         type="input"
         placeholder="GMD"
         suffixTxt="Kg/dia"
+        readonly="true"
       ></gadm-form-field>
+
+      <gadm-btn-icon icon="add_circle" class="main__data--weight-btn color0" (click)="addWeight()"></gadm-btn-icon>
     </div>
 
     <div class="main__divider divider">Observação</div>
