@@ -28,7 +28,14 @@
     }
   }
 
-  &__data{
+  &__info{
     padding: 3rem;
+  }
+
+  &__farm{
+    margin-top: 2rem;
+    display: grid;
+    grid-gap: .5rem;
+    grid-template-columns: 1fr 6rem;
   }
 }

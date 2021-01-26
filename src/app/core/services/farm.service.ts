@@ -28,7 +28,7 @@ export class FarmService {
   }
 
   get activeFarm$(): Observable<Farm>{
-    return this._activeFarm.value
+    return this._activeFarm
   }
 
   setActiveFarm(farm: Farm){
@@ -52,7 +52,7 @@ export class FarmService {
   }
 
   get visibleFarms$(): Observable<string[]>{
-    return this._visibleFarms.value
+    return this._visibleFarms
   }
 
   setVisibleFarms(visibleFarms: string[]){
@@ -69,5 +69,9 @@ export class FarmService {
     return this.afs.doc<Farm>(`properties/${uid}`).valueChanges().pipe(
       map(curFarm => {return {uid: uid, ...curFarm}})
     )
+  }
+
+  updateFarm(farm: Farm): Promise<void>{
+    return this.afs.doc<Farm>(`properties/${farm.uid}`).update(farm)
   }
 }
