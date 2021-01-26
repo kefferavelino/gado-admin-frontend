@@ -20,8 +20,8 @@ export class AnimalDetailService {
 
   private _initialData: any =
   {
-    brand: 'AA',
-    breeder: 'Fazenda Diamante',
+    brand: this.farmService.activeFarm.brand,
+    breeder: this.farmService.activeFarm.name,
     property: this.farmService.activeFarm.uid,
   }
 

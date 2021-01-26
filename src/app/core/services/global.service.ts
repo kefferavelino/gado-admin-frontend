@@ -1,16 +1,18 @@
 import { Injectable } from '@angular/core';
+import { FarmService } from 'src/app/core/services/farm.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GlobalService {
 
-  constructor() { }
+  constructor(private farmService: FarmService) { }
 
   default = {
-    breeder: 'Fazenda Diamante',
-    brand: 'AA',
-  }
+      brand: this.farmService.activeFarm.brand,
+      breeder: this.farmService.activeFarm.name,
+      property: this.farmService.activeFarm.uid,
+    }
 
   sexOptions = [
     {value: 'M'},
