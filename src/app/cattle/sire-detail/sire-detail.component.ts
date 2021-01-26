@@ -73,8 +73,6 @@ export class SireDetailComponent implements OnInit, OnDestroy {
       this.curAnimal = animal
       this.refresh()
     })
-
-    console.log(history.state.list)
   }
 
   ngOnDestroy(){

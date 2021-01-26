@@ -71,7 +71,6 @@ export class AddMultipleComponent implements OnInit {
 
   addAnimal(){
     const lastAnimal = this.cattle.value.slice(-1).pop()
-    console.log(lastAnimal)
     this.cattle.push( new FormGroup({
               handlingId: new FormControl(undefined, Validators.required),
               name: new FormControl('', Validators.required),

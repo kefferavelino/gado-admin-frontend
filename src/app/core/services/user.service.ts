@@ -3,7 +3,7 @@ import { AngularFirestore } from '@angular/fire/firestore';
 
 import { AngularFireStorage } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';
-import { map, finalize, switchMap } from 'rxjs/operators';
+import { map, mergeMap, finalize, switchMap } from 'rxjs/operators';
 
 import { User } from '../models/user.model'
 
@@ -39,17 +39,24 @@ export class UserService {
 
   getUserByUid(uid: string): Observable<User>{
     return this.afs.doc<User>(`users/${uid}`).valueChanges().pipe(
-      map(curUser => {return {uid: uid, ...curUser}})
+      mergeMap((curUser: User) => {
+        let updatedUser: User = {uid: uid, ...curUser}
+        return this.getProfilePictureURL(updatedUser).pipe(
+          map(url => {return<User>{...updatedUser,  photoURL: url}})
+        )
+
+      })
     )
   }
 
-  updateUser(user: User): Promise<void>{
-    return this.afs.doc<User>(`users/${user.uid}`).update(user)
+  async updateUser(user: User): Promise<User>{
+    this.setUser(user)
+    await this.afs.doc<User>(`users/${user.uid}`).update(user)
+    return user
   }
 
   updateProfilePicture(user:User, picture: Blob): Observable<any>{
     const ref = this.storage.ref(`users/${user.uid}/profile.jpg`)
-    let url: Observable<string>
 
     return ref.put(picture).snapshotChanges().pipe(
       finalize(() => {}),
@@ -58,7 +65,9 @@ export class UserService {
       )
   }
 
-  getAllPictures(uid: string){
+  getProfilePictureURL(user: User): Observable<string>{
+    const ref = this.storage.ref(`users/${user.uid}/profile.jpg`)
+    return ref.getDownloadURL()
   }
 
   clearSubscriptions(){

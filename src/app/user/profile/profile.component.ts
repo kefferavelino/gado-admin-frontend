@@ -84,7 +84,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
   refresh(){
     this.ngOnInit()
-    this.userService.getAllPictures(this.user.uid)
+    //this.userService.getAllPictures(this.user.uid)
   }
 
   save(){
@@ -103,7 +103,6 @@ export class ProfileComponent implements OnInit, OnDestroy {
   }
 
   editPicture(){
-    console.log('EDIT PICTURE')
     this.uploadModal.show()
   }
 
@@ -112,7 +111,8 @@ export class ProfileComponent implements OnInit, OnDestroy {
   }
   uploadImage(event){
     this.updateSubscription = this.userService.updateProfilePicture(this.user, event).subscribe(
-      ret => {
+      user => {
+        console.log(user)
         this.ngOnInit()
         this.message.success(`Imagem do perfil atualizada!`, 'Boa!')
       },
