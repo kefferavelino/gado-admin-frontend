@@ -108,10 +108,11 @@ export class CattleComponent implements OnInit, OnDestroy {
     }
   }
 
-  logSelection(){
+  editMultiple(){
     this.selection = this.cattleList.selection.selected
     this.multiEditModal.show()
   }
+
 
   log(e:any){
     console.log(e)

@@ -16,6 +16,7 @@ export class InlineAnimalComponent implements OnInit {
   }
 
   @Input() animalForm: FormGroup
+  @Input() editMode: boolean
 
   sexOptions = this.global.sexOptions
   breedOptions = this.global.breedOptions

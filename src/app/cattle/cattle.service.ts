@@ -24,7 +24,7 @@ export class CattleService extends PaginatorService {
   }
 
   init(field: string, opts?: any){
-    super.init('cattle', field, { select: 'handlingId sex birth breed class lot',...opts})
+    super.init('cattle', field, { select: 'handlingId name sex birth breed class lot',...opts})
   }
 
   transformData(data: any): any{

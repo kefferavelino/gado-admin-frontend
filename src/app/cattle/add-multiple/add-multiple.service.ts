@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, combineLatest } from 'rxjs'
+import { Observable } from 'rxjs'
 
 import { FarmService } from 'src/app/core/services/farm.service';
-import { Animal, Sire } from 'src/app/core/models/animal.model'
+import { Animal } from 'src/app/core/models/animal.model'
 import { API_URI } from 'src/environments/environment'
 
 import * as moment from 'moment'
@@ -36,6 +36,14 @@ export class AddMultipleService {
   addMultipleCattle(cattle: Animal[], date?: string): Observable<Animal>[]{
     date = date ?? moment().format('YYYY-MM-DD')
     return cattle.map( animal => this.createAnimal({...animal, ...this.initialData, entryDate: date}) )
+  }
+
+  patchAnimal(animal: Animal): Observable<Animal>{
+    return this.http.patch<Animal>(`${API_URI}cattle/${animal._id}`, animal)
+  }
+
+  patchMultipleCattle(cattle: Animal[]): Observable<Animal>[]{
+    return cattle.map( animal => this.patchAnimal(animal) )
   }
 
 }

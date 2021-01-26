@@ -1,4 +1,6 @@
-<form class="line" [formGroup]="animalForm" *ngIf="animalForm">
+
+<!-- ADD MODE -->
+<form class="line-add" [formGroup]="animalForm" *ngIf="animalForm && !editMode">
   <gadm-form-field
     class="line__id"
     formControlName="handlingId"
@@ -35,4 +37,52 @@
     formControlName="birth"
     placeholder="Nascimento"
   ></gadm-form-field-date>
+</form>
+
+<!-- EDIT MODE -->
+<form class="line-edit" [formGroup]="animalForm" *ngIf="animalForm && editMode">
+  <gadm-form-field
+    class="line__id"
+    formControlName="handlingId"
+    type="input"
+    placeholder="No. Manejo"
+    suffixIcon="price-tag"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__id"
+    formControlName="name"
+    type="input"
+    placeholder="Nome"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__sex"
+    formControlName="sex"
+    type="select"
+    placeholder="Sexo"
+    [options]="sexOptions"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__breed"
+    formControlName="breed"
+    type="select"
+    placeholder="Raça"
+    [options]="breedOptions"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__class"
+    formControlName="class"
+    type="input"
+    placeholder="Classe"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__lot"
+    formControlName="lot"
+    type="input"
+    placeholder="Lote"
+  ></gadm-form-field>
 </form>

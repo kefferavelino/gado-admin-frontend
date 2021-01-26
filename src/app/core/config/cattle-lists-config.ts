@@ -10,7 +10,7 @@ export const cattleToolbarButtons = [
   {
     'name': 'edit',
     'icon': 'mode_edit',
-    'action': 'logSelection',
+    'action': 'editMultiple',
     'tooltip': 'Editar',
   },
   {

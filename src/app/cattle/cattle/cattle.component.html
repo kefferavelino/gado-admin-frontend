@@ -20,5 +20,5 @@
 </gadm-modal>
 
 <gadm-modal #multiEditModal state="" title="Edição múltipla" width="60%">
-  <gadm-multi-edit [selection]="selection"></gadm-multi-edit>
+  <gadm-multi-edit [selection]="selection" (closeModal)="multiEditModal.close(); ngOnInit()"></gadm-multi-edit>
 </gadm-modal>

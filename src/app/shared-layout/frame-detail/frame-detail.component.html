@@ -1,10 +1,10 @@
-<gadm-content-header></gadm-content-header>
+<gadm-content-header *ngIf="!noContentHeader"></gadm-content-header>
 
 <div class="frame">
   <gadm-box-collapsible class="frame__box" collapsible="false" >
 
 <!-- header -->
-    <div class="frame__header">
+    <div class="frame__header" *ngIf="!noHeader">
       <h2 class="frame__id">
         {{ header }}
       </h2>

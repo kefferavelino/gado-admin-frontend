@@ -1,6 +1,12 @@
-.line{
+.line-add{
   display: grid;
   grid-template-columns: 1fr 1fr 5rem 5rem 1fr;
+  grid-gap: 1rem;
+}
+
+.line-edit{
+  display: grid;
+  grid-template-columns: 1fr 1fr 5rem 5rem 1fr 1fr;
   grid-gap: 1rem;
 }
 
