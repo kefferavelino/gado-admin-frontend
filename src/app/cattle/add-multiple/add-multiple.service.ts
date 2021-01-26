@@ -24,7 +24,6 @@ export class AddMultipleService {
                   brand: this.farmService.activeFarm.brand,
                   active: true,
                   type: 'Cattle',
-                  entryDate: moment().format('YYYY-MM-DD'),
                   entryType: 'Initial',
                 }
               }
@@ -34,8 +33,9 @@ export class AddMultipleService {
     return this.http.post<Animal>(`${API_URI}cattle`, animal)
   }
 
-  addMultipleCattle(cattle: Animal[]): Observable<Animal>[]{
-    return cattle.map( animal => this.createAnimal({...animal, ...this.initialData}) )
+  addMultipleCattle(cattle: Animal[], date?: string): Observable<Animal>[]{
+    date = date ?? moment().format('YYYY-MM-DD')
+    return cattle.map( animal => this.createAnimal({...animal, ...this.initialData, entryDate: date}) )
   }
 
 }

@@ -50,12 +50,8 @@
 
       <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction?.type==='SELL'" title="Gado Negociado">
 
-        <button mat-raised-button class="data--add-btn" (click)="addAnimal()">Adicionar</button>
-
         <div  class="data--animal-row" *ngFor="let animal of cattle.controls; let i=index">
-
           <div [formGroupName]="i" class="data--animal">
-
             <mat-form-field class="data--animal-detail">
               <input matInput placeholder="Animal" formControlName="animal" [matAutocomplete]="animalAuto">
               <mat-autocomplete #animalAuto="matAutocomplete" [displayWith]="displayFn">
@@ -81,16 +77,15 @@
           </div>
 
         </div>
+        <div class="data__footer">
+          <gadm-btn-icon icon="add_circle" class="data__add-btn" (click)="addAnimal()"></gadm-btn-icon>
+        </div>
       </gadm-box-collapsible>
 
+
       <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction?.type==='BUY'" title="Gado Negociado">
-
-        <button mat-raised-button class="data--add-btn" (click)="addAnimal()">Adicionar</button>
-
         <div  class="data--animal-row" *ngFor="let animal of cattle.controls; let i=index">
-
           <div [formGroupName]="i" class="data--animal">
-
             <gadm-inline-animal
               class="data--animal-detail"
               [animalForm]="animal.controls.animal"
@@ -104,9 +99,13 @@
           <div class="data--animal-actions">
             <gadm-btn-icon class="data--icon-del red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
           </div>
-
+        </div>
+        <div class="data__footer">
+          <gadm-btn-icon icon="add_circle" class="data__add-btn" (click)="addAnimal()"></gadm-btn-icon>
         </div>
       </gadm-box-collapsible>
+
+
 
       <mat-form-field class="data--obs first-row">
         <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>

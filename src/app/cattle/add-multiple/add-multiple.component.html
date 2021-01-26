@@ -8,7 +8,16 @@
   >
 
   <div class="container" formArrayName="cattle">
-    <button mat-raised-button class="container__add-btn" (click)="addAnimal()">Adicionar</button>
+
+    <div class="container__header">
+      <gadm-form-field-date
+        class="container__date"
+        [formControl]="dateForm"
+        placeholder="Data de Início"
+      ></gadm-form-field-date>
+    </div>
+
+
     <div class="container__list" *ngFor="let animal of cattle.controls; let i=index">
       <div class="container__line"[formGroupName]="i">
         <gadm-inline-animal
@@ -19,6 +28,12 @@
 
       </div>
     </div>
+
+    <div class="container__footer">
+      <gadm-btn-icon icon="add_circle" class="container__add-btn" (click)="addAnimal()"></gadm-btn-icon>
+    </div>
+
+
   </div>
 
 </gadm-frame-detail>

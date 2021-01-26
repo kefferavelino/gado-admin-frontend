@@ -20,7 +20,6 @@ export class MessagingService {
               public dialog: MatDialog) { }
 
   success(msg: string, msgTitle: string){
-    console.log(msg)
     this.toastr.success(msg, msgTitle, {
       timeOut: 3000,
     });

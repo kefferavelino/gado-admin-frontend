@@ -1,8 +1,23 @@
 .container{
   padding: 2rem;
 
+  &__header{
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+    display: grid;
+    grid-gap: 1rem;
+    grid-template-columns: 15rem 1fr;
+
+  }
+
+  &__footer{
+    display: flex;
+    justify-content: center;
+  }
+
   &__add-btn{
-    margin-bottom: 3rem;
+    width: 5rem;
+    height: 5rem;
   }
 
   &__line{

@@ -119,3 +119,12 @@
 ::ng-deep .red .icon {
   fill: red;
 }
+::ng-deep .color0 .icon {
+  fill: $color-0;
+}
+::ng-deep .color1 .icon {
+  fill: $color-1;
+}
+::ng-deep .color2 .icon {
+  fill: $color-2;
+}

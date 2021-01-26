@@ -24,6 +24,8 @@ export class AddMultipleComponent implements OnInit {
     birth: new FormControl(moment().format('YYYY-MM-DD'), Validators.required),
   })
 
+  dateForm = new FormControl(moment().format('YYYY-MM-DD'), Validators.required);
+
   cattleForm = new FormGroup({
     cattle:   new FormArray([
         this.animalForm
@@ -55,7 +57,7 @@ export class AddMultipleComponent implements OnInit {
 
   save(): void {
 
-    this.addMultipleService.addMultipleCattle(this.cattle.value).forEach(
+    this.addMultipleService.addMultipleCattle(this.cattle.value, this.dateForm.value).forEach(
       animal$ => {
         animal$.pipe(take(1)).subscribe(
           (res: Animal) => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},

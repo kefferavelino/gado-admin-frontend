@@ -11,6 +11,12 @@ export const PageTitles = {
     icon: 'icon-cattle-list'
   },
 
+  'add-multiple' : {
+    title: 'Gestão de Rebanho',
+    subtitle: 'Adição',
+    icon: 'icon-cattle-list'
+  },
+
   'inactive' : {
     title: 'Gestão de Rebanho',
     subtitle: 'Histórico',
