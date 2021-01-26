@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs'
+import { switchMap, tap, take } from 'rxjs/operators'
+
 
 import * as XLSX from 'xlsx';
 
@@ -13,6 +15,8 @@ import { SiresService } from '../sires.service'
 import { CattleService } from '../cattle.service'
 import { CattleActiveService } from '../cattle-active.service'
 import { AnimalDetailService } from '../animal-detail/animal-detail.service'
+import { AddMultipleService } from 'src/app/cattle/add-multiple/add-multiple.service'
+import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
@@ -33,6 +37,8 @@ export class CattleComponent implements OnInit, OnDestroy {
               private route: ActivatedRoute,
               private router: Router,
               private animalDetail: AnimalDetailService,
+              private message: MessagingService,
+              private addMultipleService: AddMultipleService,
             ) { }
 
   list: PaginatorService
@@ -42,6 +48,9 @@ export class CattleComponent implements OnInit, OnDestroy {
 
   urlSubscription: Subscription
   scrollSubscription: Subscription
+  messageSubscription: Subscription
+  deleteSubscription: Subscription
+
 
 
   @ViewChild(FeaturedTableComponent, {static: false}) cattleList: FeaturedTableComponent
@@ -90,6 +99,8 @@ export class CattleComponent implements OnInit, OnDestroy {
   ngOnDestroy(){
     this.scrollSubscription?.unsubscribe()
     this.urlSubscription?.unsubscribe()
+    this.messageSubscription?.unsubscribe()
+    this.deleteSubscription?.unsubscribe()
   }
 
   callFByName(functionName: string){
@@ -103,14 +114,35 @@ export class CattleComponent implements OnInit, OnDestroy {
     }
     else {
       this.newModal.show()
-      //this.animalDetail.initialData = {type:'Cattle', name:'Novo', breed: 'NE'};
-      //this.router.navigate(['cattle/animal-detail/new'])
     }
   }
 
   editMultiple(){
     this.selection = this.cattleList.selection.selected
     this.multiEditModal.show()
+  }
+
+  // deleteMultiple(): void{
+  //
+  // }
+
+  deleteMultiple(): void {
+    this.selection = this.cattleList.selection.selected
+    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro? Não da pra desfazer a cagada depois, hein!', 'Confirmação')
+    .pipe(take(1))
+    .subscribe(confirm => {
+      if(confirm === true){
+        this.addMultipleService.deleteMultipleCattle(this.selection).forEach(
+          (animal$, i) => {
+            animal$.pipe(take(1)).subscribe(
+              (res: Animal) => {this.message.success(`${this.selection[i].name} apagado com sucesso`, 'Boa!')},
+              (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+            )
+          }
+        )
+      }
+    })
+    this.ngOnInit()
   }
 
 

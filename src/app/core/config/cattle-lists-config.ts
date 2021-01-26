@@ -16,7 +16,7 @@ export const cattleToolbarButtons = [
   {
     'name': 'delete',
     'icon': 'delete',
-    'action': 'logSelection',
+    'action': 'deleteMultiple',
     'tooltip': 'Deletar',
     'disabled': true,
   },
@@ -35,20 +35,20 @@ export const siresToolbarButtons = [
     'action': 'new',
     'tooltip': 'Adicionar'
   },
-  {
-    'name': 'edit',
-    'icon': 'mode_edit',
-    'action': 'logSelection',
-    'tooltip': 'Editar',
-    'disabled': true,
-  },
-  {
-    'name': 'delete',
-    'icon': 'delete',
-    'action': 'logSelection',
-    'tooltip': 'Deletar',
-    'disabled': true,
-  },
+  // {
+  //   'name': 'edit',
+  //   'icon': 'mode_edit',
+  //   'action': 'logSelection',
+  //   'tooltip': 'Editar',
+  //   'disabled': true,
+  // },
+  // {
+  //   'name': 'delete',
+  //   'icon': 'delete',
+  //   'action': 'logSelection',
+  //   'tooltip': 'Deletar',
+  //   'disabled': true,
+  // },
   {
     'name': 'download',
     'icon': 'cloud_download',

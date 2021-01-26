@@ -46,4 +46,12 @@ export class AddMultipleService {
     return cattle.map( animal => this.patchAnimal(animal) )
   }
 
+  deleteAnimal(animal: Animal): Observable<Animal>{
+    return this.http.delete<Animal>(`${API_URI}cattle/${animal._id}`)
+  }
+
+  deleteMultipleCattle(cattle: Animal[]): Observable<Animal>[]{
+    return cattle.map( animal => this.deleteAnimal(animal) )
+  }
+
 }
