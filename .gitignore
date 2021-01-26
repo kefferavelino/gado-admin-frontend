@@ -2,6 +2,7 @@
 .old
 dump
 .firebase
+.firebase/*
 /.old
 
 # compiled output
