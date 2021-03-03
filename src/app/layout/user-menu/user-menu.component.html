@@ -2,7 +2,7 @@
   <img [src]="(user$|async)?.photoURL || 'assets/img/User.png'" alt="User photo" class="user-nav__user-photo">
   <span class="user-nav__user-name">{{(user$|async)?.displayName}}</span>
   <svg class="user-nav__user-arr icon" [class.open]="isOpen">
-    <use xlink:href="/assets/svg/sprites.svg#icon-chevron-down"></use>
+    <use xlink:href="/assets/svg/symbol-defs.svg#icon-chevron-down"></use>
   </svg>
 </a>
 
@@ -14,7 +14,7 @@
       Perfil
     </a>
     <svg class="icon user-menu__icon">
-      <use xlink:href="/assets/svg/sprites.svg#icon-person"></use>
+      <use xlink:href="/assets/svg/symbol-defs.svg#icon-person"></use>
     </svg>
   </li>
 
@@ -23,7 +23,7 @@
       Configurações
     </a>
     <svg class="icon user-menu__icon">
-      <use xlink:href="/assets/svg/sprites.svg#icon-settings"></use>
+      <use xlink:href="/assets/svg/symbol-defs.svg#icon-settings"></use>
     </svg>
   </li>
 
@@ -32,7 +32,7 @@
       Sair
     </a>
     <svg class="icon user-menu__icon">
-      <use xlink:href="/assets/svg/sprites.svg#icon-exit_to_app"></use>
+      <use xlink:href="/assets/svg/symbol-defs.svg#icon-exit_to_app"></use>
     </svg>
   </li>
 

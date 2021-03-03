@@ -40,13 +40,13 @@
     <button class="form-field__btn" mat-button matSuffix mat-icon-button
             *ngIf="suffixBtn" (click)="suffixFnFinal(value)">
       <svg class="form-field__icon icon" matSuffix>
-        <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixBtn"></svg:use>
+        <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#icon-' + suffixBtn"></svg:use>
       </svg>
     </button>
 
     <span matSuffix *ngIf="suffixIcon">
       <svg class="form-field__icon icon" matSuffix>
-        <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-' + suffixIcon"></svg:use>
+        <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#icon-' + suffixIcon"></svg:use>
       </svg>
     </span>
 

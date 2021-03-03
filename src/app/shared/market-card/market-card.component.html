@@ -1,7 +1,7 @@
 <div class="card" [ngClass]="color">
   <div class="card__icon">
     <svg class="card__icon-svg icon">
-      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + icon"></svg:use>
+      <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + icon"></svg:use>
     </svg>
   </div>
 
@@ -9,7 +9,7 @@
     <div class="card__title">{{title || 'title'}}</div>
     <div class="card__value">{{(value || 0 )| currency : 'BRL' }}</div>
     <svg class="card__value-trend icon">
-      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#icon-trending_' + trend"></svg:use>
+      <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#icon-trending_' + trend"></svg:use>
     </svg>
     <div class="card__info-source">{{ source }}</div>
   </div>

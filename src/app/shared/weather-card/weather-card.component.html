@@ -4,12 +4,12 @@
 
     <div class="card__values">
       <svg class="card__rain-icon icon">
-        <svg:use xlink:href="/assets/svg/sprites.svg#icon-rainy"></svg:use>
+        <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-rainy"></svg:use>
       </svg>
       <div class="card__value">{{ (rainValue || 0 )}} mm</div>
 
       <svg class="card__termo-icon icon">
-        <svg:use xlink:href="/assets/svg/sprites.svg#icon-thermometer"></svg:use>
+        <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-thermometer"></svg:use>
       </svg>
       <div class="card__value">{{ (tempValue || 30 )}} &deg;C</div>
 
@@ -21,7 +21,7 @@
 
   <div class="card__icon">
     <svg class="card__icon-svg icon">
-      <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + icon"></svg:use>
+      <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + icon"></svg:use>
     </svg>
   </div>
 </div>

@@ -1,6 +1,6 @@
 <a class="user-nav__icon-box" [class.open]="isOpen" (click)="isOpen = !isOpen">
   <svg class="user-nav__icon icon">
-    <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + notificationType.iconName"></svg:use>
+    <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + notificationType.iconName"></svg:use>
   </svg>
   <span class="user-nav__notification" *ngIf="notificationValue > 0">{{ notificationValue }}</span>
 </a>
@@ -30,7 +30,7 @@
     <div *ngFor="let notification of notificationList; last as isLast" class="notification__row" (click)="toogleRead(notification)">
 
         <svg class="icon notification__icon">
-          <svg:use [attr.xlink:href]="'/assets/svg/sprites.svg#' + notification.icon"></svg:use>
+          <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + notification.icon"></svg:use>
         </svg>
 
         <div class="notification__description">
@@ -40,8 +40,8 @@
 
         <button class="btn notification__btn" type="button" >
           <svg class="icon">
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-check_box_outline_blank" *ngIf="!notification.read"></svg:use>
-            <svg:use xlink:href="/assets/svg/sprites.svg#icon-check_box" *ngIf="notification.read"></svg:use>
+            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-check_box_outline_blank" *ngIf="!notification.read"></svg:use>
+            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-check_box" *ngIf="notification.read"></svg:use>
           </svg>
         </button>
 
