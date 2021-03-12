@@ -1,1 +1,38 @@
-<p>inline-weaning works!</p>
+<!-- ADD MODE -->
+<form class="line-add" [formGroup]="eventForm" *ngIf="eventForm && !editMode">
+  <gadm-form-field-date
+  class="data--date"
+  formControlName="date"
+  placeholder="Data"
+  ></gadm-form-field-date>
+
+
+  <gadm-form-field
+  [readonly]="!isNew"
+  class="data--calf"
+  formControlName="calf"
+  type="autocomplete"
+  placeholder="Bezerro"
+  [suffixBtn]="isNew ? 'plus' : 'file-text'"
+  [suffixFn]="isNew ? newCalf : navToAnimal"
+  [displayFn]="displayFn"
+  ></gadm-form-field>
+
+  <gadm-form-field
+  class="data--dam"
+  formControlName="dam"
+  type="autocomplete"
+  placeholder="Mãe"
+  suffixBtn="file-text"
+  [suffixFn]="navToParent"
+  [options]="filteredDamOptions"
+  [displayFn]="displayFn"
+  ></gadm-form-field>
+
+
+</form>
+
+<!-- EDIT MODE -->
+<form class="line-edit" [formGroup]="eventForm" *ngIf="eventForm && editMode">
+
+</form>

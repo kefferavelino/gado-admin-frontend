@@ -95,7 +95,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
   createMount(last: Mount): FormGroup {
     return new FormGroup({
-        _id: new FormControl(undefined),
+        //_id: new FormControl(undefined),
         date: new FormControl(last?.date || moment().format('YYYY-MM-DD'), Validators.required),
         dam: new FormControl('', Validators.required),
         sire: new FormControl(last?.sire, Validators.required),
@@ -106,7 +106,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
   createCalving(last: Calving): FormGroup {
     return new FormGroup({
-        _id: new FormControl(undefined),
+        //_id: new FormControl(undefined),
         date: new FormControl(last?.date || moment().format('YYYY-MM-DD'), Validators.required),
         dam: new FormControl('', Validators.required),
         sire: new FormControl(last?.sire, Validators.required),
@@ -123,7 +123,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
   createWeaning(last: Weaning): FormGroup {
     return new FormGroup({
-        _id: new FormControl(undefined),
+        //_id: new FormControl(undefined),
         date: new FormControl(last?.date || moment().format('YYYY-MM-DD'), Validators.required),
         calf: new FormControl('', Validators.required),
         dam: new FormControl('', Validators.required),
@@ -132,10 +132,11 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
   createDeath(last: Death): FormGroup {
     return new FormGroup({
-        _id: new FormControl(undefined),
+        //_id: new FormControl(undefined),
         date: new FormControl(last?.date || moment().format('YYYY-MM-DD'), Validators.required),
         dead: new FormControl('', Validators.required),
         cause: new FormControl(last?.cause),
+        age: new FormControl(),
       })
   }
 

@@ -1,15 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { WeaningDetailComponent } from 'src/app/events/weaning-detail/weaning-detail.component';
 
 @Component({
   selector: 'gadm-inline-weaning',
   templateUrl: './inline-weaning.component.html',
   styleUrls: ['./inline-weaning.component.scss']
 })
-export class InlineWeaningComponent implements OnInit {
+export class InlineWeaningComponent extends WeaningDetailComponent {
 
-  constructor() { }
 
-  ngOnInit(): void {
-  }
 
 }
