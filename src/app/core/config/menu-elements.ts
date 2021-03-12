@@ -55,13 +55,13 @@ export const sideMenu = [
                 'chip': false,
                 'open': false,
             },
-            {
-                'name': 'Vacinação',
-                'link': '/events/vaccinations',
-                'icon': 'icon-injection',
-                'chip': false,
-                'open': false,
-            },
+            // {
+            //     'name': 'Vacinação',
+            //     'link': '/events/vaccinations',
+            //     'icon': 'icon-injection',
+            //     'chip': false,
+            //     'open': false,
+            // },
             {
                 'name': 'Desmame',
                 'link': '/events/weanings',

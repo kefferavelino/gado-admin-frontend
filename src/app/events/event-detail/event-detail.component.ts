@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy, Directive } from '@angular/core';
+import { OnInit, OnDestroy, Directive, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
@@ -23,6 +23,9 @@ import * as moment from 'moment';
 @Directive()
 export class EventDetailComponent implements OnInit, OnDestroy {
 
+  @Input() eventForm: FormGroup
+  @Input() editMode: boolean
+
   eventSubscription: Subscription
   paramSubscription: Subscription
   navSubscription: Subscription
@@ -38,19 +41,6 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     next:string
     prev:string
   }
-
-  eventForm = new FormGroup({
-    _id : new FormControl(undefined),
-    id : new FormControl(undefined),
-    date : new FormControl(undefined),
-    dam : new FormControl(undefined),
-    sire : new FormControl(undefined),
-    type : new FormControl(undefined),
-    confirmed : new FormControl(undefined),
-    calving: new FormControl(undefined),
-    property: new FormControl(undefined),
-    obs : new FormControl(undefined),
-  })
 
   //dams and sires for autocomplete
   filteredDamOptions: Observable<Animal[]>;
@@ -78,14 +68,14 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     // gets current event info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => {
-        this.currentID = params.id
+        this.currentID = params.id || 'new'
         this.isNew = (this.currentID === 'new')
       }),
-      switchMap(params => combineLatest(this.event.getEvent(this.curCollection, params.id), this.list.getNav(params.id)))
+      switchMap(params => combineLatest(this.event.getEvent(this.curCollection, this.currentID), this.list.getNav(params.id)))
     ).subscribe(([event,nav]) => {
       this.nav = nav
       this.curEvent = event
-      this.refresh()
+      this.eventForm.patchValue(this.curEvent)
     })
 
     //autocomplete options

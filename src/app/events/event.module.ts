@@ -14,6 +14,7 @@ import { CalvingDetailComponent } from './calving-detail/calving-detail.componen
 import { WeaningDetailComponent } from './weaning-detail/weaning-detail.component';
 import { DeathDetailComponent } from './death-detail/death-detail.component';
 import { MountDetailInlineComponent } from './calving-detail/mount-detail-inline/mount-detail-inline.component';
+import { EventAddMultipleComponent } from './event-add-multiple/event-add-multiple.component';
 
 @NgModule({
   declarations: [
@@ -23,6 +24,7 @@ import { MountDetailInlineComponent } from './calving-detail/mount-detail-inline
     WeaningDetailComponent,
     DeathDetailComponent,
     MountDetailInlineComponent,
+    EventAddMultipleComponent,
   ],
   imports: [
     CommonModule,

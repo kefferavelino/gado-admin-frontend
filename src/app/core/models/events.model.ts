@@ -8,7 +8,7 @@ export interface BasicEvent{
   property: string
 }
 
-export interface Birth extends BasicEvent{
+export interface Calving extends BasicEvent{
   dam?: {
     id: string
     _id: string
@@ -30,6 +30,7 @@ export interface Birth extends BasicEvent{
     handlingId: string
     name: string
     breed: string
+    sex: 'M'|'F'
   }
   weigth?: number
   obs?: string
@@ -50,7 +51,7 @@ export interface Mount extends BasicEvent{
     name: string
     breed: string
   }
-  calving: Birth
+  calving: Calving
   type: string
   confirmed?: boolean
   obs?: string

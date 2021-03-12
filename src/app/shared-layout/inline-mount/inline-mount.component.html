@@ -1,0 +1,57 @@
+
+<!-- ADD MODE -->
+<form class="line-add" [formGroup]="eventForm" *ngIf="eventForm && !editMode">
+
+  <gadm-form-field-date
+    class="line__date"
+    formControlName="date"
+    placeholder="Data"
+  ></gadm-form-field-date>
+
+  <gadm-form-field
+    class="line__dam"
+    formControlName="dam"
+    type="autocomplete"
+    placeholder="Mãe"
+    suffixBtn="file-text"
+    [suffixFn]="navToParent"
+    [options]="filteredDamOptions"
+    [displayFn]="displayFn"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__sire"
+    formControlName="sire"
+    type="autocomplete"
+    placeholder="Pai"
+    suffixBtn="file-text"
+    [suffixFn]="navToParent"
+    [options]="filteredSireOptions"
+    [displayFn]="displayFn"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__type"
+    formControlName="type"
+    type="select"
+    placeholder="Tipo"
+    [options]="mountTypes"
+    optDisplay="display"
+  ></gadm-form-field>
+
+  <gadm-form-field
+    class="line__confirmed"
+    formControlName="confirmed"
+    type="select"
+    placeholder="Resultado Toque"
+    [options]="pregnancyCheck"
+    optDisplay="display"
+  ></gadm-form-field>
+
+
+</form>
+
+<!-- EDIT MODE -->
+<form class="line-edit" [formGroup]="eventForm" *ngIf="eventForm && editMode">
+
+</form>

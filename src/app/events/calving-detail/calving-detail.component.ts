@@ -6,7 +6,7 @@ import { take, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { EventDetailComponent } from '../event-detail/event-detail.component'
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
-import { Mount, Birth } from 'src/app/core/models/events.model'
+import { Mount, Calving } from 'src/app/core/models/events.model'
 
 import * as moment from 'moment';
 
@@ -19,7 +19,7 @@ import * as moment from 'moment';
 export class CalvingDetailComponent extends EventDetailComponent {
 
   curCollection = 'calvings'
-  curEvent: Birth
+  curEvent: Calving
   mountOptions: Observable<Mount[]>
   gestation: number = 0
   hasMount: boolean = false

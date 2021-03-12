@@ -10,7 +10,7 @@ export const eventToolbarButtons = [
   {
     'name': 'add-multiple',
     'icon': 'add_multiple',
-    'action': 'new',
+    'action': 'addMultiple',
     'tooltip': 'Adicionar',
   },
   {

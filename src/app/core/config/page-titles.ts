@@ -12,8 +12,14 @@ export const PageTitles = {
   },
 
   'add-multiple' : {
-    title: 'Gestão de Rebanho',
-    subtitle: 'Adição',
+    title: 'Gestão',
+    subtitle: 'Adicionar Múltiplas Entradas',
+    icon: 'icon-cattle-list'
+  },
+
+  'add-multiple/calvings' : {
+    title: 'Nascimentos',
+    subtitle: 'Adicionar Multiplos',
     icon: 'icon-cattle-list'
   },
 

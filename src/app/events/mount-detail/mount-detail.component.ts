@@ -4,7 +4,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { EventDetailComponent } from '../event-detail/event-detail.component'
-import { Birth } from 'src/app/core/models/events.model'
+import { Calving } from 'src/app/core/models/events.model'
 
 import * as moment from 'moment';
 
@@ -47,7 +47,6 @@ export class MountDetailComponent extends EventDetailComponent{
       startWith(''),
       switchMap(value => this.event.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
     );
-    console.log(this.eventForm.value)
   }
 
   logE(event: any){
@@ -63,11 +62,11 @@ export class MountDetailComponent extends EventDetailComponent{
     super.save()
   }
 
-  navToCalving(calving: Birth): void{
+  navToCalving(calving: Calving): void{
     let nav = ['/events/calving-detail/', calving._id]
     this.router.navigate(nav)  }
 
-  displayCalving(event?: Birth): string | undefined {
+  displayCalving(event?: Calving): string | undefined {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.calf.name} (${event.calf.breed})` : undefined;
   }
 }

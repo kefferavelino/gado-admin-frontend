@@ -28,7 +28,7 @@ export class AddMultipleComponent implements OnInit {
 
   cattleForm = new FormGroup({
     cattle:   new FormArray([
-        this.animalForm
+        this.createAnimal()
       ])
   })
 
@@ -68,19 +68,24 @@ export class AddMultipleComponent implements OnInit {
   }
 
   get cattle() {
-    return this.cattleForm.get('cattle') as FormArray;
+    return this.cattleForm?.get('cattle') as FormArray;
+  }
+
+  createAnimal(): FormGroup {
+    const lastAnimal = this.cattle?.value?.slice(-1).pop()
+    console.log(lastAnimal)
+    return new FormGroup({
+        handlingId: new FormControl(undefined, Validators.required),
+        name: new FormControl('', Validators.required),
+        sex: new FormControl(lastAnimal?.sex || 'M', Validators.required),
+        breed: new FormControl(lastAnimal?.breed || 'NE', Validators.required),
+        birth: new FormControl(lastAnimal?.birth || moment().format('YYYY-MM-DD'), Validators.required),
+      })
   }
 
   addAnimal(){
     const lastAnimal = this.cattle.value.slice(-1).pop()
-    this.cattle.push( new FormGroup({
-              handlingId: new FormControl(undefined, Validators.required),
-              name: new FormControl('', Validators.required),
-              sex: new FormControl(lastAnimal.sex, Validators.required),
-              breed: new FormControl(lastAnimal.breed, Validators.required),
-              birth: new FormControl(lastAnimal.birth, Validators.required),
-            })
-          )
+    this.cattle.push(this.createAnimal())
   }
 
   delAnimal(index: number){

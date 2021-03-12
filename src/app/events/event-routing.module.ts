@@ -7,6 +7,8 @@ import { WeaningDetailComponent } from 'src/app/events/weaning-detail/weaning-de
 import { CalvingDetailComponent } from 'src/app/events/calving-detail/calving-detail.component';
 import { MountDetailComponent } from 'src/app/events/mount-detail/mount-detail.component';
 import { EventsComponent } from 'src/app/events/events/events.component';
+import { EventAddMultipleComponent } from 'src/app/events/event-add-multiple/event-add-multiple.component';
+
 
 const routes: Routes = [
   {path: '', redirectTo: 'mounts', pathMatch: 'full'},
@@ -19,6 +21,7 @@ const routes: Routes = [
   {path:'mount-detail/:id', component: MountDetailComponent},
   {path:'weaning-detail/:id', component: WeaningDetailComponent},
   {path:'death-detail/:id', component: DeathDetailComponent},
+  {path:'add-multiple/:eventType', component: EventAddMultipleComponent},
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],

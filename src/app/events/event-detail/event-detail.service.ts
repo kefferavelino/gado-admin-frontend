@@ -18,8 +18,6 @@ export class EventDetailService {
 
   private _initialData: any =
   {
-    type: 'INS',
-    date: moment().format('YYYY-MM-DD'),
     property: this.farmService.activeFarm.uid,
   }
 
@@ -46,6 +44,10 @@ export class EventDetailService {
 
   createEvent(eventList: string, event: BasicEvent): Observable<any>{
     return this.http.post(`${API_URI}${eventList}`, event)
+  }
+
+  addMultipleEvents(eventList: string, events: BasicEvent[]): Observable<Animal>[]{
+    return events.map( event => this.createEvent(eventList, event) )
   }
 
   deleteEvent(eventList: string, event: BasicEvent): Observable<any>{

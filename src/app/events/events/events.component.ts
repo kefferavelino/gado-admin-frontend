@@ -112,6 +112,13 @@ export class EventsComponent implements OnInit, OnDestroy {
     if(this.list === this.deaths) this.router.navigate(['events/death-detail/new'])
   }
 
+  addMultiple(){
+    if(this.list === this.calvings) this.router.navigate(['events/add-multiple/calvings'])
+    if(this.list === this.mounts) this.router.navigate(['events/add-multiple/mounts'])
+    if(this.list === this.weanings) this.router.navigate(['events/add-multiple/weanings'])
+    if(this.list === this.deaths) this.router.navigate(['events/add-multiple/deaths'])
+  }
+
   exportAsExcel(){
     console.log('excel')
     const ws: XLSX.WorkSheet=XLSX.utils.json_to_sheet (this.eventList.selection.selected);
