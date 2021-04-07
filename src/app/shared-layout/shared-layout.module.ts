@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { EventModule } from 'src/app/events/event.module';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms'
 
@@ -28,6 +29,7 @@ import { InlineDeathComponent } from './inline-death/inline-death.component';
     CommonModule,
     ReactiveFormsModule,
     SharedModule,
+    //EventModule,
   ],
   exports: [
     FrameListsComponent,

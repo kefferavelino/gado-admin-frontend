@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { CalvingDetailComponent } from 'src/app/events/calving-detail/calving-detail.component';
+import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 @Component({
   selector: 'gadm-inline-calving',
@@ -7,7 +8,6 @@ import { CalvingDetailComponent } from 'src/app/events/calving-detail/calving-de
   styleUrls: ['./inline-calving.component.scss']
 })
 export class InlineCalvingComponent extends CalvingDetailComponent {
-
-
+  @ViewChild('mountModal', {static: false}) mountModal: ModalComponent
 
 }

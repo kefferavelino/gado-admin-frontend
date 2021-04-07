@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs'
-import { switchMap, tap, take } from 'rxjs/operators'
+import { take } from 'rxjs/operators'
 
 
 import * as XLSX from 'xlsx';

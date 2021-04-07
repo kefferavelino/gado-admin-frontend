@@ -54,6 +54,10 @@ export class EventDetailService {
     return this.http.delete(`${API_URI}${eventList}/${event._id}`)
   }
 
+  deleteMultipleEvents(eventList: string, events: BasicEvent[]): Observable<any>[]{
+    return events.map( event => this.deleteEvent(eventList, event) )
+  }
+
   getAllDams(): Observable<Animal[]>{
     return this.http.get<Animal[]>(`${API_URI}autocomplete/dams`)
   }

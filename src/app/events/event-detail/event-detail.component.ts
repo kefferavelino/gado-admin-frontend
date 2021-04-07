@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy, Directive, Input } from '@angular/core';
+import { OnInit, OnDestroy, Directive, Input, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
@@ -25,6 +25,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
 
   @Input() eventForm: FormGroup
   @Input() editMode: boolean
+  @Output() onSave = new EventEmitter<any>()
 
   eventSubscription: Subscription
   paramSubscription: Subscription
@@ -50,11 +51,11 @@ export class EventDetailComponent implements OnInit, OnDestroy {
 
   list: PaginatorService
 
-  constructor(private farm: FarmService,
-              private mounts: MountsService,
-              private calvings: CalvingsService,
-              private weanings: WeaningsService,
-              private deaths: DeathsService,
+  constructor(protected farm: FarmService,
+              protected mounts: MountsService,
+              protected calvings: CalvingsService,
+              protected weanings: WeaningsService,
+              protected deaths: DeathsService,
               protected event: EventDetailService,
               protected message: MessagingService,
               protected global: GlobalService,
@@ -135,6 +136,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     saveFn.pipe(take(1)).subscribe(
       res => {
         this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+        this.onSave.emit(res)
         if(this.currentID === 'new') this.refresh(this.nextEvent)
       },
       err => this.message.error(`Erro: ${err.message}`,'Não deu certo')

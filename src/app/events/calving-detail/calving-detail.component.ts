@@ -6,6 +6,7 @@ import { take, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { EventDetailComponent } from '../event-detail/event-detail.component'
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
+import { Animal } from 'src/app/core/models/animal.model'
 import { Mount, Calving } from 'src/app/core/models/events.model'
 
 import * as moment from 'moment';
@@ -136,10 +137,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
 
   save(): void {
     if(this.currentID === 'new') {
-      this.eventForm.get('calf').setValue(this.animalForm.value, {emitEvent: false})
-      // this.nextEvent = {
-      //   date: this.eventForm.value.date,
-      // }
+      this.updateCalf()
     }
     super.save()
   }
@@ -164,12 +162,18 @@ export class CalvingDetailComponent extends EventDetailComponent {
   }
 
   updateMount(mount: Mount): void {
+
     this.eventForm.get('mount').setValue(mount, {emitEvent: false})
+    console.log(this.eventForm.value)
     this.mountModal.close()
   }
 
+  updateCalf(): void{
+    this.eventForm.get('calf').setValue({...this.animalForm.value, property: this.farm.activeFarm.uid}, {emitEvent: false})
+  }
+
   private _displayMount(event?: Mount): string | undefined {
-    return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.type} | ${event.sire.name}` : undefined;
+    return event ? `${event.sire.name} | ${moment(event.date).format('DD/MM/YYYY')} | ${event.type}` : undefined;
   }
 
   private _patchAnimalByEvent(): void {

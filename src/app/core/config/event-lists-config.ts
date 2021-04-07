@@ -23,7 +23,7 @@ export const eventToolbarButtons = [
   {
     'name': 'delete',
     'icon': 'delete',
-    'action': 'logSelection',
+    'action': 'deleteMultiple',
     'tooltip': 'Deletar',
     'disabled': true,
   },

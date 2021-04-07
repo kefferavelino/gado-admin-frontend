@@ -39,20 +39,20 @@ export class MountDetailInlineComponent extends MountDetailComponent {
     );
   }
 
-  save(): void{
-    //create variable to update database based on animalForm values
-    var updatedEvent = this._correctNullValues(this.eventForm.value)
-
-    const saveFn =  this.event.createEvent(this.curCollection, updatedEvent)
-
-    this.saveSubscription = saveFn.pipe(take(1)).subscribe(
-      res => {
-        this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
-        this.onSave.emit(res)
-      },
-      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    )
-  }
+  // save(): void{
+  //   //create variable to update database based on animalForm values
+  //   var updatedEvent = this._correctNullValues(this.eventForm.value)
+  //
+  //   const saveFn =  this.event.createEvent(this.curCollection, updatedEvent)
+  //
+  //   this.saveSubscription = saveFn.pipe(take(1)).subscribe(
+  //     res => {
+  //       this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+  //       this.onSave.emit(res)
+  //     },
+  //     err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+  //   )
+  // }
 
 
 

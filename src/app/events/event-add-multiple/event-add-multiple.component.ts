@@ -10,6 +10,8 @@ import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import { Mount, Calving, Weaning, Death, BasicEvent} from 'src/app/core/models/events.model'
 
+import * as _ from 'lodash'
+
 import * as moment from 'moment'
 
 @Component({
@@ -22,6 +24,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   paramSubscription: Subscription
   curCollection: string
   eventsForm: FormGroup
+  editMode: 'add'|'edit'
 
   constructor(private router: Router,
               private route: ActivatedRoute,
@@ -32,6 +35,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
     this.paramSubscription = this.route.params.subscribe(
       params => {
         this.curCollection = params.eventType
+        this.editMode = 'add'
         this.eventsForm = new FormGroup({
           events: new FormArray([
               this.createEvent()
@@ -51,18 +55,35 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
   refresh(): void{
     console.log('REFRESH')
+    this.eventsForm.reset()
   }
 
+  // to be removed after stabilization
+  // save(){
+  //   console.log(this.eventsForm.value)
+  //   this.event.addMultipleEvents(this.curCollection, this.events.value).forEach(
+  //     (event$) => {
+  //       event$.pipe(take(1)).subscribe(
+  //         (res: any) => {
+  //           this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+  //           this.delEventByObj(res)
+  //         },
+  //         (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+  //       )
+  //     }
+  //   )
+  // }
+
   save(){
-    console.log(this.eventsForm.value)
-    this.event.addMultipleEvents(this.curCollection, this.events.value).forEach(
-      event$ => {
-        event$.pipe(take(1)).subscribe(
-          (res: any) => {this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')},
-          (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-        )
-      }
-    )
+    this.events.value.forEach((event) => {
+      this.event.createEvent(this.curCollection, event).pipe(take(1)).subscribe(
+        res => {
+          this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
+          this.delEventByObj(event)
+        },
+        (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+      )
+    });
   }
 
   exit(): void {
@@ -77,15 +98,22 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   addEvent(){
     const lastEvent = this.events.value.slice(-1).pop()
     this.events.push(this.createEvent(lastEvent))
-    console.log(this.events.value)
   }
 
   delEvent(index: number){
     this.events.removeAt(index)
   }
 
+  delEventByObj(event: Mount|Calving|Weaning|Death): void{
+    //TODO
+    const i = this.events.value.findIndex(curEvent =>{
+      return _.isEqual(event, curEvent);
+    })
+    console.log(i)
+    this.events.removeAt(i)
+  }
+
   createEvent(last?: Mount|Calving|Weaning|Death): FormGroup {
-    console.log(last)
     if (this.curCollection === 'mounts') return this.createMount(<Mount>last)
     if (this.curCollection === 'calvings') return this.createCalving(<Calving>last)
     if (this.curCollection === 'weanings') return this.createWeaning(<Weaning>last)
@@ -111,13 +139,8 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
         dam: new FormControl('', Validators.required),
         sire: new FormControl(last?.sire, Validators.required),
         mount: new FormControl('', Validators.required),
-        calf: new FormGroup({
-          _id: new FormControl(undefined, Validators.required),
-          handlingId: new FormControl('', Validators.required),
-          sex: new FormControl(last?.calf.sex, Validators.required),
-          breed: new FormControl(last?.calf.breed, Validators.required),
-          name: new FormControl(last?.calf.name, Validators.required),
-        })
+        gestation: new FormControl(0),
+        calf : new FormControl(undefined),
       })
   }
 

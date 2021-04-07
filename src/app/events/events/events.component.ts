@@ -1,18 +1,21 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs'
+import { take } from 'rxjs/operators'
 
 import * as XLSX from 'xlsx';
 
 import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
 
 import { PaginatorService } from '../../core/services/paginator.service'
+import { EventDetailService } from '../event-detail/event-detail.service'
 import { CalvingsService } from '../calvings.service'
 import { MountsService } from '../mounts.service'
 import { WeaningsService } from '../weanings.service'
 import { DeathsService } from '../deaths.service'
 import { LayoutService } from '../../core/services/layout.service'
 import { GlobalService } from 'src/app/core/services/global.service';
+import { MessagingService } from 'src/app/core/services/messaging.service'
 
 
 import { eventToolbarButtons, mountColumns, calvingColumns, weaningColumns, deathColumns } from '../../core/config/event-lists-config'
@@ -28,17 +31,22 @@ export class EventsComponent implements OnInit, OnDestroy {
               private calvings: CalvingsService,
               private weanings: WeaningsService,
               private deaths: DeathsService,
+              private eventDetailService: EventDetailService,
               protected global: GlobalService,
               private layoutService: LayoutService,
               private route: ActivatedRoute,
-              private router: Router) { }
+              private router: Router,
+              private message: MessagingService,) { }
 
   list: PaginatorService
   buttons: any[] = eventToolbarButtons
   columns: any
+  selection: any[] = []
+  curList: string
 
   urlSubscription: Subscription
   scrollSubscription: Subscription
+  messageSubscription: Subscription
 
  @ViewChild(FeaturedTableComponent, {static: false}) eventList: FeaturedTableComponent
 
@@ -50,6 +58,7 @@ export class EventsComponent implements OnInit, OnDestroy {
         this.mounts.init('date', {limit: 20, direction: 'desc'})
         //else this.mounts.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.mounts
+        this.curList = 'mounts'
         this.columns = mountColumns
       }
 
@@ -57,6 +66,7 @@ export class EventsComponent implements OnInit, OnDestroy {
         this.calvings.init('date calf.handlingId', {limit: 20, direction: 'desc'})
         //else this.calvings.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.calvings
+        this.curList = 'calvings'
         this.columns = calvingColumns
       }
 
@@ -64,6 +74,7 @@ export class EventsComponent implements OnInit, OnDestroy {
         this.weanings.init('date', {limit: 20, direction: 'desc'})
         //else this.weanings.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.weanings
+        this.curList = 'weanings'
         this.columns = weaningColumns
       }
 
@@ -71,6 +82,7 @@ export class EventsComponent implements OnInit, OnDestroy {
         this.deaths.init('date', {limit: 20, direction: 'desc'})
         //else this.deaths.reset('date', {limit: 20, direction: 'desc'})
         this.list = this.deaths
+        this.curList = 'deaths'
         this.columns = deathColumns
       }
 
@@ -84,6 +96,7 @@ export class EventsComponent implements OnInit, OnDestroy {
   ngOnDestroy(){
     this.scrollSubscription?.unsubscribe()
     this.urlSubscription?.unsubscribe()
+    this.messageSubscription?.unsubscribe()
   }
 
   callFByName(functionName: string){
@@ -117,6 +130,25 @@ export class EventsComponent implements OnInit, OnDestroy {
     if(this.list === this.mounts) this.router.navigate(['events/add-multiple/mounts'])
     if(this.list === this.weanings) this.router.navigate(['events/add-multiple/weanings'])
     if(this.list === this.deaths) this.router.navigate(['events/add-multiple/deaths'])
+  }
+
+  deleteMultiple(): void {
+    console.log('TODO')
+    this.selection = this.eventList.selection.selected
+    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro? Não da pra desfazer a cagada depois, hein!', 'Confirmação')
+    .pipe(take(1))
+    .subscribe(confirm => {
+        if(confirm){
+          this.selection.forEach(event => {
+            this.eventDetailService.deleteEvent(this.curList, event).pipe(take(1)).subscribe(
+              (res: any) => {this.message.success(`Evento do dia ${event.date} apagado com sucesso`, 'Boa doutor!')},
+              (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+
+            )
+          })
+        }
+      this.ngOnInit()
+    })
   }
 
   exportAsExcel(){
