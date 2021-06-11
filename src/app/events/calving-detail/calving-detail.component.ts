@@ -77,7 +77,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
   eventForm = new FormGroup({
     _id : new FormControl(undefined),
     id : new FormControl(undefined),
-    date : new FormControl(undefined),
+    date : new FormControl(moment().format('YYYY-MM-DD')),
     dam : new FormControl(undefined),
     sire : new FormControl(undefined),
     calf : new FormControl(undefined),
