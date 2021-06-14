@@ -5,7 +5,6 @@ import { ReactiveFormsModule } from '@angular/forms'
 import { FormsModule }   from '@angular/forms';
 
 import { ChartsModule } from 'ng2-charts';
-import { Ng2ImgMaxModule } from 'ng2-img-max';
 import { ImageCropperModule } from 'ngx-image-cropper';
 
 //angular-material imports
@@ -58,7 +57,6 @@ import { BtnIconComponent } from './btn-icon/btn-icon.component';
     ReactiveFormsModule,
     FormsModule,
     ChartsModule,
-    Ng2ImgMaxModule,
     ImageCropperModule,
     RouterModule,
     MatTableModule,

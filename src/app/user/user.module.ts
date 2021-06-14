@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Ng2ImgMaxModule } from 'ng2-img-max'
 
 import { UserRoutingModule } from 'src/app/user/user-routing.module';
 
@@ -16,7 +15,6 @@ import { ConfigComponent } from './config/config.component';
   declarations: [ProfileComponent, ConfigComponent],
   imports: [
     CommonModule,
-    Ng2ImgMaxModule,
     SharedModule,
     SharedLayoutModule,
     UserRoutingModule,
