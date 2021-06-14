@@ -1,6 +1,6 @@
 import { Observable, BehaviorSubject } from 'rxjs'
-import { ChartType, ChartDataSets, ChartOptions } from 'chart.js'
-import { Label, Color } from 'ng2-charts';
+import { ChartType, ChartDataset, ChartConfiguration } from 'chart.js'
+import {  } from 'ng2-charts';
 
 export interface CattleInfoData {
   title: string
@@ -24,15 +24,15 @@ export interface CattleInfoMetricsData {
 
 export interface CattleInfoChartData {
   title: string
-  chartType: ChartType
+  type: ChartType
   dataSource: string
   dataSourceType: 'evolutionChart'|'summaryChart'| string
   date?: string
   summarizeBy?: string
-  chartDataSets: ChartDataSets[]
-  chartLabels?: Label[]
-  chartOptions?: ChartOptions
-  chartColors?: Color[]
+  chartDataSets: ChartDataset[]
+  chartLabels?: any[]//Label[]
+  chartOptions?: ChartConfiguration<any, any, any>['options']
+  chartColors?: any
   chartLegend?: boolean
 }
 

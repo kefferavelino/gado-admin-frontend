@@ -63,6 +63,7 @@ export class DashboardService {
           )
         },
         (metric, [labels, datasets]) => {
+
           return {
             ...chartTypes.evolutionChart,
             title: 'Historico',
@@ -70,7 +71,11 @@ export class DashboardService {
             dataSourceType: 'evolutionChart',
             chartLabels: labels,
             chartDataSets: datasets,
-            chartColors: [{backgroundColor: this.colorsDictionary[metric.color]}]
+            chartColors: {
+              backgroundColor: this.colorsDictionary[metric.color],
+              borderColor: this.colorsDictionary[metric.color],
+              fill: true,
+            }
           }
         }),
       ),

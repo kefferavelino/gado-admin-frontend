@@ -36,15 +36,17 @@ export class ChartCardComponent implements OnInit, OnDestroy {
 
   public default = {
     options: {
-      scaleShowVerticalLines: false,
-      responsive: true,
-      maintainAspectRatio: false
+      //scaleShowVerticalLines: false,
+      //responsive: true,
+      //maintainAspectRatio: false,
+      backgroundColor:[...this.colors],
+      tension: 0.3,
     },
     type: 'bar',
     datasets: [{data: []}],
     labels: [],
     colors: [
-      { backgroundColor:[...this.colors, ...this.colors, ...this.colors]}
+      { backgroundColor:[...this.colors]}
     ],
     legend: false,
 
@@ -70,10 +72,18 @@ export class ChartCardComponent implements OnInit, OnDestroy {
     this.formSubscription = this.summaryByForm.valueChanges.subscribe(
       value => this.summaryBy.emit(value)
     )
+    //this.data.subscribe(data=> console.log(data))
   }
 
   ngOnDestroy() {
     this.formSubscription?.unsubscribe()
+  }
+
+  concatOptions(options, color){
+    //console.log({...this.default.options, ...options, ...color})
+    return color
+    ? {...this.default.options, ...options, ...color}
+    : {...this.default.options, ...options}
   }
 
 }

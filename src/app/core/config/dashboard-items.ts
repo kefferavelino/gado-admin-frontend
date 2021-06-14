@@ -1,33 +1,29 @@
 import { CattleInfoData, CattleInfoChartData, MarketInfoData } from '../../core/models/cattle-info.model'
 import { ChartType } from 'chart.js'
+import 'chartjs-adapter-moment';
 
 export const chartTypes = {
   evolutionChart: {
-    chartType: <ChartType>'line',
+    type: <ChartType>'line',
     chartOptions: {
       scales: {
-        yAxes: [{
-          ticks:{
-            beginAtZero: false
-          }
-        }],
-        xAxes: [{
+        y: {
+          beginAtZero: false,
+        },
+        x: {
           type: 'time',
-          //categoryPercentage: 1.0,
-          //barPercentage: 1.0
-       }]
-      }
+        }
+      },
+      
     }
   },
   summaryChart: {
-    chartType: <ChartType>'bar',
+    type: <ChartType>'bar',
     chartOptions: {
       scales: {
-        yAxes: [{
-          ticks:{
-            beginAtZero: true
-          }
-        }]
+        y: {
+          beginAtZero: true,
+        }
       }
     }
   }

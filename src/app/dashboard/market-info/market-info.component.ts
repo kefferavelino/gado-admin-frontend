@@ -48,8 +48,11 @@ export class MarketInfoComponent implements OnInit {
           dataSourceType: 'evolutionChart',
           chartLabels: labels,
           chartDataSets: datasets,
-          chartColors: [{backgroundColor: this.dashboard.colorsDictionary[metric.color]}]
-        }
+          chartColors: {
+            backgroundColor: this.dashboard.colorsDictionary[metric.color],
+            borderColor: this.dashboard.colorsDictionary[metric.color],
+            fill: true,
+          }        }
       })
     )
   }

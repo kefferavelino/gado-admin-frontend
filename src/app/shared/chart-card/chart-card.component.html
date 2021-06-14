@@ -45,9 +45,9 @@
             baseChart
             [datasets]="data$.chartDataSets || default.datasets"
             [labels]="data$.chartLabels || default.labels"
-            [options]="data$.chartOptions || default.options"
+            [options]="concatOptions(data$.chartOptions, data$.chartColors)"
             [legend]="data$.chartLegend || default.legend"
-            [chartType]="data$.chartType || default.type"
+            [type]="data$.type || default.type"
             [colors] = "data$.chartColors || default.colors"
             (chartHover)="chartHovered($event)"
             (chartClick)="chartClicked($event)">

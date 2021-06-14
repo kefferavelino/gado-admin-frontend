@@ -89,7 +89,11 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestr
       dataSourceType: 'evolutionChart',
       chartLabels: this.curAnimal.calvingInterval ? [...this.curAnimal.calvingInterval].map(val => val.date) : null,
       chartDataSets: [{data: this.curAnimal.calvingInterval && [...this.curAnimal.calvingInterval].map(val => val.value)}],
-      chartColors: [{backgroundColor: '#114B5F'}]
+      chartColors: {
+        backgroundColor: '#114B5F',
+        borderColor:'#114B5F',
+        fill: true,
+      }
     })
 
     this.insPerCalvingChart =
@@ -100,7 +104,11 @@ export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestr
       dataSourceType: 'evolutionChart',
       chartLabels: [...this.curAnimal.insPerCalving].map(val => val.date),
       chartDataSets: [{data: [...this.curAnimal.insPerCalving].map(val => val.value)}],
-      chartColors: [{backgroundColor: '#1A936F'}]
+      chartColors: {
+        backgroundColor: '#1A936F',
+        borderColor:'#1A936F',
+        fill: true,
+      }
     })
   }
 
