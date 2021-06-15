@@ -1,4 +1,4 @@
-import { CattleInfoData, CattleInfoChartData, MarketInfoData } from '../../core/models/cattle-info.model'
+import { CattleInfoData, MarketInfoData } from '../../core/models/cattle-info.model'
 import { ChartType } from 'chart.js'
 import 'chartjs-adapter-moment';
 
@@ -14,7 +14,6 @@ export const chartTypes = {
           type: 'time',
         }
       },
-      
     }
   },
   summaryChart: {
