@@ -40,6 +40,7 @@ export class ChartCardComponent implements OnInit, OnDestroy {
       //responsive: true,
       //maintainAspectRatio: false,
       backgroundColor:[...this.colors],
+      animation : false,
       tension: 0.3,
     },
     type: 'bar',
