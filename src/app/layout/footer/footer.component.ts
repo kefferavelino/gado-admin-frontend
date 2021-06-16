@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { VERSION } from 'src/environments/version';
 
 @Component({
   selector: 'gadm-footer',
@@ -8,6 +9,8 @@ import { Component, OnInit } from '@angular/core';
 export class FooterComponent implements OnInit {
 
   constructor() { }
+
+  public version: string = VERSION.version
 
   ngOnInit() {
   }

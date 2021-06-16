@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms'
 
 import { AuthService } from '../../core/auth.service'
+import { VERSION } from 'src/environments/version';
 
 @Component({
   selector: 'gadm-login',
@@ -11,6 +12,8 @@ import { AuthService } from '../../core/auth.service'
 export class LoginComponent implements OnInit {
 
   constructor(private authService: AuthService) { }
+
+  public version: string = VERSION.version
 
   public loginForm: FormGroup = new FormGroup({
     'email': new FormControl(null),
