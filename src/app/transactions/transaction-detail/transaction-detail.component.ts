@@ -4,13 +4,11 @@ import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
 import { tap, switchMap, startWith, debounceTime, distinctUntilChanged, take } from 'rxjs/operators';
 
-import { Transaction } from 'src/app/core/models/transaction.model'
+import { TransactionedAnimal } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
 import { PaginatorService } from '../../core/services/paginator.service'
-import { BuyingsService } from '../buyings.service'
-import { SellingsService } from '../sellings.service'
-import { TransactionDetailService } from './transaction-detail.service'
+import { TransactionsService } from '../transactions.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
@@ -64,23 +62,21 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   filteredAnimalOption: Observable<Animal[]>[] = []
   list: PaginatorService
 
-  constructor(private buyings: BuyingsService,
-              private sellings: SellingsService,
-              private transaction: TransactionDetailService,
+  constructor(private transactions: TransactionsService,
               private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
 
   ngOnInit() {
     //set paginator service to be used
-    this.list = this[history.state.list] ?? this['sellings']
+    this.list = this.transactions
     // gets current transaction info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => {
         this.currentID = params.id
-        this.currentType = params.type === 'buying' ? 'BUY' : 'SELL'
+        this.currentType = params.type === 'buyings' ? 'BUY' : 'SELL'
       }),
-      switchMap(params => combineLatest(this.transaction.getTransactionById(params.id), this.list.getNav(params.id)))
+      switchMap(params => combineLatest([this.transactions.getTransactionById(params.id), this.list.getNav(params.id)]))
     ).subscribe(([transaction,nav]) => {
       this.nav = nav
       this.curTransaction = transaction
@@ -95,7 +91,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
       distinctUntilChanged()
     ).subscribe(value => {
       this.transactionForm.patchValue({
-        total: value.cattle.reduce((acc, cur) => acc + parseFloat(cur.value), 0) + parseFloat(value.transactionValue)
+        total: value.cattle.reduce((acc: number, cur: any) => acc + parseFloat(cur.value), 0) + parseFloat(value.transactionValue)
       })
     })
   }
@@ -124,7 +120,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     this.cattle.clear()
     //pushes new items to array forEach item in curTransaction.cattle
     if(!this.curTransaction.cattle) this.curTransaction.cattle = []
-    this.curTransaction.cattle.forEach(item => this.addAnimal())
+    this.curTransaction.cattle.forEach(() => this.addAnimal())
     this.transactionForm.reset()
     this.transactionForm.patchValue(initVal || this.curTransaction)
   }
@@ -133,7 +129,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
     //create variable to update database based on animalForm values
     let updatedTransaction = this._correctNullValues(this.transactionForm.value)
-    updatedTransaction.cattle = updatedTransaction.cattle.map(animal => {
+    updatedTransaction.cattle = updatedTransaction.cattle.map((animal: TransactionedAnimal) => {
       return {
         animal : this._correctNullValues(animal.animal),
         value: animal.value
@@ -141,7 +137,6 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     })
 
     if(!updatedTransaction.type) updatedTransaction.type = 'SELL'
-    console.log(updatedTransaction)
     this.nextTransaction = {
       date: updatedTransaction.date,
       type: updatedTransaction.type,
@@ -149,29 +144,29 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     }
 
     const saveFn = this.currentID === 'new'
-                  ? this.transaction.createTransaction(updatedTransaction)
-                  : this.transaction.updateTransaction(updatedTransaction)
+                  ? this.transactions.createTransaction(updatedTransaction)
+                  : this.transactions.updateTransaction(updatedTransaction)
 
-    saveFn.pipe(take(1)).subscribe(
-      res => {
+    saveFn.pipe(take(1)).subscribe({
+      next: res => {
         this.message.success(`Transação do dia ${res.date} atualizada com sucesso`, 'Boa doutor!')
         this.curTransaction = updatedTransaction
         if(this.currentID === 'new') this.refresh(this.nextTransaction)
       },
-      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    )
+      error: err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    })
   }
 
   delete(): void {
     this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
       if(confirm === true){
-        this.deleteSubscription = this.transaction.deleteTransaction(this.curTransaction).subscribe(
-          res => {
+        this.deleteSubscription = this.transactions.deleteTransaction(this.curTransaction).subscribe({
+          next: () => {
             this.message.success(`Transação do dia ${this.curTransaction.date} removido com sucesso`, 'Boa doutor!')
             this.exit()
           },
-          err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-        )
+          error: err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+        })
       }
     })
   }
@@ -189,7 +184,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
                animal: new FormControl(undefined, Validators.required),
                value: new FormControl(lastVal, Validators.required)
              }))
-      this._manageFilteredOptions(0)
+      this._manageFilteredOptions()
     }
     else {
       const lastAnimal = this.cattle.value.slice(-1).pop()?.animal
@@ -201,13 +196,12 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
                          sex: new FormControl(lastAnimal?.sex, Validators.required),
                          breed: new FormControl(lastAnimal?.breed, Validators.required),
                          birth: new FormControl(lastAnimal?.birth, Validators.required),
-                         property: new FormControl(this.transaction.activeFarm.uid),
+                         property: new FormControl(this.transactions.activeFarm.uid),
                          active: new FormControl(true),
                          type: new FormControl('Cattle'),
                        }),
                value: new FormControl(lastVal, Validators.required)
              }))
-      //console.log(this.cattle.value)
     }
   }
 
@@ -227,19 +221,17 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     this.router.navigate(nav)
   }
 
-  private _manageFilteredOptions(index: number){
+  private _manageFilteredOptions(){
     this.filteredAnimalOption.push(this.cattle.at(this.cattle.value.length - 1).get('animal').valueChanges.pipe(
       debounceTime(500),
       distinctUntilChanged(),
       startWith(''),
-      //tap(value => console.log(value)),
-      switchMap(value => this.transaction.getAnimalOptions(value, this.curTransaction.cattle.map(animal => animal.animal)))
+      switchMap(value => this.transactions.getAnimalOptions(value, this.curTransaction.cattle.map((animal: any) => animal.animal)))
     ))
   }
 
   displayFn = (animal: Animal | undefined) => {
     return animal
-          // ? (animal.name ? animal.name : animal.id) + ' (' + animal.breed + ') ' + `- ${animal.age} anos`
           ? `${animal.name} (${animal.breed}) | ${animal.sex} | ${this._calculateAge(animal.birth, this.transactionForm.value.date)} anos`
           : undefined;
   }
@@ -257,14 +249,8 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     }
   }
 
-  private _formatDate(date: string | moment.Moment|null): string|undefined {
-    if(date === null || date === 'Invalid Date') return undefined
-    else
-      return moment(date).format('YYYY-MM-DD')
-  }
-
   private _correctNullValues(obj: any): any{
-    return _.pickBy(obj, _.identity)
+    return _.omitBy(obj, _.isNil);
   }
 
 }

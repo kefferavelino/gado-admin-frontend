@@ -1,8 +1,8 @@
 import { OnInit, OnDestroy, Directive, Input, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
-import { mergeMap, switchMap, startWith, debounceTime, distinctUntilChanged, tap, take } from 'rxjs/operators';
+import { switchMap, startWith, debounceTime, distinctUntilChanged, tap, take } from 'rxjs/operators';
 
 
 import { BasicEvent } from 'src/app/core/models/events.model'
@@ -19,6 +19,7 @@ import { GlobalService } from 'src/app/core/services/global.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as moment from 'moment';
+import * as _ from 'lodash'
 
 @Directive()
 export class EventDetailComponent implements OnInit, OnDestroy {
@@ -72,7 +73,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
         this.currentID = params.id || 'new'
         this.isNew = (this.currentID === 'new')
       }),
-      switchMap(params => combineLatest(this.event.getEvent(this.curCollection, this.currentID), this.list.getNav(params.id)))
+      switchMap(params => combineLatest([this.event.getEvent(this.curCollection, this.currentID), this.list.getNav(params.id)]))
     ).subscribe(([event,nav]) => {
       this.nav = nav
       this.curEvent = event
@@ -133,14 +134,14 @@ export class EventDetailComponent implements OnInit, OnDestroy {
                   ? this.event.createEvent(this.curCollection, updatedEvent)
                   : this.event.updateEvent(this.curCollection, updatedEvent)
 
-    saveFn.pipe(take(1)).subscribe(
-      res => {
+    saveFn.pipe(take(1)).subscribe({
+      next: res => {
         this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
         this.onSave.emit(res)
         if(this.currentID === 'new') this.refresh(this.nextEvent)
       },
-      err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    )
+      error: err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+    })
   }
 
   delete(): void{
@@ -148,13 +149,13 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
-        this.event.deleteEvent(this.curCollection, this.curEvent).pipe(take(1)).subscribe(
-          res => {
+        this.event.deleteEvent(this.curCollection, this.curEvent).pipe(take(1)).subscribe({
+          next: () => {
             this.message.success(`Evento do dia ${this.curEvent.date} removido com sucesso`, 'Boa doutor!')
             this.exit()
           },
-          err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-        )
+          error: err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
+        })
       }
     })
 
@@ -189,9 +190,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
       return moment(date).format('YYYY-MM-DD');
   }
 
-  protected _correctNullValues(obj: any): any{
-    for (let prop in obj)
-      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
-    return obj
+  private _correctNullValues(obj: any): any{
+    return _.omitBy(obj, _.isNil);
   }
 }

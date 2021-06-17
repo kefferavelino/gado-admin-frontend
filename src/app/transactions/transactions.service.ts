@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 
 import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
 import * as moment from 'moment';
 
+import { PaginatorService } from '../core/services/paginator.service'
 import { FarmService } from 'src/app/core/services/farm.service';
+
 import { Transaction } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
@@ -14,7 +16,13 @@ import { API_URI } from 'src/environments/environment'
 @Injectable({
   providedIn: 'root'
 })
-export class TransactionDetailService {
+
+export class TransactionsService extends PaginatorService{
+
+  constructor(http: HttpClient,
+              farmService: FarmService) {
+    super(http, farmService)
+  }
 
   private _initialData: any =
   {
@@ -23,20 +31,13 @@ export class TransactionDetailService {
     property: this.farmService.activeFarm.uid,
   }
 
-  private _initialAnimal: any = {
-      property: this.farmService.activeFarm.uid,
-      active: true,
-      type: 'Cattle',
-      entryDate: moment().format('YYYY-MM-DD'),
-      entryType: 'Transaction',
-  }
-
   get activeFarm(){
     return this.farmService.activeFarm
   }
 
-  constructor(private http: HttpClient,
-              private farmService: FarmService) { }
+  init(field: string, type: string, opts?: any){
+    super.init('transactions', field, { initialFilter: {fieldPath:'type', opStr:'', value: type}, ...opts})
+  }
 
   setInitialData(data: any){
     this._initialData = {...this._initialData, ...data}
@@ -74,11 +75,5 @@ export class TransactionDetailService {
         })
       ])
     )
-  }
-
-  private _correctNullValues(obj: any): any{
-    for (let prop in obj)
-      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
-    return obj
   }
 }

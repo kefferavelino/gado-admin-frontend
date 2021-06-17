@@ -7,8 +7,7 @@ import * as XLSX from 'xlsx';
 import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
 
 import { LayoutService } from '../../core/services/layout.service'
-import { BuyingsService } from '../buyings.service'
-import { SellingsService } from '../sellings.service'
+import { TransactionsService } from '../transactions.service'
 
 import { Transaction } from 'src/app/core/models/transaction.model'
 
@@ -22,14 +21,15 @@ import { transactionsToolbarButtons, transactionsColumns } from '../../core/conf
 })
 export class TransactionsComponent implements OnInit, OnDestroy {
 
-  constructor(private buyings: BuyingsService,
-              private sellings: SellingsService,
+  constructor(private transactions: TransactionsService,
               private layoutService: LayoutService,
               private route: ActivatedRoute,
               private router: Router) { }
 
 
   list: any
+  curList: string
+  currentType: string
   buttons: any
   columns: any
 
@@ -45,10 +45,12 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       let curUrl = url.toString()
 
       //sets correct service based on url
-      this.list = (curUrl === 'buyings' ? this.buyings : this.sellings)
+      this.list = this.transactions
+      this.curList = curUrl
+      this.currentType = curUrl === 'buyings' ? 'BUY' : 'SELL'
 
       //initialize service and configure views
-      !this.list.data ? this.list.init('-date', {limit: 20, reverse:false}) : undefined //
+      this.list.init('-date', this.currentType, {limit: 20, reverse:false})
       this.buttons = transactionsToolbarButtons
       this.columns = transactionsColumns
     })
@@ -70,13 +72,11 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   new(){
-    const type = this.list === this.sellings ? 'selling' : 'buying'
-    this.router.navigate([`transactions/transaction-detail/${type}/new`])
+    this.router.navigate([`transactions/transaction-detail/${this.curList}/new`])
   }
 
   navDetail(transaction: Transaction){
-    const type = this.list === this.sellings ? 'selling' : 'buying'
-    this.router.navigate([`transactions/transaction-detail/${type}/${transaction._id}`], { state: { list: this.list.name } })
+    this.router.navigate([`transactions/transaction-detail/${this.curList}/${transaction._id}`], { state: { list: this.curList } })
   }
 
   logSelection(){

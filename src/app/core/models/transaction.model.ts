@@ -1,4 +1,9 @@
-import { BasicAnimal, Animal } from './animal.model'
+import { Animal } from './animal.model'
+
+export interface TransactionedAnimal{
+  animal: Animal
+  value: number
+}
 
 export interface Transaction{
   _id: string
@@ -9,8 +14,5 @@ export interface Transaction{
   obs?: string
   transactionValue?: number
   totalValue?: number
-  cattle: {
-    animal: Animal
-    value: number
-  }[]
+  cattle: TransactionedAnimal[]
 }

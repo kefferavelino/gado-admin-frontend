@@ -10,6 +10,8 @@ import { PaginatorService } from '../../core/services/paginator.service'
 import { CattleService } from '../cattle.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
+import * as _ from 'lodash'
+
 @Component({
   selector: 'gadm-animal-detail',
   templateUrl: './animal-detail.component.html',
@@ -157,9 +159,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   private _correctNullValues(obj: any): any{
-    for (let prop in obj)
-      obj[prop] =  (obj[prop] || (obj[prop] === '' ? undefined : obj[prop])) ?? undefined
-    return obj
+    return _.omitBy(obj, _.isNil);
   }
 
 }
