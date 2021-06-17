@@ -8,7 +8,6 @@ import { Animal } from 'src/app/core/models/animal.model'
 
 import { PaginatorService } from '../../core/services/paginator.service'
 import { CattleService } from '../cattle.service'
-import { CattleActiveService } from '../cattle-active.service'
 
 import { AnimalDetailService } from './animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
@@ -81,7 +80,6 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   list: PaginatorService
 
   constructor(private cattle: CattleService,
-              private cattleActive: CattleActiveService,
               private animal: AnimalDetailService,
               private message: MessagingService,
               private router: Router,
@@ -89,13 +87,12 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     //set paginator service to be used
-    this.list = this[history.state.list] ?? this['cattleActive']
+    this.list = this.cattle
 
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
-      //switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.animal.getNav(this.animalList, params.id)))
-      switchMap(params => combineLatest(this.animal.getAnimal(this.animalList, params.id), this.list.getNav(params.id))),
+      switchMap(params => combineLatest([this.animal.getAnimal(this.animalList, params.id), this.list.getNav(params.id)])),
       //tap(([animal, nav]) => console.log(nav))
     ).subscribe(([animal,nav]) => {
       this.nav = nav
@@ -119,7 +116,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   exit(): void{
-    if(history.state.list==='cattleActive'){
+    if(history.state.list==='active'){
       this.router.navigate(['/cattle/active'])
     } else {
       this.router.navigate(['/cattle/inactive'])
@@ -140,10 +137,10 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
                   ? this.animal.createAnimal(this.animalList, updatedAnimal)
                   : this.animal.updateAnimal(this.animalList, updatedAnimal)
 
-    this.saveSubscription = saveFn.pipe(take(1)).subscribe(
-      res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
-      err => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-    )
+    this.saveSubscription = saveFn.pipe(take(1)).subscribe({
+      next: res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
+      error: err => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+    })
   }
 
   delete(): void {
@@ -151,13 +148,13 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
-        this.deleteSubscription = this.animal.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe(
-          res => {
+        this.deleteSubscription = this.animal.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe({
+          next: () => {
             this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa!')
             this.exit()
           },
-          err => this.message.error(`Erro: ${err.error.message}`,'Deu cagada!')
-        )
+          error: err => this.message.error(`Erro: ${err.error.message}`,'Deu cagada!')
+        })
       }
     })
   }

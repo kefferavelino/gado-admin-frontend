@@ -9,11 +9,8 @@ import * as XLSX from 'xlsx';
 import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
-import { PaginatorService } from '../../core/services/paginator.service'
 import { LayoutService } from '../../core/services/layout.service'
-import { SiresService } from '../sires.service'
 import { CattleService } from '../cattle.service'
-import { CattleActiveService } from '../cattle-active.service'
 import { AnimalDetailService } from '../animal-detail/animal-detail.service'
 import { AddMultipleService } from 'src/app/cattle/add-multiple/add-multiple.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
@@ -31,8 +28,6 @@ import { cattleToolbarButtons, siresToolbarButtons, cattleColumns, siresColumns 
 export class CattleComponent implements OnInit, OnDestroy {
 
   constructor(private cattle: CattleService,
-              private cattleActive: CattleActiveService,
-              private sires: SiresService,
               private layoutService: LayoutService,
               private route: ActivatedRoute,
               private router: Router,
@@ -41,7 +36,8 @@ export class CattleComponent implements OnInit, OnDestroy {
               private addMultipleService: AddMultipleService,
             ) { }
 
-  list: PaginatorService
+  list: any
+  curList: string
   buttons: any
   columns: any
   selection: any[] = []
@@ -62,38 +58,33 @@ export class CattleComponent implements OnInit, OnDestroy {
     this.urlSubscription = this.route.url.subscribe(url => {
 
       let curUrl = url.toString()
+      this.curList = curUrl
+      this.list = this.cattle
 
       if(curUrl == 'active') {
-        this.cattleActive.init('birth', {limit: 20, reverse: false})
-        //else this.cattleActive.reset('birth', {limit: 20, reverse: false})
+        this.cattle.init('cattle', 'birth', {limit: 20, reverse: false, initialFilter: {fieldPath:'active', opStr:'', value:true}})
         this.buttons = cattleToolbarButtons
-        this.list = this.cattleActive
         this.columns = cattleColumns
       }
 
       else if (curUrl == 'inactive') {
-        this.cattle.init('birth', {limit: 20, reverse: false})
-        //else this.cattle.reset('birth', {limit: 20, reverse: false})
+        this.cattle.init('cattle', 'birth', {limit: 20, reverse: false})
         this.buttons = cattleToolbarButtons
-        this.list = this.cattle
         this.columns = cattleColumns
       }
 
       else {
-        this.sires.init('-birth', {limit: 20, direction: 'asc'})
-        //else this.sires.reset('-id', {limit: 20, direction: 'asc'})
+        this.cattle.init('sires', '-birth', {limit: 20, direction: 'asc'})
         this.buttons = siresToolbarButtons
-        this.list = this.sires
         this.columns = siresColumns
       }
     })
 
     this.scrollSubscription = this.layoutService.scroll.subscribe((e: string) => {
       if(e == 'bottom') {
-        this.list.more(10)
+        this.cattle.more(10)
       }
     })
-
   }
 
   ngOnDestroy(){
@@ -108,7 +99,7 @@ export class CattleComponent implements OnInit, OnDestroy {
   }
 
   new(){
-    if(this.list === this.sires) {
+    if(this.curList === "sires") {
       this.animalDetail.initialData = {sex: 'M', type:'Sire', name:'Novo', breed: 'NE'};
       this.router.navigate(['cattle/sire-detail/new'])
     }
@@ -122,10 +113,6 @@ export class CattleComponent implements OnInit, OnDestroy {
     this.multiEditModal.show()
   }
 
-  // deleteMultiple(): void{
-  //
-  // }
-
   deleteMultiple(): void {
     this.selection = this.cattleList.selection.selected
     this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro? Não da pra desfazer a cagada depois, hein!', 'Confirmação')
@@ -134,10 +121,10 @@ export class CattleComponent implements OnInit, OnDestroy {
       if(confirm === true){
         this.addMultipleService.deleteMultipleCattle(this.selection).forEach(
           (animal$, i) => {
-            animal$.pipe(take(1)).subscribe(
-              (res: Animal) => {this.message.success(`${this.selection[i].name} apagado com sucesso`, 'Boa!')},
-              (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-            )
+            animal$.pipe(take(1)).subscribe({
+              next: () => {this.message.success(`${this.selection[i].name} apagado com sucesso`, 'Boa!')},
+              error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+            })
           }
         )
       }
@@ -151,8 +138,8 @@ export class CattleComponent implements OnInit, OnDestroy {
   }
 
   navDetail(animal: Animal|Sire){
-    if(this.list === this.sires) this.router.navigate(['cattle/sire-detail/' + animal._id], { state: { list: this.list.name } })
-    else this.router.navigate(['cattle/animal-detail/' + animal._id], { state: { list: this.list.name } })
+    if(this.curList === 'sires') this.router.navigate(['cattle/sire-detail/' + animal._id], { state: { list: this.curList } })
+    else this.router.navigate(['cattle/animal-detail/' + animal._id], { state: { list: this.curList } })
   }
 
   exportAsExcel(){

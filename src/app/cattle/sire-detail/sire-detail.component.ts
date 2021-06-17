@@ -7,11 +7,9 @@ import { switchMap, tap, take } from 'rxjs/operators'
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { PaginatorService } from '../../core/services/paginator.service'
-import { SiresService } from '../sires.service'
+import { CattleService } from '../cattle.service'
 import { AnimalDetailService } from '../animal-detail/animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
-
-import * as moment from 'moment';
 
 @Component({
   selector: 'gadm-sire-detail',
@@ -52,7 +50,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
     property: new FormControl(undefined),
   })
 
-  constructor(private sires: SiresService,
+  constructor(private cattle: CattleService,
               private animal: AnimalDetailService,
               private message: MessagingService,
               private router: Router,
@@ -62,7 +60,7 @@ export class SireDetailComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     //set paginator service to be used
-    this.list = this[history.state.list] ?? this['sires']
+    this.list = this.cattle
 
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
