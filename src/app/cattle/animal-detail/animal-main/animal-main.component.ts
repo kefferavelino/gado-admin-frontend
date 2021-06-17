@@ -7,7 +7,7 @@ import { Subscription, Observable } from 'rxjs';
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
 
-import { AnimalDetailService } from '../animal-detail.service'
+import { CattleService } from '../../cattle.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 
 import * as moment from 'moment';
@@ -39,7 +39,7 @@ export class AnimalMainComponent implements OnInit, OnChanges, OnDestroy {
   constructor(private global: GlobalService,
               public router: Router,
               private route: ActivatedRoute,
-              private animalService: AnimalDetailService) { }
+              private cattle: CattleService) { }
 
   ngOnInit() {
 
@@ -48,7 +48,7 @@ export class AnimalMainComponent implements OnInit, OnChanges, OnDestroy {
   ngOnChanges() {
     //redefine images based on firebase storage content
     if(this.imagesSubscription) this.imagesSubscription.unsubscribe()
-    this.imagesSubscription = this.animalService.getAnimalImages(this.curAnimal._id).subscribe(
+    this.imagesSubscription = this.cattle.getAnimalImages(this.curAnimal._id).subscribe(
       (images: FbImage[]) => {
         this.animalImages = images
         images
@@ -81,34 +81,29 @@ export class AnimalMainComponent implements OnInit, OnChanges, OnDestroy {
     return `/assets/img/${ imagePath||'nelore.png' }`
   }
 
-  navToEvent(event, eventType){
+  navToEvent(event: BasicEvent, eventType: string, entry?: boolean){
     let path: string = eventType ? this.eventTypes.filter(event => event.value === eventType)[0].path : '/'
-    let nav: any
-    if(event === null || !event) nav = ['.'];
-    else nav = [path, event._id]
+    path =  entry ? path.replace('selling', 'buying') : path
+    let nav: any = !event ? ['.'] : [path, event._id]
     this.router.navigate(nav, { relativeTo: this.route })
   }
 
-  logE(e){
+  logE(e: any){
     console.log(e)
   }
 
   uploadImage(file: File){
-    this.updloadSubscription = this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
-      ret => {
-        this.ngOnChanges()
-      }
-    )
+    this.updloadSubscription = this.cattle.uploadAnimalImage(this.curAnimal._id, file).subscribe({
+      next: () => this.ngOnChanges()
+    })
   }
 
   deleteImage(imageURL: string){
     if(this.animalImages){
       let image = this.animalImages.filter(image => image.imageURL === imageURL)[0]
-      this.deleteSubscription = this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
-        ret => {
-          this.ngOnChanges()
-        }
-      )
+      this.deleteSubscription = this.cattle.deleteAnimalImage(image.imageRef.fullPath).subscribe({
+        next: () => this.ngOnChanges()
+      })
     } else {
       console.log('no file to delete')
     }

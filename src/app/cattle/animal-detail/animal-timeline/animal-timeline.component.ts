@@ -9,7 +9,7 @@ import * as moment from 'moment'
 import { Animal } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
 
-import { AnimalDetailService } from '../animal-detail.service'
+import { CattleService } from '../../cattle.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 
 @Component({
@@ -24,7 +24,7 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
 
   timeline: Observable<BasicEvent[]>
 
-  constructor (private animal: AnimalDetailService,
+  constructor (private cattle: CattleService,
                public router: Router,
                private route: ActivatedRoute,
                private global: GlobalService) {  }
@@ -33,7 +33,7 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnChanges(){
-    this.timeline = this.animal.getAnimalEvents(this.animalList, this.curAnimal._id).pipe(
+    this.timeline = this.cattle.getAnimalEvents(this.animalList, this.curAnimal._id).pipe(
       map(events => events.map((event, i, events) => {
         let interval: number
         if(events[i+1]) interval = this.interval(event.date, events[i+1].date)
@@ -47,14 +47,14 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
 
   }
 
-  navToEvent(event, path){
+  navToEvent(event:string, path: string){
     let nav: any
     if(event === null || !event) nav = ['.'];
     else nav = [path, event]
     this.router.navigate(nav, { relativeTo: this.route })
   }
 
-  logE(e){
+  logE(e: any){
     console.log(e)
   }
 
@@ -62,7 +62,7 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
     return moment(datestring).format('DD/MM/YYYY')
   }
 
-  private interval(initialDate, finalDate){
+  private interval(initialDate:string, finalDate: string){
     return moment(finalDate).diff(initialDate, 'years', true)
   }
 

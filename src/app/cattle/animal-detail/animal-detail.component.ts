@@ -8,8 +8,6 @@ import { Animal } from 'src/app/core/models/animal.model'
 
 import { PaginatorService } from '../../core/services/paginator.service'
 import { CattleService } from '../cattle.service'
-
-import { AnimalDetailService } from './animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 @Component({
@@ -80,7 +78,6 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   list: PaginatorService
 
   constructor(private cattle: CattleService,
-              private animal: AnimalDetailService,
               private message: MessagingService,
               private router: Router,
               private route: ActivatedRoute) { }
@@ -92,7 +89,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
-      switchMap(params => combineLatest([this.animal.getAnimal(this.animalList, params.id), this.list.getNav(params.id)])),
+      switchMap(params => combineLatest([this.cattle.getAnimal(this.animalList, params.id), this.list.getNav(params.id)])),
       //tap(([animal, nav]) => console.log(nav))
     ).subscribe(([animal,nav]) => {
       this.nav = nav
@@ -134,8 +131,8 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     updatedAnimal.damType = (updatedAnimal.dam?.type ?? 'Cattle')
     //console.log(updatedAnimal)
     const saveFn = this.currentID === 'new'
-                  ? this.animal.createAnimal(this.animalList, updatedAnimal)
-                  : this.animal.updateAnimal(this.animalList, updatedAnimal)
+                  ? this.cattle.createAnimal(this.animalList, updatedAnimal)
+                  : this.cattle.updateAnimal(this.animalList, updatedAnimal)
 
     this.saveSubscription = saveFn.pipe(take(1)).subscribe({
       next: res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
@@ -148,7 +145,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
-        this.deleteSubscription = this.animal.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe({
+        this.deleteSubscription = this.cattle.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe({
           next: () => {
             this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa!')
             this.exit()

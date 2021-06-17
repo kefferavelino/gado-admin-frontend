@@ -8,7 +8,7 @@ import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/o
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
 
-import { AnimalDetailService } from '../animal-detail.service'
+import { CattleService } from '../../cattle.service'
 
 @Component({
   selector: 'gadm-animal-birth',
@@ -27,7 +27,7 @@ export class AnimalBirthComponent implements OnInit {
 
   constructor(public router: Router,
               private route: ActivatedRoute,
-              private animalService: AnimalDetailService) { }
+              private cattleService: CattleService) { }
 
   ngOnInit() {
 
@@ -43,7 +43,7 @@ export class AnimalBirthComponent implements OnInit {
       debounceTime(500),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.animalService.getFilteredDams(value))
+      switchMap(value => this.cattleService.getFilteredDams(value))
     );
 
     this.filteredSireOptions = this.animalForm.get('sire').valueChanges
@@ -51,7 +51,7 @@ export class AnimalBirthComponent implements OnInit {
       debounceTime(500),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.animalService.getFilteredSires(value))
+      switchMap(value => this.cattleService.getFilteredSires(value))
     );
   }
 

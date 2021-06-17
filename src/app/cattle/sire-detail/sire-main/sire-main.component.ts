@@ -1,11 +1,11 @@
 import { Component, OnInit, OnChanges, OnDestroy, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
-import { Subscription, Observable } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
-import { AnimalDetailService } from '../../animal-detail/animal-detail.service'
+import { CattleService } from '../../cattle.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 
 import { FbImage } from 'src/app/core/services/fb-storage.service'
@@ -17,7 +17,7 @@ import { FbImage } from 'src/app/core/services/fb-storage.service'
 })
 export class SireMainComponent implements OnInit, OnChanges, OnDestroy {
 
-  @Input() curAnimal: Animal
+  @Input() curAnimal: Animal|Sire
   @Input() animalForm: FormGroup
 
   animalImages: FbImage[]
@@ -31,7 +31,7 @@ export class SireMainComponent implements OnInit, OnChanges, OnDestroy {
   private deleteSubscription: Subscription
 
   constructor(private global: GlobalService,
-              private animalService: AnimalDetailService) { }
+              private cattleService: CattleService) { }
 
   ngOnInit() {
   }
@@ -39,7 +39,7 @@ export class SireMainComponent implements OnInit, OnChanges, OnDestroy {
   ngOnChanges() {
     //redefine images based on firebase storage content
     if(this.imagesSubscription) this.imagesSubscription.unsubscribe()
-    this.imagesSubscription = this.animalService.getAnimalImages(this.curAnimal._id).subscribe(
+    this.imagesSubscription = this.cattleService.getAnimalImages(this.curAnimal._id).subscribe(
       (images: FbImage[]) => {
         this.animalImages = images
         images
@@ -63,21 +63,17 @@ export class SireMainComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   uploadImage(file: File){
-    this.uploadSubscription = this.animalService.uploadAnimalImage(this.curAnimal._id, file).subscribe(
-      ret => {
-        this.ngOnChanges()
-      }
-    )
+    this.uploadSubscription = this.cattleService.uploadAnimalImage(this.curAnimal._id, file).subscribe({
+      next: () => this.ngOnChanges()
+    })
   }
 
   deleteImage(imageURL: string){
     if(this.animalImages){
       let image = this.animalImages.filter(image => image.imageURL === imageURL)[0]
-      this.deleteSubscription = this.animalService.deleteAnimalImage(image.imageRef.fullPath).subscribe(
-        ret => {
-          this.ngOnChanges()
-        }
-      )
+      this.deleteSubscription = this.cattleService.deleteAnimalImage(image.imageRef.fullPath).subscribe({
+        next: () => this.ngOnChanges()
+      })
     } else {
       console.log('no file to delete')
     }

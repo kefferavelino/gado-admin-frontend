@@ -11,7 +11,6 @@ import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 import { LayoutService } from '../../core/services/layout.service'
 import { CattleService } from '../cattle.service'
-import { AnimalDetailService } from '../animal-detail/animal-detail.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
@@ -30,7 +29,6 @@ export class CattleComponent implements OnInit, OnDestroy {
               private layoutService: LayoutService,
               private route: ActivatedRoute,
               private router: Router,
-              private animalDetail: AnimalDetailService,
               private message: MessagingService,
             ) { }
 
@@ -102,7 +100,7 @@ export class CattleComponent implements OnInit, OnDestroy {
 
   new(){
     if(this.curList === "sires") {
-      this.animalDetail.initialData = {sex: 'M', type:'Sire', name:'Novo', breed: 'NE'};
+      this.cattle.initialData = {sex: 'M', type:'Sire', name:'Novo', breed: 'NE'};
       this.router.navigate(['cattle/sire-detail/new'])
     }
     else {

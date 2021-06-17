@@ -1,11 +1,11 @@
 import { Component, OnInit, OnChanges, OnDestroy, Input } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router'
+import { Router } from '@angular/router'
 
 import { Observable } from 'rxjs';
 
 import { Animal } from 'src/app/core/models/animal.model'
 
-import { AnimalDetailService } from '../animal-detail.service'
+import { CattleService } from '../../cattle.service'
 
 import { Pedigree } from 'src/app/shared/pedigree-chart/pedigree-chart.component'
 
@@ -23,15 +23,14 @@ export class AnimalPedigreeComponent implements OnInit, OnChanges, OnDestroy {
 
   pedigree: Observable<Pedigree>
 
-  constructor (private animal: AnimalDetailService,
-               public router: Router,
-               private route: ActivatedRoute) {  }
+  constructor (private cattle: CattleService,
+               public router: Router) {  }
 
   ngOnInit() {
   }
 
   ngOnChanges(){
-    this.pedigree = this.animal.getAnimalPedigree(this.animalList, this.curAnimal._id)
+    this.pedigree = this.cattle.getAnimalPedigree(this.animalList, this.curAnimal._id)
   }
 
   ngOnDestroy(){
