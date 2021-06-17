@@ -43,8 +43,8 @@ export abstract class PaginatorService {
   public done: Observable<boolean> = this._done.asObservable()
   public loading: Observable<boolean> = this._loading.asObservable()
 
-  constructor(private http: HttpClient,
-              private farmService: FarmService) { }
+  constructor(protected http: HttpClient,
+              protected farmService: FarmService) { }
 
   private queryProperties = this.farmService.visibleFarms.join(',')
 

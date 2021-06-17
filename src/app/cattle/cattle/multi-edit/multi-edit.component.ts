@@ -1,9 +1,8 @@
 import { Component, OnInit, OnChanges, OnDestroy, Input, Output, EventEmitter } from '@angular/core';
-import { Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { take } from 'rxjs/operators'
 
-import { AddMultipleService } from 'src/app/cattle/add-multiple/add-multiple.service'
+import { CattleService } from '../../cattle.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 import { Animal } from 'src/app/core/models/animal.model'
 
@@ -17,14 +16,14 @@ export class MultiEditComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() selection: any[]
   @Output() closeModal = new EventEmitter<any>()
+  animalList: 'cattle'|'sires' = 'cattle'
 
   cattleForm = new FormGroup({
     cattle:   new FormArray([])
   })
 
-  constructor(private router: Router,
-    private message: MessagingService,
-    private addMultipleService: AddMultipleService) { }
+  constructor(private message: MessagingService,
+              private cattleService: CattleService) { }
 
 
 
@@ -46,18 +45,18 @@ export class MultiEditComponent implements OnInit, OnChanges, OnDestroy {
 
   refresh(){
     this.cattle.clear()
-    this.selection?.forEach(item => this.addAnimal())
+    this.selection?.forEach(() => this.addAnimal())
     this.cattle.patchValue(this.selection)
   }
 
 
   save(): void {
-    this.addMultipleService.patchMultipleCattle(this.cattle.value).forEach(
+    this.cattleService.patchMultipleCattle(this.animalList, this.cattle.value).forEach(
       animal$ => {
-        animal$.pipe(take(1)).subscribe(
-          (res: Animal) => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
-          (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-        )
+        animal$.pipe(take(1)).subscribe({
+          next: (res: Animal) => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
+          error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+        })
       }
     )
     this.closeModal.emit()

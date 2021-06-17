@@ -3,7 +3,7 @@ import { Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { take } from 'rxjs/operators'
 
-import { AddMultipleService } from 'src/app/cattle/add-multiple/add-multiple.service';
+import { CattleService } from '../cattle.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 import { Animal } from 'src/app/core/models/animal.model'
 
@@ -32,10 +32,12 @@ export class AddMultipleComponent implements OnInit {
       ])
   })
 
+  animalList: 'cattle'|'sires' = 'cattle'
+
 
   constructor(private router: Router,
               private message: MessagingService,
-              private addMultipleService: AddMultipleService) { }
+              private cattleService: CattleService) { }
 
   ngOnInit(): void {
   }
@@ -57,12 +59,12 @@ export class AddMultipleComponent implements OnInit {
 
   save(): void {
 
-    this.addMultipleService.addMultipleCattle(this.cattle.value, this.dateForm.value).forEach(
+    this.cattleService.createMultipleCattle(this.animalList, this.cattle.value, this.dateForm.value).forEach(
       animal$ => {
-        animal$.pipe(take(1)).subscribe(
-          (res: Animal) => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
-          (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-        )
+        animal$.pipe(take(1)).subscribe({
+          next: (res: Animal) => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
+          error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+        })
       }
     )
   }
@@ -73,7 +75,6 @@ export class AddMultipleComponent implements OnInit {
 
   createAnimal(): FormGroup {
     const lastAnimal = this.cattle?.value?.slice(-1).pop()
-    console.log(lastAnimal)
     return new FormGroup({
         handlingId: new FormControl(undefined, Validators.required),
         name: new FormControl('', Validators.required),
@@ -84,7 +85,7 @@ export class AddMultipleComponent implements OnInit {
   }
 
   addAnimal(){
-    const lastAnimal = this.cattle.value.slice(-1).pop()
+    //const lastAnimal = this.cattle.value.slice(-1).pop()
     this.cattle.push(this.createAnimal())
   }
 

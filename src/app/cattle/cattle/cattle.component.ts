@@ -12,7 +12,6 @@ import { ModalComponent } from 'src/app/shared/modal/modal.component'
 import { LayoutService } from '../../core/services/layout.service'
 import { CattleService } from '../cattle.service'
 import { AnimalDetailService } from '../animal-detail/animal-detail.service'
-import { AddMultipleService } from 'src/app/cattle/add-multiple/add-multiple.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
@@ -33,11 +32,11 @@ export class CattleComponent implements OnInit, OnDestroy {
               private router: Router,
               private animalDetail: AnimalDetailService,
               private message: MessagingService,
-              private addMultipleService: AddMultipleService,
             ) { }
 
   list: any
   curList: string
+  animalList: 'cattle'|'sires'
   buttons: any
   columns: any
   selection: any[] = []
@@ -63,18 +62,21 @@ export class CattleComponent implements OnInit, OnDestroy {
 
       if(curUrl == 'active') {
         this.cattle.init('cattle', 'birth', {limit: 20, reverse: false, initialFilter: {fieldPath:'active', opStr:'', value:true}})
+        this.animalList = 'cattle'
         this.buttons = cattleToolbarButtons
         this.columns = cattleColumns
       }
 
       else if (curUrl == 'inactive') {
         this.cattle.init('cattle', 'birth', {limit: 20, reverse: false})
+        this.animalList = 'cattle'
         this.buttons = cattleToolbarButtons
         this.columns = cattleColumns
       }
 
       else {
         this.cattle.init('sires', '-birth', {limit: 20, direction: 'asc'})
+        this.animalList = 'sires'
         this.buttons = siresToolbarButtons
         this.columns = siresColumns
       }
@@ -119,7 +121,7 @@ export class CattleComponent implements OnInit, OnDestroy {
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
-        this.addMultipleService.deleteMultipleCattle(this.selection).forEach(
+        this.cattle.deleteMultipleCattle(this.animalList, this.selection).forEach(
           (animal$, i) => {
             animal$.pipe(take(1)).subscribe({
               next: () => {this.message.success(`${this.selection[i].name} apagado com sucesso`, 'Boa!')},
