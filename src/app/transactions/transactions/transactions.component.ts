@@ -11,7 +11,7 @@ import { TransactionsService } from '../transactions.service'
 
 import { Transaction } from 'src/app/core/models/transaction.model'
 
-import { transactionsToolbarButtons, transactionsColumns } from '../../core/config/transactions-lists-config'
+import { columns, toolbarButtons, listParams } from '../../core/config/lists-config'
 
 
 @Component({
@@ -42,17 +42,16 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.urlSubscription = this.route.url.subscribe(url => {
 
-      let curUrl = url.toString()
+      this.curList = url.toString()
 
       //sets correct service based on url
       this.list = this.transactions
-      this.curList = curUrl
-      this.currentType = curUrl === 'buyings' ? 'BUY' : 'SELL'
+      this.currentType = this.curList === 'buyings' ? 'BUY' : 'SELL'
 
       //initialize service and configure views
       this.list.init('-date', this.currentType, {limit: 20, reverse:false})
-      this.buttons = transactionsToolbarButtons
-      this.columns = transactionsColumns
+      this.buttons = toolbarButtons['transactions']
+      this.columns = columns['transactions']
     })
 
     this.scrollSubscription = this.layoutService.scroll.subscribe((e: string) => {
@@ -63,8 +62,8 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(){
-    if(this.scrollSubscription){this.scrollSubscription.unsubscribe()}
-    if(this.urlSubscription) this.urlSubscription.unsubscribe()
+    this.scrollSubscription?.unsubscribe()
+    this.urlSubscription?.unsubscribe()
   }
 
   callFByName(functionName: string){

@@ -15,7 +15,7 @@ import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import { Animal, Sire } from 'src/app/core/models/animal.model'
 
-import { cattleToolbarButtons, siresToolbarButtons, cattleColumns, siresColumns } from '../../core/config/cattle-lists-config'
+import { columns, toolbarButtons, listParams } from '../../core/config/lists-config'
 
 
 @Component({
@@ -53,31 +53,12 @@ export class CattleComponent implements OnInit, OnDestroy {
   ngOnInit() {
 
     this.urlSubscription = this.route.url.subscribe(url => {
-
-      let curUrl = url.toString()
-      this.curList = curUrl
+      this.curList = url.toString()
       this.list = this.cattle
-
-      if(curUrl == 'active') {
-        this.cattle.init('cattle', 'birth', {limit: 20, reverse: false, initialFilter: {fieldPath:'active', opStr:'', value:true}})
-        this.animalList = 'cattle'
-        this.buttons = cattleToolbarButtons
-        this.columns = cattleColumns
-      }
-
-      else if (curUrl == 'inactive') {
-        this.cattle.init('cattle', 'birth', {limit: 20, reverse: false})
-        this.animalList = 'cattle'
-        this.buttons = cattleToolbarButtons
-        this.columns = cattleColumns
-      }
-
-      else {
-        this.cattle.init('sires', '-birth', {limit: 20, direction: 'asc'})
-        this.animalList = 'sires'
-        this.buttons = siresToolbarButtons
-        this.columns = siresColumns
-      }
+      this.list.init(listParams[this.curList].dbList, listParams[this.curList].sortBy, listParams[this.curList].opts)
+      this.animalList = listParams[this.curList].dbList
+      this.buttons = toolbarButtons[this.animalList]
+      this.columns = columns[this.animalList]
     })
 
     this.scrollSubscription = this.layoutService.scroll.subscribe((e: string) => {
@@ -132,14 +113,12 @@ export class CattleComponent implements OnInit, OnDestroy {
     this.ngOnInit()
   }
 
-
   log(e:any){
     console.log(e)
   }
 
   navDetail(animal: Animal|Sire){
-    if(this.curList === 'sires') this.router.navigate(['cattle/sire-detail/' + animal._id], { state: { list: this.curList } })
-    else this.router.navigate(['cattle/animal-detail/' + animal._id], { state: { list: this.curList } })
+    this.router.navigate([listParams[this.curList].navDetailPath + animal._id], { state: { list: this.curList } })
   }
 
   exportAsExcel(){

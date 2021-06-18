@@ -46,14 +46,8 @@ export class EventsService extends PaginatorService{
 
   getEvent(eventList: string, id: string): Observable<any>{
     if(id === 'new') return of(this._initialData)
-    console.log(eventList)
     return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
   }
-
-  // getNav(eventList: string, id: string): Observable<any>{
-  //   if(id === 'new') return of({})
-  //   return this.http.get(`${API_URI}${eventList}/${id}/nav`)
-  // }
 
   updateEvent(eventList: string, event: BasicEvent): Observable<any>{
     return this.http.put(`${API_URI}${eventList}/${event._id}`, event)
