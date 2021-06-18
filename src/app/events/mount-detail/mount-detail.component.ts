@@ -16,7 +16,7 @@ import * as moment from 'moment';
 
 export class MountDetailComponent extends EventDetailComponent{
 
-  curCollection = 'mounts'
+
 
   //types from GlobalService
   mountTypes = this.global.mountTypes
@@ -24,8 +24,8 @@ export class MountDetailComponent extends EventDetailComponent{
 
   //eventForm definition
   eventForm = new FormGroup({
-    //_id : new FormControl(undefined),
-    id : new FormControl('undefined'),
+    _id : new FormControl(undefined),
+    id : new FormControl(undefined),
     date : new FormControl(moment().format('YYYY-MM-DD')),
     dam : new FormControl(undefined),
     sire : new FormControl(undefined),
@@ -37,6 +37,7 @@ export class MountDetailComponent extends EventDetailComponent{
   })
 
   ngOnInit(){
+    this.curCollection = 'mounts'
     super.ngOnInit()
 
     if(this.eventForm.get('dam'))
@@ -45,7 +46,7 @@ export class MountDetailComponent extends EventDetailComponent{
       debounceTime(500),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.event.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
+      switchMap(value => this.events.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
     );
   }
 
@@ -54,7 +55,6 @@ export class MountDetailComponent extends EventDetailComponent{
   }
 
   save(): void {
-    console.log(this)
     if(this.currentID === 'new') this.nextEvent = {
       //date: this.eventForm.value.date,
       sire: this.eventForm.value.sire,

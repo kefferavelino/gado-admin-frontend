@@ -17,7 +17,7 @@ import * as moment from 'moment';
 })
 export class DeathDetailComponent extends EventDetailComponent {
 
-  curCollection = 'deaths'
+
   curEvent: Death
 
   dead: Animal
@@ -37,6 +37,7 @@ export class DeathDetailComponent extends EventDetailComponent {
   })
 
   ngOnInit(){
+    this.curCollection = 'deaths'
     super.ngOnInit()
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
@@ -56,9 +57,4 @@ export class DeathDetailComponent extends EventDetailComponent {
     this.eventFormSubscription?.unsubscribe()
     super.ngOnDestroy()
   }
-
-  private _roundAge(age: number){
-    return Math.round(age*100)/100
-  }
-
 }

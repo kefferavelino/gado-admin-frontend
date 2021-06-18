@@ -8,7 +8,5 @@ import { MountDetailComponent } from 'src/app/events/mount-detail/mount-detail.c
   styleUrls: ['./inline-mount.component.scss']
 })
 export class InlineMountComponent extends MountDetailComponent {
-
-
-
+  skipFetch: boolean = true
 }

@@ -7,7 +7,5 @@ import { WeaningDetailComponent } from 'src/app/events/weaning-detail/weaning-de
   styleUrls: ['./inline-weaning.component.scss']
 })
 export class InlineWeaningComponent extends WeaningDetailComponent {
-
-
-
+  skipFetch: boolean = true
 }

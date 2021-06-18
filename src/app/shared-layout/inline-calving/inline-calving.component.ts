@@ -9,5 +9,6 @@ import { ModalComponent } from 'src/app/shared/modal/modal.component'
 })
 export class InlineCalvingComponent extends CalvingDetailComponent {
   @ViewChild('mountModal', {static: false}) mountModal: ModalComponent
+  skipFetch: boolean = true
 
 }

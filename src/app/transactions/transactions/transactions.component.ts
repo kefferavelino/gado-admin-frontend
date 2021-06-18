@@ -88,7 +88,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   exportAsExcel(){
-    console.log('excel')
     const ws: XLSX.WorkSheet=XLSX.utils.json_to_sheet (this.transactionList.selection.selected);
     const wb: XLSX.WorkBook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Transações');

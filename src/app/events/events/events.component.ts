@@ -8,11 +8,7 @@ import * as XLSX from 'xlsx';
 import { FeaturedTableComponent } from 'src/app/shared/featured-table/featured-table.component'
 
 import { PaginatorService } from '../../core/services/paginator.service'
-import { EventDetailService } from '../event-detail/event-detail.service'
-import { CalvingsService } from '../calvings.service'
-import { MountsService } from '../mounts.service'
-import { WeaningsService } from '../weanings.service'
-import { DeathsService } from '../deaths.service'
+import { EventsService } from '../events.service'
 import { LayoutService } from '../../core/services/layout.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
@@ -27,11 +23,7 @@ import { eventToolbarButtons, mountColumns, calvingColumns, weaningColumns, deat
 })
 export class EventsComponent implements OnInit, OnDestroy {
 
-  constructor(private mounts: MountsService,
-              private calvings: CalvingsService,
-              private weanings: WeaningsService,
-              private deaths: DeathsService,
-              private eventDetailService: EventDetailService,
+  constructor(private events: EventsService,
               protected global: GlobalService,
               private layoutService: LayoutService,
               private route: ActivatedRoute,
@@ -55,33 +47,33 @@ export class EventsComponent implements OnInit, OnDestroy {
       let curUrl = url.toString()
 
       if(curUrl == 'mounts') {
-        this.mounts.init('date', {limit: 20, direction: 'desc'})
-        //else this.mounts.reset('date', {limit: 20, direction: 'desc'})
-        this.list = this.mounts
+        this.events.init('mounts', 'date', {limit: 20, direction: 'desc'})
+        //else this.events.reset('date', {limit: 20, direction: 'desc'})
+        this.list = this.events
         this.curList = 'mounts'
         this.columns = mountColumns
       }
 
       else if (curUrl == 'calvings') {
-        this.calvings.init('date calf.handlingId', {limit: 20, direction: 'desc'})
-        //else this.calvings.reset('date', {limit: 20, direction: 'desc'})
-        this.list = this.calvings
+        this.events.init('calvings', 'date calf.handlingId', {limit: 20, direction: 'desc'})
+        //else this.events.reset('date', {limit: 20, direction: 'desc'})
+        this.list = this.events
         this.curList = 'calvings'
         this.columns = calvingColumns
       }
 
       else if (curUrl == 'weanings') {
-        this.weanings.init('date', {limit: 20, direction: 'desc'})
-        //else this.weanings.reset('date', {limit: 20, direction: 'desc'})
-        this.list = this.weanings
+        this.events.init('weanings', 'date', {limit: 20, direction: 'desc'})
+        //else this.events.reset('date', {limit: 20, direction: 'desc'})
+        this.list = this.events
         this.curList = 'weanings'
         this.columns = weaningColumns
       }
 
       else if (curUrl == 'deaths') {
-        this.deaths.init('date', {limit: 20, direction: 'desc'})
-        //else this.deaths.reset('date', {limit: 20, direction: 'desc'})
-        this.list = this.deaths
+        this.events.init('deaths', 'date', {limit: 20, direction: 'desc'})
+        //else this.events.reset('date', {limit: 20, direction: 'desc'})
+        this.list = this.events
         this.curList = 'deaths'
         this.columns = deathColumns
       }
@@ -104,10 +96,10 @@ export class EventsComponent implements OnInit, OnDestroy {
   }
 
   navDetail(event: any){
-    if(this.list === this.calvings) this.router.navigate(['events/calving-detail/' + event._id], { state: { list: this.list.name } })
-    if(this.list === this.mounts) this.router.navigate(['events/mount-detail/' + event._id], { state: { list: this.list.name } })
-    if(this.list === this.weanings) this.router.navigate(['events/weaning-detail/' + event._id], { state: { list: this.list.name } })
-    if(this.list === this.deaths) this.router.navigate(['events/death-detail/' + event._id], { state: { list: this.list.name } })
+    if(this.curList === 'calvings') this.router.navigate(['events/calving-detail/' + event._id], { state: { list: this.curList } })
+    if(this.curList === 'mounts') this.router.navigate(['events/mount-detail/' + event._id], { state: { list: this.curList } })
+    if(this.curList === 'weanings') this.router.navigate(['events/weaning-detail/' + event._id], { state: { list: this.curList } })
+    if(this.curList === 'deaths') this.router.navigate(['events/death-detail/' + event._id], { state: { list: this.curList } })
   }
 
   logSelection(){
@@ -119,17 +111,17 @@ export class EventsComponent implements OnInit, OnDestroy {
   }
 
   new(){
-    if(this.list === this.calvings) this.router.navigate(['events/calving-detail/new'])
-    if(this.list === this.mounts) this.router.navigate(['events/mount-detail/new'])
-    if(this.list === this.weanings) this.router.navigate(['events/weaning-detail/new'])
-    if(this.list === this.deaths) this.router.navigate(['events/death-detail/new'])
+    if(this.curList === 'calvings') this.router.navigate(['events/calving-detail/new'])
+    if(this.curList === 'mounts') this.router.navigate(['events/mount-detail/new'])
+    if(this.curList === 'weanings') this.router.navigate(['events/weaning-detail/new'])
+    if(this.curList === 'deaths') this.router.navigate(['events/death-detail/new'])
   }
 
   addMultiple(){
-    if(this.list === this.calvings) this.router.navigate(['events/add-multiple/calvings'])
-    if(this.list === this.mounts) this.router.navigate(['events/add-multiple/mounts'])
-    if(this.list === this.weanings) this.router.navigate(['events/add-multiple/weanings'])
-    if(this.list === this.deaths) this.router.navigate(['events/add-multiple/deaths'])
+    if(this.curList === 'calvings') this.router.navigate(['events/add-multiple/calvings'])
+    if(this.curList === 'mounts') this.router.navigate(['events/add-multiple/mounts'])
+    if(this.curList === 'weanings') this.router.navigate(['events/add-multiple/weanings'])
+    if(this.curList === 'deaths') this.router.navigate(['events/add-multiple/deaths'])
   }
 
   deleteMultiple(): void {
@@ -140,11 +132,11 @@ export class EventsComponent implements OnInit, OnDestroy {
     .subscribe(confirm => {
         if(confirm){
           this.selection.forEach(event => {
-            this.eventDetailService.deleteEvent(this.curList, event).pipe(take(1)).subscribe(
-              (res: any) => {this.message.success(`Evento do dia ${event.date} apagado com sucesso`, 'Boa doutor!')},
-              (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+            this.events.deleteEvent(this.curList, event).pipe(take(1)).subscribe({
+              next: () => {this.message.success(`Evento do dia ${event.date} apagado com sucesso`, 'Boa doutor!')},
+              error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
 
-            )
+            })
           })
         }
       this.ngOnInit()
@@ -152,7 +144,6 @@ export class EventsComponent implements OnInit, OnDestroy {
   }
 
   exportAsExcel(){
-    console.log('excel')
     const ws: XLSX.WorkSheet=XLSX.utils.json_to_sheet (this.eventList.selection.selected);
     const wb: XLSX.WorkBook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Gado');

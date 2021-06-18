@@ -12,5 +12,7 @@ import { MountDetailComponent } from '../../mount-detail/mount-detail.component'
 export class MountDetailInlineComponent extends MountDetailComponent {
 
   @Input() eventForm: FormGroup
+  skipFetch: boolean = true
+  currentID = 'new'
 
 }

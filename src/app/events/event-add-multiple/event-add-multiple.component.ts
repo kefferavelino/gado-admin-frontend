@@ -5,10 +5,10 @@ import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs'
 import { take } from 'rxjs/operators'
 
-import { EventDetailService } from 'src/app/events/event-detail/event-detail.service';
+import { EventsService } from 'src/app/events/events.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
-import { Mount, Calving, Weaning, Death, BasicEvent} from 'src/app/core/models/events.model'
+import { Mount, Calving, Weaning, Death, AnyEvent } from 'src/app/core/models/events.model'
 
 import * as _ from 'lodash'
 
@@ -28,7 +28,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
   constructor(private router: Router,
               private route: ActivatedRoute,
-              private event: EventDetailService,
+              private eventsService: EventsService,
               private message: MessagingService,) { }
 
   ngOnInit(): void {
@@ -54,35 +54,19 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   }
 
   refresh(): void{
-    console.log('REFRESH')
     this.eventsForm.reset()
   }
 
-  // to be removed after stabilization
-  // save(){
-  //   console.log(this.eventsForm.value)
-  //   this.event.addMultipleEvents(this.curCollection, this.events.value).forEach(
-  //     (event$) => {
-  //       event$.pipe(take(1)).subscribe(
-  //         (res: any) => {
-  //           this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
-  //           this.delEventByObj(res)
-  //         },
-  //         (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-  //       )
-  //     }
-  //   )
-  // }
 
   save(){
-    this.events.value.forEach((event) => {
-      this.event.createEvent(this.curCollection, event).pipe(take(1)).subscribe(
-        res => {
+    this.events.value.forEach((event: AnyEvent) => {
+      this.eventsService.createEvent(this.curCollection, event).pipe(take(1)).subscribe({
+        next: res => {
           this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
           this.delEventByObj(event)
         },
-        (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-      )
+        error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
+      })
     });
   }
 
@@ -104,12 +88,11 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
     this.events.removeAt(index)
   }
 
-  delEventByObj(event: Mount|Calving|Weaning|Death): void{
+  delEventByObj(event: AnyEvent): void{
     //TODO
-    const i = this.events.value.findIndex(curEvent =>{
+    const i = this.events.value.findIndex((curEvent: AnyEvent) =>{
       return _.isEqual(event, curEvent);
     })
-    console.log(i)
     this.events.removeAt(i)
   }
 

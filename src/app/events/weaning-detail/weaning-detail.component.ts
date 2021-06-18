@@ -10,8 +10,6 @@ import { EventDetailComponent } from '../event-detail/event-detail.component'
 })
 export class WeaningDetailComponent extends EventDetailComponent {
 
-  curCollection = 'weanings'
-
   //eventForm definition
   eventForm = new FormGroup({
     _id : new FormControl(undefined),
@@ -22,5 +20,10 @@ export class WeaningDetailComponent extends EventDetailComponent {
     property: new FormControl(undefined),
     obs : new FormControl(undefined),
   })
+
+  ngOnInit(){
+    this.curCollection = 'weanings'
+    super.ngOnInit()
+  }
 
 }

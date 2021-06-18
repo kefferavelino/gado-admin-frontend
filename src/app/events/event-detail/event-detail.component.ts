@@ -10,11 +10,7 @@ import { Animal, Sire } from 'src/app/core/models/animal.model'
 
 import { FarmService } from 'src/app/core/services/farm.service';
 import { PaginatorService } from '../../core/services/paginator.service'
-import { CalvingsService } from '../calvings.service'
-import { MountsService } from '../mounts.service'
-import { WeaningsService } from '../weanings.service'
-import { DeathsService } from '../deaths.service'
-import { EventDetailService } from './event-detail.service'
+import { EventsService } from '../events.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
@@ -38,6 +34,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   nextEvent: any = {}
 
   isNew: boolean
+  skipFetch: boolean
 
   nav: {
     next:string
@@ -53,11 +50,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   list: PaginatorService
 
   constructor(protected farm: FarmService,
-              protected mounts: MountsService,
-              protected calvings: CalvingsService,
-              protected weanings: WeaningsService,
-              protected deaths: DeathsService,
-              protected event: EventDetailService,
+              protected events: EventsService,
               protected message: MessagingService,
               protected global: GlobalService,
               protected router: Router,
@@ -65,15 +58,15 @@ export class EventDetailComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     //set paginator service to be used
-    this.list = this[history.state.list] ?? this['mounts']
+    this.list = this.events
 
     // gets current event info by url-param
-    this.paramSubscription = this.route.params.pipe(
+    if(!this.skipFetch) this.paramSubscription = this.route.params.pipe(
       tap(params => {
         this.currentID = params.id || 'new'
         this.isNew = (this.currentID === 'new')
       }),
-      switchMap(params => combineLatest([this.event.getEvent(this.curCollection, this.currentID), this.list.getNav(params.id)]))
+      switchMap(params => combineLatest([this.events.getEvent(this.curCollection, this.currentID), this.list.getNav(params.id)]))
     ).subscribe(([event,nav]) => {
       this.nav = nav
       this.curEvent = event
@@ -87,7 +80,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
       debounceTime(300),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.event.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
+      switchMap(value => this.events.getFilteredCows(value, this._formatDate(this.eventForm.value.date)))
     );
     if(this.eventForm.get('sire'))
     this.filteredSireOptions = this.eventForm.get('sire').valueChanges
@@ -95,7 +88,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
       debounceTime(300),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.event.getFilteredSires(value, this._formatDate(this.eventForm.value.date)))
+      switchMap(value => this.events.getFilteredSires(value, this._formatDate(this.eventForm.value.date)))
     );
     if(this.eventForm.get('dead'))
     this.filteredActiveOptions = this.eventForm.get('dead').valueChanges
@@ -103,7 +96,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
       debounceTime(300),
       distinctUntilChanged(),
       startWith(''),
-      switchMap(value => this.event.getFilteredActive(value))
+      switchMap(value => this.events.getFilteredActive(value))
     );
   }
 
@@ -131,8 +124,8 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     const updatedEvent = this._correctNullValues(this.eventForm.value)
     this.nextEvent.date = this.eventForm.value.date ?? moment()
     const saveFn = this.currentID === 'new'
-                  ? this.event.createEvent(this.curCollection, updatedEvent)
-                  : this.event.updateEvent(this.curCollection, updatedEvent)
+                  ? this.events.createEvent(this.curCollection, updatedEvent)
+                  : this.events.updateEvent(this.curCollection, updatedEvent)
 
     saveFn.pipe(take(1)).subscribe({
       next: res => {
@@ -149,7 +142,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     .pipe(take(1))
     .subscribe(confirm => {
       if(confirm === true){
-        this.event.deleteEvent(this.curCollection, this.curEvent).pipe(take(1)).subscribe({
+        this.events.deleteEvent(this.curCollection, this.curEvent).pipe(take(1)).subscribe({
           next: () => {
             this.message.success(`Evento do dia ${this.curEvent.date} removido com sucesso`, 'Boa doutor!')
             this.exit()

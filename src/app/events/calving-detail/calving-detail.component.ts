@@ -6,7 +6,6 @@ import { take, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { EventDetailComponent } from '../event-detail/event-detail.component'
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
-import { Animal } from 'src/app/core/models/animal.model'
 import { Mount, Calving } from 'src/app/core/models/events.model'
 
 import * as moment from 'moment';
@@ -19,7 +18,6 @@ import * as moment from 'moment';
 })
 export class CalvingDetailComponent extends EventDetailComponent {
 
-  curCollection = 'calvings'
   curEvent: Calving
   mountOptions: Observable<Mount[]>
   gestation: number = 0
@@ -92,6 +90,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
 
 
   ngOnInit(){
+    this.curCollection = 'calvings'
     super.ngOnInit()
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
@@ -102,7 +101,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
       this.hasMount = !!event.mount
       //updates mounts options based on dam selection
       if(event.dam && event.dam._id)
-        this.mountOptions = this.event.getAllMountsByDam(event.dam._id)
+        this.mountOptions = this.events.getAllMountsByDam(event.dam._id)
       //updates gestation based on mount and date
       if(event.mount && event.mount.date && event.date){
         this.gestation = moment(event.date).diff(event.mount.date, 'days')
@@ -117,8 +116,8 @@ export class CalvingDetailComponent extends EventDetailComponent {
     this.eventForm.get('calf').valueChanges.pipe(
       debounceTime(1500),
       take(1)
-    ).subscribe(calf =>{
-      if(this.isNew) this.newCalf(calf)
+    ).subscribe(() => {
+      if(this.isNew) this.newCalf()
     })
   }
 
@@ -131,8 +130,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
     this.eventForm.reset()
     this.eventForm.patchValue(initVal || this.curEvent)
     if(this.curEvent.dam)
-      this.mountOptions = this.event.getAllMountsByDam(this.curEvent.dam._id)
-
+      this.mountOptions = this.events.getAllMountsByDam(this.curEvent.dam._id)
   }
 
   save(): void {
@@ -151,20 +149,18 @@ export class CalvingDetailComponent extends EventDetailComponent {
     this.router.navigate(nav)
   }
 
-  newCalf = (calf?: string) => {
+  newCalf = () => {
     this._patchAnimalByEvent()
     this.cattleModal.show()
   }
 
-  newMount = (mount?: string) => {
+  newMount = () => {
     this._patchMountByCalving()
     this.mountModal.show()
   }
 
   updateMount(mount: Mount): void {
-
     this.eventForm.get('mount').setValue(mount, {emitEvent: false})
-    console.log(this.eventForm.value)
     this.mountModal.close()
   }
 
@@ -200,7 +196,4 @@ export class CalvingDetailComponent extends EventDetailComponent {
     if(moment(this.eventForm.value.date).isValid()) patchValue.date = moment(this.eventForm.value.date).subtract(283, 'days').format('YYYY-MM-DD')
     this.mountForm.patchValue(patchValue)
   }
-
-
-
 }

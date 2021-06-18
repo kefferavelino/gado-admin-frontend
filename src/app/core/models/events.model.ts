@@ -1,5 +1,3 @@
-import { BasicAnimal } from './animal.model'
-
 export interface BasicEvent{
   _id: string
   id?: string
@@ -107,3 +105,5 @@ export interface MedicalEvent extends BasicEvent{
   weigth?: number
   obs?: string
 }
+
+export type AnyEvent = Calving | Mount | Death | Weaning | Vaccination | MedicalEvent

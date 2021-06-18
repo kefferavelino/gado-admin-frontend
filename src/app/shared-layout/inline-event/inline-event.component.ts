@@ -17,5 +17,6 @@ export class InlineEventComponent implements OnInit {
   @Input() eventForm: FormGroup
   @Input() eventType: string
   @Input() editMode: boolean
+  skipFetch: boolean = true
 
 }

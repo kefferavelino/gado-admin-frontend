@@ -4,6 +4,7 @@ import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
 import * as moment from 'moment';
 
+import { PaginatorService } from '../core/services/paginator.service'
 import { FarmService } from 'src/app/core/services/farm.service';
 
 import { BasicEvent, Mount } from 'src/app/core/models/events.model'
@@ -14,29 +15,45 @@ import { API_URI } from 'src/environments/environment'
 @Injectable({
   providedIn: 'root'
 })
-export class EventDetailService {
+export class EventsService extends PaginatorService{
+
+  constructor(protected http: HttpClient,
+              protected farmService: FarmService) {
+    super(http, farmService)
+  }
 
   private _initialData: any =
   {
     property: this.farmService.activeFarm.uid,
   }
 
-  constructor(private http: HttpClient,
-              private farmService: FarmService) { }
+  //fetch paginated data from server - to be used for lists
+  init(path: string, field: string, opts?: any){
+    super.init(path, field, opts)
+  }
 
+  transformData(data: any): any{
+    data.map((value: any) => {
+      value.age = Math.round(value.age*100)/100
+    })
+    return data
+  }
+
+  //API bridge - used to CRUD operations
   set initialData(data: any){
     this._initialData = {...this._initialData, ...data}
   }
 
   getEvent(eventList: string, id: string): Observable<any>{
     if(id === 'new') return of(this._initialData)
+    console.log(eventList)
     return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
   }
 
-  getNav(eventList: string, id: string): Observable<any>{
-    if(id === 'new') return of({})
-    return this.http.get(`${API_URI}${eventList}/${id}/nav`)
-  }
+  // getNav(eventList: string, id: string): Observable<any>{
+  //   if(id === 'new') return of({})
+  //   return this.http.get(`${API_URI}${eventList}/${id}/nav`)
+  // }
 
   updateEvent(eventList: string, event: BasicEvent): Observable<any>{
     return this.http.put(`${API_URI}${eventList}/${event._id}`, event)
@@ -100,11 +117,7 @@ export class EventDetailService {
   }
 
   protected calculateAge(birth:string, outDate?:string){
-    if (!outDate) {
-      return Math.round(moment().diff(birth, 'years', true)*10)/10
-    } else {
       return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
-    }
   }
 
 }

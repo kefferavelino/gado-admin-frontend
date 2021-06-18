@@ -7,7 +7,5 @@ import { DeathDetailComponent } from 'src/app/events/death-detail/death-detail.c
   styleUrls: ['./inline-death.component.scss']
 })
 export class InlineDeathComponent extends DeathDetailComponent {
-
-
-
+  skipFetch: boolean = true
 }
