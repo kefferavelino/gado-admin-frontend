@@ -1,5 +1,3 @@
-import { BasicEvent } from './events.model'
-
 export interface BasicAnimal {
   _id: string
   id: string
@@ -77,3 +75,5 @@ export interface ParentExternal extends BasicAnimal{
 export interface Sire extends ParentExternal{
 
 }
+
+export type AnyAnimal = Animal | ParentExternal | Dam | Sire

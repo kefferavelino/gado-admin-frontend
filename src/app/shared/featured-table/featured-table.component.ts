@@ -4,7 +4,7 @@ import { DatePipe, CurrencyPipe, DecimalPipe
 } from '@angular/common'
 
 import { Subscription } from 'rxjs'
-import { map, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { SelectionModel } from '@angular/cdk/collections';
 
@@ -38,12 +38,12 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
   filterForm: FormGroup
 
   ngOnInit() {
-    this.displayedColumns = ['actions', ...this.columns.map(column => column.value)]
+    this.displayedColumns = ['actions', ...this.columns.map((column: any) => column.value)]
 
     let filterGroup = {}
 
     //initialize filterForm for each column
-    this.columns.map(column => {
+    this.columns.map((column: any) => {
       filterGroup[column.value] = new FormControl('')
     })
     this.filterForm = new FormGroup(filterGroup)
@@ -74,12 +74,12 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
     this.filterSubscription?.unsubscribe()
   }
 
-  emitItem(item) {
+  emitItem(item: any) {
     this.detail.emit(item)
   }
 
-  logCell(cell){
-    //console.log(cell)
+  logCell(cell: any){
+    console.log(cell)
   }
 
 
