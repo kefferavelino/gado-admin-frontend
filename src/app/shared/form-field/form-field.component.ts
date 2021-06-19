@@ -32,6 +32,7 @@ export class FormFieldComponent implements ControlValueAccessor, OnInit {
   @Input() suffixBtn: string
   @Input() suffixTxt: string
   @Input() suffixFn: Function = () => {}
+  @Input() currency: boolean
 
   onChange: any = (_: any) => {}
   onTouch: any = () => {}

@@ -15,7 +15,8 @@
 
     <!-- INPUT -->
     <div class="form-field-option" *ngSwitchCase = "'input'">
-      <input matInput [placeholder]="placeholder" [(ngModel)]="value" [readonly]="readonly">
+      <input *ngIf="!currency" matInput [placeholder]="placeholder" [(ngModel)]="value" [readonly]="readonly">
+      <input *ngIf="currency" currencyMask matInput [placeholder]="placeholder" [(ngModel)]="value" [readonly]="readonly">
     </div>
 
     <!-- SELECT -->

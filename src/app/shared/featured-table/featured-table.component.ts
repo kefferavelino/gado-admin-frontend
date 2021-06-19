@@ -84,7 +84,7 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
 
 
 
-  _resolv(path, obj) {
+  _resolv(path: string, obj: any) {
     var properties = Array.isArray(path) ? path : path.split('.')
     return properties.reduce((prev, curr) => prev && prev[curr], obj)
   }

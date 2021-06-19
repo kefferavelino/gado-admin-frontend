@@ -6,6 +6,7 @@ import { FormsModule }   from '@angular/forms';
 
 import { ChartsModule } from 'ng2-charts';
 import { ImageCropperModule } from 'ngx-image-cropper';
+import { CurrencyMaskConfig, CurrencyMaskModule, CURRENCY_MASK_CONFIG } from "ng2-currency-mask";
 
 //angular-material imports
 import { MatTableModule } from '@angular/material/table';
@@ -51,6 +52,16 @@ import { DynamicPipe } from './pipes/dynamic.pipe';
 import { SlideshowComponent } from './slideshow/slideshow.component';
 import { BtnIconComponent } from './btn-icon/btn-icon.component';
 
+export const CustomCurrencyMaskConfig: CurrencyMaskConfig = {
+    align: "left",
+    allowNegative: true,
+    decimal: ",",
+    precision: 2,
+    prefix: "R$ ",
+    suffix: "",
+    thousands: "."
+};
+
 @NgModule({
   imports: [
     CommonModule,
@@ -58,6 +69,7 @@ import { BtnIconComponent } from './btn-icon/btn-icon.component';
     FormsModule,
     ChartsModule,
     ImageCropperModule,
+    CurrencyMaskModule,
     RouterModule,
     MatTableModule,
     MatPaginatorModule,
@@ -98,6 +110,7 @@ import { BtnIconComponent } from './btn-icon/btn-icon.component';
   ],
   exports: [
     ChartsModule,
+    CurrencyMaskModule,
     ReactiveFormsModule,
     MatTableModule,
     MatPaginatorModule,
@@ -135,7 +148,8 @@ import { BtnIconComponent } from './btn-icon/btn-icon.component';
     BtnIconComponent,
   ],
   providers: [
-    { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } }
+    { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: true } },
+    { provide: CURRENCY_MASK_CONFIG, useValue: CustomCurrencyMaskConfig },
   ]
 })
 export class SharedModule { }

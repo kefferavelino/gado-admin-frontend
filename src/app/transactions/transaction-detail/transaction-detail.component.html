@@ -38,6 +38,8 @@
         formControlName="transactionValue"
         type="input"
         placeholder="Valor Transação"
+        currency="true"
+
       ></gadm-form-field>
 
       <gadm-form-field
@@ -46,6 +48,8 @@
         formControlName="total"
         type="input"
         placeholder="Valor Total"
+        currency="true"
+
       ></gadm-form-field>
 
       <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction?.type==='SELL'" title="Gado Negociado">
@@ -68,7 +72,7 @@
             </mat-form-field>
 
             <mat-form-field class="data--animal-value">
-              <input matInput placeholder="Valor" formControlName="value">
+              <input currencyMask matInput placeholder="Valor" formControlName="value">
             </mat-form-field>
           </div>
 
@@ -92,7 +96,7 @@
             ></gadm-inline-animal>
 
             <mat-form-field class="data--animal-value">
-              <input matInput placeholder="Valor" formControlName="value">
+              <input currencyMask matInput placeholder="Valor" formControlName="value">
             </mat-form-field>
           </div>
 
