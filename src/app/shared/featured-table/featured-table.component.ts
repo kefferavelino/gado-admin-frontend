@@ -66,8 +66,6 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
       }
       this.list.filter(query)
     })
-
-
   }
 
   ngOnDestroy(){
@@ -77,12 +75,6 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
   emitItem(item: any) {
     this.detail.emit(item)
   }
-
-  logCell(cell: any){
-    console.log(cell)
-  }
-
-
 
   _resolv(path: string, obj: any) {
     var properties = Array.isArray(path) ? path : path.split('.')
@@ -103,8 +95,12 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
     this.data.forEach(row => this.selection.select(row));
   }
 
+  //DEBUGGING TOOLS
   logSel(){
     console.log(this.selection.selected)
+  }
+  logCell(cell: any){
+    console.log(cell)
   }
 
 }

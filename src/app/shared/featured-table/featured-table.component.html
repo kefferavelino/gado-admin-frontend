@@ -2,7 +2,7 @@
         matSort
         [dataSource]="list.data"
         class="cattle-table mat-elevation-z8"
-        (matSortChange)="list.reorder($event.active, $event.direction);logCell(list)"
+        (matSortChange)="list.reorder($event.active, $event.direction)"
         *ngIf="filterForm"
         >
 l
