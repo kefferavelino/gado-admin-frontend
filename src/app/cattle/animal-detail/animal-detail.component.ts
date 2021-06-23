@@ -2,9 +2,9 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subscription, combineLatest } from 'rxjs'
-import { switchMap, tap, take } from 'rxjs/operators'
+import { switchMap, tap } from 'rxjs/operators'
 
-import { Animal } from 'src/app/core/models/animal.model'
+import { Animal, AnyAnimal } from 'src/app/core/models/animal.model'
 
 import { PaginatorService } from '../../core/services/paginator.service'
 import { CattleService } from '../cattle.service'
@@ -26,9 +26,8 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   messageSubscription: Subscription
   deleteSubscription: Subscription
 
-
   currentID: string
-  curAnimal: Animal
+  curAnimal: AnyAnimal
   animalList: string = 'cattle'
 
   nav: {
@@ -79,20 +78,17 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
 
   list: PaginatorService
 
-  constructor(private cattle: CattleService,
-              private message: MessagingService,
-              private router: Router,
-              private route: ActivatedRoute) { }
+  constructor(protected cattle: CattleService,
+              protected message: MessagingService,
+              protected router: Router,
+              protected route: ActivatedRoute) { }
 
   ngOnInit() {
-    //set paginator service to be used
     this.list = this.cattle
-
     // gets current animal info by url-param
     this.paramSubscription = this.route.params.pipe(
       tap(params => this.currentID = params.id),
       switchMap(params => combineLatest([this.cattle.getAnimal(this.animalList, params.id), this.list.getNav(params.id)])),
-      //tap(([animal, nav]) => console.log(nav))
     ).subscribe(([animal,nav]) => {
       this.nav = nav
       this.curAnimal = animal
@@ -114,12 +110,9 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     this[functionName]()
   }
 
-  exit(): void{
-    if(history.state.list==='active'){
-      this.router.navigate(['/cattle/active'])
-    } else {
-      this.router.navigate(['/cattle/inactive'])
-    }
+  exit(): void {
+    const exitList: string = history?.state?.list || 'active'
+    this.router.navigate([`/cattle/${exitList}`])
   }
 
   refresh(): void{
@@ -131,34 +124,18 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
     var updatedAnimal = this._correctNullValues(this.animalForm.value)
     updatedAnimal.sireType = (updatedAnimal.sire?.type ?? 'Cattle')
     updatedAnimal.damType = (updatedAnimal.dam?.type ?? 'Cattle')
-    //console.log(updatedAnimal)
     const saveFn = this.currentID === 'new'
                   ? this.cattle.createAnimal(this.animalList, updatedAnimal)
                   : this.cattle.updateAnimal(this.animalList, updatedAnimal)
 
-    this.saveSubscription = saveFn.pipe(take(1)).subscribe({
-      next: res => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
-      error: err => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-    })
+    this.message.feedbackAction(saveFn, 'cattle', 'save')
   }
 
   delete(): void {
-    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro? Não da pra desfazer a cagada depois, hein!', 'Confirmação')
-    .pipe(take(1))
-    .subscribe(confirm => {
-      if(confirm === true){
-        this.deleteSubscription = this.cattle.deleteAnimal(this.animalList, this.curAnimal).pipe(take(1)).subscribe({
-          next: () => {
-            this.message.success(`${this.curAnimal.name} deletado com sucesso`, 'Boa!')
-            this.exit()
-          },
-          error: err => this.message.error(`Erro: ${err.error.message}`,'Deu cagada!')
-        })
-      }
-    })
+    this.message.feedbackActionAfterConfirm(this.cattle.deleteAnimal(this.animalList, this.curAnimal), 'cattle', 'delete', ()=>this.exit())
   }
 
-  private _correctNullValues(obj: any): any{
+  protected _correctNullValues(obj: any): any{
     return _.omitBy(obj, _.isNil);
   }
 

@@ -1,7 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs'
-import { take } from 'rxjs/operators'
 
 
 import * as XLSX from 'xlsx';
@@ -96,21 +95,7 @@ export class CattleComponent implements OnInit, OnDestroy {
 
   deleteMultiple(): void {
     this.selection = this.cattleList.selection.selected
-    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro? Não da pra desfazer a cagada depois, hein!', 'Confirmação')
-    .pipe(take(1))
-    .subscribe(confirm => {
-      if(confirm === true){
-        this.cattle.deleteMultipleCattle(this.animalList, this.selection).forEach(
-          (animal$, i) => {
-            animal$.pipe(take(1)).subscribe({
-              next: () => {this.message.success(`${this.selection[i].name} apagado com sucesso`, 'Boa!')},
-              error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-            })
-          }
-        )
-      }
-    })
-    this.ngOnInit()
+    this.message.feedbackActionAfterConfirm(this.cattle.deleteMultipleCattle(this.animalList, this.selection), 'cattle', 'delete', ()=>this.ngOnInit())
   }
 
   log(e:any){

@@ -1,11 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
-import { take } from 'rxjs/operators'
 
 import { CattleService } from '../cattle.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
-import { Animal } from 'src/app/core/models/animal.model'
 
 import * as moment from 'moment'
 
@@ -58,15 +56,8 @@ export class AddMultipleComponent implements OnInit {
   }
 
   save(): void {
-
-    this.cattleService.createMultipleCattle(this.animalList, this.cattle.value, this.dateForm.value).forEach(
-      animal$ => {
-        animal$.pipe(take(1)).subscribe({
-          next: (res: Animal) => {this.message.success(`${res.name} atualizado com sucesso`, 'Boa!')},
-          error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-        })
-      }
-    )
+    const saveFn = this.cattleService.createMultipleCattle(this.animalList, this.cattle.value, this.dateForm.value)
+    this.message.feedbackAction(saveFn, 'cattle', 'save')
   }
 
   get cattle() {
@@ -92,5 +83,4 @@ export class AddMultipleComponent implements OnInit {
   delAnimal(index: number){
     this.cattle.removeAt(index)
   }
-
 }
