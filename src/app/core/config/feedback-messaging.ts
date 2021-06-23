@@ -61,5 +61,37 @@ export const feedbackMessages = {
         message: (err: any) => `Erro: ${err?.error?.message}`,
       },
     },
+  },
+
+  transactions: {
+    delete: {
+      confirm: {
+        title: `Confirmação`,
+        message: () => `Deseja realmente apagar a transação? Ta querendo dar balão na receita, né?!`,
+      },
+      success: {
+        title: `Boa!`,
+        message: () => `Transação deletada com sucesso`,
+      },
+      error: {
+        title: `Ai ai ai, deu mierda!`,
+        message: (err: any) => `Erro: ${err?.error?.message}`,
+      },
+    },
+
+    save: {
+      confirm: {
+        title: `Confirmação`,
+        message: () => `Deseja realmente salvar a transação? Os números estão certos aí, ou quer coferir antes?`,
+      },
+      success: {
+        title: `Boa!`,
+        message: (event: any) => `Transação do dia ${event.date} atualizada com sucesso`,
+      },
+      error: {
+        title: `Não deu bom, não!`,
+        message: (err: any) => `Erro: ${err?.error?.message}`,
+      },
+    },
   }
 }

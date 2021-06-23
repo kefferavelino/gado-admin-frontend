@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
-import { tap, switchMap, startWith, debounceTime, distinctUntilChanged, take } from 'rxjs/operators';
+import { tap, switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { TransactionedAnimal } from 'src/app/core/models/transaction.model'
 import { Animal } from 'src/app/core/models/animal.model'
@@ -146,29 +146,16 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     const saveFn = this.currentID === 'new'
                   ? this.transactions.createTransaction(updatedTransaction)
                   : this.transactions.updateTransaction(updatedTransaction)
+    this.message.feedbackAction(saveFn, 'transactions', 'save', (res: any)=>this.afterSave(res))
+  }
 
-    saveFn.pipe(take(1)).subscribe({
-      next: res => {
-        this.message.success(`Transação do dia ${res.date} atualizada com sucesso`, 'Boa doutor!')
-        this.curTransaction = updatedTransaction
-        if(this.currentID === 'new') this.refresh(this.nextTransaction)
-      },
-      error: err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    })
+  afterSave(res: any){
+    this.curTransaction = res
+    if(this.currentID === 'new') this.refresh(this.nextTransaction)
   }
 
   delete(): void {
-    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação').subscribe(confirm => {
-      if(confirm === true){
-        this.deleteSubscription = this.transactions.deleteTransaction(this.curTransaction).subscribe({
-          next: () => {
-            this.message.success(`Transação do dia ${this.curTransaction.date} removido com sucesso`, 'Boa doutor!')
-            this.exit()
-          },
-          error: err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-        })
-      }
-    })
+    this.message.feedbackActionAfterConfirm(this.transactions.deleteTransaction(this.curTransaction), 'transactions', 'delete', ()=>this.exit())
   }
 
   //Cattle FormArray functions
