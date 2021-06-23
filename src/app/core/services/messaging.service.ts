@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Observable, EMPTY, merge, of } from 'rxjs'
-import { switchMap, take, tap, catchError, map } from 'rxjs/operators'
+import { Observable } from 'rxjs'
+import { take } from 'rxjs/operators'
 import { ToastrService } from 'ngx-toastr';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -58,17 +58,15 @@ export class MessagingService {
 
   feedbackAction(action$: Observable<any>|Observable<any>[], collection: string, action: string, exitAction?: Function) {
     const actions$ = Array.isArray(action$) ? action$ : [action$] //convert to array if single Observable
-    exitAction = exitAction ?? (()=>{}) //converts to null function if none is inputed
-    console.log(exitAction)
+    exitAction ??= (()=>{}) //converts to null function if none is inputed
     actions$.forEach(
       (action$) => {
         action$.pipe(
           take(1),
         ).subscribe({
                 next: (res: any) => {
-                  console.log(feedbackMessages[collection])
                   this.success(feedbackMessages[collection][action].success.message(res), feedbackMessages[collection][action].success.title)
-                  exitAction()
+                  exitAction(res)
                 },
                 error: (err: any) => this.error(feedbackMessages[collection][action].error.message(err), feedbackMessages[collection][action].error.title)
         })

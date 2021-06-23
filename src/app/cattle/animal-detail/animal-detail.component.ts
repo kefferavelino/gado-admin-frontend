@@ -4,7 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subscription, combineLatest } from 'rxjs'
 import { switchMap, tap } from 'rxjs/operators'
 
-import { Animal, AnyAnimal } from 'src/app/core/models/animal.model'
+import { AnyAnimal } from 'src/app/core/models/animal.model'
 
 import { PaginatorService } from '../../core/services/paginator.service'
 import { CattleService } from '../cattle.service'

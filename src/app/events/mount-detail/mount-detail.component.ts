@@ -55,6 +55,8 @@ export class MountDetailComponent extends EventDetailComponent{
   }
 
   save(): void {
+    this.currentID ??= 'new'
+    console.log(this.currentID)
     if(this.currentID === 'new') this.nextEvent = {
       //date: this.eventForm.value.date,
       sire: this.eventForm.value.sire,
@@ -65,7 +67,8 @@ export class MountDetailComponent extends EventDetailComponent{
 
   navToCalving(calving: Calving): void{
     let nav = ['/events/calving-detail/', calving._id]
-    this.router.navigate(nav)  }
+    this.router.navigate(nav)
+  }
 
   displayCalving(event?: Calving): string | undefined {
     return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.calf.name} (${event.calf.breed})` : undefined;

@@ -92,6 +92,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
   ngOnInit(){
     this.curCollection = 'calvings'
     super.ngOnInit()
+    console.log(this.isNew)
 
     this.eventFormSubscription = this.eventForm.valueChanges.pipe(
       debounceTime(2),
@@ -175,7 +176,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
   private _patchAnimalByEvent(): void {
     let patchValue = this.eventForm.getRawValue()
     patchValue._id = 'new'
-    if(patchValue.calf) {
+    if(patchValue.calf && (typeof(patchValue.calf) === 'string')) {
       patchValue.handlingId = patchValue.calf.padStart(6, "0")
       patchValue.name = patchValue.calf.padStart(6, "0")
     }

@@ -2,7 +2,7 @@ import { OnInit, OnDestroy, Directive, Input, Output, EventEmitter } from '@angu
 import { ActivatedRoute, Router } from '@angular/router'
 import { FormGroup } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
-import { switchMap, startWith, debounceTime, distinctUntilChanged, tap, take } from 'rxjs/operators';
+import { switchMap, startWith, debounceTime, distinctUntilChanged, tap } from 'rxjs/operators';
 
 
 import { BasicEvent } from 'src/app/core/models/events.model'
@@ -28,12 +28,12 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   paramSubscription: Subscription
   navSubscription: Subscription
 
-  currentID: string
+  currentID: string = 'new'
   curEvent: BasicEvent
   curCollection: string
   nextEvent: any = {}
 
-  isNew: boolean
+  isNew: boolean = true
   skipFetch: boolean
 
   nav: {
@@ -126,32 +126,16 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     const saveFn = this.currentID === 'new'
                   ? this.events.createEvent(this.curCollection, updatedEvent)
                   : this.events.updateEvent(this.curCollection, updatedEvent)
+    this.message.feedbackAction(saveFn, 'events', 'save', (res: any)=>this.afterSave(res))
+  }
 
-    saveFn.pipe(take(1)).subscribe({
-      next: res => {
-        this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
-        this.onSave.emit(res)
-        if(this.currentID === 'new') this.refresh(this.nextEvent)
-      },
-      error: err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-    })
+  afterSave(res: any): void {
+    this.onSave.emit(res)
+    if(this.currentID === 'new') this.refresh(this.nextEvent)
   }
 
   delete(): void{
-    this.message.confirmation('Deseja realmente apagar o registro?', 'Confirmação')
-    .pipe(take(1))
-    .subscribe(confirm => {
-      if(confirm === true){
-        this.events.deleteEvent(this.curCollection, this.curEvent).pipe(take(1)).subscribe({
-          next: () => {
-            this.message.success(`Evento do dia ${this.curEvent.date} removido com sucesso`, 'Boa doutor!')
-            this.exit()
-          },
-          error: err => this.message.error(`Erro: ${err.message}`,'Não deu certo')
-        })
-      }
-    })
-
+    this.message.feedbackActionAfterConfirm(this.events.deleteEvent(this.curCollection, this.curEvent), 'events', 'delete', ()=>this.exit())
 
   }
 

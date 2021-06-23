@@ -3,7 +3,6 @@ import { ActivatedRoute, Router } from '@angular/router'
 import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 
 import { Subscription } from 'rxjs'
-import { take } from 'rxjs/operators'
 
 import { EventsService } from 'src/app/events/events.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
@@ -59,15 +58,11 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
 
   save(){
-    this.events.value.forEach((event: AnyEvent) => {
-      this.eventsService.createEvent(this.curCollection, event).pipe(take(1)).subscribe({
-        next: res => {
-          this.message.success(`Evento do dia ${res.date} atualizado com sucesso`, 'Boa doutor!')
-          this.delEventByObj(event)
-        },
-        error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-      })
-    });
+    this.message.feedbackAction(this.eventsService.addMultipleEvents(this.curCollection, this.events.value),
+                                'events',
+                                'save',
+                                (res:any)=>this.delEventByObj(res)
+                               )
   }
 
   exit(): void {

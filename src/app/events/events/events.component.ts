@@ -1,7 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs'
-import { take } from 'rxjs/operators'
 
 import * as XLSX from 'xlsx';
 
@@ -70,14 +69,6 @@ export class EventsComponent implements OnInit, OnDestroy {
     this.router.navigate([listParams[this.curList].navDetailPath + event._id], { state: { list: this.curList } })
   }
 
-  logSelection(){
-    console.log(this.eventList.selection.selected)
-  }
-
-  log(e: any){
-    console.log(e)
-  }
-
   new(){
     this.router.navigate([`${listParams[this.curList].navDetailPath}new`])
   }
@@ -87,22 +78,8 @@ export class EventsComponent implements OnInit, OnDestroy {
   }
 
   deleteMultiple(): void {
-    console.log('TODO')
     this.selection = this.eventList.selection.selected
-    this.messageSubscription = this.message.confirmation('Deseja realmente apagar o registro? Não da pra desfazer a cagada depois, hein!', 'Confirmação')
-    .pipe(take(1))
-    .subscribe(confirm => {
-        if(confirm){
-          this.selection.forEach(event => {
-            this.events.deleteEvent(this.curList, event).pipe(take(1)).subscribe({
-              next: () => {this.message.success(`Evento do dia ${event.date} apagado com sucesso`, 'Boa doutor!')},
-              error: (err: any) => {this.message.error(`Erro: ${err.error?.message}`,'Deu cagada')}
-
-            })
-          })
-        }
-      this.ngOnInit()
-    })
+    this.message.feedbackActionAfterConfirm(this.events.deleteMultipleEvents(this.curList, this.selection), 'events', 'delete', ()=>this.ngOnInit())
   }
 
   exportAsExcel(){
@@ -113,5 +90,13 @@ export class EventsComponent implements OnInit, OnDestroy {
     XLSX.writeFile(wb, 'Eventos.xlsx');
   }
 
+  //DEBUGING FUNCTIONS
+  logSelection(){
+    console.log(this.eventList.selection.selected)
+  }
+
+  log(e: any){
+    console.log(e)
+  }
 
 }
