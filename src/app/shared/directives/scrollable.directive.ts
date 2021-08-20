@@ -10,7 +10,7 @@ export class ScrollableDirective {
   constructor(public el: ElementRef) { }
 
   @HostListener('scroll', ['$event'])
-  onScroll(event) {
+  onScroll(event: any) {
     try {
 
       const top = event.target.scrollTop
