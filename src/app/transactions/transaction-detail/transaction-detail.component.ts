@@ -11,7 +11,7 @@ import { PaginatorService } from '../../core/services/paginator.service'
 import { TransactionsService } from '../transactions.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 import * as _ from 'lodash'
 
 @Component({
@@ -230,9 +230,9 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   //Private functions
   private _calculateAge(birth:string, outDate?:string){
     if (!outDate) {
-      return Math.round(moment().diff(birth, 'years', true)*10)/10
+      return Math.round(dayjs().diff(birth, 'years', true)*10)/10
     } else {
-      return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
+      return Math.round(dayjs(outDate).diff(birth, 'years', true)*10)/10
     }
   }
 

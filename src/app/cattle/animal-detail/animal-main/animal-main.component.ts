@@ -10,7 +10,7 @@ import { BasicEvent } from 'src/app/core/models/events.model'
 import { CattleService } from '../../cattle.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 
 import { FbImage } from 'src/app/core/services/fb-storage.service'
 
@@ -65,7 +65,7 @@ export class AnimalMainComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   displayEventDate(event?: BasicEvent): string | undefined {
-    return event ? `${moment(event.date).format('DD/MM/YYYY')}` : undefined;
+    return event ? `${dayjs(event.date).format('DD/MM/YYYY')}` : undefined;
   }
 
   displayFnSelect(opt: any): string {

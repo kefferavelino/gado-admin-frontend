@@ -11,7 +11,7 @@ import { Mount, Calving, Weaning, Death, AnyEvent } from 'src/app/core/models/ev
 
 import * as _ from 'lodash'
 
-import * as moment from 'moment'
+import * as dayjs from 'dayjs'
 
 @Component({
   selector: 'gadm-event-add-multiple',
@@ -102,7 +102,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   createMount(last: Mount): FormGroup {
     return new FormGroup({
         //_id: new FormControl(undefined),
-        date: new FormControl(last?.date || moment().format('YYYY-MM-DD'), Validators.required),
+        date: new FormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
         dam: new FormControl('', Validators.required),
         sire: new FormControl(last?.sire, Validators.required),
         type: new FormControl(last?.type || 'INS', Validators.required),
@@ -113,7 +113,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   createCalving(last: Calving): FormGroup {
     return new FormGroup({
         //_id: new FormControl(undefined),
-        date: new FormControl(last?.date || moment().format('YYYY-MM-DD'), Validators.required),
+        date: new FormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
         dam: new FormControl('', Validators.required),
         sire: new FormControl(last?.sire, Validators.required),
         mount: new FormControl('', Validators.required),
@@ -125,7 +125,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   createWeaning(last: Weaning): FormGroup {
     return new FormGroup({
         //_id: new FormControl(undefined),
-        date: new FormControl(last?.date || moment().format('YYYY-MM-DD'), Validators.required),
+        date: new FormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
         calf: new FormControl('', Validators.required),
         dam: new FormControl('', Validators.required),
       })
@@ -134,7 +134,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   createDeath(last: Death): FormGroup {
     return new FormGroup({
         //_id: new FormControl(undefined),
-        date: new FormControl(last?.date || moment().format('YYYY-MM-DD'), Validators.required),
+        date: new FormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
         dead: new FormControl('', Validators.required),
         cause: new FormControl(last?.cause),
         age: new FormControl(),

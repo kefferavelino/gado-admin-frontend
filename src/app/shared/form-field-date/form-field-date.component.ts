@@ -2,7 +2,7 @@ import { Component, OnInit, Input, forwardRef } from '@angular/core';
 import { Router } from '@angular/router'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR  } from '@angular/forms';
 
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 
 @Component({
   selector: 'gadm-form-field-date',
@@ -36,8 +36,8 @@ export class FormFieldDateComponent implements ControlValueAccessor, OnInit {
   set value(val: any) {  // this value is updated by programmatic changes
     if(val !== undefined && this.val !== val){
       this.val = val
-      this.onChange(moment(val).format('YYYY-MM-DD'))
-      this.onTouch(moment(val).format('YYYY-MM-DD'))
+      this.onChange(dayjs(val).format('YYYY-MM-DD'))
+      this.onTouch(dayjs(val).format('YYYY-MM-DD'))
     }
   }
 

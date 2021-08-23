@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router'
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import * as moment from 'moment'
+import * as dayjs from 'dayjs'
 
 import { Animal } from 'src/app/core/models/animal.model'
 import { BasicEvent } from 'src/app/core/models/events.model'
@@ -59,11 +59,11 @@ export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   dateFormat(datestring: string){
-    return moment(datestring).format('DD/MM/YYYY')
+    return dayjs(datestring).format('DD/MM/YYYY')
   }
 
   private interval(initialDate:string, finalDate: string){
-    return moment(finalDate).diff(initialDate, 'years', true)
+    return dayjs(finalDate).diff(initialDate, 'years', true)
   }
 
 }

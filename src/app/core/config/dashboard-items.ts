@@ -1,6 +1,6 @@
 import { CattleInfoData, MarketInfoData } from '../../core/models/cattle-info.model'
 import { ChartType } from 'chart.js'
-import 'chartjs-adapter-moment';
+import 'chartjs-adapter-dayjs';
 
 export const chartTypes = {
   evolutionChart: {

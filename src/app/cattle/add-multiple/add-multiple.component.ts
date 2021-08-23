@@ -5,7 +5,7 @@ import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
 import { CattleService } from '../cattle.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
-import * as moment from 'moment'
+import * as dayjs from 'dayjs'
 
 @Component({
   selector: 'gadm-add-multiple',
@@ -19,10 +19,10 @@ export class AddMultipleComponent implements OnInit {
     name: new FormControl('', Validators.required),
     sex: new FormControl('M', Validators.required),
     breed: new FormControl('NE', Validators.required),
-    birth: new FormControl(moment().format('YYYY-MM-DD'), Validators.required),
+    birth: new FormControl(dayjs().format('YYYY-MM-DD'), Validators.required),
   })
 
-  dateForm = new FormControl(moment().format('YYYY-MM-DD'), Validators.required);
+  dateForm = new FormControl(dayjs().format('YYYY-MM-DD'), Validators.required);
 
   cattleForm = new FormGroup({
     cattle:   new FormArray([
@@ -71,7 +71,7 @@ export class AddMultipleComponent implements OnInit {
         name: new FormControl('', Validators.required),
         sex: new FormControl(lastAnimal?.sex || 'M', Validators.required),
         breed: new FormControl(lastAnimal?.breed || 'NE', Validators.required),
-        birth: new FormControl(lastAnimal?.birth || moment().format('YYYY-MM-DD'), Validators.required),
+        birth: new FormControl(lastAnimal?.birth || dayjs().format('YYYY-MM-DD'), Validators.required),
       })
   }
 

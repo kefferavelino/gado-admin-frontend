@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 
 import { PaginatorService } from '../core/services/paginator.service'
 import { FarmService } from 'src/app/core/services/farm.service';
@@ -111,7 +111,7 @@ export class EventsService extends PaginatorService{
   }
 
   protected calculateAge(birth:string, outDate?:string){
-      return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
+      return Math.round(dayjs(outDate).diff(birth, 'years', true)*10)/10
   }
 
 }

@@ -14,7 +14,7 @@ import { EventsService } from '../events.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 import * as _ from 'lodash'
 
 @Directive()
@@ -122,7 +122,7 @@ export class EventDetailComponent implements OnInit, OnDestroy {
 
   save(): void{
     const updatedEvent = this._correctNullValues(this.eventForm.value)
-    this.nextEvent.date = this.eventForm.value.date ?? moment()
+    this.nextEvent.date = this.eventForm.value.date ?? dayjs()
     const saveFn = this.currentID === 'new'
                   ? this.events.createEvent(this.curCollection, updatedEvent)
                   : this.events.updateEvent(this.curCollection, updatedEvent)
@@ -160,11 +160,11 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   }
 
   //private functions
-  protected _formatDate(date: string | moment.Moment|null): string|undefined {
+  protected _formatDate(date: string | dayjs.Dayjs|null): string|undefined {
     if(date === null || date === 'Invalid Date')
       return undefined;
     else
-      return moment(date).format('YYYY-MM-DD');
+      return dayjs(date).format('YYYY-MM-DD');
   }
 
   private _correctNullValues(obj: any): any{

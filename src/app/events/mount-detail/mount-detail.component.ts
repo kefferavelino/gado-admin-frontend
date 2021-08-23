@@ -6,7 +6,7 @@ import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/o
 import { EventDetailComponent } from '../event-detail/event-detail.component'
 import { Calving } from 'src/app/core/models/events.model'
 
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 
 @Component({
   selector: 'gadm-mount-detail',
@@ -26,7 +26,7 @@ export class MountDetailComponent extends EventDetailComponent{
   eventForm = new FormGroup({
     _id : new FormControl(undefined),
     id : new FormControl(undefined),
-    date : new FormControl(moment().format('YYYY-MM-DD')),
+    date : new FormControl(dayjs().format('YYYY-MM-DD')),
     dam : new FormControl(undefined),
     sire : new FormControl(undefined),
     type : new FormControl('INS'),
@@ -71,6 +71,6 @@ export class MountDetailComponent extends EventDetailComponent{
   }
 
   displayCalving(event?: Calving): string | undefined {
-    return event ? `${moment(event.date).format('DD/MM/YYYY')} | ${event.calf.name} (${event.calf.breed})` : undefined;
+    return event ? `${dayjs(event.date).format('DD/MM/YYYY')} | ${event.calf.name} (${event.calf.breed})` : undefined;
   }
 }

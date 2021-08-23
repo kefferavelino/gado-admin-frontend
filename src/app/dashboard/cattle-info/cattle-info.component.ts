@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import 'moment/locale/pt-br';
+//import 'moment/locale/pt-br';
 
 import { CattleInfoMetricsData, CattleInfoData } from '../../core/models/cattle-info.model'
 

@@ -4,7 +4,7 @@ import { Observable, BehaviorSubject, of } from 'rxjs'
 import { map, retry, mergeMap, distinctUntilChanged, startWith } from 'rxjs/operators'
 
 import { dashboardItems, chartTypes, marketInfo } from '../core/config/dashboard-items'
-import * as moment from 'moment'
+import * as dayjs from 'dayjs'
 
 import { CattleInfoMetricsData } from '../core/models/cattle-info.model'
 
@@ -111,12 +111,12 @@ export class DashboardService {
 
 
   getMetrics(dataType:string, date?: string): Observable<any>{
-    date = date ?? moment().format('YYYY-MM-DD')
+    date = date ?? dayjs().format('YYYY-MM-DD')
     return this.http.get(`${API_URI}metrics/${dataType}?date=${date}`).pipe(retry(3))
   }
 
   getCharts(dataType:string, date?: string, summarizeBy?:string, span?: string, granularity?:number): Observable<any>{
-    date = date ?? moment().format('YYYY-MM-DD')
+    date = date ?? dayjs().format('YYYY-MM-DD')
     span = span ?? '1 month'
     granularity = granularity ?? 10
     return summarizeBy
@@ -147,7 +147,7 @@ export class DashboardService {
   }
 
   private _getDateLabels(backendData){
-    return Object.keys(backendData).map(date => moment(date).format('L'))
+    return Object.keys(backendData).map(date => dayjs(date).format('L'))
   }
 
   private _getDataSet(backendData) {

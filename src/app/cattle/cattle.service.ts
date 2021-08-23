@@ -12,7 +12,7 @@ import { BasicEvent } from 'src/app/core/models/events.model'
 
 import { API_URI } from 'src/environments/environment'
 
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 
 @Injectable({
   providedIn: 'root'
@@ -59,7 +59,7 @@ export class CattleService extends PaginatorService {
   }
 
   createMultipleCattle(animalList: string, cattle: Animal[], date?: string): Observable<Animal|Sire>[]{
-    date = date ?? moment().format('YYYY-MM-DD')
+    date = date ?? dayjs().format('YYYY-MM-DD')
     return cattle.map( animal => this.createAnimal(animalList, {...animal, ...this._initialData, entryDate: date}) )
   }
 
@@ -133,7 +133,7 @@ export class CattleService extends PaginatorService {
   }
 
   uploadAnimalImage(id: string, image: File): Observable<any>{
-    let path: string = `cattle/${id}/${moment().format()}`
+    let path: string = `cattle/${id}/${dayjs().format()}`
     return this.fb.uploadFile(path, image)
   }
 
@@ -142,7 +142,7 @@ export class CattleService extends PaginatorService {
   }
 
   private _calculateAge(birth:string, outDate?:string){
-    return Math.round(moment(outDate).diff(birth, 'years', true)*10)/10
+    return Math.round(dayjs(outDate).diff(birth, 'years', true)*10)/10
   }
 
 }

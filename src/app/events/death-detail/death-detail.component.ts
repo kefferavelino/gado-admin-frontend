@@ -8,7 +8,7 @@ import { EventDetailComponent } from '../event-detail/event-detail.component'
 import { Death } from 'src/app/core/models/events.model'
 import { Animal } from 'src/app/core/models/animal.model'
 
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 
 @Component({
   selector: 'gadm-death-detail',
@@ -47,7 +47,7 @@ export class DeathDetailComponent extends EventDetailComponent {
       //updates dead age
       if(event.date && event.dead){
         let age: string
-        if(event.dead.birth) age = moment(event.date).diff(event.dead.birth, 'years', true).toFixed(2)
+        if(event.dead.birth) age = dayjs(event.date).diff(event.dead.birth, 'years', true).toFixed(2)
         this.eventForm.get('age').setValue(age, {emitEvent: false})
       }
     })

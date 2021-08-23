@@ -8,7 +8,7 @@ import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
 import { Mount, Calving } from 'src/app/core/models/events.model'
 
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 
 
 @Component({
@@ -75,7 +75,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
   eventForm = new FormGroup({
     _id : new FormControl(undefined),
     id : new FormControl(undefined),
-    date : new FormControl(moment().format('YYYY-MM-DD')),
+    date : new FormControl(dayjs().format('YYYY-MM-DD')),
     dam : new FormControl(undefined),
     sire : new FormControl(undefined),
     calf : new FormControl(undefined),
@@ -105,7 +105,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
         this.mountOptions = this.events.getAllMountsByDam(event.dam._id)
       //updates gestation based on mount and date
       if(event.mount && event.mount.date && event.date){
-        this.gestation = moment(event.date).diff(event.mount.date, 'days')
+        this.gestation = dayjs(event.date).diff(event.mount.date, 'days')
         this.eventForm.get('gestation').setValue(this.gestation, {emitEvent: false})
       }
       //updates sires when mount changes
@@ -170,7 +170,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
   }
 
   private _displayMount(event?: Mount): string | undefined {
-    return event ? `${event.sire.name} | ${moment(event.date).format('DD/MM/YYYY')} | ${event.type}` : undefined;
+    return event ? `${event.sire.name} | ${dayjs(event.date).format('DD/MM/YYYY')} | ${event.type}` : undefined;
   }
 
   private _patchAnimalByEvent(): void {
@@ -194,7 +194,7 @@ export class CalvingDetailComponent extends EventDetailComponent {
     let patchValue = this.eventForm.getRawValue()
     patchValue.confirmed = true
     patchValue.type = 'MN'
-    if(moment(this.eventForm.value.date).isValid()) patchValue.date = moment(this.eventForm.value.date).subtract(283, 'days').format('YYYY-MM-DD')
+    if(dayjs(this.eventForm.value.date).isValid()) patchValue.date = dayjs(this.eventForm.value.date).subtract(283, 'days').format('YYYY-MM-DD')
     this.mountForm.patchValue(patchValue)
   }
 }

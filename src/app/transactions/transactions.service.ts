@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 
 import { Observable, of } from 'rxjs'
 import { map } from 'rxjs/operators'
-import * as moment from 'moment';
+import * as dayjs from 'dayjs';
 
 import { PaginatorService } from '../core/services/paginator.service'
 import { FarmService } from 'src/app/core/services/farm.service';
@@ -27,7 +27,7 @@ export class TransactionsService extends PaginatorService{
   private _initialData: any =
   {
     type: 'SELL',
-    date: moment().format('YYYY-MM-DD'),
+    date: dayjs().format('YYYY-MM-DD'),
     property: this.farmService.activeFarm.uid,
   }
 
