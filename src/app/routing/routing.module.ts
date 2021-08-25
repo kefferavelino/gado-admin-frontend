@@ -9,7 +9,7 @@ import { LandingPageComponent } from 'src/app/unguarded/landing-page/landing-pag
 
 import { LoginComponent } from 'src/app/unguarded/login/login.component'
 
-import { canActivate, customClaims, redirectUnauthorizedTo, redirectLoggedInTo } from '@angular/fire/auth-guard';
+import { canActivate, customClaims, redirectUnauthorizedTo, redirectLoggedInTo } from '@angular/fire/compat/auth-guard';
 
 //Auth Guards
 const redirectNonAdminToLogin = () => pipe(customClaims, map(claims => claims.hasOwnProperty('admin') || ['login']));

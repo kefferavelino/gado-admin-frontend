@@ -1,16 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router'
 
-import { AngularFireAuth } from '@angular/fire/auth';
-import { AngularFirestore } from '@angular/fire/firestore';
+import { AngularFireAuth } from '@angular/fire/compat/auth';
 
-import { Observable, from } from 'rxjs';
+import { Observable } from 'rxjs';
 import { switchMap,  } from 'rxjs/operators';
 
 import { MessagingService } from 'src/app/core/services/messaging.service'
 import { UserService } from 'src/app/core/services/user.service';
 
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +20,6 @@ export class AuthService {
 
   constructor(
     private afAuth: AngularFireAuth,
-    private afs: AngularFirestore,
     private router: Router,
     private message: MessagingService,
     private userService: UserService
@@ -55,9 +53,4 @@ export class AuthService {
       switchMap((user: firebase.User) => user.getIdToken())
     )
   }
-
-
-
-
-
 }

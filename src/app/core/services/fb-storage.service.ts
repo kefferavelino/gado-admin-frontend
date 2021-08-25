@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, from, of, combineLatest, zip } from 'rxjs'
 import { map, mergeMap, startWith, tap } from 'rxjs/operators'
 
-import firebase from 'firebase/app'
+import firebase from 'firebase/compat/app'
 import 'firebase/storage'
 
 export interface FbImage {

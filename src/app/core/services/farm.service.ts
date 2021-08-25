@@ -1,12 +1,9 @@
 import { Injectable } from '@angular/core';
-import { UserService } from 'src/app/core/services/user.service';
-import { AngularFireStorage } from '@angular/fire/storage';
-import { AngularFirestore } from '@angular/fire/firestore';
+import { AngularFirestore } from '@angular/fire/compat/firestore';
 
 import { Observable, BehaviorSubject } from 'rxjs';
-import { map, mergeMap, first } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 
-import { User } from '../models/user.model'
 import { Farm } from '../models/farm.model'
 
 
@@ -19,9 +16,7 @@ export class FarmService {
   private _activeFarm = new BehaviorSubject(undefined)
   private _visibleFarms = new BehaviorSubject(undefined)
 
-  constructor(private user: UserService,
-              private afs: AngularFirestore,
-              private storage: AngularFireStorage) { }
+  constructor(private afs: AngularFirestore) { }
 
   get activeFarm(): Farm{
     return this._activeFarm.value
