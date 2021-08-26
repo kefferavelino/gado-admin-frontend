@@ -9,14 +9,14 @@ import { switchMap,  } from 'rxjs/operators';
 import { MessagingService } from 'src/app/core/services/messaging.service'
 import { UserService } from 'src/app/core/services/user.service';
 
-import firebase from 'firebase/compat/app';
+import { User } from 'firebase/auth';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  user: Observable<firebase.User>;
+  user: Observable<User>;
 
   constructor(
     private afAuth: AngularFireAuth,
@@ -50,7 +50,7 @@ export class AuthService {
 
   get token():Observable<any>{
     return this.user.pipe(
-      switchMap((user: firebase.User) => user.getIdToken())
+      switchMap((user: User) => user.getIdToken())
     )
   }
 }
