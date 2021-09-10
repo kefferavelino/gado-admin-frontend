@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router'
 
-import { AngularFireAuth } from '@angular/fire/compat/auth';
+import { Auth, signInWithEmailAndPassword, signOut, authState } from '@angular/fire/auth';
 
 import { Observable } from 'rxjs';
 import { switchMap,  } from 'rxjs/operators';
@@ -19,18 +19,17 @@ export class AuthService {
   user: Observable<User>;
 
   constructor(
-    private afAuth: AngularFireAuth,
+    private afAuth: Auth,
     private router: Router,
     private message: MessagingService,
     private userService: UserService
   ) {
-      this.user = this.afAuth.authState
+      this.user = authState(this.afAuth)
     }
 
 
   login(email: string, password: string) {
-    this.afAuth
-    .signInWithEmailAndPassword(email, password)
+    signInWithEmailAndPassword(this.afAuth, email, password)
     .then(value => {
       console.log('Nice, it worked!');
       this.router.navigate(['/']);
@@ -43,7 +42,7 @@ export class AuthService {
 
   logout(){
     this.userService.clearSubscriptions()
-    this.afAuth.signOut().then(() => {
+    signOut(this.afAuth).then(() => {
         this.router.navigate(['/login']);
     });
   }

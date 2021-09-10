@@ -4,11 +4,22 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms'
 import { HttpClientModule } from "@angular/common/http";
 
+
+import { provideFirebaseApp, initializeApp } from '@angular/fire/app'
+import { provideFirestore, getFirestore, enableIndexedDbPersistence } from '@angular/fire/firestore'
+import { provideStorage, getStorage } from '@angular/fire/storage'
+import { provideAuth, getAuth } from '@angular/fire/auth'
+
+/*
+*************APAGAR************
+*/
 import { AngularFireModule } from '@angular/fire/compat';
-import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
+//import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 //import { AngularFireDatabaseModule } from '@angular/fire/compat/database';
 import { AngularFireStorageModule } from '@angular/fire/compat/storage';
-
+/*
+*************APAGAR************
+*/
 import { ToastrModule } from 'ngx-toastr';
 
 import { RoutingModule } from 'src/app/routing/routing.module';
@@ -64,9 +75,16 @@ registerLocaleData(localePt, 'pt');
     DashboardModule,
     EventModule,
     TransactionsModule,
+    provideFirebaseApp(() => initializeApp(environment.firebase)),
+    provideFirestore(() => {
+        const firestore = getFirestore();
+        enableIndexedDbPersistence(firestore);
+        return firestore;
+    }),
+    provideStorage(() => getStorage()),
+    provideAuth(() => getAuth()),
     AngularFireModule.initializeApp(environment.firebase),
-    AngularFirestoreModule,
-    //AngularFireDatabaseModule,
+    //AngularFirestoreModule,
     AngularFireStorageModule,
     ToastrModule.forRoot(), // ToastrModule added
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })

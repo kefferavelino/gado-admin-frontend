@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { Firestore, doc, updateDoc, docData } from '@angular/fire/firestore'
 
 import { Observable, BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -16,7 +16,7 @@ export class FarmService {
   private _activeFarm = new BehaviorSubject(undefined)
   private _visibleFarms = new BehaviorSubject(undefined)
 
-  constructor(private afs: AngularFirestore) { }
+  constructor(private afs: Firestore) { }
 
   get activeFarm(): Farm{
     return this._activeFarm.value
@@ -61,12 +61,13 @@ export class FarmService {
   }
 
   getFarmByUid(uid: string): Observable<Farm>{
-    return this.afs.doc<Farm>(`properties/${uid}`).valueChanges().pipe(
-      map(curFarm => {return {uid: uid, ...curFarm}})
+    return docData(doc(this.afs, `properties/${uid}`)).pipe(
+      map(curFarm => {return <Farm>{uid: uid, ...curFarm}})
     )
+
   }
 
   updateFarm(farm: Farm): Promise<void>{
-    return this.afs.doc<Farm>(`properties/${farm.uid}`).update(farm)
+    return updateDoc(doc(this.afs, `properties/${farm.uid}`), farm)
   }
 }

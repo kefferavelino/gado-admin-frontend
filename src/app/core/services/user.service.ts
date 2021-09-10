@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { Firestore, doc, updateDoc, docData } from '@angular/fire/firestore'
 
 import { AngularFireStorage } from '@angular/fire/compat/storage';
+import { Storage } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';
 import { map, mergeMap, finalize, switchMap } from 'rxjs/operators';
 
@@ -18,7 +19,7 @@ export class UserService {
   snapshotSubscription: Subscription
   urlSubscription: Subscription
 
-  constructor(private afs: AngularFirestore,
+  constructor(private afs: Firestore,
               private storage: AngularFireStorage) { }
 
   setUser(user: User) {
@@ -38,20 +39,19 @@ export class UserService {
   }
 
   getUserByUid(uid: string): Observable<User>{
-    return this.afs.doc<User>(`users/${uid}`).valueChanges().pipe(
-      mergeMap((curUser: User) => {
-        let updatedUser: User = {uid: uid, ...curUser}
-        return this.getProfilePictureURL(updatedUser).pipe(
-          map(url => {return<User>{...updatedUser,  photoURL: url}})
-        )
-
-      })
+    return docData(doc(this.afs, `users/${uid}`)).pipe(
+        mergeMap((curUser: User) => {
+          let updatedUser: User = {uid: uid, ...curUser}
+          return this.getProfilePictureURL(updatedUser).pipe(
+            map(url => {return <User>{...updatedUser,  photoURL: url}})
+          )
+        })
     )
   }
 
   async updateUser(user: User): Promise<User>{
     this.setUser(user)
-    await this.afs.doc<User>(`users/${user.uid}`).update(user)
+    await updateDoc(doc(this.afs, `users/${user.uid}`), user)
     return user
   }
 
