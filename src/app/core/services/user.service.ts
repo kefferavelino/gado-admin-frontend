@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Firestore, doc, updateDoc, docData } from '@angular/fire/firestore'
 
-import { AngularFireStorage } from '@angular/fire/compat/storage';
-import { Storage } from '@angular/fire/storage';
+import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';
 import { map, mergeMap, finalize, switchMap } from 'rxjs/operators';
 
@@ -20,7 +19,7 @@ export class UserService {
   urlSubscription: Subscription
 
   constructor(private afs: Firestore,
-              private storage: AngularFireStorage) { }
+              private storage: Storage) { }
 
   setUser(user: User) {
     this._user.next(user)
@@ -56,18 +55,18 @@ export class UserService {
   }
 
   updateProfilePicture(user:User, picture: Blob): Observable<any>{
-    const ref = this.storage.ref(`users/${user.uid}/profile.jpg`)
+    const storageRef = ref(this.storage,`users/${user.uid}/profile.jpg`)
 
-    return ref.put(picture).snapshotChanges().pipe(
+    return from(uploadBytes(storageRef, picture)).pipe(
       finalize(() => {}),
-      switchMap(snapshot => ref.getDownloadURL()),
-      switchMap(url => from( this.updateUser({...user, photoURL: url})))
+      switchMap(snapshot => getDownloadURL(storageRef)),
+      switchMap((url: string) => from( this.updateUser({...user, photoURL: url})))
       )
   }
 
   getProfilePictureURL(user: User): Observable<string>{
-    const ref = this.storage.ref(`users/${user.uid}/profile.jpg`)
-    return ref.getDownloadURL()
+    const storageRef = ref(this.storage,`users/${user.uid}/profile.jpg`)
+    return from(getDownloadURL(storageRef))
   }
 
   clearSubscriptions(){

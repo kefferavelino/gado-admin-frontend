@@ -16,7 +16,7 @@ import { provideAuth, getAuth } from '@angular/fire/auth'
 import { AngularFireModule } from '@angular/fire/compat';
 //import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 //import { AngularFireDatabaseModule } from '@angular/fire/compat/database';
-import { AngularFireStorageModule } from '@angular/fire/compat/storage';
+//import { AngularFireStorageModule } from '@angular/fire/compat/storage';
 /*
 *************APAGAR************
 */
@@ -85,7 +85,7 @@ registerLocaleData(localePt, 'pt');
     provideAuth(() => getAuth()),
     AngularFireModule.initializeApp(environment.firebase),
     //AngularFirestoreModule,
-    AngularFireStorageModule,
+    //AngularFireStorageModule,
     ToastrModule.forRoot(), // ToastrModule added
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })
   ],

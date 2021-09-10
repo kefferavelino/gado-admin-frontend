@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Observable, from, of, combineLatest, zip } from 'rxjs'
-import { map, mergeMap, startWith, tap } from 'rxjs/operators'
+import { Observable, from, of, combineLatest } from 'rxjs'
+import { map, mergeMap } from 'rxjs/operators'
 
-import firebase from 'firebase/compat/app'
-import 'firebase/storage'
+import { StorageReference, UploadResult, getStorage, ref, uploadBytes, deleteObject, getDownloadURL, listAll} from 'firebase/storage'
+
 
 export interface FbImage {
-  imageRef: firebase.storage.Reference,
+  imageRef: StorageReference,
   imageURL: string
 }
 
@@ -17,10 +17,12 @@ export class FbStorageService {
 
   constructor() { }
 
-  getAllFiles(path: string): Observable<any>{
-    const storageRef = firebase.storage().ref(path)
+  storage = getStorage()
 
-    return from(storageRef.listAll()).pipe(
+  getAllFiles(path: string): Observable<any>{
+    const storageRef = ref(this.storage, path)
+
+    return from(listAll(storageRef)).pipe(
       map(result => result.items.map(ref => this._addDownloadUrl(ref))),
       mergeMap(result => {
         return (!!result.length ? combineLatest(result) : of(null))
@@ -28,18 +30,18 @@ export class FbStorageService {
     )
   }
 
-  uploadFile(path: string, file: File): Observable<firebase.storage.UploadTaskSnapshot>{
-    const storageRef = firebase.storage().ref(path)
-    return from(storageRef.put(file))
+  uploadFile(path: string, file: File): Observable<UploadResult>{
+    const storageRef = ref(this.storage, path)
+    return from(uploadBytes(storageRef, file))
   }
 
   deleteFile(path: string): Observable<any>{
-    const storageRef = firebase.storage().ref(path)
-    return from(storageRef.delete())
+    const storageRef = ref(this.storage, path)
+    return from(deleteObject(storageRef))
   }
 
-  private _addDownloadUrl(ref: firebase.storage.Reference): Observable<FbImage>{
-    return from(ref.getDownloadURL()).pipe(
+  private _addDownloadUrl(ref: StorageReference): Observable<FbImage>{
+    return from(getDownloadURL(ref)).pipe(
       map(result => {
         return {imageRef: ref, imageURL: result}
       })
