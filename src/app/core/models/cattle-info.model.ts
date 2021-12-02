@@ -1,6 +1,5 @@
 import { Observable, BehaviorSubject } from 'rxjs'
 import { ChartType, ChartDataset, ChartConfiguration } from 'chart.js'
-import {  } from 'ng2-charts';
 
 export interface CattleInfoData {
   title: string

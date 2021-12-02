@@ -9,7 +9,7 @@ dump
 /dist
 /tmp
 /out-tsc
-/utils
+
 
 # dependencies
 /node_modules
