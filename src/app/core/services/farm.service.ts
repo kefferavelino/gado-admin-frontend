@@ -54,7 +54,7 @@ export class FarmService {
     this._visibleFarms.next(visibleFarms)
   }
 
-  initializeFarms(farms){
+  initializeFarms(farms: Farm[]){
     this.setActiveFarm(farms[0])
     this.setVisibleFarms(farms.map(farm => farm.uid))
     this.setFarms(farms)
@@ -64,10 +64,9 @@ export class FarmService {
     return docData(doc(this.afs, `properties/${uid}`)).pipe(
       map(curFarm => {return <Farm>{uid: uid, ...curFarm}})
     )
-
   }
 
   updateFarm(farm: Farm): Promise<void>{
-    return updateDoc(doc(this.afs, `properties/${farm.uid}`), farm)
+    return updateDoc(doc(this.afs, `properties/${farm.uid}`), {farm})
   }
 }

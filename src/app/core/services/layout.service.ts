@@ -9,7 +9,7 @@ export class LayoutService {
 
   @Output() scroll = new EventEmitter<any>()
 
-  scrollHandler(e) {
+  scrollHandler(e: string) {
     this.scroll.emit(e)
   }
 

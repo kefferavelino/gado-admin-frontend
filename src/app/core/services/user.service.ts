@@ -50,7 +50,7 @@ export class UserService {
 
   async updateUser(user: User): Promise<User>{
     this.setUser(user)
-    await updateDoc(doc(this.afs, `users/${user.uid}`), user)
+    await updateDoc(doc(this.afs, `users/${user.uid}`), {user})
     return user
   }
 
@@ -59,7 +59,7 @@ export class UserService {
 
     return from(uploadBytes(storageRef, picture)).pipe(
       finalize(() => {}),
-      switchMap(snapshot => getDownloadURL(storageRef)),
+      switchMap(() => getDownloadURL(storageRef)),
       switchMap((url: string) => from( this.updateUser({...user, photoURL: url})))
       )
   }
