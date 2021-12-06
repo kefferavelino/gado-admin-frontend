@@ -15,7 +15,7 @@ import { GlobalService } from 'src/app/core/services/global.service';
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import * as dayjs from 'dayjs';
-import * as _ from 'lodash'
+import { omitBy, isNil } from 'lodash'
 
 @Directive()
 export class EventDetailComponent implements OnInit, OnDestroy {
@@ -168,6 +168,6 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   }
 
   private _correctNullValues(obj: any): any{
-    return _.omitBy(obj, _.isNil);
+    return omitBy(obj, isNil);
   }
 }

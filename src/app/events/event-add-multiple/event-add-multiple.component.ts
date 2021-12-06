@@ -9,7 +9,7 @@ import { MessagingService } from 'src/app/core/services/messaging.service'
 
 import { Mount, Calving, Weaning, Death, AnyEvent } from 'src/app/core/models/events.model'
 
-import * as _ from 'lodash'
+import { isEqual } from 'lodash'
 
 import * as dayjs from 'dayjs'
 
@@ -86,7 +86,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   delEventByObj(event: AnyEvent): void{
     //TODO
     const i = this.events.value.findIndex((curEvent: AnyEvent) =>{
-      return _.isEqual(event, curEvent);
+      return isEqual(event, curEvent);
     })
     this.events.removeAt(i)
   }

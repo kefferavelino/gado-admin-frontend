@@ -10,7 +10,7 @@ import { PaginatorService } from '../../core/services/paginator.service'
 import { CattleService } from '../cattle.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
 
-import * as _ from 'lodash'
+import { omitBy, isNil } from 'lodash'
 
 @Component({
   selector: 'gadm-animal-detail',
@@ -136,7 +136,7 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   protected _correctNullValues(obj: any): any{
-    return _.omitBy(obj, _.isNil);
+    return omitBy(obj, isNil);
   }
 
 }

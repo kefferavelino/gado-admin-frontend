@@ -1,20 +1,17 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
-import { pipe } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
-
 import { LayoutComponent } from 'src/app/layout/layout/layout.component'
 import { LandingPageComponent } from 'src/app/unguarded/landing-page/landing-page.component'
 
 import { LoginComponent } from 'src/app/unguarded/login/login.component'
 
-import { canActivate, customClaims, redirectUnauthorizedTo, redirectLoggedInTo } from '@angular/fire/compat/auth-guard';
+import { canActivate, redirectUnauthorizedTo, redirectLoggedInTo } from '@angular/fire/auth-guard';
 
 //Auth Guards
-const redirectNonAdminToLogin = () => pipe(customClaims, map(claims => claims.hasOwnProperty('admin') || ['login']));
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['login']);
 const redirectLoggedInToDefault = () => redirectLoggedInTo(['']);
+
 //Routes
 const routes: Routes = [
   {

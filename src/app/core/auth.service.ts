@@ -49,7 +49,7 @@ export class AuthService {
 
   get token():Observable<any>{
     return this.user.pipe(
-      switchMap((user: User) => user.getIdToken())
+      switchMap((user: User) => user?.getIdToken())
     )
   }
 }
