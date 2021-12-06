@@ -73,7 +73,10 @@ export class DashboardService {
             chartDataSets: datasets,
             chartColors: {
               backgroundColor: this.colorsDictionary[metric.color],
-              borderColor: this.colorsDictionary[metric.color],
+              // borderColor: this.colorsDictionary[metric.color],
+              // pointBackgroundColor: this.colorsDictionary[metric.color],
+              // pointBorderColor: this.colorsDictionary[metric.color],
+              // pointHoverBorderColor: this.colorsDictionary[metric.color],
               fill: true,
             }
           }

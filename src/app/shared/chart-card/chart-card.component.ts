@@ -40,6 +40,9 @@ export class ChartCardComponent implements OnInit, OnDestroy {
       //responsive: true,
       //maintainAspectRatio: false,
       backgroundColor:[...this.colors],
+      borderColor:[...this.colors],
+      hoverBackgroundColor:[...this.colors],
+      hoverBorderColor:[...this.colors],
       animation : false,
       tension: 0.3,
     },
@@ -47,7 +50,10 @@ export class ChartCardComponent implements OnInit, OnDestroy {
     datasets: [{data: []}],
     labels: [],
     colors: [
-      { backgroundColor:[...this.colors]}
+      {
+        //backgroundColor:[...this.colors],
+        //hoverBackgroundColor:[...this.colors],
+      }
     ],
     legend: false,
 
@@ -83,8 +89,20 @@ export class ChartCardComponent implements OnInit, OnDestroy {
   concatOptions(options, color){
     //console.log({...this.default.options, ...options, ...color})
     return color
-    ? {...this.default.options, ...options, ...color}
+    ? {...this.default.options,
+        ...options,
+        ...color,
+        ...{
+          borderColor: this._adjustColor(color.backgroundColor, -10),
+          pointBackgroundColor: this._adjustColor(color.backgroundColor, -10),
+          pointBorderColor: this._adjustColor(color.backgroundColor, -10),
+          pointHoverBorderColor: this._adjustColor(color.backgroundColor, -10),
+        }
+      }
     : {...this.default.options, ...options}
   }
 
+  private _adjustColor(color: string, amount: number) {
+      return '#' + color.replace(/^#/, '').replace(/../g, color => ('0'+Math.min(255, Math.max(0, parseInt(color, 16) + amount)).toString(16)).substr(-2));
+  }
 }

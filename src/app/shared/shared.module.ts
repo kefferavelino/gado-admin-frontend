@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms'
 import { FormsModule }   from '@angular/forms';
 
-import { ChartsModule } from 'ng2-charts';
+import { NgChartsModule  } from 'ng2-charts';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { CurrencyMaskConfig, CurrencyMaskModule, CURRENCY_MASK_CONFIG } from "ng2-currency-mask";
 
@@ -67,7 +67,7 @@ export const CustomCurrencyMaskConfig: CurrencyMaskConfig = {
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
-    ChartsModule,
+    NgChartsModule,
     ImageCropperModule,
     CurrencyMaskModule,
     RouterModule,
@@ -109,7 +109,7 @@ export const CustomCurrencyMaskConfig: CurrencyMaskConfig = {
     BtnIconComponent,
   ],
   exports: [
-    ChartsModule,
+    NgChartsModule,
     CurrencyMaskModule,
     ReactiveFormsModule,
     MatTableModule,
