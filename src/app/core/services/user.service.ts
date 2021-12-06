@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Firestore, doc, updateDoc, docData } from '@angular/fire/firestore'
+import { Firestore, doc, updateDoc, docData } from '@angular/fire/firestore/lite'
 
 import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';

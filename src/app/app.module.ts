@@ -6,7 +6,7 @@ import { HttpClientModule } from "@angular/common/http";
 
 
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app'
-import { provideFirestore, getFirestore, enableIndexedDbPersistence } from '@angular/fire/firestore'
+import { provideFirestore, getFirestore } from '@angular/fire/firestore/lite'
 import { provideStorage, getStorage } from '@angular/fire/storage'
 import { provideAuth, getAuth } from '@angular/fire/auth'
 
@@ -68,7 +68,6 @@ registerLocaleData(localePt, 'pt');
     provideFirebaseApp(() => initializeApp(environment.firebase)),
     provideFirestore(() => {
         const firestore = getFirestore();
-        enableIndexedDbPersistence(firestore);
         return firestore;
     }),
     provideStorage(() => getStorage()),
