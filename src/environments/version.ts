@@ -9,6 +9,6 @@ export const VERSION = {
     "semver": null,
     "suffix": "6b20047-dirty",
     "semverString": null,
-    "version": "2.5.0"
+    "version": "2.5.1"
 };
 /* tslint:enable */
