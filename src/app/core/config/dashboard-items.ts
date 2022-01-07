@@ -12,6 +12,12 @@ export const chartTypes = {
         },
         x: {
           type: 'time',
+          time: {
+            minUnit: 'day'
+          },
+          ticks:{
+            source: 'auto'
+          }
         }
       },
     }
