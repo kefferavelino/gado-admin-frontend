@@ -1,5 +1,5 @@
 import { Component} from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs'
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
@@ -25,15 +25,15 @@ export class DeathDetailComponent extends EventDetailComponent {
   eventFormSubscription: Subscription
 
   //eventForm definition
-  eventForm = new FormGroup({
-    _id : new FormControl(undefined),
-    id : new FormControl(undefined),
-    date : new FormControl(undefined),
-    dead : new FormControl(undefined),
-    cause : new FormControl(undefined),
-    age : new FormControl(undefined),
-    property: new FormControl(undefined),
-    obs : new FormControl(undefined),
+  eventForm = new UntypedFormGroup({
+    _id : new UntypedFormControl(undefined),
+    id : new UntypedFormControl(undefined),
+    date : new UntypedFormControl(undefined),
+    dead : new UntypedFormControl(undefined),
+    cause : new UntypedFormControl(undefined),
+    age : new UntypedFormControl(undefined),
+    property: new UntypedFormControl(undefined),
+    obs : new UntypedFormControl(undefined),
   })
 
   ngOnInit(){

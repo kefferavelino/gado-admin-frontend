@@ -1,5 +1,5 @@
 import { Component} from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 import { EventDetailComponent } from '../event-detail/event-detail.component'
 
@@ -11,14 +11,14 @@ import { EventDetailComponent } from '../event-detail/event-detail.component'
 export class WeaningDetailComponent extends EventDetailComponent {
 
   //eventForm definition
-  eventForm = new FormGroup({
-    _id : new FormControl(undefined),
-    id : new FormControl(undefined),
-    date : new FormControl(undefined),
-    dam : new FormControl(undefined),
-    calf : new FormControl(undefined),
-    property: new FormControl(undefined),
-    obs : new FormControl(undefined),
+  eventForm = new UntypedFormGroup({
+    _id : new UntypedFormControl(undefined),
+    id : new UntypedFormControl(undefined),
+    date : new UntypedFormControl(undefined),
+    dam : new UntypedFormControl(undefined),
+    calf : new UntypedFormControl(undefined),
+    property: new UntypedFormControl(undefined),
+    obs : new UntypedFormControl(undefined),
   })
 
   ngOnInit(){

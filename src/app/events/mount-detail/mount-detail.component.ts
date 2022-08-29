@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
@@ -23,17 +23,17 @@ export class MountDetailComponent extends EventDetailComponent{
   pregnancyCheck = this.global.pregnancyCheck
 
   //eventForm definition
-  eventForm = new FormGroup({
-    _id : new FormControl(undefined),
-    id : new FormControl(undefined),
-    date : new FormControl(dayjs().format('YYYY-MM-DD')),
-    dam : new FormControl(undefined),
-    sire : new FormControl(undefined),
-    type : new FormControl('INS'),
-    confirmed : new FormControl(undefined),
-    calving: new FormControl(undefined),
-    property: new FormControl(undefined),
-    obs : new FormControl(undefined),
+  eventForm = new UntypedFormGroup({
+    _id : new UntypedFormControl(undefined),
+    id : new UntypedFormControl(undefined),
+    date : new UntypedFormControl(dayjs().format('YYYY-MM-DD')),
+    dam : new UntypedFormControl(undefined),
+    sire : new UntypedFormControl(undefined),
+    type : new UntypedFormControl('INS'),
+    confirmed : new UntypedFormControl(undefined),
+    calving: new UntypedFormControl(undefined),
+    property: new UntypedFormControl(undefined),
+    obs : new UntypedFormControl(undefined),
   })
 
   ngOnInit(){

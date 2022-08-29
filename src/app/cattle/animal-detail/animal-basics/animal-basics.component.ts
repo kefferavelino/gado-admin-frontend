@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 
 import { GlobalService } from 'src/app/core/services/global.service';
 
@@ -11,7 +11,7 @@ import { GlobalService } from 'src/app/core/services/global.service';
 })
 export class AnimalBasicsComponent implements OnInit {
 
-  @Input() animalForm: FormGroup
+  @Input() animalForm: UntypedFormGroup
 
   sexOptions = this.global.sexOptions
   breedOptions = this.global.breedOptions

@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, Input } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
@@ -28,7 +28,7 @@ export class InlineAnimalComponent implements OnInit, OnDestroy {
 
   }
 
-  @Input() animalForm: FormGroup
+  @Input() animalForm: UntypedFormGroup
   @Input() editMode: boolean
   skipFetch: boolean = true
 

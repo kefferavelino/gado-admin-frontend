@@ -1,5 +1,5 @@
 import { Component, OnInit, OnChanges, OnDestroy, Input, Output, EventEmitter } from '@angular/core';
-import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, UntypedFormArray, Validators } from '@angular/forms';
 import { take } from 'rxjs/operators'
 
 import { CattleService } from '../../cattle.service'
@@ -18,8 +18,8 @@ export class MultiEditComponent implements OnInit, OnChanges, OnDestroy {
   @Output() closeModal = new EventEmitter<any>()
   animalList: 'cattle'|'sires' = 'cattle'
 
-  cattleForm = new FormGroup({
-    cattle:   new FormArray([])
+  cattleForm = new UntypedFormGroup({
+    cattle:   new UntypedFormArray([])
   })
 
   constructor(private message: MessagingService,
@@ -67,18 +67,18 @@ export class MultiEditComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   get cattle() {
-    return this.cattleForm.get('cattle') as FormArray;
+    return this.cattleForm.get('cattle') as UntypedFormArray;
   }
 
   addAnimal(){
-    this.cattle.push( new FormGroup({
-      _id: new FormControl(undefined, Validators.required),
-      handlingId: new FormControl(undefined, Validators.required),
-      name: new FormControl('', Validators.required),
-      sex: new FormControl(undefined, Validators.required),
-      breed: new FormControl(undefined, Validators.required),
-      class: new FormControl(),
-      lot: new FormControl(),
+    this.cattle.push( new UntypedFormGroup({
+      _id: new UntypedFormControl(undefined, Validators.required),
+      handlingId: new UntypedFormControl(undefined, Validators.required),
+      name: new UntypedFormControl('', Validators.required),
+      sex: new UntypedFormControl(undefined, Validators.required),
+      breed: new UntypedFormControl(undefined, Validators.required),
+      class: new UntypedFormControl(),
+      lot: new UntypedFormControl(),
       })
     )}
 

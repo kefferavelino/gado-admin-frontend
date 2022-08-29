@@ -1,6 +1,6 @@
 import { Component, OnInit, OnChanges, OnDestroy, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 
 import { Subscription, Observable } from 'rxjs';
 
@@ -22,7 +22,7 @@ import { FbImage } from 'src/app/core/services/fb-storage.service'
 export class AnimalMainComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() curAnimal: Animal
-  @Input() animalForm: FormGroup
+  @Input() animalForm: UntypedFormGroup
 
   animalImages: FbImage[]
   animalImagesURL: string[]

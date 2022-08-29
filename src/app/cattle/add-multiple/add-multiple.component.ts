@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router'
-import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, UntypedFormArray, Validators } from '@angular/forms';
 
 import { CattleService } from '../cattle.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
@@ -14,18 +14,18 @@ import * as dayjs from 'dayjs'
 })
 export class AddMultipleComponent implements OnInit {
 
-  animalForm = new FormGroup({
-    handlingId: new FormControl(undefined, Validators.required),
-    name: new FormControl('', Validators.required),
-    sex: new FormControl('M', Validators.required),
-    breed: new FormControl('NE', Validators.required),
-    birth: new FormControl(dayjs().format('YYYY-MM-DD'), Validators.required),
+  animalForm = new UntypedFormGroup({
+    handlingId: new UntypedFormControl(undefined, Validators.required),
+    name: new UntypedFormControl('', Validators.required),
+    sex: new UntypedFormControl('M', Validators.required),
+    breed: new UntypedFormControl('NE', Validators.required),
+    birth: new UntypedFormControl(dayjs().format('YYYY-MM-DD'), Validators.required),
   })
 
-  dateForm = new FormControl(dayjs().format('YYYY-MM-DD'), Validators.required);
+  dateForm = new UntypedFormControl(dayjs().format('YYYY-MM-DD'), Validators.required);
 
-  cattleForm = new FormGroup({
-    cattle:   new FormArray([
+  cattleForm = new UntypedFormGroup({
+    cattle:   new UntypedFormArray([
         this.createAnimal()
       ])
   })
@@ -61,17 +61,17 @@ export class AddMultipleComponent implements OnInit {
   }
 
   get cattle() {
-    return this.cattleForm?.get('cattle') as FormArray;
+    return this.cattleForm?.get('cattle') as UntypedFormArray;
   }
 
-  createAnimal(): FormGroup {
+  createAnimal(): UntypedFormGroup {
     const lastAnimal = this.cattle?.value?.slice(-1).pop()
-    return new FormGroup({
-        handlingId: new FormControl(undefined, Validators.required),
-        name: new FormControl('', Validators.required),
-        sex: new FormControl(lastAnimal?.sex || 'M', Validators.required),
-        breed: new FormControl(lastAnimal?.breed || 'NE', Validators.required),
-        birth: new FormControl(lastAnimal?.birth || dayjs().format('YYYY-MM-DD'), Validators.required),
+    return new UntypedFormGroup({
+        handlingId: new UntypedFormControl(undefined, Validators.required),
+        name: new UntypedFormControl('', Validators.required),
+        sex: new UntypedFormControl(lastAnimal?.sex || 'M', Validators.required),
+        breed: new UntypedFormControl(lastAnimal?.breed || 'NE', Validators.required),
+        birth: new UntypedFormControl(lastAnimal?.birth || dayjs().format('YYYY-MM-DD'), Validators.required),
       })
   }
 

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { AnimalDetailComponent } from 'src/app/cattle/animal-detail/animal-detail.component'
 
 
@@ -13,19 +13,19 @@ export class SireDetailComponent extends AnimalDetailComponent {
   animalList: string = 'sires'
 
   //initialize forms
-  animalForm = new FormGroup({
-    _id : new FormControl(undefined),
-    id : new FormControl(undefined),
-    sex : new FormControl(undefined, Validators.required),
-    handlingId : new FormControl(undefined, Validators.required),
-    name : new FormControl(undefined, Validators.required),
-    breed : new FormControl(undefined, Validators.required),
-    breeder : new FormControl(undefined),
-    source : new FormControl(undefined),
-    birth : new FormControl(undefined),
-    type : new FormControl(undefined),
-    obs : new FormControl(undefined),
-    property: new FormControl(undefined),
+  animalForm = new UntypedFormGroup({
+    _id : new UntypedFormControl(undefined),
+    id : new UntypedFormControl(undefined),
+    sex : new UntypedFormControl(undefined, Validators.required),
+    handlingId : new UntypedFormControl(undefined, Validators.required),
+    name : new UntypedFormControl(undefined, Validators.required),
+    breed : new UntypedFormControl(undefined, Validators.required),
+    breeder : new UntypedFormControl(undefined),
+    source : new UntypedFormControl(undefined),
+    birth : new UntypedFormControl(undefined),
+    type : new UntypedFormControl(undefined),
+    obs : new UntypedFormControl(undefined),
+    property: new UntypedFormControl(undefined),
   })
 
   exit(): void{

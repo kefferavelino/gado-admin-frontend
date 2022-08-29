@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Subscription, Observable, from } from 'rxjs'
 import { take } from 'rxjs/operators'
 import { Router } from '@angular/router'
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 
 import { UserService } from '../../core/services/user.service'
 import { FarmService } from '../../core/services/farm.service'
@@ -31,19 +31,19 @@ export class ProfileComponent implements OnInit, OnDestroy {
   farmUpdateSubscription: Subscription
 
   //initialize forms
-  userForm = new FormGroup({
-    uid: new FormControl(undefined, Validators.required),
-    displayName: new FormControl(undefined, Validators.required),
-    email: new FormControl(undefined, Validators.required),
-    photoURL: new FormControl(undefined),
-    role: new FormControl(undefined, Validators.required),
-    properties: new FormControl(undefined)
+  userForm = new UntypedFormGroup({
+    uid: new UntypedFormControl(undefined, Validators.required),
+    displayName: new UntypedFormControl(undefined, Validators.required),
+    email: new UntypedFormControl(undefined, Validators.required),
+    photoURL: new UntypedFormControl(undefined),
+    role: new UntypedFormControl(undefined, Validators.required),
+    properties: new UntypedFormControl(undefined)
   })
 
-  farmForm = new FormGroup({
-    uid: new FormControl(undefined, Validators.required),
-    name: new FormControl(undefined, Validators.required),
-    brand: new FormControl(undefined, Validators.required),
+  farmForm = new UntypedFormGroup({
+    uid: new UntypedFormControl(undefined, Validators.required),
+    name: new UntypedFormControl(undefined, Validators.required),
+    brand: new UntypedFormControl(undefined, Validators.required),
 
   })
 

@@ -139,7 +139,6 @@
       }
     }
   },
-  "defaultProject": "gado-admin",
   "cli": {
     "analytics": "f9f2fe2a-3d14-4f32-9cc3-e6fe7230efc5"
   }

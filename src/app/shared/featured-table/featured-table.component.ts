@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, OnDestroy, Input, Output } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DatePipe, CurrencyPipe, DecimalPipe
 } from '@angular/common'
 
@@ -35,7 +35,7 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
   displayedColumns: string[]
   filterSubscription: Subscription
 
-  filterForm: FormGroup
+  filterForm: UntypedFormGroup
 
   ngOnInit() {
     this.displayedColumns = ['actions', ...this.columns.map((column: any) => column.value)]
@@ -44,9 +44,9 @@ export class FeaturedTableComponent implements OnInit, OnDestroy {
 
     //initialize filterForm for each column
     this.columns.map((column: any) => {
-      filterGroup[column.value] = new FormControl('')
+      filterGroup[column.value] = new UntypedFormControl('')
     })
-    this.filterForm = new FormGroup(filterGroup)
+    this.filterForm = new UntypedFormGroup(filterGroup)
 
     //listen to filter valueChanges and filter list accordingly
     this.filterSubscription = this.filterForm.valueChanges.pipe(

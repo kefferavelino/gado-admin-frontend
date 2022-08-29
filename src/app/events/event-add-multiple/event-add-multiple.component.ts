@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, UntypedFormArray, Validators } from '@angular/forms';
 
 import { Subscription } from 'rxjs'
 
@@ -22,7 +22,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
   paramSubscription: Subscription
   curCollection: string
-  eventsForm: FormGroup
+  eventsForm: UntypedFormGroup
   editMode: 'add'|'edit'
 
   constructor(private router: Router,
@@ -35,8 +35,8 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
       params => {
         this.curCollection = params.eventType
         this.editMode = 'add'
-        this.eventsForm = new FormGroup({
-          events: new FormArray([
+        this.eventsForm = new UntypedFormGroup({
+          events: new UntypedFormArray([
               this.createEvent()
             ])
         })
@@ -70,7 +70,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
   }
 
   get events() {
-    return this.eventsForm?.get('events') as FormArray;
+    return this.eventsForm?.get('events') as UntypedFormArray;
   }
 
 
@@ -91,7 +91,7 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
     this.events.removeAt(i)
   }
 
-  createEvent(last?: Mount|Calving|Weaning|Death): FormGroup {
+  createEvent(last?: Mount|Calving|Weaning|Death): UntypedFormGroup {
     if (this.curCollection === 'mounts') return this.createMount(<Mount>last)
     if (this.curCollection === 'calvings') return this.createCalving(<Calving>last)
     if (this.curCollection === 'weanings') return this.createWeaning(<Weaning>last)
@@ -99,45 +99,45 @@ export class EventAddMultipleComponent implements OnInit,OnDestroy {
 
   }
 
-  createMount(last: Mount): FormGroup {
-    return new FormGroup({
+  createMount(last: Mount): UntypedFormGroup {
+    return new UntypedFormGroup({
         //_id: new FormControl(undefined),
-        date: new FormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
-        dam: new FormControl('', Validators.required),
-        sire: new FormControl(last?.sire, Validators.required),
-        type: new FormControl(last?.type || 'INS', Validators.required),
-        confirmed: new FormControl(undefined, Validators.required),
+        date: new UntypedFormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
+        dam: new UntypedFormControl('', Validators.required),
+        sire: new UntypedFormControl(last?.sire, Validators.required),
+        type: new UntypedFormControl(last?.type || 'INS', Validators.required),
+        confirmed: new UntypedFormControl(undefined, Validators.required),
       })
   }
 
-  createCalving(last: Calving): FormGroup {
-    return new FormGroup({
+  createCalving(last: Calving): UntypedFormGroup {
+    return new UntypedFormGroup({
         //_id: new FormControl(undefined),
-        date: new FormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
-        dam: new FormControl('', Validators.required),
-        sire: new FormControl(last?.sire, Validators.required),
-        mount: new FormControl('', Validators.required),
-        gestation: new FormControl(0),
-        calf : new FormControl(undefined),
+        date: new UntypedFormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
+        dam: new UntypedFormControl('', Validators.required),
+        sire: new UntypedFormControl(last?.sire, Validators.required),
+        mount: new UntypedFormControl('', Validators.required),
+        gestation: new UntypedFormControl(0),
+        calf : new UntypedFormControl(undefined),
       })
   }
 
-  createWeaning(last: Weaning): FormGroup {
-    return new FormGroup({
+  createWeaning(last: Weaning): UntypedFormGroup {
+    return new UntypedFormGroup({
         //_id: new FormControl(undefined),
-        date: new FormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
-        calf: new FormControl('', Validators.required),
-        dam: new FormControl('', Validators.required),
+        date: new UntypedFormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
+        calf: new UntypedFormControl('', Validators.required),
+        dam: new UntypedFormControl('', Validators.required),
       })
   }
 
-  createDeath(last: Death): FormGroup {
-    return new FormGroup({
+  createDeath(last: Death): UntypedFormGroup {
+    return new UntypedFormGroup({
         //_id: new FormControl(undefined),
-        date: new FormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
-        dead: new FormControl('', Validators.required),
-        cause: new FormControl(last?.cause),
-        age: new FormControl(),
+        date: new UntypedFormControl(last?.date || dayjs().format('YYYY-MM-DD'), Validators.required),
+        dead: new UntypedFormControl('', Validators.required),
+        cause: new UntypedFormControl(last?.cause),
+        age: new UntypedFormControl(),
       })
   }
 

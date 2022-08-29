@@ -1,5 +1,5 @@
 import { Component, OnInit, OnChanges, OnDestroy, Input } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 
 import { Subscription } from 'rxjs';
 
@@ -18,7 +18,7 @@ import { FbImage } from 'src/app/core/services/fb-storage.service'
 export class SireMainComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() curAnimal: Animal|Sire
-  @Input() animalForm: FormGroup
+  @Input() animalForm: UntypedFormGroup
 
   animalImages: FbImage[]
   animalImagesURL: string[]

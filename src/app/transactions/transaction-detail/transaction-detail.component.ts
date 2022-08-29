@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormControl, FormGroup, FormArray, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, UntypedFormArray, Validators } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
 import { tap, switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
@@ -45,18 +45,18 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
     ]
 
   //initialize forms
-  transactionForm = new FormGroup({
-    _id : new FormControl(undefined, Validators.required),
-    id : new FormControl(undefined),
-    date : new FormControl(undefined, Validators.required),
-    counterpart : new FormControl(undefined, Validators.required),
-    type : new FormControl(undefined, Validators.required),
-    transactionValue : new FormControl(undefined),
-    cattle: new FormArray ([]),
-    total: new FormControl(undefined),
-    lotSize: new FormControl(undefined),
-    property: new FormControl(undefined),
-    obs : new FormControl(undefined),
+  transactionForm = new UntypedFormGroup({
+    _id : new UntypedFormControl(undefined, Validators.required),
+    id : new UntypedFormControl(undefined),
+    date : new UntypedFormControl(undefined, Validators.required),
+    counterpart : new UntypedFormControl(undefined, Validators.required),
+    type : new UntypedFormControl(undefined, Validators.required),
+    transactionValue : new UntypedFormControl(undefined),
+    cattle: new UntypedFormArray ([]),
+    total: new UntypedFormControl(undefined),
+    lotSize: new UntypedFormControl(undefined),
+    property: new UntypedFormControl(undefined),
+    obs : new UntypedFormControl(undefined),
   })
 
   filteredAnimalOption: Observable<Animal[]>[] = []
@@ -160,34 +160,34 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
 
   //Cattle FormArray functions
   get cattle() {
-    return this.transactionForm.get('cattle') as FormArray;
+    return this.transactionForm.get('cattle') as UntypedFormArray;
   }
 
   addAnimal(){
     const lastVal = this.cattle.value[this.cattle.value.length - 1]?.value
 
     if (this.curTransaction.type === 'SELL'){
-      this.cattle.push(new FormGroup({
-               animal: new FormControl(undefined, Validators.required),
-               value: new FormControl(lastVal, Validators.required)
+      this.cattle.push(new UntypedFormGroup({
+               animal: new UntypedFormControl(undefined, Validators.required),
+               value: new UntypedFormControl(lastVal, Validators.required)
              }))
       this._manageFilteredOptions()
     }
     else {
       const lastAnimal = this.cattle.value.slice(-1).pop()?.animal
-      this.cattle.push(new FormGroup({
-               animal: new FormGroup({
-                         _id: new FormControl(undefined),
-                         handlingId: new FormControl(undefined, Validators.required),
-                         name: new FormControl('', Validators.required),
-                         sex: new FormControl(lastAnimal?.sex, Validators.required),
-                         breed: new FormControl(lastAnimal?.breed, Validators.required),
-                         birth: new FormControl(lastAnimal?.birth, Validators.required),
-                         property: new FormControl(this.transactions.activeFarm.uid),
-                         active: new FormControl(true),
-                         type: new FormControl('Cattle'),
+      this.cattle.push(new UntypedFormGroup({
+               animal: new UntypedFormGroup({
+                         _id: new UntypedFormControl(undefined),
+                         handlingId: new UntypedFormControl(undefined, Validators.required),
+                         name: new UntypedFormControl('', Validators.required),
+                         sex: new UntypedFormControl(lastAnimal?.sex, Validators.required),
+                         breed: new UntypedFormControl(lastAnimal?.breed, Validators.required),
+                         birth: new UntypedFormControl(lastAnimal?.birth, Validators.required),
+                         property: new UntypedFormControl(this.transactions.activeFarm.uid),
+                         active: new UntypedFormControl(true),
+                         type: new UntypedFormControl('Cattle'),
                        }),
-               value: new FormControl(lastVal, Validators.required)
+               value: new UntypedFormControl(lastVal, Validators.required)
              }))
     }
   }

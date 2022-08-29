@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms'
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms'
 
 import { AuthService } from '../../core/auth.service'
 import { VERSION } from 'src/environments/version';
@@ -15,9 +15,9 @@ export class LoginComponent implements OnInit {
 
   public version: string = VERSION.version
 
-  public loginForm: FormGroup = new FormGroup({
-    'email': new FormControl(null),
-    'password': new FormControl(null),
+  public loginForm: UntypedFormGroup = new UntypedFormGroup({
+    'email': new UntypedFormControl(null),
+    'password': new UntypedFormControl(null),
   })
 
   ngOnInit() {

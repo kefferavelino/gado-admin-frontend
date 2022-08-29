@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, Input, Output, EventEmitter } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 import { Observable, Subscription } from 'rxjs'
 
@@ -32,7 +32,7 @@ export class ChartCardComponent implements OnInit, OnDestroy {
   @Output() summaryBy = new EventEmitter<string>()
   @Output() span = new EventEmitter<string>()
 
-  summaryByForm = new FormControl('breed')
+  summaryByForm = new UntypedFormControl('breed')
 
   public default = {
     options: {

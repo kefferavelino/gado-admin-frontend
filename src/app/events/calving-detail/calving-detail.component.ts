@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs'
 import { take, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
@@ -28,61 +28,61 @@ export class CalvingDetailComponent extends EventDetailComponent {
   eventFormSubscription: Subscription
 
   //initialize forms
-  animalForm = new FormGroup({
-    id: new FormControl(undefined),
-    _id: new FormControl('new', Validators.required),
-    handlingId: new FormControl(undefined, Validators.required),
-    birth: new FormControl(undefined, Validators.required),
-    brand: new FormControl(this.global.default.brand, Validators.required),
-    breeder: new FormControl(this.global.default.breeder, Validators.required),
-    age: new FormControl(undefined),
-    color: new FormControl(undefined),
-    breed: new FormControl('XX', Validators.required),
-    category: new FormControl('BEZ'),
-    class: new FormControl('BO'),
-    sex: new FormControl('M', Validators.required),
-    lot: new FormControl(undefined),
-    name: new FormControl(undefined, Validators.required),
-    sire: new FormControl(undefined),
-    sireType: new FormControl(undefined),
-    dam: new FormControl(undefined),
-    damType: new FormControl('Cattle'),
-    active: new FormControl(true, Validators.required),
-    entry: new FormControl(undefined),
-    exit: new FormControl(undefined),
-    property: new FormControl(undefined),
-    obs: new FormControl(undefined),
-    type: new FormControl('Cattle', Validators.required),
-    sisbov: new FormGroup({
-      id: new FormControl(undefined),
-      date: new FormControl(undefined),
+  animalForm = new UntypedFormGroup({
+    id: new UntypedFormControl(undefined),
+    _id: new UntypedFormControl('new', Validators.required),
+    handlingId: new UntypedFormControl(undefined, Validators.required),
+    birth: new UntypedFormControl(undefined, Validators.required),
+    brand: new UntypedFormControl(this.global.default.brand, Validators.required),
+    breeder: new UntypedFormControl(this.global.default.breeder, Validators.required),
+    age: new UntypedFormControl(undefined),
+    color: new UntypedFormControl(undefined),
+    breed: new UntypedFormControl('XX', Validators.required),
+    category: new UntypedFormControl('BEZ'),
+    class: new UntypedFormControl('BO'),
+    sex: new UntypedFormControl('M', Validators.required),
+    lot: new UntypedFormControl(undefined),
+    name: new UntypedFormControl(undefined, Validators.required),
+    sire: new UntypedFormControl(undefined),
+    sireType: new UntypedFormControl(undefined),
+    dam: new UntypedFormControl(undefined),
+    damType: new UntypedFormControl('Cattle'),
+    active: new UntypedFormControl(true, Validators.required),
+    entry: new UntypedFormControl(undefined),
+    exit: new UntypedFormControl(undefined),
+    property: new UntypedFormControl(undefined),
+    obs: new UntypedFormControl(undefined),
+    type: new UntypedFormControl('Cattle', Validators.required),
+    sisbov: new UntypedFormGroup({
+      id: new UntypedFormControl(undefined),
+      date: new UntypedFormControl(undefined),
     })
   })
 
   //mountForm definition
-  mountForm = new FormGroup({
-    _id : new FormControl(undefined),
-    date : new FormControl(undefined),
-    dam : new FormControl(undefined),
-    sire : new FormControl(undefined),
-    type : new FormControl(undefined),
-    confirmed : new FormControl(undefined),
-    property: new FormControl(undefined),
-    obs : new FormControl(undefined),
+  mountForm = new UntypedFormGroup({
+    _id : new UntypedFormControl(undefined),
+    date : new UntypedFormControl(undefined),
+    dam : new UntypedFormControl(undefined),
+    sire : new UntypedFormControl(undefined),
+    type : new UntypedFormControl(undefined),
+    confirmed : new UntypedFormControl(undefined),
+    property: new UntypedFormControl(undefined),
+    obs : new UntypedFormControl(undefined),
   })
 
   //eventForm definition
-  eventForm = new FormGroup({
-    _id : new FormControl(undefined),
-    id : new FormControl(undefined),
-    date : new FormControl(dayjs().format('YYYY-MM-DD')),
-    dam : new FormControl(undefined),
-    sire : new FormControl(undefined),
-    calf : new FormControl(undefined),
-    mount: new FormControl(undefined),
-    gestation: new FormControl(0),
-    property: new FormControl(undefined),
-    obs : new FormControl(undefined),
+  eventForm = new UntypedFormGroup({
+    _id : new UntypedFormControl(undefined),
+    id : new UntypedFormControl(undefined),
+    date : new UntypedFormControl(dayjs().format('YYYY-MM-DD')),
+    dam : new UntypedFormControl(undefined),
+    sire : new UntypedFormControl(undefined),
+    calf : new UntypedFormControl(undefined),
+    mount: new UntypedFormControl(undefined),
+    gestation: new UntypedFormControl(0),
+    property: new UntypedFormControl(undefined),
+    obs : new UntypedFormControl(undefined),
   })
 
   @ViewChild('cattleModal', {static: false}) cattleModal: ModalComponent

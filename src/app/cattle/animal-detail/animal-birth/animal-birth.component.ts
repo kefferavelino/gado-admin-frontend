@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 
 import { Observable, Subscription } from 'rxjs';
 import { switchMap, startWith, debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -17,7 +17,7 @@ import { CattleService } from '../../cattle.service'
 })
 export class AnimalBirthComponent implements OnInit {
 
-  @Input() animalForm: FormGroup
+  @Input() animalForm: UntypedFormGroup
   filteredDamOptions: Observable<Animal[]>;
   filteredSireOptions: Observable<(Animal|Sire)[]>;
 

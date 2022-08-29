@@ -1,6 +1,6 @@
 import { OnInit, OnDestroy, Directive, Input, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { Subscription, Observable, combineLatest } from 'rxjs'
 import { switchMap, startWith, debounceTime, distinctUntilChanged, tap } from 'rxjs/operators';
 
@@ -20,7 +20,7 @@ import { omitBy, isNil } from 'lodash'
 @Directive()
 export class EventDetailComponent implements OnInit, OnDestroy {
 
-  @Input() eventForm: FormGroup
+  @Input() eventForm: UntypedFormGroup
   @Input() editMode: boolean
   @Output() onSave = new EventEmitter<any>()
 

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 
 import { MountDetailComponent } from '../../mount-detail/mount-detail.component'
 
@@ -11,7 +11,7 @@ import { MountDetailComponent } from '../../mount-detail/mount-detail.component'
 })
 export class MountDetailInlineComponent extends MountDetailComponent {
 
-  @Input() eventForm: FormGroup
+  @Input() eventForm: UntypedFormGroup
   skipFetch: boolean = true
   currentID = 'new'
 

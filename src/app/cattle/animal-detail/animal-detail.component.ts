@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Subscription, combineLatest } from 'rxjs'
 import { switchMap, tap } from 'rxjs/operators'
 
@@ -36,44 +36,44 @@ export class AnimalDetailComponent implements OnInit, OnDestroy {
   }
 
   //initialize forms
-  animalForm = new FormGroup({
-    id: new FormControl(undefined),
-    _id: new FormControl(undefined),
-    handlingId: new FormControl(undefined, Validators.required),
-    birth: new FormControl(undefined, Validators.required),
-    brand: new FormControl(undefined),
-    breeder: new FormControl(undefined),
-    age: new FormControl(undefined),
-    color: new FormControl(undefined),
-    breed: new FormControl(undefined, Validators.required),
-    category: new FormControl(undefined),
-    class: new FormControl(undefined),
-    sex: new FormControl(undefined, Validators.required),
-    lot: new FormControl(undefined),
-    name: new FormControl(undefined),
-    sire: new FormControl(undefined),
-    sireType: new FormControl(undefined, Validators.required),
-    damType: new FormControl(undefined, Validators.required),
-    dam: new FormControl(undefined),
-    active: new FormControl(undefined, Validators.required),
-    entry: new FormControl(undefined),
-    entryDate: new FormControl(undefined),
-    entryType: new FormControl(undefined, Validators.required),
-    exit: new FormControl(undefined),
-    exitDate: new FormControl(undefined),
-    exitType: new FormControl(undefined, Validators.required),
-    obs: new FormControl(undefined),
-    firstBirth: new FormControl(undefined),
-    countBirth: new FormControl(undefined),
-    weaning: new FormControl(undefined),
-    weightHistory: new FormControl(undefined),
-    firstMount: new FormControl(undefined),
-    type: new FormControl(undefined),
-    sisbov: new FormGroup({
-      id: new FormControl(undefined),
-      date: new FormControl(undefined),
+  animalForm = new UntypedFormGroup({
+    id: new UntypedFormControl(undefined),
+    _id: new UntypedFormControl(undefined),
+    handlingId: new UntypedFormControl(undefined, Validators.required),
+    birth: new UntypedFormControl(undefined, Validators.required),
+    brand: new UntypedFormControl(undefined),
+    breeder: new UntypedFormControl(undefined),
+    age: new UntypedFormControl(undefined),
+    color: new UntypedFormControl(undefined),
+    breed: new UntypedFormControl(undefined, Validators.required),
+    category: new UntypedFormControl(undefined),
+    class: new UntypedFormControl(undefined),
+    sex: new UntypedFormControl(undefined, Validators.required),
+    lot: new UntypedFormControl(undefined),
+    name: new UntypedFormControl(undefined),
+    sire: new UntypedFormControl(undefined),
+    sireType: new UntypedFormControl(undefined, Validators.required),
+    damType: new UntypedFormControl(undefined, Validators.required),
+    dam: new UntypedFormControl(undefined),
+    active: new UntypedFormControl(undefined, Validators.required),
+    entry: new UntypedFormControl(undefined),
+    entryDate: new UntypedFormControl(undefined),
+    entryType: new UntypedFormControl(undefined, Validators.required),
+    exit: new UntypedFormControl(undefined),
+    exitDate: new UntypedFormControl(undefined),
+    exitType: new UntypedFormControl(undefined, Validators.required),
+    obs: new UntypedFormControl(undefined),
+    firstBirth: new UntypedFormControl(undefined),
+    countBirth: new UntypedFormControl(undefined),
+    weaning: new UntypedFormControl(undefined),
+    weightHistory: new UntypedFormControl(undefined),
+    firstMount: new UntypedFormControl(undefined),
+    type: new UntypedFormControl(undefined),
+    sisbov: new UntypedFormGroup({
+      id: new UntypedFormControl(undefined),
+      date: new UntypedFormControl(undefined),
     }),
-    property: new FormControl(undefined),
+    property: new UntypedFormControl(undefined),
   })
 
   list: PaginatorService

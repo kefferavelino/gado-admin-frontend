@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 
 
 @Component({
@@ -14,7 +14,7 @@ export class InlineEventComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  @Input() eventForm: FormGroup
+  @Input() eventForm: UntypedFormGroup
   @Input() eventType: string
   @Input() editMode: boolean
   skipFetch: boolean = true
