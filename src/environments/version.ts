@@ -2,12 +2,12 @@
 /* tslint:disable */
 export const VERSION = {
     "dirty": true,
-    "raw": "6b20047-dirty",
-    "hash": "6b20047",
+    "raw": "84d2dec-dirty",
+    "hash": "84d2dec",
     "distance": null,
     "tag": null,
     "semver": null,
-    "suffix": "6b20047-dirty",
+    "suffix": "84d2dec-dirty",
     "semverString": null,
     "version": "2.5.1"
 };
