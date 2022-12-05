@@ -72,7 +72,6 @@ export class MarketInfoComponent implements OnInit {
   }
 
   private _getLabels(backendData){
-    console.log(backendData)
     return backendData.values.map(val => val.date)
   }
 
