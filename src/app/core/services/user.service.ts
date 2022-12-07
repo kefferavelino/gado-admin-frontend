@@ -92,11 +92,12 @@ export class UserService {
 
     if (querySnapshot.empty){
       const docRef = await addDoc(notificationsRef, {...subJson, timestamp, user : curUser.uid})
+    } else {
+      querySnapshot.forEach((doc) => {
+        updateDoc(doc.ref, {...doc.data(), timestamp, user: curUser.uid})
+      })
     }
 
-    querySnapshot.forEach((doc) => {
-      updateDoc(doc.ref, {...doc.data(), timestamp, user: curUser.uid})
-    })
       
   }
 
