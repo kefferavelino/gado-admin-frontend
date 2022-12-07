@@ -84,11 +84,8 @@ export class UserService {
     const timestamp = Date.now()
 
     const notificationsRef = collection(this.afs, 'notifications')
-
     const q = query(notificationsRef, where('endpoint', '==', subJson.endpoint))
     const querySnapshot = await getDocs(q)
-
-    
 
     if (querySnapshot.empty){
       const docRef = await addDoc(notificationsRef, {...subJson, timestamp, user : curUser.uid})

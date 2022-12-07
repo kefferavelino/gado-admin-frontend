@@ -41,8 +41,7 @@ export class LayoutComponent implements OnInit {
   ngOnInit() {
 
     const getUser$ = this.auth.user.pipe(
-      switchMap(user => {
-        this.subscribeToNotifications(user)
+      switchMap(user => {       
         return this.userService.getUserByUid(user?.uid)
       })
     )
@@ -56,6 +55,7 @@ export class LayoutComponent implements OnInit {
     this.farmsSubscription = combineLatest([getUser$, getFarms$]).subscribe(([user,farms]) => {
       this.userService.setUser(user)
       this.farmService.initializeFarms(farms)
+      this.subscribeToNotifications(user)
       this.setUpReady = true
     })
 
