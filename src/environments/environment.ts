@@ -18,6 +18,11 @@ export const environment = {
 export const API_URI = 'http://localhost:3003/api/'
 
 
+
+ export const VAPID_PUBLIC_KEY = "BPisaQOQBo1mu8AdCYhJLrtsh6qG7_kXiS37KCMrce8zMxirRIcNfcbNAnVS-RtkwZMhtafdGxFWCgGOgfosdcw"
+ export const VAPID_PRIVATE_KEY = "rbF-GqbP3rhpfUf6iqtkFXfku0YZbtUUCHkpHs_cPrM" 
+
+
 /*
  * In development mode, to ignore zone related error stack frames such as
  * `zone.run`, `zoneDelegate.invokeTask` for easier debugging, you can

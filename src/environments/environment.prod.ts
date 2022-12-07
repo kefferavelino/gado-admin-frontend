@@ -12,3 +12,7 @@ export const environment = {
 };
 
 export const API_URI = 'https://gado-admin-backend.herokuapp.com/api/'
+
+export const VAPID_PUBLIC_KEY = "BPisaQOQBo1mu8AdCYhJLrtsh6qG7_kXiS37KCMrce8zMxirRIcNfcbNAnVS-RtkwZMhtafdGxFWCgGOgfosdcw"
+
+

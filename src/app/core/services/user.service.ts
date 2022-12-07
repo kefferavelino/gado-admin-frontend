@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Firestore, doc, updateDoc, docData } from '@angular/fire/firestore/lite'
+import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc } from '@angular/fire/firestore/lite'
 
 import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';
@@ -73,6 +73,31 @@ export class UserService {
     this.userSubscription?.unsubscribe()
     this.snapshotSubscription?.unsubscribe()
     this.urlSubscription?.unsubscribe()
+  }
+
+  async updateNotificationList(sub: PushSubscription, curUser: User) {
+  
+
+    const subJson = sub.toJSON()
+    //console.log(subJson)
+
+    const timestamp = Date.now()
+
+    const notificationsRef = collection(this.afs, 'notifications')
+
+    const q = query(notificationsRef, where('endpoint', '==', subJson.endpoint))
+    const querySnapshot = await getDocs(q)
+
+    
+
+    if (querySnapshot.empty){
+      const docRef = await addDoc(notificationsRef, {...subJson, timestamp, user : curUser.uid})
+    }
+
+    querySnapshot.forEach((doc) => {
+      updateDoc(doc.ref, {...doc.data(), timestamp, user: curUser.uid})
+    })
+      
   }
 
 

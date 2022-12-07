@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
+import { SwPush } from '@angular/service-worker';
 
 import { switchMap } from 'rxjs/operators';
 import { Subscription, combineLatest } from 'rxjs';
@@ -13,6 +14,8 @@ import { FarmService } from 'src/app/core/services/farm.service';
 import { User } from 'src/app/core/models/user.model'
 import { Farm } from 'src/app/core/models/farm.model'
 
+import { VAPID_PUBLIC_KEY } from 'src/environments/environment'
+import { ConfigurableFocusTrap } from '@angular/cdk/a11y';
 
 @Component({
   selector: 'gadm-layout',
@@ -23,11 +26,13 @@ export class LayoutComponent implements OnInit {
 
   setUpReady: boolean
   farmsSubscription: Subscription
+  
 
   constructor(public layoutService: LayoutService,
               private userService: UserService,
               private farmService: FarmService,
-              private auth: AuthService) { }
+              private auth: AuthService,
+              private swPush: SwPush) { }
 
   @ViewChild(SidebarComponent, {static: true}) sidebar: SidebarComponent
 
@@ -36,7 +41,10 @@ export class LayoutComponent implements OnInit {
   ngOnInit() {
 
     const getUser$ = this.auth.user.pipe(
-      switchMap(user => this.userService.getUserByUid(user?.uid))
+      switchMap(user => {
+        this.subscribeToNotifications(user)
+        return this.userService.getUserByUid(user?.uid)
+      })
     )
 
     const getFarms$ = getUser$.pipe(
@@ -50,10 +58,23 @@ export class LayoutComponent implements OnInit {
       this.farmService.initializeFarms(farms)
       this.setUpReady = true
     })
+
+
   }
 
   ngOnDestroy() {
     this.farmsSubscription?.unsubscribe()
   }
+
+  
+  subscribeToNotifications(user) {
+    //console.log('subscribe >>>')
+
+    this.swPush.requestSubscription({
+        serverPublicKey: VAPID_PUBLIC_KEY
+    })
+    .then(sub => this.userService.updateNotificationList(sub, user))
+    .catch(err => console.error("Could not subscribe to notifications", err));
+}
 
 }
