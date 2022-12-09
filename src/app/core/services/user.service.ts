@@ -1,9 +1,11 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc } from '@angular/fire/firestore/lite'
 
 import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';
 import { map, mergeMap, finalize, switchMap } from 'rxjs/operators';
+import { API_URI } from 'src/environments/environment';
 
 import { User } from '../models/user.model'
 
@@ -19,7 +21,8 @@ export class UserService {
   urlSubscription: Subscription
 
   constructor(private afs: Firestore,
-              private storage: Storage) { }
+    private storage: Storage,
+    private http: HttpClient) { }
 
   setUser(user: User) {
     this._user.next(user)
@@ -33,50 +36,52 @@ export class UserService {
     return this._user
   }
 
-  initializeUser(uid: string){
-    this.userSubscription = this.getUserByUid(uid).subscribe(user => this._user.next(user))
+  initializeUser(uid: string) {
+    this.userSubscription = this.getUserByUid(uid).subscribe(user => {
+      this._user.next(user)
+    })
   }
 
-  getUserByUid(uid: string): Observable<User>{
+  getUserByUid(uid: string): Observable<User> {
     return docData(doc(this.afs, `users/${uid}`)).pipe(
-        mergeMap((curUser: User) => {
-          let updatedUser: User = {uid: uid, ...curUser}
-          return this.getProfilePictureURL(updatedUser).pipe(
-            map(url => {return <User>{...updatedUser,  photoURL: url}})
-          )
-        })
+      mergeMap((curUser: User) => {
+        let updatedUser: User = { uid: uid, ...curUser }
+        return this.getProfilePictureURL(updatedUser).pipe(
+          map(url => { return <User>{ ...updatedUser, photoURL: url } })
+        )
+      })
     )
   }
 
-  async updateUser(user: User): Promise<User>{
+  async updateUser(user: User): Promise<User> {
     this.setUser(user)
-    await updateDoc(doc(this.afs, `users/${user.uid}`), {user})
+    await updateDoc(doc(this.afs, `users/${user.uid}`), { user })
     return user
   }
 
-  updateProfilePicture(user:User, picture: Blob): Observable<any>{
-    const storageRef = ref(this.storage,`users/${user.uid}/profile.jpg`)
+  updateProfilePicture(user: User, picture: Blob): Observable<any> {
+    const storageRef = ref(this.storage, `users/${user.uid}/profile.jpg`)
 
     return from(uploadBytes(storageRef, picture)).pipe(
-      finalize(() => {}),
+      finalize(() => { }),
       switchMap(() => getDownloadURL(storageRef)),
-      switchMap((url: string) => from( this.updateUser({...user, photoURL: url})))
-      )
+      switchMap((url: string) => from(this.updateUser({ ...user, photoURL: url })))
+    )
   }
 
-  getProfilePictureURL(user: User): Observable<string>{
-    const storageRef = ref(this.storage,`users/${user.uid}/profile.jpg`)
+  getProfilePictureURL(user: User): Observable<string> {
+    const storageRef = ref(this.storage, `users/${user.uid}/profile.jpg`)
     return from(getDownloadURL(storageRef))
   }
 
-  clearSubscriptions(){
+  clearSubscriptions() {
     this.userSubscription?.unsubscribe()
     this.snapshotSubscription?.unsubscribe()
     this.urlSubscription?.unsubscribe()
   }
 
   async updateNotificationList(sub: PushSubscription, curUser: User) {
-  
+
 
     const subJson = sub.toJSON()
     //console.log(subJson)
@@ -87,16 +92,17 @@ export class UserService {
     const q = query(notificationsRef, where('endpoint', '==', subJson.endpoint))
     const querySnapshot = await getDocs(q)
 
-    if (querySnapshot.empty){
-      const docRef = await addDoc(notificationsRef, {...subJson, timestamp, user : curUser.uid})
+    if (querySnapshot.empty) {
+      const docRef = await addDoc(notificationsRef, { ...subJson, timestamp, user: curUser.uid })
     } else {
       querySnapshot.forEach((doc) => {
-        updateDoc(doc.ref, {...doc.data(), timestamp, user: curUser.uid})
+        updateDoc(doc.ref, { ...doc.data(), timestamp, user: curUser.uid })
       })
     }
 
-      
   }
+
+
 
 
 }

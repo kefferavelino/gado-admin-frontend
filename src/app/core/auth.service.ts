@@ -11,6 +11,9 @@ import { UserService } from 'src/app/core/services/user.service';
 
 import { User } from 'firebase/auth';
 
+import { API_URI } from 'src/environments/environment'
+import { HttpClient } from '@angular/common/http';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -22,7 +25,8 @@ export class AuthService {
     private afAuth: Auth,
     private router: Router,
     private message: MessagingService,
-    private userService: UserService
+    private userService: UserService,
+    private http: HttpClient,
   ) {
       this.user = authState(this.afAuth)
     }
@@ -31,8 +35,9 @@ export class AuthService {
   login(email: string, password: string) {
     signInWithEmailAndPassword(this.afAuth, email, password)
     .then(value => {
-      console.log('Nice, it worked!');
+      this.notifyLogin(value.user.uid);
       this.router.navigate(['/']);
+      
     })
     .catch(err => {
       console.log('Something went wrong:',err.message);
@@ -51,5 +56,14 @@ export class AuthService {
     return this.user.pipe(
       switchMap((user: User) => user?.getIdToken())
     )
+  }
+
+  notifyLogin(uid: string) {
+    console.log(`${API_URI}notify/${uid}`)
+    this.http.post(`${API_URI}notify/${uid}`,
+      {
+        title: "GadoAdmin - Notificação de Login",
+        body: `Login realizado em ${new Date()}`
+      }).subscribe(_ => console.log(_))
   }
 }
