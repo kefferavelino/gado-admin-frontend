@@ -35,14 +35,14 @@ import localePt from '@angular/common/locales/pt';
 import { httpInterceptorProviders } from './core/interceptors/index'
 
 
-import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
-import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+// import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+// import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
+// import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ServiceWorkerModule } from '@angular/service-worker';
 
-const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
-    //suppressScrollX: true
-};
+// const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
+//     //suppressScrollX: true
+// };
 
 registerLocaleData(localePt, 'pt');
 
@@ -56,7 +56,7 @@ registerLocaleData(localePt, 'pt');
     ReactiveFormsModule,
     HttpClientModule,
     CoreModule,
-    PerfectScrollbarModule,
+    // PerfectScrollbarModule,
     UnguardedModule,
     LayoutModule,
     RoutingModule,
@@ -79,10 +79,10 @@ registerLocaleData(localePt, 'pt');
     AuthService,
     AuthGuardService,
     { provide: LOCALE_ID, useValue: 'pt' },
-    {
-      provide: PERFECT_SCROLLBAR_CONFIG,
-      useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG
-    },
+    // {
+    //   provide: PERFECT_SCROLLBAR_CONFIG,
+    //   useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG
+    // },
     httpInterceptorProviders
   ],
   bootstrap: [AppComponent]

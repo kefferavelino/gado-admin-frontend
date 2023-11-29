@@ -15,14 +15,14 @@ import { UserMenuComponent } from './user-menu/user-menu.component';
 import { NotificationComponent } from './notification/notification.component';
 import { SidemenuItemComponent } from './sidemenu-item/sidemenu-item.component';
 
-import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+// import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 
 
 @NgModule({
   imports: [
     CommonModule,
     RoutingModule,
-    PerfectScrollbarModule,
+    // PerfectScrollbarModule,
     SharedModule,
     FormsModule
   ],

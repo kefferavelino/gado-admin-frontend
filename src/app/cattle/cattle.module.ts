@@ -16,7 +16,7 @@ import { AnimalTimelineComponent } from './animal-detail/animal-timeline/animal-
 import { AnimalDamPerformanceComponent } from './animal-detail/animal-dam-performance/animal-dam-performance.component';
 import { SireMainComponent } from './sire-detail/sire-main/sire-main.component'
 
-import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+// import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { AnimalBirthComponent } from './animal-detail/animal-birth/animal-birth.component';
 import { AnimalPedigreeComponent } from './animal-detail/animal-pedigree/animal-pedigree.component';
 import { MultiEditComponent } from './cattle/multi-edit/multi-edit.component';
@@ -29,7 +29,7 @@ import { AddMultipleComponent } from './add-multiple/add-multiple.component';
     CattleRoutingModule,
     SharedModule,
     SharedLayoutModule,
-    PerfectScrollbarModule,
+    // PerfectScrollbarModule,
   ],
   declarations: [
     CattleComponent,
