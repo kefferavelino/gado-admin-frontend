@@ -4,6 +4,8 @@
     padding: 8px 8px 8px 0;
   }
 
+
+
 .small-hide{
   //background-color: orangered;
   //display: none
@@ -74,24 +76,24 @@
 }
 
 /*TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version.*/
-::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: $color-2 !important;
-}
-/*TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version.*/
-::ng-deep .mat-checkbox-indeterminate .mat-checkbox-background {
-  background-color: $color-2 !important;
-}
-
-/*TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version.*/
-::ng-deep .mat-form-field-infix {
-    width: 50% !important;
-    border-top: 0;
-}
-// ::ng-deep .mat-form-field-underline {
-//     width: 80% !important;
-//     border-top: 0;
+// ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+//   background-color: $color-2 !important;
+// }
+// /*TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version.*/
+// ::ng-deep .mat-checkbox-indeterminate .mat-checkbox-background {
+//   background-color: $color-2 !important;
 // }
 
-::ng-deep .mat-sort-header-arrow {
-    color: $color-white;
-}
+// /*TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version.*/
+// // ::ng-deep .mat-form-field-infix {
+// //     width: 50% !important;
+// //     border-top: 0;
+// // }
+// // ::ng-deep .mat-form-field-underline {
+// //     width: 80% !important;
+// //     border-top: 0;
+// // }
+
+// ::ng-deep .mat-sort-header-arrow {
+//     color: $color-white;
+// }

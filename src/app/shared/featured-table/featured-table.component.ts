@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, OnDestroy, Input, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, OnDestroy, Input, Output, ViewEncapsulation } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DatePipe, CurrencyPipe, DecimalPipe
 } from '@angular/common'
@@ -18,7 +18,7 @@ import { PaginatorService } from '../../core/services/paginator.service'
     DatePipe,
     CurrencyPipe,
     DecimalPipe
-  ]
+  ],
 })
 export class FeaturedTableComponent implements OnInit, OnDestroy {
 

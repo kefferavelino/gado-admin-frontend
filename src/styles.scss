@@ -16,3 +16,22 @@
 @import 'sass/components/nav-collapse';
 
 @import 'sass/layout/layout';
+
+mat-form-field {
+    width: 100% !important;
+  }
+  
+  .mat-mdc-form-field-infix {
+        width: 50% !important;
+        border-top: 0 !important;
+        padding: 0 !important;
+        min-height: 0;
+    }
+
+    .mdc-text-field{
+        padding: 0 !important;
+    }
+
+    .mdc-data-table__header-cell{
+        padding: 0 !important;
+    }
