@@ -38,7 +38,9 @@ export class AuthService {
 
 
   login(email: string, password: string) {
-    signInWithEmailAndPassword(this.afAuth, email, password)
+    runInInjectionContext(this.injector, () =>
+      signInWithEmailAndPassword(this.afAuth, email, password)
+    )
     .then(value => {
       this.notifyLogin(value.user.uid);
       this.router.navigate(['/']);
@@ -53,10 +55,10 @@ export class AuthService {
   async register(email: string, password: string, displayName?: string, propertyName?: string, propertyBrand?: string) {
     console.log
     try {
-      const cred = await createUserWithEmailAndPassword(this.afAuth, email, password);
+      const cred = await runInInjectionContext(this.injector, () => createUserWithEmailAndPassword(this.afAuth, email, password));
       if (displayName) {
         try {
-          await updateProfile(cred.user, { displayName });
+          await runInInjectionContext(this.injector, () => updateProfile(cred.user, { displayName }));
         } catch (e) {
           console.warn('Could not set displayName on profile:', e);
         }
@@ -90,7 +92,7 @@ export class AuthService {
 
   logout(){
     this.userService.clearSubscriptions()
-    signOut(this.afAuth).then(() => {
+    runInInjectionContext(this.injector, () => signOut(this.afAuth)).then(() => {
         this.router.navigate(['/login']);
     });
   }

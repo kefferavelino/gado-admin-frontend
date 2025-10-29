@@ -30,7 +30,7 @@ export class UserService {
   }
 
   async createUser(uid: string, user: Partial<User>): Promise<void> {
-    await setDoc(doc(this.afs, `users/${uid}`), user);
+    await runInInjectionContext(this.injector, () => setDoc(doc(this.afs, `users/${uid}`), user));
     console.log('User created with UID:', user);
   }
 
@@ -56,7 +56,9 @@ export class UserService {
       // Fallback: if runtime complains about Query vs DocumentReference, use one-shot getDoc
       catchError(err => {
         console.warn('[UserService.getUserByUid] Falling back to getDoc for uid', uid, err);
-        return from(getDoc(ref)).pipe(map(snap => (snap.data() as any)));
+        return runInInjectionContext(this.injector, () => 
+          from(getDoc(ref)).pipe(map(snap => (snap.data() as any)))
+        );
       })
     );
     return source$.pipe(
@@ -77,7 +79,7 @@ export class UserService {
 
   async updateUser(user: User): Promise<User> {
     this.setUser(user)
-    await updateDoc(doc(this.afs, `users/${user.uid}`), { user })
+    await runInInjectionContext(this.injector, () => updateDoc(doc(this.afs, `users/${user.uid}`), { user }))
     return user
   }
 
@@ -86,17 +88,19 @@ export class UserService {
 
     return from(uploadBytes(storageRef, picture)).pipe(
       finalize(() => { }),
-      switchMap(() => getDownloadURL(storageRef)),
+      switchMap(() => runInInjectionContext(this.injector, () => getDownloadURL(storageRef))),
       switchMap((url: string) => from(this.updateUser({ ...user, photoURL: url })))
     )
   }
 
   getProfilePictureURL(user: User): Observable<string> {
     const storageRef = ref(this.storage, `users/${user.uid}/profile.jpg`)
-    return from(getDownloadURL(storageRef)).pipe(
-      // If the file does not exist or other errors occur, fall back to empty string
-      // so UI can use its own default image without throwing
-      catchError(_ => of(''))
+    return runInInjectionContext(this.injector, () => 
+      from(getDownloadURL(storageRef)).pipe(
+        // If the file does not exist or other errors occur, fall back to empty string
+        // so UI can use its own default image without throwing
+        catchError(_ => of(''))
+      )
     )
   }
 
@@ -116,13 +120,13 @@ export class UserService {
 
     const notificationsRef = collection(this.afs, 'notifications')
     const q = query(notificationsRef, where('endpoint', '==', subJson.endpoint))
-    const querySnapshot = await getDocs(q)
+    const querySnapshot = await runInInjectionContext(this.injector, () => getDocs(q))
 
     if (querySnapshot.empty) {
-      const docRef = await addDoc(notificationsRef, { ...subJson, timestamp, user: curUser.uid })
+      const docRef = await runInInjectionContext(this.injector, () => addDoc(notificationsRef, { ...subJson, timestamp, user: curUser.uid }))
     } else {
       querySnapshot.forEach((doc) => {
-        updateDoc(doc.ref, { ...doc.data(), timestamp, user: curUser.uid })
+        runInInjectionContext(this.injector, () => updateDoc(doc.ref, { ...doc.data(), timestamp, user: curUser.uid }))
       })
     }
 

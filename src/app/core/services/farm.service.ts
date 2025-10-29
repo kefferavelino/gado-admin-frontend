@@ -67,11 +67,16 @@ export class FarmService {
     const source$ = live$.pipe(
       catchError(err => {
         console.warn('[FarmService.getFarmByUid] Falling back to getDoc for uid', uid, err);
-        return from(getDoc(ref)).pipe(map((snap: any) => (snap.data() as any)));
+        return runInInjectionContext(this.injector, () => 
+          from(getDoc(ref)).pipe(map((snap: any) => (snap.data() as any)))
+        );
       })
     );
     return source$.pipe(
-      map(curFarm => {return <Farm>{uid: uid, ...curFarm}}),
+      map(curFarm => {
+        const farmData = curFarm as Record<string, any> || {};
+        return <Farm>{uid: uid, ...farmData};
+      }),
       // Log errors to identify if this stream is the source of the Query/DocReference mismatch
       // (the error will still propagate to preserve existing behavior)
       catchError(err => {
@@ -82,17 +87,17 @@ export class FarmService {
   }
 
   updateFarm(farm: Farm): Promise<void>{
-    return updateDoc(doc(this.afs, `properties/${farm.uid}`), {farm})
+    return runInInjectionContext(this.injector, () => updateDoc(doc(this.afs, `properties/${farm.uid}`), {farm}))
   }
 
   async createFarm(data: { name: string; brand?: string; owner?: string }): Promise<string> {
     const colRef = collection(this.afs, 'properties');
-    const docRef = await addDoc(colRef, {
+    const docRef = await runInInjectionContext(this.injector, () => addDoc(colRef, {
       name: data.name,
       brand: data.brand || '',
       owner: data.owner || null,
       createdAt: Date.now()
-    });
+    }));
     return docRef.id;
   }
 }
