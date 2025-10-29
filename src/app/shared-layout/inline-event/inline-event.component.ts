@@ -3,9 +3,10 @@ import { UntypedFormGroup } from '@angular/forms';
 
 
 @Component({
-  selector: 'gadm-inline-event',
-  templateUrl: './inline-event.component.html',
-  styleUrls: ['./inline-event.component.scss']
+    selector: 'gadm-inline-event',
+    templateUrl: './inline-event.component.html',
+    styleUrls: ['./inline-event.component.scss'],
+    standalone: false
 })
 export class InlineEventComponent implements OnInit {
 

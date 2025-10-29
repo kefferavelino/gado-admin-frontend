@@ -9,9 +9,10 @@ export interface DialogData {
 }
 
 @Component({
-  selector: 'gadm-dialog-box',
-  templateUrl: './dialog-box.component.html',
-  styleUrls: ['./dialog-box.component.scss']
+    selector: 'gadm-dialog-box',
+    templateUrl: './dialog-box.component.html',
+    styleUrls: ['./dialog-box.component.scss'],
+    standalone: false
 })
 export class DialogBoxComponent implements OnInit {
 

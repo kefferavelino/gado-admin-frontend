@@ -1,9 +1,10 @@
 import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
-  selector: 'gadm-weather-card',
-  templateUrl: './weather-card.component.html',
-  styleUrls: ['./weather-card.component.scss']
+    selector: 'gadm-weather-card',
+    templateUrl: './weather-card.component.html',
+    styleUrls: ['./weather-card.component.scss'],
+    standalone: false
 })
 export class WeatherCardComponent implements OnInit {
 

@@ -7,9 +7,10 @@ import { ImageCroppedEvent } from 'ngx-image-cropper';
 
 
 @Component({
-  selector: 'gadm-featured-image',
-  templateUrl: './featured-image.component.html',
-  styleUrls: ['./featured-image.component.scss']
+    selector: 'gadm-featured-image',
+    templateUrl: './featured-image.component.html',
+    styleUrls: ['./featured-image.component.scss'],
+    standalone: false
 })
 export class FeaturedImageComponent implements OnInit, OnChanges {
 

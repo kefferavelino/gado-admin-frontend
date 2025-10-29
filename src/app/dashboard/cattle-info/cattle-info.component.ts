@@ -5,9 +5,10 @@ import { CattleInfoMetricsData, CattleInfoData } from '../../core/models/cattle-
 
 
 @Component({
-  selector: 'gadm-cattle-info',
-  templateUrl: './cattle-info.component.html',
-  styleUrls: ['./cattle-info.component.scss']
+    selector: 'gadm-cattle-info',
+    templateUrl: './cattle-info.component.html',
+    styleUrls: ['./cattle-info.component.scss'],
+    standalone: false
 })
 export class CattleInfoComponent implements OnInit {
 

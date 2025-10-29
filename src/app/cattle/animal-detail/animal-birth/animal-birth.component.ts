@@ -11,9 +11,10 @@ import { BasicEvent } from 'src/app/core/models/events.model'
 import { CattleService } from '../../cattle.service'
 
 @Component({
-  selector: 'gadm-animal-birth',
-  templateUrl: './animal-birth.component.html',
-  styleUrls: ['./animal-birth.component.scss']
+    selector: 'gadm-animal-birth',
+    templateUrl: './animal-birth.component.html',
+    styleUrls: ['./animal-birth.component.scss'],
+    standalone: false
 })
 export class AnimalBirthComponent implements OnInit {
 

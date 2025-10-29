@@ -1,9 +1,10 @@
 import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
-  selector: 'gadm-box-collapsible',
-  templateUrl: './box-collapsible.component.html',
-  styleUrls: ['./box-collapsible.component.scss']
+    selector: 'gadm-box-collapsible',
+    templateUrl: './box-collapsible.component.html',
+    styleUrls: ['./box-collapsible.component.scss'],
+    standalone: false
 })
 export class BoxCollapsibleComponent implements OnInit {
 

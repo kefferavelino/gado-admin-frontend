@@ -8,9 +8,10 @@ import { MessagingService } from 'src/app/core/services/messaging.service'
 import * as dayjs from 'dayjs'
 
 @Component({
-  selector: 'gadm-add-multiple',
-  templateUrl: './add-multiple.component.html',
-  styleUrls: ['./add-multiple.component.scss']
+    selector: 'gadm-add-multiple',
+    templateUrl: './add-multiple.component.html',
+    styleUrls: ['./add-multiple.component.scss'],
+    standalone: false
 })
 export class AddMultipleComponent implements OnInit {
 

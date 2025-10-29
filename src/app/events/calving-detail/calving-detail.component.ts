@@ -12,9 +12,10 @@ import * as dayjs from 'dayjs';
 
 
 @Component({
-  selector: 'gadm-calving-detail',
-  templateUrl: './calving-detail.component.html',
-  styleUrls: ['./calving-detail.component.scss']
+    selector: 'gadm-calving-detail',
+    templateUrl: './calving-detail.component.html',
+    styleUrls: ['./calving-detail.component.scss'],
+    standalone: false
 })
 export class CalvingDetailComponent extends EventDetailComponent {
 

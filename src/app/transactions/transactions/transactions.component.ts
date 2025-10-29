@@ -15,9 +15,10 @@ import { columns, toolbarButtons, listParams } from '../../core/config/lists-con
 
 
 @Component({
-  selector: 'gadm-transactions',
-  templateUrl: './transactions.component.html',
-  styleUrls: ['./transactions.component.scss']
+    selector: 'gadm-transactions',
+    templateUrl: './transactions.component.html',
+    styleUrls: ['./transactions.component.scss'],
+    standalone: false
 })
 export class TransactionsComponent implements OnInit, OnDestroy {
 

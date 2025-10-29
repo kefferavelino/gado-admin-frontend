@@ -3,9 +3,10 @@ import { Component, OnInit, OnChanges, Input, HostListener, ElementRef } from '@
 import { notificationTypes } from '../../core/config/notification-types'
 
 @Component({
-  selector: 'gadm-notification',
-  templateUrl: './notification.component.html',
-  styleUrls: ['./notification.component.scss']
+    selector: 'gadm-notification',
+    templateUrl: './notification.component.html',
+    styleUrls: ['./notification.component.scss'],
+    standalone: false
 })
 export class NotificationComponent implements OnInit, OnChanges {
 

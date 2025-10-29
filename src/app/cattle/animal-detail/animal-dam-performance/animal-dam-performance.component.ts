@@ -11,9 +11,10 @@ import { CattleInfoChartData } from '../../../core/models/cattle-info.model'
 import { API_URI } from 'src/environments/environment'
 
 @Component({
-  selector: 'gadm-animal-dam-performance',
-  templateUrl: './animal-dam-performance.component.html',
-  styleUrls: ['./animal-dam-performance.component.scss']
+    selector: 'gadm-animal-dam-performance',
+    templateUrl: './animal-dam-performance.component.html',
+    styleUrls: ['./animal-dam-performance.component.scss'],
+    standalone: false
 })
 export class AnimalDamPerformanceComponent implements OnInit, OnChanges, OnDestroy {
 

@@ -14,9 +14,10 @@ import { User } from 'src/app/core/models/user.model'
 import { Farm } from 'src/app/core/models/farm.model'
 
 @Component({
-  selector: 'gadm-profile',
-  templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss']
+    selector: 'gadm-profile',
+    templateUrl: './profile.component.html',
+    styleUrls: ['./profile.component.scss'],
+    standalone: false
 })
 export class ProfileComponent implements OnInit, OnDestroy {
 

@@ -15,9 +15,10 @@ import * as dayjs from 'dayjs';
 import { FbImage } from 'src/app/core/services/fb-storage.service'
 
 @Component({
-  selector: 'gadm-animal-main',
-  templateUrl: './animal-main.component.html',
-  styleUrls: ['./animal-main.component.scss']
+    selector: 'gadm-animal-main',
+    templateUrl: './animal-main.component.html',
+    styleUrls: ['./animal-main.component.scss'],
+    standalone: false
 })
 export class AnimalMainComponent implements OnInit, OnChanges, OnDestroy {
 

@@ -1,9 +1,10 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
-  selector: 'gadm-sidemenu-item',
-  templateUrl: './sidemenu-item.component.html',
-  styleUrls: ['./sidemenu-item.component.scss']
+    selector: 'gadm-sidemenu-item',
+    templateUrl: './sidemenu-item.component.html',
+    styleUrls: ['./sidemenu-item.component.scss'],
+    standalone: false
 })
 export class SidemenuItemComponent implements OnInit {
 

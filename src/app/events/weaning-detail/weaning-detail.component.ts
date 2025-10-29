@@ -4,9 +4,10 @@ import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { EventDetailComponent } from '../event-detail/event-detail.component'
 
 @Component({
-  selector: 'gadm-weaning-detail',
-  templateUrl: './weaning-detail.component.html',
-  styleUrls: ['./weaning-detail.component.scss']
+    selector: 'gadm-weaning-detail',
+    templateUrl: './weaning-detail.component.html',
+    styleUrls: ['./weaning-detail.component.scss'],
+    standalone: false
 })
 export class WeaningDetailComponent extends EventDetailComponent {
 

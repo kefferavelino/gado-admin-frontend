@@ -16,9 +16,10 @@ import { MessagingService } from 'src/app/core/services/messaging.service'
 import { columns, toolbarButtons, listParams } from '../../core/config/lists-config'
 
 @Component({
-  selector: 'gadm-event',
-  templateUrl: './events.component.html',
-  styleUrls: ['./events.component.scss']
+    selector: 'gadm-event',
+    templateUrl: './events.component.html',
+    styleUrls: ['./events.component.scss'],
+    standalone: false
 })
 export class EventsComponent implements OnInit, OnDestroy {
 

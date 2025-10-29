@@ -2,9 +2,10 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 
 @Component({
-  selector: 'gadm-frame-detail',
-  templateUrl: './frame-detail.component.html',
-  styleUrls: ['./frame-detail.component.scss']
+    selector: 'gadm-frame-detail',
+    templateUrl: './frame-detail.component.html',
+    styleUrls: ['./frame-detail.component.scss'],
+    standalone: false
 })
 export class FrameDetailComponent implements OnInit {
 

@@ -6,9 +6,10 @@ import { ContentHeader } from '../../core/models/content-header.model'
 import { PageTitles } from '../../core/config/page-titles'
 
 @Component({
-  selector: 'gadm-content-header',
-  templateUrl: './content-header.component.html',
-  styleUrls: ['./content-header.component.scss']
+    selector: 'gadm-content-header',
+    templateUrl: './content-header.component.html',
+    styleUrls: ['./content-header.component.scss'],
+    standalone: false
 })
 export class ContentHeaderComponent implements OnInit, OnDestroy {
 

@@ -6,15 +6,17 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR  } from '@angular/forms';
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'gadm-form-field',
-  templateUrl: './form-field.component.html',
-  styleUrls: ['./form-field.component.scss'],
-  providers: [
-  {
-    provide: NG_VALUE_ACCESSOR,
-    useExisting: forwardRef(() => FormFieldComponent),
-    multi: true
-  }],
+    selector: 'gadm-form-field',
+    templateUrl: './form-field.component.html',
+    styleUrls: ['./form-field.component.scss'],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => FormFieldComponent),
+            multi: true
+        }
+    ],
+    standalone: false
 })
 export class FormFieldComponent implements ControlValueAccessor, OnInit {
 

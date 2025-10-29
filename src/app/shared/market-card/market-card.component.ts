@@ -1,9 +1,10 @@
 import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
-  selector: 'gadm-market-card',
-  templateUrl: './market-card.component.html',
-  styleUrls: ['./market-card.component.scss']
+    selector: 'gadm-market-card',
+    templateUrl: './market-card.component.html',
+    styleUrls: ['./market-card.component.scss'],
+    standalone: false
 })
 export class MarketCardComponent implements OnInit {
 

@@ -14,9 +14,10 @@ import { isEqual } from 'lodash'
 import * as dayjs from 'dayjs'
 
 @Component({
-  selector: 'gadm-event-add-multiple',
-  templateUrl: './event-add-multiple.component.html',
-  styleUrls: ['./event-add-multiple.component.scss']
+    selector: 'gadm-event-add-multiple',
+    templateUrl: './event-add-multiple.component.html',
+    styleUrls: ['./event-add-multiple.component.scss'],
+    standalone: false
 })
 export class EventAddMultipleComponent implements OnInit,OnDestroy {
 

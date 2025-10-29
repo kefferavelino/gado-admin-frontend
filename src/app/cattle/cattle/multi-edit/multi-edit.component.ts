@@ -8,9 +8,10 @@ import { Animal } from 'src/app/core/models/animal.model'
 
 
 @Component({
-  selector: 'gadm-multi-edit',
-  templateUrl: './multi-edit.component.html',
-  styleUrls: ['./multi-edit.component.scss']
+    selector: 'gadm-multi-edit',
+    templateUrl: './multi-edit.component.html',
+    styleUrls: ['./multi-edit.component.scss'],
+    standalone: false
 })
 export class MultiEditComponent implements OnInit, OnChanges, OnDestroy {
 

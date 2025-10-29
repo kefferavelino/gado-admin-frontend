@@ -9,9 +9,10 @@ import { MarketInfoData, CattleInfoChartData } from '../../core/models/cattle-in
 import { chartTypes } from '../../core/config/dashboard-items'
 
 @Component({
-  selector: 'gadm-market-info',
-  templateUrl: './market-info.component.html',
-  styleUrls: ['./market-info.component.scss']
+    selector: 'gadm-market-info',
+    templateUrl: './market-info.component.html',
+    styleUrls: ['./market-info.component.scss'],
+    standalone: false
 })
 export class MarketInfoComponent implements OnInit {
 

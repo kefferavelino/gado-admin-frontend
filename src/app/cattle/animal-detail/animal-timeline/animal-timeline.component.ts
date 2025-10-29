@@ -13,9 +13,10 @@ import { CattleService } from '../../cattle.service'
 import { GlobalService } from 'src/app/core/services/global.service';
 
 @Component({
-  selector: 'gadm-animal-timeline',
-  templateUrl: './animal-timeline.component.html',
-  styleUrls: ['./animal-timeline.component.scss']
+    selector: 'gadm-animal-timeline',
+    templateUrl: './animal-timeline.component.html',
+    styleUrls: ['./animal-timeline.component.scss'],
+    standalone: false
 })
 export class AnimalTimelineComponent implements OnInit, OnChanges, OnDestroy {
 

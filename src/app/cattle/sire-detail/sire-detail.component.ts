@@ -4,9 +4,10 @@ import { AnimalDetailComponent } from 'src/app/cattle/animal-detail/animal-detai
 
 
 @Component({
-  selector: 'gadm-sire-detail',
-  templateUrl: './sire-detail.component.html',
-  styleUrls: ['./sire-detail.component.scss']
+    selector: 'gadm-sire-detail',
+    templateUrl: './sire-detail.component.html',
+    styleUrls: ['./sire-detail.component.scss'],
+    standalone: false
 })
 export class SireDetailComponent extends AnimalDetailComponent {
 

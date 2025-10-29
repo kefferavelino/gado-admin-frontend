@@ -11,9 +11,10 @@ import { Animal } from 'src/app/core/models/animal.model'
 import * as dayjs from 'dayjs';
 
 @Component({
-  selector: 'gadm-death-detail',
-  templateUrl: './death-detail.component.html',
-  styleUrls: ['./death-detail.component.scss']
+    selector: 'gadm-death-detail',
+    templateUrl: './death-detail.component.html',
+    styleUrls: ['./death-detail.component.scss'],
+    standalone: false
 })
 export class DeathDetailComponent extends EventDetailComponent {
 

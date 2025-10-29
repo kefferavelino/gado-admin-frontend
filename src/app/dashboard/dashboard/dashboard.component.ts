@@ -5,9 +5,10 @@ import { DashboardService } from '../dashboard.service'
 import { CattleInfoData, MarketInfoData } from '../../core/models/cattle-info.model'
 
 @Component({
-  selector: 'gadm-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+    selector: 'gadm-dashboard',
+    templateUrl: './dashboard.component.html',
+    styleUrls: ['./dashboard.component.scss'],
+    standalone: false
 })
 export class DashboardComponent implements OnInit, OnChanges {
 

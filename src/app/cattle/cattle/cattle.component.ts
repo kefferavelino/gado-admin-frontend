@@ -18,9 +18,10 @@ import { columns, toolbarButtons, listParams } from '../../core/config/lists-con
 
 
 @Component({
-  selector: 'gadm-cattle',
-  templateUrl: './cattle.component.html',
-  styleUrls: ['./cattle.component.scss']
+    selector: 'gadm-cattle',
+    templateUrl: './cattle.component.html',
+    styleUrls: ['./cattle.component.scss'],
+    standalone: false
 })
 export class CattleComponent implements OnInit, OnDestroy {
 

@@ -5,9 +5,10 @@ import { MountDetailComponent } from '../../mount-detail/mount-detail.component'
 
 
 @Component({
-  selector: 'gadm-mount-detail-inline',
-  templateUrl: './mount-detail-inline.component.html',
-  styleUrls: ['./mount-detail-inline.component.scss']
+    selector: 'gadm-mount-detail-inline',
+    templateUrl: './mount-detail-inline.component.html',
+    styleUrls: ['./mount-detail-inline.component.scss'],
+    standalone: false
 })
 export class MountDetailInlineComponent extends MountDetailComponent {
 

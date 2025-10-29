@@ -1,9 +1,10 @@
 import { Component, OnChanges, Input } from '@angular/core';
 
 @Component({
-  selector: 'gadm-slideshow',
-  templateUrl: './slideshow.component.html',
-  styleUrls: ['./slideshow.component.scss']
+    selector: 'gadm-slideshow',
+    templateUrl: './slideshow.component.html',
+    styleUrls: ['./slideshow.component.scss'],
+    standalone: false
 })
 export class SlideshowComponent implements OnChanges {
 

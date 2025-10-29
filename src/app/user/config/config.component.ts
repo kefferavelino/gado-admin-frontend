@@ -4,9 +4,10 @@ import { Router } from '@angular/router'
 import { UserService } from '../../core/services/user.service'
 
 @Component({
-  selector: 'gadm-config',
-  templateUrl: './config.component.html',
-  styleUrls: ['./config.component.scss']
+    selector: 'gadm-config',
+    templateUrl: './config.component.html',
+    styleUrls: ['./config.component.scss'],
+    standalone: false
 })
 export class ConfigComponent implements OnInit {
 

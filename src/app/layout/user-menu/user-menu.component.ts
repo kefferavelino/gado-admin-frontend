@@ -8,9 +8,10 @@ import { UserService } from '../../core/services/user.service'
 import { User } from 'src/app/core/models/user.model'
 
 @Component({
-  selector: 'gadm-user-menu',
-  templateUrl: './user-menu.component.html',
-  styleUrls: ['./user-menu.component.scss']
+    selector: 'gadm-user-menu',
+    templateUrl: './user-menu.component.html',
+    styleUrls: ['./user-menu.component.scss'],
+    standalone: false
 })
 export class UserMenuComponent implements OnInit {
 

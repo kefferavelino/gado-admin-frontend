@@ -11,14 +11,15 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { PaginatorService } from '../../core/services/paginator.service'
 
 @Component({
-  selector: 'gadm-featured-table',
-  templateUrl: './featured-table.component.html',
-  styleUrls: ['./featured-table.component.scss'],
-  providers: [
-    DatePipe,
-    CurrencyPipe,
-    DecimalPipe
-  ],
+    selector: 'gadm-featured-table',
+    templateUrl: './featured-table.component.html',
+    styleUrls: ['./featured-table.component.scss'],
+    providers: [
+        DatePipe,
+        CurrencyPipe,
+        DecimalPipe
+    ],
+    standalone: false
 })
 export class FeaturedTableComponent implements OnInit, OnDestroy {
 

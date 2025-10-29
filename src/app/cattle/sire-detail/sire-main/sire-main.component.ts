@@ -11,9 +11,10 @@ import { GlobalService } from 'src/app/core/services/global.service';
 import { FbImage } from 'src/app/core/services/fb-storage.service'
 
 @Component({
-  selector: 'gadm-sire-main',
-  templateUrl: './sire-main.component.html',
-  styleUrls: ['./sire-main.component.scss']
+    selector: 'gadm-sire-main',
+    templateUrl: './sire-main.component.html',
+    styleUrls: ['./sire-main.component.scss'],
+    standalone: false
 })
 export class SireMainComponent implements OnInit, OnChanges, OnDestroy {
 

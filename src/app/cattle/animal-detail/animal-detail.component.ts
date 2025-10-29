@@ -13,9 +13,10 @@ import { MessagingService } from 'src/app/core/services/messaging.service'
 import { omitBy, isNil } from 'lodash'
 
 @Component({
-  selector: 'gadm-animal-detail',
-  templateUrl: './animal-detail.component.html',
-  styleUrls: ['./animal-detail.component.scss']
+    selector: 'gadm-animal-detail',
+    templateUrl: './animal-detail.component.html',
+    styleUrls: ['./animal-detail.component.scss'],
+    standalone: false
 })
 export class AnimalDetailComponent implements OnInit, OnDestroy {
 

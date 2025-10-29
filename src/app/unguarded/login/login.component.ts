@@ -5,9 +5,10 @@ import { AuthService } from '../../core/auth.service'
 import { VERSION } from 'src/environments/version';
 
 @Component({
-  selector: 'gadm-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+    selector: 'gadm-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss'],
+    standalone: false
 })
 export class LoginComponent implements OnInit {
 

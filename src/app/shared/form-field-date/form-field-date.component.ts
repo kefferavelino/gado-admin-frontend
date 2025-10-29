@@ -5,15 +5,17 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR  } from '@angular/forms';
 import * as dayjs from 'dayjs';
 
 @Component({
-  selector: 'gadm-form-field-date',
-  templateUrl: './form-field-date.component.html',
-  styleUrls: ['./form-field-date.component.scss'],
-  providers: [
-  {
-    provide: NG_VALUE_ACCESSOR,
-    useExisting: forwardRef(() => FormFieldDateComponent),
-    multi: true
-  }],
+    selector: 'gadm-form-field-date',
+    templateUrl: './form-field-date.component.html',
+    styleUrls: ['./form-field-date.component.scss'],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => FormFieldDateComponent),
+            multi: true
+        }
+    ],
+    standalone: false
 })
 export class FormFieldDateComponent implements ControlValueAccessor, OnInit {
 

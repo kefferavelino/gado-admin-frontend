@@ -6,9 +6,10 @@ import { ToolbarHelpers } from '../../core/services/toolbar.helpers';
 
 
 @Component({
-  selector: 'gadm-user-nav',
-  templateUrl: './user-nav.component.html',
-  styleUrls: ['./user-nav.component.scss']
+    selector: 'gadm-user-nav',
+    templateUrl: './user-nav.component.html',
+    styleUrls: ['./user-nav.component.scss'],
+    standalone: false
 })
 export class UserNavComponent implements OnInit {
 

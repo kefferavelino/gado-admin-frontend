@@ -11,9 +11,10 @@ import { Pedigree } from 'src/app/shared/pedigree-chart/pedigree-chart.component
 
 
 @Component({
-  selector: 'gadm-animal-pedigree',
-  templateUrl: './animal-pedigree.component.html',
-  styleUrls: ['./animal-pedigree.component.scss']
+    selector: 'gadm-animal-pedigree',
+    templateUrl: './animal-pedigree.component.html',
+    styleUrls: ['./animal-pedigree.component.scss'],
+    standalone: false
 })
 
 export class AnimalPedigreeComponent implements OnInit, OnChanges, OnDestroy {

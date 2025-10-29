@@ -10,9 +10,10 @@ export interface Pedigree {
 }
 
 @Component({
-  selector: 'gadm-pedigree-chart',
-  templateUrl: './pedigree-chart.component.html',
-  styleUrls: ['./pedigree-chart.component.scss']
+    selector: 'gadm-pedigree-chart',
+    templateUrl: './pedigree-chart.component.html',
+    styleUrls: ['./pedigree-chart.component.scss'],
+    standalone: false
 })
 export class PedigreeChartComponent implements OnInit {
 

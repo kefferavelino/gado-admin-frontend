@@ -5,9 +5,10 @@ import { GlobalService } from 'src/app/core/services/global.service';
 
 
 @Component({
-  selector: 'gadm-animal-basics',
-  templateUrl: './animal-basics.component.html',
-  styleUrls: ['./animal-basics.component.scss']
+    selector: 'gadm-animal-basics',
+    templateUrl: './animal-basics.component.html',
+    styleUrls: ['./animal-basics.component.scss'],
+    standalone: false
 })
 export class AnimalBasicsComponent implements OnInit {
 

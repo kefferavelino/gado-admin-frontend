@@ -9,9 +9,10 @@ import { Calving } from 'src/app/core/models/events.model'
 import * as dayjs from 'dayjs';
 
 @Component({
-  selector: 'gadm-mount-detail',
-  templateUrl: './mount-detail.component.html',
-  styleUrls: ['./mount-detail.component.scss']
+    selector: 'gadm-mount-detail',
+    templateUrl: './mount-detail.component.html',
+    styleUrls: ['./mount-detail.component.scss'],
+    standalone: false
 })
 
 export class MountDetailComponent extends EventDetailComponent{

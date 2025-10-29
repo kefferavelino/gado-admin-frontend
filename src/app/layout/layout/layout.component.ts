@@ -17,9 +17,10 @@ import { Farm } from 'src/app/core/models/farm.model'
 import { VAPID_PUBLIC_KEY } from 'src/environments/environment'
 
 @Component({
-  selector: 'gadm-layout',
-  templateUrl: './layout.component.html',
-  styleUrls: ['./layout.component.scss']
+    selector: 'gadm-layout',
+    templateUrl: './layout.component.html',
+    styleUrls: ['./layout.component.scss'],
+    standalone: false
 })
 export class LayoutComponent implements OnInit {
 

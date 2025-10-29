@@ -6,9 +6,10 @@ import { Observable, Subscription } from 'rxjs'
 import { CattleInfoChartData } from  '../../core/models/cattle-info.model';
 
 @Component({
-  selector: 'gadm-chart-card',
-  templateUrl: './chart-card.component.html',
-  styleUrls: ['./chart-card.component.scss']
+    selector: 'gadm-chart-card',
+    templateUrl: './chart-card.component.html',
+    styleUrls: ['./chart-card.component.scss'],
+    standalone: false
 })
 export class ChartCardComponent implements OnInit, OnDestroy {
 
