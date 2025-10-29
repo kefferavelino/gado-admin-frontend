@@ -2,8 +2,7 @@ import { Component, EventEmitter, OnInit, OnChanges, Input, Output, ViewChild } 
 
 import { ModalComponent } from 'src/app/shared/modal/modal.component'
 
-import { ImageTransform, Dimensions } from 'ngx-image-cropper/lib/interfaces'
-import { ImageCroppedEvent } from 'ngx-image-cropper';
+import { ImageTransform, Dimensions, ImageCroppedEvent } from 'ngx-image-cropper';
 
 
 @Component({
