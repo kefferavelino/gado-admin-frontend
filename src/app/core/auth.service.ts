@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router'
 
-import { Auth, signInWithEmailAndPassword, signOut, authState } from '@angular/fire/auth';
+import { Auth, signInWithEmailAndPassword, signOut, authState, createUserWithEmailAndPassword } from '@angular/fire/auth';
+import { updateProfile } from 'firebase/auth';
 
 import { Observable } from 'rxjs';
 import { switchMap,  } from 'rxjs/operators';
@@ -13,6 +14,7 @@ import { User } from 'firebase/auth';
 
 import { API_URI } from 'src/environments/environment'
 import { HttpClient } from '@angular/common/http';
+import { FarmService } from 'src/app/core/services/farm.service';
 
 @Injectable({
   providedIn: 'root'
@@ -27,6 +29,7 @@ export class AuthService {
     private message: MessagingService,
     private userService: UserService,
     private http: HttpClient,
+    private farmService: FarmService,
   ) {
       this.user = authState(this.afAuth)
     }
@@ -43,6 +46,44 @@ export class AuthService {
       console.log('Something went wrong:',err.message);
       this.message.error(`Erro: ${err.message}`,'Não deu certo')
     });
+  }
+
+  async register(email: string, password: string, displayName?: string, propertyName?: string, propertyBrand?: string) {
+    console.log
+    try {
+      const cred = await createUserWithEmailAndPassword(this.afAuth, email, password);
+      if (displayName) {
+        try {
+          await updateProfile(cred.user, { displayName });
+        } catch (e) {
+          console.warn('Could not set displayName on profile:', e);
+        }
+      }
+      // Create initial property (farm), then user document with property link
+      let propertyUid: string | undefined = undefined;
+      if (propertyName) {
+        try {
+          propertyUid = await this.farmService.createFarm({ name: propertyName, brand: propertyBrand || '', owner: cred.user.uid });
+        } catch (e) {
+          console.warn('Could not create initial property:', e);
+        }
+      }
+      try {
+        await this.userService.createUser(cred.user.uid, {
+          uid: cred.user.uid,
+          email: cred.user.email,
+          displayName: displayName || cred.user.displayName || '',
+          properties: propertyUid ? [propertyUid] : []
+        });
+      } catch (e) {
+        console.warn('Could not create initial user document:', e);
+      }
+      this.notifyLogin(cred.user.uid);
+      this.router.navigate(['/']);
+    } catch (err: any) {
+      console.log('Something went wrong:', err?.message);
+      this.message.error(`Erro: ${err?.message}`, 'Não deu certo');
+    }
   }
 
   logout(){

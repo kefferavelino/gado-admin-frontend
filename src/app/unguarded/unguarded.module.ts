@@ -4,6 +4,7 @@ import { RoutingModule } from 'src/app/routing/routing.module';
 import { ReactiveFormsModule } from '@angular/forms'
 
 import { LoginComponent } from './login/login.component';
+import { SignupComponent } from './signup/signup.component';
 import { LandingPageComponent } from './landing-page/landing-page.component';
 
 
@@ -16,6 +17,7 @@ import { LandingPageComponent } from './landing-page/landing-page.component';
   ],
   declarations: [
     LoginComponent,
+    SignupComponent,
     LandingPageComponent
   ]
 })

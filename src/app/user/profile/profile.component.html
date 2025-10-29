@@ -10,7 +10,7 @@ noDelBtn="true"
     class="profile__picture--img"
     [aspectRatio]="1/1"
     [roundCropper]="true"
-    [images]="[(this.user$|async)?.photoURL] || ['assets/img/User.png']"
+    [images]="(this.user$ | async)?.photoURL ? [(this.user$ | async)!.photoURL] : ['assets/img/User.png']"
     (deleteImage)="deleteImage($event)"
     (uploadImage)="uploadImage($event)"
     >

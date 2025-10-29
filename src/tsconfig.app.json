@@ -7,6 +7,7 @@
   "angularCompilerOptions": {
     "disableTypeScriptVersionCheck": true,
     "allowEmptyCodegenFiles": true,
+    "standalone": false
   },
   "files": [
     "main.ts",

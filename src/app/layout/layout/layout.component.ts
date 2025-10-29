@@ -15,7 +15,6 @@ import { User } from 'src/app/core/models/user.model'
 import { Farm } from 'src/app/core/models/farm.model'
 
 import { VAPID_PUBLIC_KEY } from 'src/environments/environment'
-import { ConfigurableFocusTrap } from '@angular/cdk/a11y';
 
 @Component({
   selector: 'gadm-layout',

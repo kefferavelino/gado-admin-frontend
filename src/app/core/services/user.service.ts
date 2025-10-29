@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc } from '@angular/fire/firestore/lite'
+import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc, setDoc } from '@angular/fire/firestore'
 
 import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';
@@ -26,6 +26,11 @@ export class UserService {
 
   setUser(user: User) {
     this._user.next(user)
+  }
+
+  async createUser(uid: string, user: Partial<User>): Promise<void> {
+    await setDoc(doc(this.afs, `users/${uid}`), user);
+    console.log('User created with UID:', user);
   }
 
   get user(): User {

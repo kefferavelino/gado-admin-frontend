@@ -1,0 +1,55 @@
+<div class="login__container">
+  <div class="login__background"></div>
+
+  <div class="login__form-bg">
+    <div class="login__logo">
+      <svg class="login__logo-img">
+        <use xlink:href="/assets/svg/symbol-defs.svg#icon-logo"></use>
+      </svg>
+      <span class="login__logo-text"><b>Gado</b>Admin</span>
+    </div>
+
+  <form class="form login__form" [formGroup]="signupForm" (ngSubmit)="register()" novalidate>
+      <div class="form__group">
+        <input type="text" class="form__input" placeholder="Nome" id="name" formControlName="name" />
+        <label for="name" class="form__label">Nome</label>
+      </div>
+
+      <div class="form__group">
+        <input type="email" class="form__input" placeholder="Email" id="email" formControlName="email" />
+        <label for="email" class="form__label">Email</label>
+      </div>
+
+      <div class="form__group">
+        <input type="password" class="form__input" placeholder="Senha" id="password" formControlName="password" />
+        <label for="password" class="form__label">Senha</label>
+      </div>
+
+      <div class="form__group">
+        <input type="password" class="form__input" placeholder="Confirmar Senha" id="confirmPassword" formControlName="confirmPassword" />
+        <label for="confirmPassword" class="form__label">Confirmar Senha</label>
+      </div>
+      <div class="form__group" *ngIf="signupForm.touched && signupForm.hasError('passwordsMismatch')" style="color:#c0392b; font-size:1.2rem;">
+        As senhas não conferem.
+      </div>
+
+      <div class="form__group">
+        <input type="text" class="form__input" placeholder="Nome da Propriedade" id="propertyName" formControlName="propertyName" />
+        <label for="propertyName" class="form__label">Nome da Propriedade</label>
+      </div>
+
+      <div class="form__group">
+        <input type="text" class="form__input" placeholder="Marca" id="propertyBrand" formControlName="propertyBrand" />
+        <label for="propertyBrand" class="form__label">Marca</label>
+      </div>
+
+      <div class="form__group">
+        <button class="btn login__btn" type="submit" [disabled]="signupForm.invalid">Criar conta</button>
+      </div>
+
+      <div class="form__group" style="text-align:center">
+        <a routerLink="/login">Já tem conta? Entrar</a>
+      </div>
+    </form>
+  </div>
+</div>

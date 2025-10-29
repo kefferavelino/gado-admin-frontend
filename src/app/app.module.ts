@@ -3,10 +3,10 @@ import { HammerModule  } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms'
 import { HttpClientModule } from "@angular/common/http";
-
+import { RouterModule } from '@angular/router';
 
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app'
-import { provideFirestore, getFirestore } from '@angular/fire/firestore/lite'
+import { provideFirestore, getFirestore } from '@angular/fire/firestore'
 import { provideStorage, getStorage } from '@angular/fire/storage'
 import { provideAuth, getAuth } from '@angular/fire/auth'
 
@@ -55,6 +55,7 @@ registerLocaleData(localePt, 'pt');
     HammerModule,
     ReactiveFormsModule,
     HttpClientModule,
+    RouterModule,
     CoreModule,
     // PerfectScrollbarModule,
     UnguardedModule,
@@ -65,13 +66,6 @@ registerLocaleData(localePt, 'pt');
     DashboardModule,
     EventModule,
     TransactionsModule,
-    provideFirebaseApp(() => initializeApp(environment.firebase)),
-    provideFirestore(() => {
-        const firestore = getFirestore();
-        return firestore;
-    }),
-    provideStorage(() => getStorage()),
-    provideAuth(() => getAuth()),
     ToastrModule.forRoot(), // ToastrModule added
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })
   ],
@@ -83,7 +77,14 @@ registerLocaleData(localePt, 'pt');
     //   provide: PERFECT_SCROLLBAR_CONFIG,
     //   useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG
     // },
-    httpInterceptorProviders
+    httpInterceptorProviders,
+    provideFirebaseApp(() => initializeApp(environment.firebase)),
+    provideFirestore(() => {
+        const firestore = getFirestore();
+        return firestore;
+    }),
+    provideStorage(() => getStorage()),
+    provideAuth(() => getAuth())
   ],
   bootstrap: [AppComponent]
 })

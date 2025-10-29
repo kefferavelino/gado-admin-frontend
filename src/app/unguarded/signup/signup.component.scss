@@ -1,0 +1,47 @@
+@import 'variables';
+@import 'mixins';
+
+// Reuse login styles to maintain consistent design
+@import '../login/login.component.scss';
+
+// Overrides for signup: keep panel fixed and make inner content scrollable
+:host {
+	.login__container {
+		height: 100vh; // restore full-viewport panel behavior
+		min-height: auto;
+	}
+
+	.login__form-bg {
+		// Keep the panel fixed in place and scroll the inner content
+		position: absolute;
+		top: 20%;
+		right: 10%;
+		height: 70vh;
+		max-height: 48rem;
+		min-height: 40rem;
+		width: 40vw;
+		min-width: 40rem;
+		overflow: auto;
+		padding-top: 2rem;
+		padding-bottom: 2rem;
+	}
+
+	.login__form {
+		// Remove absolute centering used on login to prevent overflow with many fields
+		position: static;
+		transform: none;
+		margin: 0 auto;
+		width: 90%;
+	}
+
+	.login__logo {
+		margin-bottom: 2rem; // slightly tighter spacing
+	}
+
+		// Restore background behavior (not fixed)
+		.login__background {
+			position: static;
+			height: 100%;
+			width: 100%;
+		}
+}

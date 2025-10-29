@@ -33,6 +33,7 @@ export class DashboardService {
     info.value = this.getCommodityPrice(info.dataSource).pipe(map(res => res.price))
     info.trend = this.getCommodityPrice(info.dataSource).pipe(map(res => res.trend))
     info.color = this.colors[i%5]
+    console.log('info', info)
     return info
   })
 

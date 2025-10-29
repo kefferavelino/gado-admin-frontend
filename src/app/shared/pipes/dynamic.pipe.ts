@@ -13,7 +13,7 @@ export class DynamicPipe implements PipeTransform {
           return value;
       }
       else {
-          let pipe = this.injector.get(pipeToken);
+          let pipe = this.injector.get(pipeToken) as PipeTransform;
           return pipe.transform(value, ...pipeArgs);
       }
   }

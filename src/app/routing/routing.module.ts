@@ -5,6 +5,7 @@ import { LayoutComponent } from 'src/app/layout/layout/layout.component'
 import { LandingPageComponent } from 'src/app/unguarded/landing-page/landing-page.component'
 
 import { LoginComponent } from 'src/app/unguarded/login/login.component'
+import { SignupComponent } from 'src/app/unguarded/signup/signup.component'
 
 import { canActivate, redirectUnauthorizedTo, redirectLoggedInTo } from '@angular/fire/auth-guard';
 
@@ -33,7 +34,8 @@ const routes: Routes = [
     ...canActivate(redirectLoggedInToDefault),
     children: [
       {path:'', redirectTo: 'login', pathMatch: 'full'},
-      {path:'login', component: LoginComponent}
+      {path:'login', component: LoginComponent},
+      {path:'signup', component: SignupComponent}
     ]
   }
 ];

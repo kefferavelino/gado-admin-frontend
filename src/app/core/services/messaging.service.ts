@@ -35,7 +35,7 @@ export class MessagingService {
   }
 
   warn(msg: string, msgTitle: string){
-    this.toastr.success(msg, msgTitle, {
+    this.toastr.warning(msg, msgTitle, {
       timeOut: 3000,
     });
   }

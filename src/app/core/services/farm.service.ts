@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Firestore, doc, updateDoc, docData } from '@angular/fire/firestore/lite'
+import { Firestore, doc, updateDoc, docData, addDoc, collection } from '@angular/fire/firestore'
 
 import { Observable, BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -68,5 +68,16 @@ export class FarmService {
 
   updateFarm(farm: Farm): Promise<void>{
     return updateDoc(doc(this.afs, `properties/${farm.uid}`), {farm})
+  }
+
+  async createFarm(data: { name: string; brand?: string; owner?: string }): Promise<string> {
+    const colRef = collection(this.afs, 'properties');
+    const docRef = await addDoc(colRef, {
+      name: data.name,
+      brand: data.brand || '',
+      owner: data.owner || null,
+      createdAt: Date.now()
+    });
+    return docRef.id;
   }
 }

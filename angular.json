@@ -10,7 +10,8 @@
       "prefix": "gadm",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss"
+          "style": "scss",
+          "standalone": false
         }
       },
       "architect": {
