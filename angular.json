@@ -104,6 +104,14 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "src/tsconfig.spec.json",
             "karmaConfig": "src/karma.conf.js",
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src/sass/abstracts",
+                "src/sass/base",
+                "src/sass/components",
+                "src/sass/layout"
+              ]
+            },
             "styles": [
               "src/styles.scss"
             ],
