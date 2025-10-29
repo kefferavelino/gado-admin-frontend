@@ -1,7 +1,8 @@
-import { Injectable, Injector, runInInjectionContext } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Firestore, doc, updateDoc, docData, addDoc, collection, getDoc } from '@angular/fire/firestore'
+import { serverTimestamp } from 'firebase/firestore';
 
-import { Observable, BehaviorSubject, from } from 'rxjs';
+import { Observable, BehaviorSubject } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
 import { Farm } from '../models/farm.model'
@@ -12,18 +13,18 @@ import { Farm } from '../models/farm.model'
 })
 export class FarmService {
 
-  private _farms = new BehaviorSubject(undefined)
-  private _activeFarm = new BehaviorSubject(undefined)
-  private _visibleFarms = new BehaviorSubject(undefined)
+  private _farms = new BehaviorSubject<Farm[] | null>(null)
+  private _activeFarm = new BehaviorSubject<Farm | null>(null)
+  private _visibleFarms = new BehaviorSubject<string[] | null>(null)
 
-  constructor(private afs: Firestore, private injector: Injector) { }
+  constructor(private afs: Firestore) { }
 
   get activeFarm(): Farm{
-    return this._activeFarm.value
+    return this._activeFarm.value as Farm
   }
 
-  get activeFarm$(): Observable<Farm>{
-    return this._activeFarm
+  get activeFarm$(): Observable<Farm | null>{
+    return this._activeFarm.asObservable()
   }
 
   setActiveFarm(farm: Farm){
@@ -31,11 +32,11 @@ export class FarmService {
   }
 
   get farms(): Farm[]{
-    return this._farms.value
+    return this._farms.value as Farm[]
   }
 
-  get farms$(): Observable<Farm[]>{
-    return this._farms
+  get farms$(): Observable<Farm[] | null>{
+    return this._farms.asObservable()
   }
 
   setFarms(farms: Farm[]){
@@ -43,11 +44,11 @@ export class FarmService {
   }
 
   get visibleFarms(): string[]{
-    return this._visibleFarms.value
+    return this._visibleFarms.value as string[]
   }
 
-  get visibleFarms$(): Observable<string[]>{
-    return this._visibleFarms
+  get visibleFarms$(): Observable<string[] | null>{
+    return this._visibleFarms.asObservable()
   }
 
   setVisibleFarms(visibleFarms: string[]){
@@ -55,30 +56,18 @@ export class FarmService {
   }
 
   initializeFarms(farms: Farm[]){
-    this.setActiveFarm(farms[0])
-    this.setVisibleFarms(farms.map(farm => farm.uid))
     this.setFarms(farms)
+    this.setActiveFarm(farms.length ? farms[0] : null as any)
+    this.setVisibleFarms(farms.map(farm => farm.uid))
   }
 
   getFarmByUid(uid: string): Observable<Farm>{
-    // Ensure AngularFire APIs run inside Angular's injection context
-    const ref = doc(this.afs, `properties/${uid}`);
-    const live$ = runInInjectionContext(this.injector, () => docData(ref));
-    const source$ = live$.pipe(
-      catchError(err => {
-        console.warn('[FarmService.getFarmByUid] Falling back to getDoc for uid', uid, err);
-        return runInInjectionContext(this.injector, () => 
-          from(getDoc(ref)).pipe(map((snap: any) => (snap.data() as any)))
-        );
-      })
-    );
-    return source$.pipe(
+    const ref = doc(this.afs, 'properties', uid);
+    return docData(ref, { idField: 'uid' }).pipe(
       map(curFarm => {
-        const farmData = curFarm as Record<string, any> || {};
-        return <Farm>{uid: uid, ...farmData};
+        const farmData = (curFarm as Record<string, any>) || {};
+        return { uid, ...farmData } as Farm;
       }),
-      // Log errors to identify if this stream is the source of the Query/DocReference mismatch
-      // (the error will still propagate to preserve existing behavior)
       catchError(err => {
         console.error('[FarmService.getFarmByUid] Firestore stream error for uid', uid, err);
         throw err;
@@ -87,17 +76,18 @@ export class FarmService {
   }
 
   updateFarm(farm: Farm): Promise<void>{
-    return runInInjectionContext(this.injector, () => updateDoc(doc(this.afs, `properties/${farm.uid}`), {farm}))
+    const { uid, ...data } = farm as any;
+    return updateDoc(doc(this.afs, 'properties', uid), data)
   }
 
   async createFarm(data: { name: string; brand?: string; owner?: string }): Promise<string> {
     const colRef = collection(this.afs, 'properties');
-    const docRef = await runInInjectionContext(this.injector, () => addDoc(colRef, {
+    const docRef = await addDoc(colRef, {
       name: data.name,
       brand: data.brand || '',
       owner: data.owner || null,
-      createdAt: Date.now()
-    }));
+      createdAt: serverTimestamp()
+    });
     return docRef.id;
   }
 }

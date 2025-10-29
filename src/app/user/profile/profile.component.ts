@@ -22,8 +22,8 @@ import { Farm } from 'src/app/core/models/farm.model'
 export class ProfileComponent implements OnInit, OnDestroy {
 
   user: User
-  user$: Observable<User>
-  activeFarm$: Observable<Farm>
+  user$: Observable<User | null>
+  activeFarm$: Observable<Farm | null>
   profileImagesURL: string[]
   updateSubscription: Subscription
   userSubscription: Subscription
@@ -61,12 +61,12 @@ export class ProfileComponent implements OnInit, OnDestroy {
     this.user = this.userService.user
     this.user$ = this.userService.user$
     this.activeFarm$ = this.farmService.activeFarm$
-    this.userSubscription = this.user$.subscribe(
-      user => this.userForm.setValue(user)
-    )
-    this.farmSubscription = this.activeFarm$.subscribe(
-      farm => this.farmForm.setValue(farm)
-    )
+    this.userSubscription = this.user$.subscribe(user => {
+      if (user) { this.userForm.setValue(user) }
+    })
+    this.farmSubscription = this.activeFarm$.subscribe(farm => {
+      if (farm) { this.farmForm.setValue(farm) }
+    })
   }
 
   ngOnDestroy(){

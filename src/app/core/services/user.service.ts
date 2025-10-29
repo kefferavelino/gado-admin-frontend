@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, Injector, runInInjectionContext } from '@angular/core';
-import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc, setDoc, getDoc } from '@angular/fire/firestore'
+import { Injectable } from '@angular/core';
+import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc, setDoc } from '@angular/fire/firestore'
 
 import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from, of } from 'rxjs';
@@ -14,14 +14,13 @@ import { User } from '../models/user.model'
 })
 export class UserService {
 
-  private _user = new BehaviorSubject(undefined)
+  private _user = new BehaviorSubject<User | null>(null)
 
   userSubscription: Subscription
   snapshotSubscription: Subscription
   urlSubscription: Subscription
 
   constructor(private afs: Firestore,
-    private injector: Injector,
     private storage: Storage,
     private http: HttpClient) { }
 
@@ -30,7 +29,7 @@ export class UserService {
   }
 
   async createUser(uid: string, user: Partial<User>): Promise<void> {
-    await runInInjectionContext(this.injector, () => setDoc(doc(this.afs, `users/${uid}`), user));
+    await setDoc(doc(this.afs, 'users', uid), user);
     console.log('User created with UID:', user);
   }
 
@@ -38,8 +37,8 @@ export class UserService {
     return this._user.value
   }
 
-  get user$(): BehaviorSubject<User> {
-    return this._user
+  get user$(): Observable<User | null> {
+    return this._user.asObservable()
   }
 
   initializeUser(uid: string) {
@@ -49,27 +48,14 @@ export class UserService {
   }
 
   getUserByUid(uid: string): Observable<User> {
-    // Ensure AngularFire APIs run inside Angular's injection context
-    const ref = doc(this.afs, `users/${uid}`);
-    const live$ = runInInjectionContext(this.injector, () => docData(ref));
-    const source$ = live$.pipe(
-      // Fallback: if runtime complains about Query vs DocumentReference, use one-shot getDoc
-      catchError(err => {
-        console.warn('[UserService.getUserByUid] Falling back to getDoc for uid', uid, err);
-        return runInInjectionContext(this.injector, () => 
-          from(getDoc(ref)).pipe(map(snap => (snap.data() as any)))
-        );
-      })
-    );
-    return source$.pipe(
-      mergeMap((curUser: User) => {
-        let updatedUser: User = { uid: uid, ...curUser }
+    const ref = doc(this.afs, 'users', uid);
+    return docData(ref, { idField: 'uid' }).pipe(
+      mergeMap((curUser: any) => {
+        const updatedUser: User = { uid, ...(curUser || {}) } as User;
         return this.getProfilePictureURL(updatedUser).pipe(
-          map(url => { return <User>{ ...updatedUser, photoURL: url } })
+          map(url => ({ ...updatedUser, photoURL: url } as User))
         )
-      })
-      // Help diagnose "Expected Query but got DocumentReference" issues by logging the failure site
-      ,
+      }),
       catchError(err => {
         console.error('[UserService.getUserByUid] Firestore stream error for uid', uid, err);
         throw err;
@@ -79,7 +65,8 @@ export class UserService {
 
   async updateUser(user: User): Promise<User> {
     this.setUser(user)
-    await runInInjectionContext(this.injector, () => updateDoc(doc(this.afs, `users/${user.uid}`), { user }))
+    const { uid, ...data } = user as any;
+    await updateDoc(doc(this.afs, 'users', uid), data)
     return user
   }
 
@@ -88,19 +75,17 @@ export class UserService {
 
     return from(uploadBytes(storageRef, picture)).pipe(
       finalize(() => { }),
-      switchMap(() => runInInjectionContext(this.injector, () => getDownloadURL(storageRef))),
+      switchMap(() => getDownloadURL(storageRef)),
       switchMap((url: string) => from(this.updateUser({ ...user, photoURL: url })))
     )
   }
 
   getProfilePictureURL(user: User): Observable<string> {
     const storageRef = ref(this.storage, `users/${user.uid}/profile.jpg`)
-    return runInInjectionContext(this.injector, () => 
-      from(getDownloadURL(storageRef)).pipe(
-        // If the file does not exist or other errors occur, fall back to empty string
-        // so UI can use its own default image without throwing
-        catchError(_ => of(''))
-      )
+    return from(getDownloadURL(storageRef)).pipe(
+      // If the file does not exist or other errors occur, fall back to empty string
+      // so UI can use its own default image without throwing
+      catchError(_ => of(''))
     )
   }
 
@@ -120,13 +105,13 @@ export class UserService {
 
     const notificationsRef = collection(this.afs, 'notifications')
     const q = query(notificationsRef, where('endpoint', '==', subJson.endpoint))
-    const querySnapshot = await runInInjectionContext(this.injector, () => getDocs(q))
+    const querySnapshot = await getDocs(q)
 
     if (querySnapshot.empty) {
-      const docRef = await runInInjectionContext(this.injector, () => addDoc(notificationsRef, { ...subJson, timestamp, user: curUser.uid }))
+      const docRef = await addDoc(notificationsRef, { ...subJson, timestamp, user: curUser.uid })
     } else {
       querySnapshot.forEach((doc) => {
-        runInInjectionContext(this.injector, () => updateDoc(doc.ref, { ...doc.data(), timestamp, user: curUser.uid }))
+        updateDoc(doc.ref, { ...doc.data(), timestamp, user: curUser.uid })
       })
     }
 
