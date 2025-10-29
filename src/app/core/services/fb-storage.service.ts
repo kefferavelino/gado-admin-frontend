@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { Observable, from, of, combineLatest } from 'rxjs'
 import { map, mergeMap } from 'rxjs/operators'
 
-import { StorageReference, UploadResult, getStorage, ref, uploadBytes, deleteObject, getDownloadURL, listAll} from 'firebase/storage'
+import { StorageReference, UploadResult, ref, uploadBytes, deleteObject, getDownloadURL, listAll } from 'firebase/storage'
+import { Storage } from '@angular/fire/storage';
 
 
 export interface FbImage {
@@ -15,9 +16,7 @@ export interface FbImage {
 })
 export class FbStorageService {
 
-  constructor() { }
-
-  storage = getStorage()
+  constructor(private storage: Storage) { }
 
   getAllFiles(path: string): Observable<any>{
     const storageRef = ref(this.storage, path)
