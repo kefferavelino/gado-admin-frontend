@@ -3,8 +3,8 @@ import { Injectable } from '@angular/core';
 import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc, setDoc } from '@angular/fire/firestore'
 
 import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
-import { Observable, BehaviorSubject, Subscription, from } from 'rxjs';
-import { map, mergeMap, finalize, switchMap } from 'rxjs/operators';
+import { Observable, BehaviorSubject, Subscription, from, of } from 'rxjs';
+import { map, mergeMap, finalize, switchMap, catchError } from 'rxjs/operators';
 import { API_URI } from 'src/environments/environment';
 
 import { User } from '../models/user.model'
@@ -76,7 +76,11 @@ export class UserService {
 
   getProfilePictureURL(user: User): Observable<string> {
     const storageRef = ref(this.storage, `users/${user.uid}/profile.jpg`)
-    return from(getDownloadURL(storageRef))
+    return from(getDownloadURL(storageRef)).pipe(
+      // If the file does not exist or other errors occur, fall back to empty string
+      // so UI can use its own default image without throwing
+      catchError(_ => of(''))
+    )
   }
 
   clearSubscriptions() {

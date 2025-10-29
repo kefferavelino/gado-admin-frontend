@@ -9,42 +9,60 @@
       <span class="login__logo-text"><b>Gado</b>Admin</span>
     </div>
 
-  <form class="form login__form" [formGroup]="signupForm" (ngSubmit)="register()" novalidate>
+  <form class="form login__form" [formGroup]="signupForm" (ngSubmit)="register()" >
       <div class="form__group">
-        <input type="text" class="form__input" placeholder="Nome" id="name" formControlName="name" />
+        <input type="text" class="form__input" placeholder="Nome" id="name" formControlName="name"
+               [class.input--invalid]="signupForm.get('name')?.touched && signupForm.get('name')?.invalid" />
         <label for="name" class="form__label">Nome</label>
+        <div class="form__error" *ngIf="signupForm.get('name')?.touched && signupForm.get('name')?.hasError('required')">Nome é obrigatório.</div>
+        <div class="form__error" *ngIf="signupForm.get('name')?.touched && signupForm.get('name')?.hasError('minlength')">Mínimo de 2 caracteres.</div>
       </div>
 
       <div class="form__group">
-        <input type="email" class="form__input" placeholder="Email" id="email" formControlName="email" />
+        <input type="email" class="form__input" placeholder="Email" id="email" formControlName="email"
+               [class.input--invalid]="signupForm.get('email')?.touched && signupForm.get('email')?.invalid" />
         <label for="email" class="form__label">Email</label>
+        <div class="form__error" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.hasError('required')">Email é obrigatório.</div>
+        <div class="form__error" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.hasError('email')">Email inválido.</div>
       </div>
 
       <div class="form__group">
-        <input type="password" class="form__input" placeholder="Senha" id="password" formControlName="password" />
+        <input type="password" class="form__input" placeholder="Senha" id="password" formControlName="password"
+               [class.input--invalid]="signupForm.get('password')?.touched && signupForm.get('password')?.invalid" />
         <label for="password" class="form__label">Senha</label>
+        <div class="form__error" *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.hasError('required')">Senha é obrigatória.</div>
+        <div class="form__error" *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.hasError('minlength')">Mínimo de 6 caracteres.</div>
       </div>
 
       <div class="form__group">
-        <input type="password" class="form__input" placeholder="Confirmar Senha" id="confirmPassword" formControlName="confirmPassword" />
+        <input type="password" class="form__input" placeholder="Confirmar Senha" id="confirmPassword" formControlName="confirmPassword"
+               [class.input--invalid]="signupForm.get('confirmPassword')?.touched && (signupForm.get('confirmPassword')?.invalid || signupForm.hasError('passwordsMismatch'))" />
         <label for="confirmPassword" class="form__label">Confirmar Senha</label>
+      </div>
+      <div class="form__group" *ngIf="signupForm.get('confirmPassword')?.touched && signupForm.get('confirmPassword')?.hasError('required')" style="color:#c0392b; font-size:1.2rem;">
+        Confirmação de senha é obrigatória.
       </div>
       <div class="form__group" *ngIf="signupForm.touched && signupForm.hasError('passwordsMismatch')" style="color:#c0392b; font-size:1.2rem;">
         As senhas não conferem.
       </div>
 
       <div class="form__group">
-        <input type="text" class="form__input" placeholder="Nome da Propriedade" id="propertyName" formControlName="propertyName" />
+        <input type="text" class="form__input" placeholder="Nome da Propriedade" id="propertyName" formControlName="propertyName"
+               [class.input--invalid]="signupForm.get('propertyName')?.touched && signupForm.get('propertyName')?.invalid" />
         <label for="propertyName" class="form__label">Nome da Propriedade</label>
+        <div class="form__error" *ngIf="signupForm.get('propertyName')?.touched && signupForm.get('propertyName')?.hasError('required')">Nome da propriedade é obrigatório.</div>
+        <div class="form__error" *ngIf="signupForm.get('propertyName')?.touched && signupForm.get('propertyName')?.hasError('minlength')">Mínimo de 2 caracteres.</div>
       </div>
 
       <div class="form__group">
-        <input type="text" class="form__input" placeholder="Marca" id="propertyBrand" formControlName="propertyBrand" />
+        <input type="text" class="form__input" placeholder="Marca" id="propertyBrand" formControlName="propertyBrand"
+               [class.input--invalid]="signupForm.get('propertyBrand')?.touched && signupForm.get('propertyBrand')?.invalid" />
         <label for="propertyBrand" class="form__label">Marca</label>
+        <div class="form__error" *ngIf="signupForm.get('propertyBrand')?.touched && signupForm.get('propertyBrand')?.hasError('required')">Marca é obrigatória.</div>
       </div>
 
       <div class="form__group">
-        <button class="btn login__btn" type="submit" [disabled]="signupForm.invalid">Criar conta</button>
+        <button class="btn login__btn" type="submit">Criar conta</button>
       </div>
 
       <div class="form__group" style="text-align:center">

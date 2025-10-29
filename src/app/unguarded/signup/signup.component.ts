@@ -30,9 +30,9 @@ export class SignupComponent {
   }
 
   public register(): void {
-    console.log('Registering user...', this.signupForm.value);
+    console.log('Registering user...', this.signupForm);
     if (this.signupForm.invalid) {
-      console.log(this.signupForm.errors);
+      console.log('Errors in forms...', this.signupForm.errors);
       this.signupForm.markAllAsTouched();
       return;
     }

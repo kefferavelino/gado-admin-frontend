@@ -21,6 +21,8 @@
 		min-height: 40rem;
 		width: 40vw;
 		min-width: 40rem;
+			z-index: 1;
+			pointer-events: auto;
 		overflow: auto;
 		padding-top: 2rem;
 		padding-bottom: 2rem;
@@ -40,8 +42,20 @@
 
 		// Restore background behavior (not fixed)
 		.login__background {
-			position: static;
+				position: static;
+				z-index: 0;
 			height: 100%;
 			width: 100%;
+		}
+
+		// Simple inline error style and invalid input accent
+		.form__error {
+			color: #c0392b;
+			font-size: 1.2rem;
+			margin-top: .5rem;
+		}
+
+		.input--invalid {
+			border-bottom: 2px solid #c0392b !important;
 		}
 }
