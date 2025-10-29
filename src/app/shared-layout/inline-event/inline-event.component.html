@@ -1,4 +1,12 @@
-<gadm-inline-mount *ngIf="eventType=='mounts'" [eventForm]="eventForm"></gadm-inline-mount>
-<gadm-inline-calving *ngIf="eventType=='calvings'" [eventForm]="eventForm"></gadm-inline-calving>
-<gadm-inline-weaning *ngIf="eventType=='weanings'" [eventForm]="eventForm"></gadm-inline-weaning>
-<gadm-inline-death *ngIf="eventType=='deaths'" [eventForm]="eventForm"></gadm-inline-death>
+@if (eventType=='mounts') {
+  <gadm-inline-mount [eventForm]="eventForm"></gadm-inline-mount>
+}
+@if (eventType=='calvings') {
+  <gadm-inline-calving [eventForm]="eventForm"></gadm-inline-calving>
+}
+@if (eventType=='weanings') {
+  <gadm-inline-weaning [eventForm]="eventForm"></gadm-inline-weaning>
+}
+@if (eventType=='deaths') {
+  <gadm-inline-death [eventForm]="eventForm"></gadm-inline-death>
+}

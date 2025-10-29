@@ -3,8 +3,10 @@
 <div class="dashboard">
   <gadm-market-info [marketInfo]="marketInfo"></gadm-market-info>
 
-  <gadm-box-collapsible class="dashboard__info" *ngFor="let item of dashboardItems" [title]="item.title" [color]="item.color">
-    <gadm-cattle-info [cattleInfo]="item"></gadm-cattle-info>
-  </gadm-box-collapsible>
+  @for (item of dashboardItems; track item) {
+    <gadm-box-collapsible class="dashboard__info" [title]="item.title" [color]="item.color">
+      <gadm-cattle-info [cattleInfo]="item"></gadm-cattle-info>
+    </gadm-box-collapsible>
+  }
 
 </div>

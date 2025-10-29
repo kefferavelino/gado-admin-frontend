@@ -1,54 +1,50 @@
-<gadm-frame-detail
-  *ngIf="curEvent"
-  [header]="'Desmama dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
-  (action)="callFByName($event)"
-  [nav]="nav"
-  >
-
-  <form class="data" [formGroup]="eventForm" *ngIf="eventForm">
-    <div class="data--row first-row">
-      <gadm-form-field-date
-        class="data--date"
-        formControlName="date"
-        placeholder="Data"
-      ></gadm-form-field-date>
-    </div>
-
-    <div class="data--row">
-      <gadm-form-field
-        [readonly]="!isNew"
-        class="data--calf"
-        formControlName="calf"
-        type="autocomplete"
-        placeholder="Bezerro"
-        [suffixBtn]="isNew ? 'plus' : 'file-text'"
-        [suffixFn]="isNew ? newCalf : navToAnimal"
-        [displayFn]="displayFn"
-      ></gadm-form-field>
-
-      <gadm-form-field
-        class="data--dam"
-        formControlName="dam"
-        type="autocomplete"
-        placeholder="Mãe"
-        suffixBtn="file-text"
-        [suffixFn]="navToParent"
-        [options]="filteredDamOptions"
-        [displayFn]="displayFn"
-      ></gadm-form-field>
-    </div>
-
-    <div class="data--row first-row">
-      <gadm-form-field
-        class="data--obs"
-        formControlName="obs"
-        rows="5"
-        type="textarea"
-        placeholder="Observação"
-      ></gadm-form-field>
-    </div>
-
-  </form>
-
-
-</gadm-frame-detail>
+@if (curEvent) {
+  <gadm-frame-detail
+    [header]="'Desmama dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
+    (action)="callFByName($event)"
+    [nav]="nav"
+    >
+    @if (eventForm) {
+      <form class="data" [formGroup]="eventForm">
+        <div class="data--row first-row">
+          <gadm-form-field-date
+            class="data--date"
+            formControlName="date"
+            placeholder="Data"
+          ></gadm-form-field-date>
+        </div>
+        <div class="data--row">
+          <gadm-form-field
+            [readonly]="!isNew"
+            class="data--calf"
+            formControlName="calf"
+            type="autocomplete"
+            placeholder="Bezerro"
+            [suffixBtn]="isNew ? 'plus' : 'file-text'"
+            [suffixFn]="isNew ? newCalf : navToAnimal"
+            [displayFn]="displayFn"
+          ></gadm-form-field>
+          <gadm-form-field
+            class="data--dam"
+            formControlName="dam"
+            type="autocomplete"
+            placeholder="Mãe"
+            suffixBtn="file-text"
+            [suffixFn]="navToParent"
+            [options]="filteredDamOptions"
+            [displayFn]="displayFn"
+          ></gadm-form-field>
+        </div>
+        <div class="data--row first-row">
+          <gadm-form-field
+            class="data--obs"
+            formControlName="obs"
+            rows="5"
+            type="textarea"
+            placeholder="Observação"
+          ></gadm-form-field>
+        </div>
+      </form>
+    }
+  </gadm-frame-detail>
+}

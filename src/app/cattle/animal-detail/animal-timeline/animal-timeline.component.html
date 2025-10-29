@@ -1,30 +1,31 @@
 <!-- <pre>
 {{this.timeline}}
 </pre> -->
-<gadm-loading-screen *ngIf="!timeline"></gadm-loading-screen>
+@if (!timeline) {
+  <gadm-loading-screen></gadm-loading-screen>
+}
 
-<div class="timeline" *ngIf="timeline">
-
-  <li class="timeline__list" *ngFor="let event of timeline|async">
-
-    <div class="timeline__event" [style.margin-bottom]="5*event.int + 'rem'">
-      <div class="timeline__icon-container">
-
-        <gadm-btn-icon [icon]="event.icon" class="timeline__btn" (click)="navToEvent(event._id, event.path)"></gadm-btn-icon>
-        <!-- <button class="timeline__btn btn btn-rnd" (click)="navToEvent(event._id, event.path)">
-          <svg class="icon timeline__icon" >
-            <use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#icon-' + event.icon"></use>
-          </svg>
-        </button> -->
+@if (timeline) {
+  <div class="timeline">
+    @for (event of timeline|async; track event) {
+      <li class="timeline__list">
+        <div class="timeline__event" [style.margin-bottom]="5*event.int + 'rem'">
+          <div class="timeline__icon-container">
+            <gadm-btn-icon [icon]="event.icon" class="timeline__btn" (click)="navToEvent(event._id, event.path)"></gadm-btn-icon>
+            <!-- <button class="timeline__btn btn btn-rnd" (click)="navToEvent(event._id, event.path)">
+            <svg class="icon timeline__icon" >
+              <use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#icon-' + event.icon"></use>
+            </svg>
+          </button> -->
+        </div>
+        <div class="timeline__date">
+          {{dateFormat(event.date)}}
+        </div>
+        <div class="timeline__type">
+          {{ event.display }}
+        </div>
       </div>
-      <div class="timeline__date">
-        {{dateFormat(event.date)}}
-      </div>
-      <div class="timeline__type">
-        {{ event.display }}
-      </div>
-    </div>
-
-  </li>
-
+    </li>
+  }
 </div>
+}

@@ -14,12 +14,13 @@
 
 <nav class="sidebar__nav">
   <div class="sidebar__nav--container">
-    <gadm-sidemenu-item
-      *ngFor="let menu of sideMenu"
-      class="sidebar__nav--menu"
-      [menu]="menu"
-      (link)="sidenavCheck.click()"
-      #menuComp>
-    </gadm-sidemenu-item>
+    @for (menu of sideMenu; track menu) {
+      <gadm-sidemenu-item
+        class="sidebar__nav--menu"
+        [menu]="menu"
+        (link)="sidenavCheck.click()"
+        #menuComp>
+      </gadm-sidemenu-item>
+    }
   </div>
 </nav>

@@ -1,31 +1,34 @@
 <!-- <pre>
-  {{curAnimal|json}}
+{{curAnimal|json}}
 </pre> -->
 
 <div class="performance">
 
 
-  <table class="performance__table" *ngIf="globalMetrics">
-    <tr>
-      <th></th>
-      <th>Matriz</th>
-      <th>Raça</th>
-      <th>Fazenda</th>
-    </tr>
-
-    <tr *ngFor="let metric of metrics">
-      <td class="performance__title">{{metric.title}}</td>
-      <td class="performance__metric">{{(metric.value | number:'1.0-2') || '-'}}</td>
-      <td class="performance__metric"
-          [class.better]="metric.better && metric.better(metric.value, metric.breed)"
-          [class.worse]="metric.better && !metric.better(metric.value, metric.breed)"
-      >{{(metric.breed | number:'1.0-2') || '-'}}</td>
-      <td class="performance__metric"
-          [class.better]="metric.better && metric.better(metric.value, metric.total)"
-          [class.worse]="metric.better && !metric.better(metric.value, metric.total)"
-      >{{(metric.total | number:'1.0-2') || '-'}}</td>
-    </tr>
-  </table>
+  @if (globalMetrics) {
+    <table class="performance__table">
+      <tr>
+        <th></th>
+        <th>Matriz</th>
+        <th>Raça</th>
+        <th>Fazenda</th>
+      </tr>
+      @for (metric of metrics; track metric) {
+        <tr>
+          <td class="performance__title">{{metric.title}}</td>
+          <td class="performance__metric">{{(metric.value | number:'1.0-2') || '-'}}</td>
+          <td class="performance__metric"
+            [class.better]="metric.better && metric.better(metric.value, metric.breed)"
+            [class.worse]="metric.better && !metric.better(metric.value, metric.breed)"
+          >{{(metric.breed | number:'1.0-2') || '-'}}</td>
+          <td class="performance__metric"
+            [class.better]="metric.better && metric.better(metric.value, metric.total)"
+            [class.worse]="metric.better && !metric.better(metric.value, metric.total)"
+          >{{(metric.total | number:'1.0-2') || '-'}}</td>
+        </tr>
+      }
+    </table>
+  }
 
   <div class="performance__charts">
     <gadm-chart-card

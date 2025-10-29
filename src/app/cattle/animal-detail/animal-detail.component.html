@@ -1,55 +1,57 @@
-<gadm-loading-screen *ngIf="!curAnimal"></gadm-loading-screen>
-<gadm-frame-detail
-  *ngIf="curAnimal"
-  [header]="curAnimal.handlingId + ' (' + curAnimal.breed +')'"
-  (action)="callFByName($event)"
-  [inactive]="!curAnimal.active"
-  [nav]="nav"
-  >
-
-<!-- content -->
-    <mat-tab-group dynamicHeight class="animal__tab-group" mat-align-tabs="start" *ngIf="animalForm">
-
-      <!-- main data tab -->
-      <mat-tab class="animal__tab">
-        <ng-template mat-tab-label class="animal__tab-label">
-          <svg class="animal__tab-icon icon">
-            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-list"></svg:use>
-          </svg>
-          <div class="animal__tab-title">Dados Gerais</div>
-        </ng-template>
-        <gadm-animal-main [(animalForm)]="animalForm" [(curAnimal)]="curAnimal"></gadm-animal-main>
-      </mat-tab>
-
-      <!-- timeline data tab -->
-      <mat-tab class="animal__tab">
-        <ng-template mat-tab-label class="animal__tab-label">
-          <svg class="animal__tab-icon icon">
-            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-linear_scale"></svg:use>
-          </svg>
-          <div class="animal__tab-title">Linha do Tempo</div>
-        </ng-template>
-        <gadm-animal-timeline [curAnimal]="curAnimal" [animalList]="animalList"></gadm-animal-timeline>
-      </mat-tab>
-
-      <mat-tab class="animal__tab">
-        <ng-template mat-tab-label class="animal__tab-label">
-          <svg class="animal__tab-icon icon">
-            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-tree"></svg:use>
-          </svg>
-          <div class="animal__tab-title">Pedigree</div>
-        </ng-template>
-        <gadm-animal-pedigree [curAnimal]="curAnimal" [animalList]="animalList"></gadm-animal-pedigree>
-      </mat-tab>
-
-      <mat-tab class="animal__tab" *ngIf="curAnimal.firstCalving && curAnimal.sex ==='F'">
-        <ng-template mat-tab-label class="animal__tab-label">
-          <svg class="animal__tab-icon icon">
-            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-calf"></svg:use>
-          </svg>
-          <div class="animal__tab-title">Hab. Materna</div>
-        </ng-template>
-        <gadm-animal-dam-performance [curAnimal]="curAnimal"></gadm-animal-dam-performance>
-      </mat-tab>
-    </mat-tab-group>
-</gadm-frame-detail>
+@if (!curAnimal) {
+  <gadm-loading-screen></gadm-loading-screen>
+}
+@if (curAnimal) {
+  <gadm-frame-detail
+    [header]="curAnimal.handlingId + ' (' + curAnimal.breed +')'"
+    (action)="callFByName($event)"
+    [inactive]="!curAnimal.active"
+    [nav]="nav"
+    >
+    <!-- content -->
+    @if (animalForm) {
+      <mat-tab-group dynamicHeight class="animal__tab-group" mat-align-tabs="start">
+        <!-- main data tab -->
+        <mat-tab class="animal__tab">
+          <ng-template mat-tab-label class="animal__tab-label">
+            <svg class="animal__tab-icon icon">
+              <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-list"></svg:use>
+              </svg>
+              <div class="animal__tab-title">Dados Gerais</div>
+            </ng-template>
+            <gadm-animal-main [(animalForm)]="animalForm" [(curAnimal)]="curAnimal"></gadm-animal-main>
+          </mat-tab>
+          <!-- timeline data tab -->
+          <mat-tab class="animal__tab">
+            <ng-template mat-tab-label class="animal__tab-label">
+              <svg class="animal__tab-icon icon">
+                <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-linear_scale"></svg:use>
+                </svg>
+                <div class="animal__tab-title">Linha do Tempo</div>
+              </ng-template>
+              <gadm-animal-timeline [curAnimal]="curAnimal" [animalList]="animalList"></gadm-animal-timeline>
+            </mat-tab>
+            <mat-tab class="animal__tab">
+              <ng-template mat-tab-label class="animal__tab-label">
+                <svg class="animal__tab-icon icon">
+                  <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-tree"></svg:use>
+                  </svg>
+                  <div class="animal__tab-title">Pedigree</div>
+                </ng-template>
+                <gadm-animal-pedigree [curAnimal]="curAnimal" [animalList]="animalList"></gadm-animal-pedigree>
+              </mat-tab>
+              @if (curAnimal.firstCalving && curAnimal.sex ==='F') {
+                <mat-tab class="animal__tab">
+                  <ng-template mat-tab-label class="animal__tab-label">
+                    <svg class="animal__tab-icon icon">
+                      <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-calf"></svg:use>
+                      </svg>
+                      <div class="animal__tab-title">Hab. Materna</div>
+                    </ng-template>
+                    <gadm-animal-dam-performance [curAnimal]="curAnimal"></gadm-animal-dam-performance>
+                  </mat-tab>
+                }
+              </mat-tab-group>
+            }
+          </gadm-frame-detail>
+        }

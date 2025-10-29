@@ -1,29 +1,38 @@
 <div class="cattle-info">
 
-  <div *ngIf="!(cattleInfo.metrics)">Loading...</div>
-  <div class="cattle-info__metrics" *ngIf="(cattleInfo.metrics) as metrics">
-    <gadm-metric-card
-      class="cattle-info__metric"
-      *ngFor="let metric of metrics"
-      [data]="metric"
-      (click)="emitMetric(metric)"
-      [class.active]="metric === activeMetric">
+  @if (!(cattleInfo.metrics)) {
+    <div>Loading...</div>
+  }
+  @if ((cattleInfo.metrics); as metrics) {
+    <div class="cattle-info__metrics">
+      @for (metric of metrics; track metric) {
+        <gadm-metric-card
+          class="cattle-info__metric"
+          [data]="metric"
+          (click)="emitMetric(metric)"
+          [class.active]="metric === activeMetric">
+        </gadm-metric-card>
+      }
+    </div>
+  }
 
-    </gadm-metric-card>
-  </div>
-
-  <div *ngIf="!(cattleInfo.charts)">Loading...</div>
+  @if (!(cattleInfo.charts)) {
+    <div>Loading...</div>
+  }
   <div class="cattle-info__charts-container">
     <h3 class="cattle-info__charts-title">{{activeMetric.title}}</h3>
-    <div class="cattle-info__charts" *ngIf="(cattleInfo.charts) as charts">
-      <gadm-chart-card
-        class="cattle-chart"
-        *ngFor="let chart of charts"
-        [data]="chart"
-        (summaryBy)="emitSummarizeBy($event)"
-        (span)="emitSpan($event)">
-      </gadm-chart-card>
-    </div>
+    @if ((cattleInfo.charts); as charts) {
+      <div class="cattle-info__charts">
+        @for (chart of charts; track chart) {
+          <gadm-chart-card
+            class="cattle-chart"
+            [data]="chart"
+            (summaryBy)="emitSummarizeBy($event)"
+            (span)="emitSpan($event)">
+          </gadm-chart-card>
+        }
+      </div>
+    }
   </div>
 
 </div>

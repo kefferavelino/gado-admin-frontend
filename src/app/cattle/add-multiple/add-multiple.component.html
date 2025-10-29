@@ -1,39 +1,32 @@
-<gadm-frame-detail
-
-  [header]="'Adicionar Estoque Inicial'"
-  (action)="callFByName($event)"
-  [formGroup]="cattleForm"
-  *ngIf="cattleForm"
-  noDelBtn="true"
-  >
-
-  <div class="container" formArrayName="cattle">
-
-    <div class="container__header">
-      <gadm-form-field-date
-        class="container__date"
-        [formControl]="dateForm"
-        placeholder="Data de Início"
-      ></gadm-form-field-date>
-    </div>
-
-
-    <div class="container__list" *ngFor="let animal of cattle.controls; let i=index">
-      <div class="container__line"[formGroupName]="i">
-        <gadm-inline-animal
-          class="container__line--animal"
-          [animalForm]="animal"
-        ></gadm-inline-animal>
-        <gadm-btn-icon class="container__line--del-btn red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
-
+@if (cattleForm) {
+  <gadm-frame-detail
+    [header]="'Adicionar Estoque Inicial'"
+    (action)="callFByName($event)"
+    [formGroup]="cattleForm"
+    noDelBtn="true"
+    >
+    <div class="container" formArrayName="cattle">
+      <div class="container__header">
+        <gadm-form-field-date
+          class="container__date"
+          [formControl]="dateForm"
+          placeholder="Data de Início"
+        ></gadm-form-field-date>
+      </div>
+      @for (animal of cattle.controls; track animal; let i = $index) {
+        <div class="container__list">
+          <div class="container__line"[formGroupName]="i">
+            <gadm-inline-animal
+              class="container__line--animal"
+              [animalForm]="animal"
+            ></gadm-inline-animal>
+            <gadm-btn-icon class="container__line--del-btn red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
+          </div>
+        </div>
+      }
+      <div class="container__footer">
+        <gadm-btn-icon icon="add_circle" class="container__add-btn" (click)="addAnimal()"></gadm-btn-icon>
       </div>
     </div>
-
-    <div class="container__footer">
-      <gadm-btn-icon icon="add_circle" class="container__add-btn" (click)="addAnimal()"></gadm-btn-icon>
-    </div>
-
-
-  </div>
-
-</gadm-frame-detail>
+  </gadm-frame-detail>
+}

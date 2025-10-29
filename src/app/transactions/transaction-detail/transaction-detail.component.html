@@ -1,120 +1,108 @@
-<gadm-frame-detail
-  *ngIf="curTransaction"
-  [header]=" displayType(curTransaction.type) + ' dia: ' + (curTransaction.date|date:'dd/MM/yyyy')"
-  (action)="callFByName($event)"
-  [nav]="nav"
-  >
-
-  <!-- {{(curTransaction.type==='SELL'? 'Venda' : 'Compra')}} dia: {{ curTransaction.date | date : 'dd/MM/yyyy' }} -->
-
+@if (curTransaction) {
+  <gadm-frame-detail
+    [header]=" displayType(curTransaction.type) + ' dia: ' + (curTransaction.date|date:'dd/MM/yyyy')"
+    (action)="callFByName($event)"
+    [nav]="nav"
+    >
+    <!-- {{(curTransaction.type==='SELL'? 'Venda' : 'Compra')}} dia: {{ curTransaction.date | date : 'dd/MM/yyyy' }} -->
     <!-- content -->
-
-    <form class="data" [formGroup]="transactionForm" *ngIf="transactionForm">
-
-      <gadm-form-field-date
-        class="data--date"
-        formControlName="date"
-        placeholder="Data"
-      ></gadm-form-field-date>
-
-      <gadm-form-field
-        class="data--type"
-        formControlName="type"
-        type="select"
-        placeholder="Tipo"
-        [options]="transactionType"
-        optDisplay="display"
-      ></gadm-form-field>
-
-      <gadm-form-field
-        class="data--counterpart"
-        formControlName="counterpart"
-        type="input"
-        placeholder="Contraparte"
-      ></gadm-form-field>
-
-      <gadm-form-field
-        class="data--transaction-value"
-        formControlName="transactionValue"
-        type="input"
-        placeholder="Valor Transação"
-        currency="true"
-
-      ></gadm-form-field>
-
-      <gadm-form-field
-        readonly
-        class="data--total-value"
-        formControlName="total"
-        type="input"
-        placeholder="Valor Total"
-        currency="true"
-
-      ></gadm-form-field>
-
-      <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction?.type==='SELL'" title="Gado Negociado">
-
-        <div  class="data--animal-row" *ngFor="let animal of cattle.controls; let i=index">
-          <div [formGroupName]="i" class="data--animal">
-            <mat-form-field class="data--animal-detail">
-              <input matInput placeholder="Animal" formControlName="animal" [matAutocomplete]="animalAuto">
-              <mat-autocomplete #animalAuto="matAutocomplete" [displayWith]="displayFn">
-                <mat-option *ngFor="let dam of filteredAnimalOption[i] | async" [value]="dam">
-                  {{dam.name}} ({{dam.breed}})
-                </mat-option>
-              </mat-autocomplete>
-
-              <button class="main__btn" mat-button matSuffix mat-icon-button (click)="navToAnimalbyIndex(i)" >
-                <svg class="data--icon icon" matSuffix>
-                  <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-file-text"></svg:use>
-                </svg>
-              </button>
-            </mat-form-field>
-
-            <mat-form-field class="data--animal-value">
-              <input currencyMask matInput placeholder="Valor" formControlName="value">
-            </mat-form-field>
-          </div>
-
-          <div class="data--animal-actions">
-            <gadm-btn-icon class="data--icon-del red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
-          </div>
-
-        </div>
-        <div class="data__footer">
-          <gadm-btn-icon icon="add_circle" class="data__add-btn" (click)="addAnimal()"></gadm-btn-icon>
-        </div>
-      </gadm-box-collapsible>
-
-
-      <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" *ngIf="curTransaction?.type==='BUY'" title="Gado Negociado">
-        <div  class="data--animal-row" *ngFor="let animal of cattle.controls; let i=index">
-          <div [formGroupName]="i" class="data--animal">
-            <gadm-inline-animal
-              class="data--animal-detail"
-              [animalForm]="animal.controls.animal"
-            ></gadm-inline-animal>
-
-            <mat-form-field class="data--animal-value">
-              <input currencyMask matInput placeholder="Valor" formControlName="value">
-            </mat-form-field>
-          </div>
-
-          <div class="data--animal-actions">
-            <gadm-btn-icon class="data--icon-del red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
-          </div>
-        </div>
-        <div class="data__footer">
-          <gadm-btn-icon icon="add_circle" class="data__add-btn" (click)="addAnimal()"></gadm-btn-icon>
-        </div>
-      </gadm-box-collapsible>
-
-
-
-      <mat-form-field class="data--obs first-row">
-        <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
-      </mat-form-field>
-
-    </form>
-
-  </gadm-frame-detail>
+    @if (transactionForm) {
+      <form class="data" [formGroup]="transactionForm">
+        <gadm-form-field-date
+          class="data--date"
+          formControlName="date"
+          placeholder="Data"
+        ></gadm-form-field-date>
+        <gadm-form-field
+          class="data--type"
+          formControlName="type"
+          type="select"
+          placeholder="Tipo"
+          [options]="transactionType"
+          optDisplay="display"
+        ></gadm-form-field>
+        <gadm-form-field
+          class="data--counterpart"
+          formControlName="counterpart"
+          type="input"
+          placeholder="Contraparte"
+        ></gadm-form-field>
+        <gadm-form-field
+          class="data--transaction-value"
+          formControlName="transactionValue"
+          type="input"
+          placeholder="Valor Transação"
+          currency="true"
+        ></gadm-form-field>
+        <gadm-form-field
+          readonly
+          class="data--total-value"
+          formControlName="total"
+          type="input"
+          placeholder="Valor Total"
+          currency="true"
+        ></gadm-form-field>
+        @if (curTransaction?.type==='SELL') {
+          <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" title="Gado Negociado">
+            @for (animal of cattle.controls; track animal; let i = $index) {
+              <div  class="data--animal-row">
+                <div [formGroupName]="i" class="data--animal">
+                  <mat-form-field class="data--animal-detail">
+                    <input matInput placeholder="Animal" formControlName="animal" [matAutocomplete]="animalAuto">
+                    <mat-autocomplete #animalAuto="matAutocomplete" [displayWith]="displayFn">
+                      @for (dam of filteredAnimalOption[i] | async; track dam) {
+                        <mat-option [value]="dam">
+                          {{dam.name}} ({{dam.breed}})
+                        </mat-option>
+                      }
+                    </mat-autocomplete>
+                    <button class="main__btn" mat-button matSuffix mat-icon-button (click)="navToAnimalbyIndex(i)" >
+                      <svg class="data--icon icon" matSuffix>
+                        <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-file-text"></svg:use>
+                        </svg>
+                      </button>
+                    </mat-form-field>
+                    <mat-form-field class="data--animal-value">
+                      <input currencyMask matInput placeholder="Valor" formControlName="value">
+                    </mat-form-field>
+                  </div>
+                  <div class="data--animal-actions">
+                    <gadm-btn-icon class="data--icon-del red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
+                  </div>
+                </div>
+              }
+              <div class="data__footer">
+                <gadm-btn-icon icon="add_circle" class="data__add-btn" (click)="addAnimal()"></gadm-btn-icon>
+              </div>
+            </gadm-box-collapsible>
+          }
+          @if (curTransaction?.type==='BUY') {
+            <gadm-box-collapsible class="data--cattle first-row" formArrayName="cattle" title="Gado Negociado">
+              @for (animal of cattle.controls; track animal; let i = $index) {
+                <div  class="data--animal-row">
+                  <div [formGroupName]="i" class="data--animal">
+                    <gadm-inline-animal
+                      class="data--animal-detail"
+                      [animalForm]="animal.controls.animal"
+                    ></gadm-inline-animal>
+                    <mat-form-field class="data--animal-value">
+                      <input currencyMask matInput placeholder="Valor" formControlName="value">
+                    </mat-form-field>
+                  </div>
+                  <div class="data--animal-actions">
+                    <gadm-btn-icon class="data--icon-del red" icon="close" (click)="delAnimal(i)"></gadm-btn-icon>
+                  </div>
+                </div>
+              }
+              <div class="data__footer">
+                <gadm-btn-icon icon="add_circle" class="data__add-btn" (click)="addAnimal()"></gadm-btn-icon>
+              </div>
+            </gadm-box-collapsible>
+          }
+          <mat-form-field class="data--obs first-row">
+            <textarea matInput placeholder="Observação" formControlName="obs" rows="5"></textarea>
+          </mat-form-field>
+        </form>
+      }
+    </gadm-frame-detail>
+  }

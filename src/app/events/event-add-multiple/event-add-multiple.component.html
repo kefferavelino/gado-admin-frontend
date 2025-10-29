@@ -8,17 +8,18 @@
 
   <div class="container" formArrayName="events">
 
-    <div class="container__list" *ngFor="let event of events.controls; let i=index">
-      <div class="container__line"[formGroupName]="i">
-        <gadm-inline-event
-          class="container__line--animal"
-          [eventForm]="event"
-          [eventType]="curCollection"
-        ></gadm-inline-event>
-        <gadm-btn-icon class="container__line--del-btn red" icon="close" (click)="delEvent(i)"></gadm-btn-icon>
-
+    @for (event of events.controls; track event; let i = $index) {
+      <div class="container__list">
+        <div class="container__line"[formGroupName]="i">
+          <gadm-inline-event
+            class="container__line--animal"
+            [eventForm]="event"
+            [eventType]="curCollection"
+          ></gadm-inline-event>
+          <gadm-btn-icon class="container__line--del-btn red" icon="close" (click)="delEvent(i)"></gadm-btn-icon>
+        </div>
       </div>
-    </div>
+    }
 
     <div class="container__footer">
       <gadm-btn-icon icon="add_circle" class="container__add-btn" (click)="addEvent()"></gadm-btn-icon>

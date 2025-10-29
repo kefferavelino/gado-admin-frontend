@@ -1,55 +1,57 @@
 <gadm-frame-detail
-(action)="callFByName($event)"
-noDelBtn="true"
->
+  (action)="callFByName($event)"
+  noDelBtn="true"
+  >
 
-<div class="profile">
+  <div class="profile">
 
-  <div class="profile__picture">
-    <gadm-featured-image
-    class="profile__picture--img"
-    [aspectRatio]="1/1"
-    [roundCropper]="true"
-    [images]="(this.user$ | async)?.photoURL ? [(this.user$ | async)!.photoURL] : ['assets/img/User.png']"
-    (deleteImage)="deleteImage($event)"
-    (uploadImage)="uploadImage($event)"
-    >
-  </gadm-featured-image>
-</div>
+    <div class="profile__picture">
+      <gadm-featured-image
+        class="profile__picture--img"
+        [aspectRatio]="1/1"
+        [roundCropper]="true"
+        [images]="(this.user$ | async)?.photoURL ? [(this.user$ | async)!.photoURL] : ['assets/img/User.png']"
+        (deleteImage)="deleteImage($event)"
+        (uploadImage)="uploadImage($event)"
+        >
+      </gadm-featured-image>
+    </div>
 
-<div class="profile__info">
-  <form class="profile__data" [formGroup]="userForm" *ngIf="userForm">
-    <gadm-form-field
-    class="profile__data--name"
-    formControlName="displayName"
-    type="input"
-    placeholder="Nome"
-    ></gadm-form-field>
+    <div class="profile__info">
+      @if (userForm) {
+        <form class="profile__data" [formGroup]="userForm">
+          <gadm-form-field
+            class="profile__data--name"
+            formControlName="displayName"
+            type="input"
+            placeholder="Nome"
+          ></gadm-form-field>
+          <gadm-form-field
+            readonly
+            class="profile__data--email"
+            formControlName="email"
+            type="input"
+            placeholder="E-mail"
+          ></gadm-form-field>
+        </form>
+      }
 
-    <gadm-form-field
-    readonly
-    class="profile__data--email"
-    formControlName="email"
-    type="input"
-    placeholder="E-mail"
-    ></gadm-form-field>
-  </form>
-
-  <form class="profile__farm" [formGroup]="farmForm" *ngIf="farmForm">
-    <gadm-form-field
-    class="profile__farm--name"
-    formControlName="name"
-    type="input"
-    placeholder="Nome da Fazenda"
-    ></gadm-form-field>
-
-    <gadm-form-field
-    class="profile__farm--brand"
-    formControlName="brand"
-    type="input"
-    placeholder="Marca"
-    ></gadm-form-field>
-  </form>
-</div>
-</div>
+      @if (farmForm) {
+        <form class="profile__farm" [formGroup]="farmForm">
+          <gadm-form-field
+            class="profile__farm--name"
+            formControlName="name"
+            type="input"
+            placeholder="Nome da Fazenda"
+          ></gadm-form-field>
+          <gadm-form-field
+            class="profile__farm--brand"
+            formControlName="brand"
+            type="input"
+            placeholder="Marca"
+          ></gadm-form-field>
+        </form>
+      }
+    </div>
+  </div>
 </gadm-frame-detail>

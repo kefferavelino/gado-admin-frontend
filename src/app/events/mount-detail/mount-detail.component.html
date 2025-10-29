@@ -1,84 +1,80 @@
-<gadm-frame-detail
-  *ngIf="curEvent"
-  [header]="'Monta dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
-  (action)="callFByName($event)"
-  [nav]="nav"
-  >
-
-  <form class="data" [formGroup]="eventForm" *ngIf="eventForm" >
-    <div class="data--row first-row">
-      <gadm-form-field-date
-        class="data--date"
-        formControlName="date"
-        placeholder="Data"
-      ></gadm-form-field-date>
-
-      <gadm-form-field
-        class="data--type"
-        formControlName="type"
-        type="select"
-        placeholder="Tipo"
-        [options]="mountTypes"
-        optDisplay="display"
-      ></gadm-form-field>
-    </div>
-
-    <div class="data--row">
-      <gadm-form-field
-        class="data--dam"
-        formControlName="dam"
-        type="autocomplete"
-        placeholder="Mãe"
-        suffixBtn="file-text"
-        [suffixFn]="navToParent"
-        [options]="filteredDamOptions"
-        [displayFn]="displayFn"
-      ></gadm-form-field>
-
-      <gadm-form-field
-        class="data--sire"
-        formControlName="sire"
-        type="autocomplete"
-        placeholder="Pai"
-        suffixBtn="file-text"
-        [suffixFn]="navToParent"
-        [options]="filteredSireOptions"
-        [displayFn]="displayFn"
-      ></gadm-form-field>
-    </div>
-
-    <div class="data--row first-row">
-      <gadm-form-field
-        class="data--check"
-        formControlName="confirmed"
-        type="select"
-        placeholder="Resultado Toque"
-        [options]="pregnancyCheck"
-        optDisplay="display"
-      ></gadm-form-field>
-
-      <gadm-form-field
-        *ngIf="eventForm.get('calving').value"
-        readonly
-        class="data--calving"
-        formControlName="calving"
-        type="autocomplete"
-        placeholder="Parto"
-        suffixBtn="file-text"
-        [suffixFn]="navToCalving"
-        [displayFn]="displayCalving"
-      ></gadm-form-field>
-    </div>
-
-    <div class="data--row first-row">
-      <gadm-form-field
-        class="data--obs"
-        formControlName="obs"
-        rows="5"
-        type="textarea"
-        placeholder="Observação"
-      ></gadm-form-field>
-    </div>
-
-  </form>
-</gadm-frame-detail>
+@if (curEvent) {
+  <gadm-frame-detail
+    [header]="'Monta dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
+    (action)="callFByName($event)"
+    [nav]="nav"
+    >
+    @if (eventForm) {
+      <form class="data" [formGroup]="eventForm" >
+        <div class="data--row first-row">
+          <gadm-form-field-date
+            class="data--date"
+            formControlName="date"
+            placeholder="Data"
+          ></gadm-form-field-date>
+          <gadm-form-field
+            class="data--type"
+            formControlName="type"
+            type="select"
+            placeholder="Tipo"
+            [options]="mountTypes"
+            optDisplay="display"
+          ></gadm-form-field>
+        </div>
+        <div class="data--row">
+          <gadm-form-field
+            class="data--dam"
+            formControlName="dam"
+            type="autocomplete"
+            placeholder="Mãe"
+            suffixBtn="file-text"
+            [suffixFn]="navToParent"
+            [options]="filteredDamOptions"
+            [displayFn]="displayFn"
+          ></gadm-form-field>
+          <gadm-form-field
+            class="data--sire"
+            formControlName="sire"
+            type="autocomplete"
+            placeholder="Pai"
+            suffixBtn="file-text"
+            [suffixFn]="navToParent"
+            [options]="filteredSireOptions"
+            [displayFn]="displayFn"
+          ></gadm-form-field>
+        </div>
+        <div class="data--row first-row">
+          <gadm-form-field
+            class="data--check"
+            formControlName="confirmed"
+            type="select"
+            placeholder="Resultado Toque"
+            [options]="pregnancyCheck"
+            optDisplay="display"
+          ></gadm-form-field>
+          @if (eventForm.get('calving').value) {
+            <gadm-form-field
+              readonly
+              class="data--calving"
+              formControlName="calving"
+              type="autocomplete"
+              placeholder="Parto"
+              suffixBtn="file-text"
+              [suffixFn]="navToCalving"
+              [displayFn]="displayCalving"
+            ></gadm-form-field>
+          }
+        </div>
+        <div class="data--row first-row">
+          <gadm-form-field
+            class="data--obs"
+            formControlName="obs"
+            rows="5"
+            type="textarea"
+            placeholder="Observação"
+          ></gadm-form-field>
+        </div>
+      </form>
+    }
+  </gadm-frame-detail>
+}

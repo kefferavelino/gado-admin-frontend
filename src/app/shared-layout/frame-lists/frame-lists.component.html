@@ -6,13 +6,14 @@
     <div class="frame__header">
       <div class="frame__toolbar">
 
-        <gadm-btn-icon
-                *ngFor="let button of buttons"
-                class="frame__toolbar-btn color1"
-                (click)="action.emit(button.action)"
-                [disabled]="!!button.disabled"
-                [icon]="button.icon">
-        </gadm-btn-icon>
+        @for (button of buttons; track button) {
+          <gadm-btn-icon
+            class="frame__toolbar-btn color1"
+            (click)="action.emit(button.action)"
+            [disabled]="!!button.disabled"
+            [icon]="button.icon">
+          </gadm-btn-icon>
+        }
       </div>
     </div>
 

@@ -2,69 +2,64 @@
 
   <div class="main__img-container">
     <!-- <img class="main__img" [src]="defineImg(curAnimal.breed)" > -->
-    <gadm-featured-image
-      *ngIf="animalImagesURL"
-      class="main__img"
-      [images]="animalImagesURL"
-      (deleteImage)="deleteImage($event)"
-      (uploadImage)="uploadImage($event)"
-      >
-    </gadm-featured-image>
+    @if (animalImagesURL) {
+      <gadm-featured-image
+        class="main__img"
+        [images]="animalImagesURL"
+        (deleteImage)="deleteImage($event)"
+        (uploadImage)="uploadImage($event)"
+        >
+      </gadm-featured-image>
+    }
   </div>
 
-  <form class="main__data" [formGroup]="animalForm" *ngIf="curAnimal">
-
-    <gadm-form-field
-      class="main__data--name"
-      formControlName="name"
-      type="input"
-      placeholder="Nome"
-    ></gadm-form-field>
-
-    <gadm-form-field
-      class="main__data--handlingId"
-      formControlName="handlingId"
-      type="input"
-      placeholder="No. Manejo"
-      suffixIcon="price-tag"
-    ></gadm-form-field>
-
-    <gadm-form-field
-      class="main__data--breeder"
-      formControlName="breeder"
-      type="input"
-      placeholder="Criador"
-    ></gadm-form-field>
-
-    <gadm-form-field
-      class="main__data--breed"
-      formControlName="breed"
-      type="select"
-      placeholder="Raça"
-      [options]="breedOptions"
-    ></gadm-form-field>
-
-    <gadm-form-field
-      class="main__data--sex"
-      formControlName="sex"
-      type="select"
-      placeholder="Sexo"
-      [options]="sexOptions"
-    ></gadm-form-field>
-
-    <gadm-form-field-date
-      class="main__data--birth"
-      formControlName="birth"
-      placeholder="Nascimento"
-    ></gadm-form-field-date>
-
-    <gadm-form-field
-      class="main__data--obs"
-      formControlName="obs"
-      rows="10"
-      type="textarea"
-      placeholder="Observação"
-    ></gadm-form-field>
-
-  </form>
+  @if (curAnimal) {
+    <form class="main__data" [formGroup]="animalForm">
+      <gadm-form-field
+        class="main__data--name"
+        formControlName="name"
+        type="input"
+        placeholder="Nome"
+      ></gadm-form-field>
+      <gadm-form-field
+        class="main__data--handlingId"
+        formControlName="handlingId"
+        type="input"
+        placeholder="No. Manejo"
+        suffixIcon="price-tag"
+      ></gadm-form-field>
+      <gadm-form-field
+        class="main__data--breeder"
+        formControlName="breeder"
+        type="input"
+        placeholder="Criador"
+      ></gadm-form-field>
+      <gadm-form-field
+        class="main__data--breed"
+        formControlName="breed"
+        type="select"
+        placeholder="Raça"
+        [options]="breedOptions"
+      ></gadm-form-field>
+      <gadm-form-field
+        class="main__data--sex"
+        formControlName="sex"
+        type="select"
+        placeholder="Sexo"
+        [options]="sexOptions"
+      ></gadm-form-field>
+      <gadm-form-field-date
+        class="main__data--birth"
+        formControlName="birth"
+        placeholder="Nascimento"
+      ></gadm-form-field-date>
+      <gadm-form-field
+        class="main__data--obs"
+        formControlName="obs"
+        rows="10"
+        type="textarea"
+        placeholder="Observação"
+      ></gadm-form-field>
+    </form>
+  }
 </div>

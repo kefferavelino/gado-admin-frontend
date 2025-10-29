@@ -1,19 +1,27 @@
 <!-- <code>
-  <pre *ngIf="pedigree">
-   {{ this.pedigree | json }}
-  </pre>
+<pre *ngIf="pedigree">
+  {{ this.pedigree | json }}
+</pre>
 </code> -->
 
-<div class="pedigree__node" *ngIf="pedigree">
-  <div class="pedigree__node-info">
-    <a class="pedigree__link" (click)="navToAnimal(pedigree)">{{pedigree.name}} ({{pedigree.breed}})</a>
+@if (pedigree) {
+  <div class="pedigree__node">
+    <div class="pedigree__node-info">
+      <a class="pedigree__link" (click)="navToAnimal(pedigree)">{{pedigree.name}} ({{pedigree.breed}})</a>
+    </div>
+    @if (pedigree.sire && pedigree.dam) {
+      <ul class="pedigree__parents">
+        <li class="pedigree__sire" >
+          @if (pedigree.sire) {
+            <gadm-pedigree-chart [pedigree]="pedigree.sire"></gadm-pedigree-chart>
+          }
+        </li>
+        <li class="pedigree__dam" >
+          @if (pedigree.dam) {
+            <gadm-pedigree-chart [pedigree]="pedigree.dam"></gadm-pedigree-chart>
+          }
+        </li>
+      </ul>
+    }
   </div>
-  <ul class="pedigree__parents" *ngIf="pedigree.sire && pedigree.dam">
-    <li class="pedigree__sire" >
-      <gadm-pedigree-chart *ngIf="pedigree.sire" [pedigree]="pedigree.sire"></gadm-pedigree-chart>
-    </li>
-    <li class="pedigree__dam" >
-      <gadm-pedigree-chart *ngIf="pedigree.dam" [pedigree]="pedigree.dam"></gadm-pedigree-chart>
-    </li>
-  </ul>
-</div>
+}

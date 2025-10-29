@@ -1,27 +1,27 @@
-<div class="market-info" *ngIf="marketInfo">
-
-  <gadm-market-card class="market-info__card"
-    *ngFor="let commodity of marketInfo, let i=index"
-    [icon]="'icon-'+ commodity.icon"
-    [title]="commodity.title"
-    [value]="(commodity.value|async) || '0'"
-    [source] = "commodity.source"
-    [trend] = "(commodity.trend|async)"
-    [color] = "commodity.color"
-    (click)="emitMetric(commodity)"
-  >
-  </gadm-market-card>
-
-  <gadm-weather-card class="market-info__card"
-  icon="icon-cloudy"
-  title="-"
-  rainValue="-"
-  tempValue="-"
-  source = "openweather"
-  >
-
-  </gadm-weather-card>
-</div>
+@if (marketInfo) {
+  <div class="market-info">
+    @for (commodity of marketInfo; track commodity; let i = $index) {
+      <gadm-market-card class="market-info__card"
+        [icon]="'icon-'+ commodity.icon"
+        [title]="commodity.title"
+        [value]="(commodity.value|async) || '0'"
+        [source] = "commodity.source"
+        [trend] = "(commodity.trend|async)"
+        [color] = "commodity.color"
+        (click)="emitMetric(commodity)"
+        >
+      </gadm-market-card>
+    }
+    <gadm-weather-card class="market-info__card"
+      icon="icon-cloudy"
+      title="-"
+      rainValue="-"
+      tempValue="-"
+      source = "openweather"
+      >
+    </gadm-weather-card>
+  </div>
+}
 
 <gadm-modal #marketModal title="Histórico" width="60%">
 

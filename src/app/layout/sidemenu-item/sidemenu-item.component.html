@@ -1,26 +1,32 @@
 <div class="sidemenu" [ngClass]="{'secondary': secondaryMenu, 'primary': !secondaryMenu}">
-  <div class="sidemenu__link" *ngIf = "menu.sub !== undefined" (click)="menu.open = !menu.open" [class.open]="menu.open">
-    <svg class="sidemenu__link--icon icon">
-      <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + menu.icon"></svg:use>
-    </svg>
-    <h3 class="sidemenu__link--description">
-      {{menu.name}}
-    </h3>
-    <svg class="sidemenu__link--icon-toggle icon" [class.open]="menu.open">
-      <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-chevron-down"></svg:use>
-    </svg>
-  </div>
+  @if (menu.sub !== undefined) {
+    <div class="sidemenu__link" (click)="menu.open = !menu.open" [class.open]="menu.open">
+      <svg class="sidemenu__link--icon icon">
+        <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + menu.icon"></svg:use>
+        </svg>
+        <h3 class="sidemenu__link--description">
+          {{menu.name}}
+        </h3>
+        <svg class="sidemenu__link--icon-toggle icon" [class.open]="menu.open">
+          <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-chevron-down"></svg:use>
+          </svg>
+        </div>
+      }
 
-  <div class="sidemenu__link" *ngIf = "menu.sub === undefined" [routerLink]="[menu.link]" >
-    <svg class="sidemenu__link--icon icon">
-      <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + menu.icon"></svg:use>
-    </svg>
-    <h3 class="sidemenu__link--description">
-      {{menu.name}}
-    </h3>
-  </div>
+      @if (menu.sub === undefined) {
+        <div class="sidemenu__link" [routerLink]="[menu.link]" >
+          <svg class="sidemenu__link--icon icon">
+            <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + menu.icon"></svg:use>
+            </svg>
+            <h3 class="sidemenu__link--description">
+              {{menu.name}}
+            </h3>
+          </div>
+        }
 
-  <div class="sidemenu__submenu" [style.max-height.px]="calcMaxHeight()">
-    <gadm-sidemenu-item *ngFor="let submenu of menu?.sub" [menu]="submenu" [secondaryMenu]="true" (click)="onLinkClick(menu)"> </gadm-sidemenu-item>
-  </div>
-</div>
+        <div class="sidemenu__submenu" [style.max-height.px]="calcMaxHeight()">
+          @for (submenu of menu?.sub; track submenu) {
+            <gadm-sidemenu-item [menu]="submenu" [secondaryMenu]="true" (click)="onLinkClick(menu)"> </gadm-sidemenu-item>
+          }
+        </div>
+      </div>

@@ -1,29 +1,36 @@
-<gadm-content-header *ngIf="!noContentHeader"></gadm-content-header>
+@if (!noContentHeader) {
+  <gadm-content-header></gadm-content-header>
+}
 
 <div class="frame">
   <gadm-box-collapsible class="frame__box" collapsible="false" >
 
-<!-- header -->
-    <div class="frame__header" *ngIf="!noHeader">
-      <h2 class="frame__id">
-        {{ header }}
-      </h2>
-
-      <!-- nav -->
-      <div class="frame__toolbar">
-        <gadm-btn-icon icon="navigate_before" class="frame__nav-btn" (click)="navPrev()" *ngIf="nav"></gadm-btn-icon>
-        <gadm-btn-icon icon="navigate_next" class="frame__nav-btn" (click)="navNext()" *ngIf="nav"></gadm-btn-icon>
+    <!-- header -->
+    @if (!noHeader) {
+      <div class="frame__header">
+        <h2 class="frame__id">
+          {{ header }}
+        </h2>
+        <!-- nav -->
+        <div class="frame__toolbar">
+          @if (nav) {
+            <gadm-btn-icon icon="navigate_before" class="frame__nav-btn" (click)="navPrev()"></gadm-btn-icon>
+          }
+          @if (nav) {
+            <gadm-btn-icon icon="navigate_next" class="frame__nav-btn" (click)="navNext()"></gadm-btn-icon>
+          }
+        </div>
+        @if (inactive) {
+          <h3 class="frame__inactive">
+            INATIVO
+          </h3>
+        }
+        <!-- delete button -->
+        @if (!noDelBtn) {
+          <gadm-btn-icon icon="delete" class="frame__del-btn red" (click)="action.emit('delete')"></gadm-btn-icon>
+        }
       </div>
-
-      <h3 *ngIf="inactive" class="frame__inactive">
-        INATIVO
-      </h3>
-
-      <!-- delete button -->
-      <gadm-btn-icon icon="delete" class="frame__del-btn red" (click)="action.emit('delete')" *ngIf="!noDelBtn"></gadm-btn-icon>
-
-
-    </div>
+    }
 
     <!-- content -->
     <ng-content></ng-content>

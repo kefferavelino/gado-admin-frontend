@@ -1,35 +1,33 @@
-<gadm-frame-detail
-  *ngIf="curAnimal"
-  [header]="curAnimal.name + ' (' + curAnimal.breed +')'"
-  (action)="callFByName($event)"
-  [nav]="nav"
-  >
-
+@if (curAnimal) {
+  <gadm-frame-detail
+    [header]="curAnimal.name + ' (' + curAnimal.breed +')'"
+    (action)="callFByName($event)"
+    [nav]="nav"
+    >
     <!-- content -->
     <mat-tab-group class="animal__tab-group" mat-align-tabs="start">
-
       <!-- main data tab -->
       <mat-tab class="animal__tab">
         <ng-template mat-tab-label class="animal__tab-label">
           <svg class="animal__tab-icon icon">
             <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-list"></svg:use>
-          </svg>
-          <div class="animal__tab-title">Dados Gerais</div>
-        </ng-template>
-        <gadm-sire-main [(animalForm)]="animalForm" [(curAnimal)]="curAnimal" *ngIf="animalForm"></gadm-sire-main>
-      </mat-tab>
-
-      <!-- timeline data tab -->
-      <mat-tab class="animal__tab">
-        <ng-template mat-tab-label class="animal__tab-label">
-          <svg class="animal__tab-icon icon">
-            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-linear_scale"></svg:use>
-          </svg>
-          <div class="animal__tab-title">Linha do Tempo</div>
-        </ng-template>
-        <gadm-animal-timeline [curAnimal]="curAnimal" [animalList]="animalList"></gadm-animal-timeline>
-      </mat-tab>
-
-    </mat-tab-group>
-
-</gadm-frame-detail>
+            </svg>
+            <div class="animal__tab-title">Dados Gerais</div>
+          </ng-template>
+          @if (animalForm) {
+            <gadm-sire-main [(animalForm)]="animalForm" [(curAnimal)]="curAnimal"></gadm-sire-main>
+          }
+        </mat-tab>
+        <!-- timeline data tab -->
+        <mat-tab class="animal__tab">
+          <ng-template mat-tab-label class="animal__tab-label">
+            <svg class="animal__tab-icon icon">
+              <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-linear_scale"></svg:use>
+              </svg>
+              <div class="animal__tab-title">Linha do Tempo</div>
+            </ng-template>
+            <gadm-animal-timeline [curAnimal]="curAnimal" [animalList]="animalList"></gadm-animal-timeline>
+          </mat-tab>
+        </mat-tab-group>
+      </gadm-frame-detail>
+    }

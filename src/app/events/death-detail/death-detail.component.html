@@ -1,60 +1,55 @@
-<gadm-frame-detail
-  *ngIf="curEvent"
-  [header]="'Morte dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
-  (action)="callFByName($event)"
-  [nav]="nav"
-  >
-
-  <form class="data" [formGroup]="eventForm" *ngIf="eventForm">
-    <div class="data--row first-row">
-      <gadm-form-field-date
-        class="data--date"
-        formControlName="date"
-        placeholder="Data"
-      ></gadm-form-field-date>
-
-      <gadm-form-field
-        readonly
-        class="data--age"
-        type="input"
-        formControlName="age"
-        placeholder="Idade"
-        suffixTxt="anos"
-      ></gadm-form-field>
-    </div>
-
-    <div class="data--row">
-      <gadm-form-field
-        [readonly]="!isNew"
-        class="data--dead"
-        formControlName="dead"
-        type="autocomplete"
-        placeholder="Animal"
-        suffixBtn="file-text"
-        [suffixFn]="navToAnimal"
-        [options]="filteredActiveOptions"
-        [displayFn]="displayFn"
-      ></gadm-form-field>
-
-      <gadm-form-field
-        class="data--cause"
-        type="input"
-        formControlName="cause"
-        placeholder="Causa"
-      ></gadm-form-field>
-
-    </div>
-
-    <div class="data--row first-row">
-      <gadm-form-field
-        class="data--obs"
-        formControlName="obs"
-        rows="5"
-        type="textarea"
-        placeholder="Observação"
-      ></gadm-form-field>
-    </div>
-
-  </form>
-
-</gadm-frame-detail>
+@if (curEvent) {
+  <gadm-frame-detail
+    [header]="'Morte dia: ' + (curEvent.date|date:'dd/MM/yyyy')"
+    (action)="callFByName($event)"
+    [nav]="nav"
+    >
+    @if (eventForm) {
+      <form class="data" [formGroup]="eventForm">
+        <div class="data--row first-row">
+          <gadm-form-field-date
+            class="data--date"
+            formControlName="date"
+            placeholder="Data"
+          ></gadm-form-field-date>
+          <gadm-form-field
+            readonly
+            class="data--age"
+            type="input"
+            formControlName="age"
+            placeholder="Idade"
+            suffixTxt="anos"
+          ></gadm-form-field>
+        </div>
+        <div class="data--row">
+          <gadm-form-field
+            [readonly]="!isNew"
+            class="data--dead"
+            formControlName="dead"
+            type="autocomplete"
+            placeholder="Animal"
+            suffixBtn="file-text"
+            [suffixFn]="navToAnimal"
+            [options]="filteredActiveOptions"
+            [displayFn]="displayFn"
+          ></gadm-form-field>
+          <gadm-form-field
+            class="data--cause"
+            type="input"
+            formControlName="cause"
+            placeholder="Causa"
+          ></gadm-form-field>
+        </div>
+        <div class="data--row first-row">
+          <gadm-form-field
+            class="data--obs"
+            formControlName="obs"
+            rows="5"
+            type="textarea"
+            placeholder="Observação"
+          ></gadm-form-field>
+        </div>
+      </form>
+    }
+  </gadm-frame-detail>
+}

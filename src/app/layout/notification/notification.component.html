@@ -1,55 +1,58 @@
 <a class="user-nav__icon-box" [class.open]="isOpen" (click)="isOpen = !isOpen">
   <svg class="user-nav__icon icon">
     <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + notificationType.iconName"></svg:use>
-  </svg>
-  <span class="user-nav__notification" *ngIf="notificationValue > 0">{{ notificationValue }}</span>
-</a>
+    </svg>
+    @if (notificationValue > 0) {
+      <span class="user-nav__notification">{{ notificationValue }}</span>
+    }
+  </a>
 
-<div class="notification__dropdown" [class.open]="isOpen">
+  <div class="notification__dropdown" [class.open]="isOpen">
 
-  <div class="notification__header">
-    <div class="notification__header-title">
-      <div class="notification__header-name">{{ notificationType.name }}</div>
-      <div class="notification__header-extra">
-        Você tem {{ notificationValue }} novas {{ notificationType.name | lowercase }}
+    <div class="notification__header">
+      <div class="notification__header-title">
+        <div class="notification__header-name">{{ notificationType.name }}</div>
+        <div class="notification__header-extra">
+          Você tem {{ notificationValue }} novas {{ notificationType.name | lowercase }}
+        </div>
       </div>
     </div>
-  </div>
 
-  <div *ngIf="notifications?.length !== 0; then thenBlock else elseBlock;"></div>
+    @if (notifications?.length !== 0) {
+      <perfect-scrollbar class="notification__content">
+        @for (notification of notificationList; track notification; let isLast = $last) {
+          <div class="notification__row" (click)="toogleRead(notification)">
+            <svg class="icon notification__icon">
+              <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + notification.icon"></svg:use>
+              </svg>
+              <div class="notification__description">
+                <div class="notification__subject">{{ notification.title }}</div>
+                <div class="notification__time">{{ notification.lastTime }}</div>
+              </div>
+              <button class="btn notification__btn" type="button" >
+                <svg class="icon">
+                  @if (!notification.read) {
+                    <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-check_box_outline_blank"></svg:use>
+                    }
+                    @if (notification.read) {
+                      <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-check_box"></svg:use>
+                      }
+                    </svg>
+                  </button>
+                  @if (!isLast) {
+                    <div class="divider"></div>
+                  }
+                </div>
+              }
+            </perfect-scrollbar>
+          } @else {
+            <div class=""></div>
+          }
 
-  <div class="notification__footer">
-    <button class="btn" (click)="toogleReadAll()">Marcar todas como lidas</button>
-  </div>
+          <div class="notification__footer">
+            <button class="btn" (click)="toogleReadAll()">Marcar todas como lidas</button>
+          </div>
 
-</div>
-
-<ng-template #thenBlock>
-  <perfect-scrollbar class="notification__content">
-
-    <div *ngFor="let notification of notificationList; last as isLast" class="notification__row" (click)="toogleRead(notification)">
-
-        <svg class="icon notification__icon">
-          <svg:use [attr.xlink:href]="'/assets/svg/symbol-defs.svg#' + notification.icon"></svg:use>
-        </svg>
-
-        <div class="notification__description">
-          <div class="notification__subject">{{ notification.title }}</div>
-          <div class="notification__time">{{ notification.lastTime }}</div>
         </div>
 
-        <button class="btn notification__btn" type="button" >
-          <svg class="icon">
-            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-check_box_outline_blank" *ngIf="!notification.read"></svg:use>
-            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-check_box" *ngIf="notification.read"></svg:use>
-          </svg>
-        </button>
 
-      <div class="divider" *ngIf="!isLast"></div>
-    </div>
-  </perfect-scrollbar>
-</ng-template>
-
-<ng-template #elseBlock>
-  <div class=""></div>
-</ng-template>

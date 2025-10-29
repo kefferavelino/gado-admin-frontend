@@ -1,45 +1,42 @@
 
 <!-- ADD MODE -->
-<form class="line-add" [formGroup]="eventForm" *ngIf="eventForm && !editMode">
-
-  <gadm-form-field-date
-    class="line__date"
-    formControlName="date"
-    placeholder="Data"
-  ></gadm-form-field-date>
-
-  <gadm-form-field
-    [readonly]="!isNew"
-    class="data--dead"
-    formControlName="dead"
-    type="autocomplete"
-    placeholder="Animal"
-    suffixBtn="file-text"
-    [suffixFn]="navToAnimal"
-    [options]="filteredActiveOptions"
-    [displayFn]="displayFn"
-  ></gadm-form-field>
-
-  <gadm-form-field
-    class="data--cause"
-    type="input"
-    formControlName="cause"
-    placeholder="Causa"
-  ></gadm-form-field>
-
-  <gadm-form-field
-    readonly
-    class="data--age"
-    type="input"
-    formControlName="age"
-    placeholder="Idade"
-    suffixTxt="anos"
-  ></gadm-form-field>
-
-
-</form>
+@if (eventForm && !editMode) {
+  <form class="line-add" [formGroup]="eventForm">
+    <gadm-form-field-date
+      class="line__date"
+      formControlName="date"
+      placeholder="Data"
+    ></gadm-form-field-date>
+    <gadm-form-field
+      [readonly]="!isNew"
+      class="data--dead"
+      formControlName="dead"
+      type="autocomplete"
+      placeholder="Animal"
+      suffixBtn="file-text"
+      [suffixFn]="navToAnimal"
+      [options]="filteredActiveOptions"
+      [displayFn]="displayFn"
+    ></gadm-form-field>
+    <gadm-form-field
+      class="data--cause"
+      type="input"
+      formControlName="cause"
+      placeholder="Causa"
+    ></gadm-form-field>
+    <gadm-form-field
+      readonly
+      class="data--age"
+      type="input"
+      formControlName="age"
+      placeholder="Idade"
+      suffixTxt="anos"
+    ></gadm-form-field>
+  </form>
+}
 
 <!-- EDIT MODE -->
-<form class="line-edit" [formGroup]="eventForm" *ngIf="eventForm && editMode">
-
-</form>
+@if (eventForm && editMode) {
+  <form class="line-edit" [formGroup]="eventForm">
+  </form>
+}

@@ -4,16 +4,22 @@
       {{title}}
     </div>
 
-    <button *ngIf="collapsible === true" class="box__header--btn btn" (click)="isVisible= !isVisible">
-      <svg class="icon">
-        <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-add" *ngIf="!isVisible"></svg:use>
-        <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-remove" *ngIf="isVisible" ></svg:use>
-      </svg>
-    </button>
+    @if (collapsible === true) {
+      <button class="box__header--btn btn" (click)="isVisible= !isVisible">
+        <svg class="icon">
+          @if (!isVisible) {
+            <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-add"></svg:use>
+            }
+            @if (isVisible) {
+              <svg:use xlink:href="/assets/svg/symbol-defs.svg#icon-remove" ></svg:use>
+              }
+            </svg>
+          </button>
+        }
 
-  </div>
-  <div class="box__content" [class.hidden]="!isVisible">
-    <ng-content ></ng-content>
-  </div>
+      </div>
+      <div class="box__content" [class.hidden]="!isVisible">
+        <ng-content ></ng-content>
+      </div>
 
-</div>
+    </div>

@@ -1,17 +1,20 @@
 <gadm-frame-lists
   [buttons]="buttons"
   (action)="callFByName($event)"
->
+  >
 
-  <gadm-featured-table
-    *ngIf="list"
-    [list]="list"
-    [columns]="columns"
-    [data]="(list.data|async)"
-    (detail)="navDetail($event)"
-  ></gadm-featured-table>
+  @if (list) {
+    <gadm-featured-table
+      [list]="list"
+      [columns]="columns"
+      [data]="(list.data|async)"
+      (detail)="navDetail($event)"
+    ></gadm-featured-table>
+  }
 
-  <gadm-loading-screen *ngIf="!list"></gadm-loading-screen>
+  @if (!list) {
+    <gadm-loading-screen></gadm-loading-screen>
+  }
 
 </gadm-frame-lists>
 
