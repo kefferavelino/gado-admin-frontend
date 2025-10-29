@@ -14,7 +14,7 @@ import { FarmService } from 'src/app/core/services/farm.service';
 import { User } from 'src/app/core/models/user.model'
 import { Farm } from 'src/app/core/models/farm.model'
 
-import { VAPID_PUBLIC_KEY } from 'src/environments/environment'
+import { VAPID_PUBLIC_KEY, environment } from 'src/environments/environment'
 
 @Component({
     selector: 'gadm-layout',
@@ -70,7 +70,17 @@ export class LayoutComponent implements OnInit {
 
   
   subscribeToNotifications(user) {
-    //console.log('subscribe >>>')
+    // Check if service workers are enabled and available
+    if (!this.swPush.isEnabled) {
+      console.log('Service workers are disabled or not supported - notifications will not be available');
+      return;
+    }
+
+    // Only attempt to subscribe in production or when explicitly enabled
+    if (!environment.production) {
+      console.log('Push notifications are disabled in development mode');
+      return;
+    }
 
     this.swPush.requestSubscription({
         serverPublicKey: VAPID_PUBLIC_KEY
