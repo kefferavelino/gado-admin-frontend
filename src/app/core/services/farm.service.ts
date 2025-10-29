@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector, runInInjectionContext } from '@angular/core';
 import { Firestore, doc, updateDoc, docData, addDoc, collection } from '@angular/fire/firestore'
 
 import { Observable, BehaviorSubject } from 'rxjs';
@@ -16,7 +16,7 @@ export class FarmService {
   private _activeFarm = new BehaviorSubject(undefined)
   private _visibleFarms = new BehaviorSubject(undefined)
 
-  constructor(private afs: Firestore) { }
+  constructor(private afs: Firestore, private injector: Injector) { }
 
   get activeFarm(): Farm{
     return this._activeFarm.value
@@ -61,7 +61,9 @@ export class FarmService {
   }
 
   getFarmByUid(uid: string): Observable<Farm>{
-    return docData(doc(this.afs, `properties/${uid}`)).pipe(
+    // Ensure AngularFire APIs run inside Angular's injection context
+    const source$ = runInInjectionContext(this.injector, () => docData(doc(this.afs, `properties/${uid}`)));
+    return source$.pipe(
       map(curFarm => {return <Farm>{uid: uid, ...curFarm}})
     )
   }

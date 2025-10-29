@@ -24,6 +24,16 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "src/tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "dayjs",
+              "lodash",
+              "xlsx/dist/xlsx.mini.min",
+              "dayjs/plugin/advancedFormat",
+              "dayjs/plugin/customParseFormat",
+              "dayjs/plugin/isoWeek",
+              "dayjs/plugin/localizedFormat",
+              "dayjs/plugin/quarterOfYear"
+            ],
             "assets": [
               "src/favicon.ico",
               "src/assets",

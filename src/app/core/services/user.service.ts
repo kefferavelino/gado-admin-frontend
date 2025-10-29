@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, Injector, runInInjectionContext } from '@angular/core';
 import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc, setDoc } from '@angular/fire/firestore'
 
 import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
@@ -21,6 +21,7 @@ export class UserService {
   urlSubscription: Subscription
 
   constructor(private afs: Firestore,
+    private injector: Injector,
     private storage: Storage,
     private http: HttpClient) { }
 
@@ -48,7 +49,9 @@ export class UserService {
   }
 
   getUserByUid(uid: string): Observable<User> {
-    return docData(doc(this.afs, `users/${uid}`)).pipe(
+    // Ensure AngularFire APIs run inside Angular's injection context
+    const source$ = runInInjectionContext(this.injector, () => docData(doc(this.afs, `users/${uid}`)));
+    return source$.pipe(
       mergeMap((curUser: User) => {
         let updatedUser: User = { uid: uid, ...curUser }
         return this.getProfilePictureURL(updatedUser).pipe(

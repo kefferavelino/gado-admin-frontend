@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector, runInInjectionContext } from '@angular/core';
 import { Router } from '@angular/router'
 
 import { Auth, signInWithEmailAndPassword, signOut, authState, createUserWithEmailAndPassword } from '@angular/fire/auth';
@@ -25,13 +25,15 @@ export class AuthService {
 
   constructor(
     private afAuth: Auth,
+    private injector: Injector,
     private router: Router,
     private message: MessagingService,
     private userService: UserService,
     private http: HttpClient,
     private farmService: FarmService,
   ) {
-      this.user = authState(this.afAuth)
+      // Ensure AngularFire auth observable is created within injection context
+      this.user = runInInjectionContext(this.injector, () => authState(this.afAuth))
     }
 
 
