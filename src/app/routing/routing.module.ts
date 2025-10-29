@@ -18,7 +18,8 @@ const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
-    ...canActivate(redirectUnauthorizedToLogin),
+    // Use function-style guard to ensure evaluation happens within an injection context
+    canActivate: [() => canActivate(redirectUnauthorizedToLogin)],
     children: [
       {path:'', redirectTo: 'dashboard', pathMatch: 'full'},
       {path:'dashboard', loadChildren: () => import('../dashboard/dashboard.module').then(m => m.DashboardModule)},
@@ -31,7 +32,8 @@ const routes: Routes = [
   {
     path: '',
     component: LandingPageComponent,
-    ...canActivate(redirectLoggedInToDefault),
+    // Use function-style guard to ensure evaluation happens within an injection context
+    canActivate: [() => canActivate(redirectLoggedInToDefault)],
     children: [
       {path:'', redirectTo: 'login', pathMatch: 'full'},
       {path:'login', component: LoginComponent},

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, Injector, runInInjectionContext } from '@angular/core';
-import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc, setDoc } from '@angular/fire/firestore'
+import { Firestore, doc, updateDoc, docData, collection, query, where, getDocs, addDoc, setDoc, getDoc } from '@angular/fire/firestore'
 
 import { Storage, ref, uploadBytes, getDownloadURL } from '@angular/fire/storage';
 import { Observable, BehaviorSubject, Subscription, from, of } from 'rxjs';
@@ -50,13 +50,27 @@ export class UserService {
 
   getUserByUid(uid: string): Observable<User> {
     // Ensure AngularFire APIs run inside Angular's injection context
-    const source$ = runInInjectionContext(this.injector, () => docData(doc(this.afs, `users/${uid}`)));
+    const ref = doc(this.afs, `users/${uid}`);
+    const live$ = runInInjectionContext(this.injector, () => docData(ref));
+    const source$ = live$.pipe(
+      // Fallback: if runtime complains about Query vs DocumentReference, use one-shot getDoc
+      catchError(err => {
+        console.warn('[UserService.getUserByUid] Falling back to getDoc for uid', uid, err);
+        return from(getDoc(ref)).pipe(map(snap => (snap.data() as any)));
+      })
+    );
     return source$.pipe(
       mergeMap((curUser: User) => {
         let updatedUser: User = { uid: uid, ...curUser }
         return this.getProfilePictureURL(updatedUser).pipe(
           map(url => { return <User>{ ...updatedUser, photoURL: url } })
         )
+      })
+      // Help diagnose "Expected Query but got DocumentReference" issues by logging the failure site
+      ,
+      catchError(err => {
+        console.error('[UserService.getUserByUid] Firestore stream error for uid', uid, err);
+        throw err;
       })
     )
   }

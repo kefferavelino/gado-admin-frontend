@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/cor
 import { SwPush } from '@angular/service-worker';
 
 import { switchMap } from 'rxjs/operators';
-import { Subscription, combineLatest } from 'rxjs';
+import { Subscription, combineLatest, of } from 'rxjs';
 
 import { SidebarComponent } from '../sidebar/sidebar.component'
 
@@ -48,7 +48,9 @@ export class LayoutComponent implements OnInit {
 
     const getFarms$ = getUser$.pipe(
       switchMap(user => {
-        return combineLatest (user.properties.map(property => this.farmService.getFarmByUid(property)))
+        const ids = Array.isArray(user?.properties) ? user.properties : [];
+        if (!ids.length) return of([] as any[]);
+        return combineLatest(ids.map(property => this.farmService.getFarmByUid(property)))
       })
     )
 

@@ -1,8 +1,8 @@
 import { Injectable, Injector, runInInjectionContext } from '@angular/core';
-import { Firestore, doc, updateDoc, docData, addDoc, collection } from '@angular/fire/firestore'
+import { Firestore, doc, updateDoc, docData, addDoc, collection, getDoc } from '@angular/fire/firestore'
 
-import { Observable, BehaviorSubject } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Observable, BehaviorSubject, from } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 
 import { Farm } from '../models/farm.model'
 
@@ -62,9 +62,22 @@ export class FarmService {
 
   getFarmByUid(uid: string): Observable<Farm>{
     // Ensure AngularFire APIs run inside Angular's injection context
-    const source$ = runInInjectionContext(this.injector, () => docData(doc(this.afs, `properties/${uid}`)));
+    const ref = doc(this.afs, `properties/${uid}`);
+    const live$ = runInInjectionContext(this.injector, () => docData(ref));
+    const source$ = live$.pipe(
+      catchError(err => {
+        console.warn('[FarmService.getFarmByUid] Falling back to getDoc for uid', uid, err);
+        return from(getDoc(ref)).pipe(map((snap: any) => (snap.data() as any)));
+      })
+    );
     return source$.pipe(
-      map(curFarm => {return <Farm>{uid: uid, ...curFarm}})
+      map(curFarm => {return <Farm>{uid: uid, ...curFarm}}),
+      // Log errors to identify if this stream is the source of the Query/DocReference mismatch
+      // (the error will still propagate to preserve existing behavior)
+      catchError(err => {
+        console.error('[FarmService.getFarmByUid] Firestore stream error for uid', uid, err);
+        throw err;
+      })
     )
   }
 
