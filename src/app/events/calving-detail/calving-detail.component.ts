@@ -167,7 +167,8 @@ export class CalvingDetailComponent extends EventDetailComponent {
   }
 
   updateCalf(): void{
-    this.eventForm.get('calf').setValue({...this.animalForm.value, property: this.farm.activeFarm.uid}, {emitEvent: false})
+    const property = this.farm.activeFarm?.uid || this.global.default.property
+    this.eventForm.get('calf').setValue({ ...this.animalForm.value, property }, {emitEvent: false})
   }
 
   private _displayMount(event?: Mount): string | undefined {

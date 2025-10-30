@@ -21,9 +21,6 @@ import * as dayjs from 'dayjs';
 export class CattleService extends PaginatorService {
 
   private _initialData: any = {
-    property: this.farmService.activeFarm.uid,
-    breeder: this.farmService.activeFarm.name,
-    brand: this.farmService.activeFarm.brand,
     active: true,
     type: 'Cattle',
     entryType: 'Initial',
@@ -60,7 +57,9 @@ export class CattleService extends PaginatorService {
 
   createMultipleCattle(animalList: string, cattle: Animal[], date?: string): Observable<Animal|Sire>[]{
     date = date ?? dayjs().format('YYYY-MM-DD')
-    return cattle.map( animal => this.createAnimal(animalList, {...animal, ...this._initialData, entryDate: date}) )
+    const farm = this.farmService.activeFarm
+    const defaults = farm ? { property: farm.uid, breeder: farm.name, brand: farm.brand } : {}
+    return cattle.map( animal => this.createAnimal(animalList, { ...animal, ...this._initialData, ...defaults, entryDate: date}) )
   }
 
   patchAnimal(animalList:string, animal: Animal): Observable<Animal>{

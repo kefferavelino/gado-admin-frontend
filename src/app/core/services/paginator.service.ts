@@ -46,7 +46,7 @@ export abstract class PaginatorService {
   constructor(protected http: HttpClient,
               protected farmService: FarmService) { }
 
-  private queryProperties = this.farmService.visibleFarms.join(',')
+  private queryProperties = (this.farmService.visibleFarms || []).join(',')
 
   httpSubscription: Subscription
 
@@ -68,7 +68,7 @@ export abstract class PaginatorService {
       ...opts
     }
 
-    this.queryProperties = this.farmService.visibleFarms.join(',')
+  this.queryProperties = (this.farmService.visibleFarms || []).join(',')
 
     //clear subject
     this._done.next(false)

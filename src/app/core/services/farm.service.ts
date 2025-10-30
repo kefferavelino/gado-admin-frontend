@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Firestore, doc, updateDoc, docData, addDoc, collection, getDoc } from '@angular/fire/firestore'
+import { Firestore, doc, updateDoc, docData, addDoc, collection } from '@angular/fire/firestore'
 import { serverTimestamp } from 'firebase/firestore';
 
 import { Observable, BehaviorSubject } from 'rxjs';
@@ -19,20 +19,20 @@ export class FarmService {
 
   constructor(private afs: Firestore) { }
 
-  get activeFarm(): Farm{
-    return this._activeFarm.value as Farm
+  get activeFarm(): Farm | null{
+    return this._activeFarm.value
   }
 
   get activeFarm$(): Observable<Farm | null>{
     return this._activeFarm.asObservable()
   }
 
-  setActiveFarm(farm: Farm){
+  setActiveFarm(farm: Farm | null){
     this._activeFarm.next(farm)
   }
 
-  get farms(): Farm[]{
-    return this._farms.value as Farm[]
+  get farms(): Farm[] | null{
+    return this._farms.value
   }
 
   get farms$(): Observable<Farm[] | null>{
@@ -43,22 +43,33 @@ export class FarmService {
     this._farms.next(farms)
   }
 
-  get visibleFarms(): string[]{
-    return this._visibleFarms.value as string[]
+  // If an override has been set via setVisibleFarms, use it;
+  // otherwise derive from current farms list.
+  get visibleFarms(): string[] | null{
+    const override = this._visibleFarms.value
+    if (override) return override
+    const farms = this._farms.value
+    return farms ? farms.map(f => f.uid) : null
   }
 
   get visibleFarms$(): Observable<string[] | null>{
-    return this._visibleFarms.asObservable()
+    return this._visibleFarms.asObservable().pipe(
+      map(override => {
+        if (override) return override
+        const farms = this._farms.value
+        return farms ? farms.map(f => f.uid) : null
+      })
+    )
   }
 
-  setVisibleFarms(visibleFarms: string[]){
+  setVisibleFarms(visibleFarms: string[] | null){
     this._visibleFarms.next(visibleFarms)
   }
 
   initializeFarms(farms: Farm[]){
     this.setFarms(farms)
-    this.setActiveFarm(farms.length ? farms[0] : null as any)
-    this.setVisibleFarms(farms.map(farm => farm.uid))
+    this.setActiveFarm(farms.length ? farms[0] : null)
+    // visibleFarms will derive from farms by default unless explicitly overridden
   }
 
   getFarmByUid(uid: string): Observable<Farm>{

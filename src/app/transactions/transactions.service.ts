@@ -24,11 +24,9 @@ export class TransactionsService extends PaginatorService{
     super(http, farmService)
   }
 
-  private _initialData: any =
-  {
+  private _initialData: any = {
     type: 'SELL',
-    date: dayjs().format('YYYY-MM-DD'),
-    property: this.farmService.activeFarm.uid,
+    date: dayjs().format('YYYY-MM-DD')
   }
 
   get activeFarm(){
@@ -44,7 +42,7 @@ export class TransactionsService extends PaginatorService{
   }
 
   getTransactionById(id: string): Observable<Transaction>{
-    if(id === 'new') return of(this._initialData)
+    if(id === 'new') return of({ ...this._initialData, property: this.farmService.activeFarm?.uid })
     return this.http.get<Transaction>(`${API_URI}transactions/${id}?populate=cattle.animal,handlingId name breed birth age sex property active type`)
   }
 

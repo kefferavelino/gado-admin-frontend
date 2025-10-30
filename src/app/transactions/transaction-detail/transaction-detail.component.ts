@@ -10,6 +10,7 @@ import { Animal } from 'src/app/core/models/animal.model'
 import { PaginatorService } from '../../core/services/paginator.service'
 import { TransactionsService } from '../transactions.service'
 import { MessagingService } from 'src/app/core/services/messaging.service'
+import { GlobalService } from 'src/app/core/services/global.service'
 
 import * as dayjs from 'dayjs';
 import { omitBy, isNil } from 'lodash'
@@ -66,7 +67,8 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
   constructor(private transactions: TransactionsService,
               private message: MessagingService,
               private router: Router,
-              private route: ActivatedRoute) { }
+              private route: ActivatedRoute,
+              private global: GlobalService) { }
 
   ngOnInit() {
     //set paginator service to be used
@@ -184,7 +186,7 @@ export class TransactionDetailComponent implements OnInit, OnDestroy {
                          sex: new UntypedFormControl(lastAnimal?.sex, Validators.required),
                          breed: new UntypedFormControl(lastAnimal?.breed, Validators.required),
                          birth: new UntypedFormControl(lastAnimal?.birth, Validators.required),
-                         property: new UntypedFormControl(this.transactions.activeFarm.uid),
+                         property: new UntypedFormControl(this.transactions.activeFarm?.uid || this.global.default.property),
                          active: new UntypedFormControl(true),
                          type: new UntypedFormControl('Cattle'),
                        }),

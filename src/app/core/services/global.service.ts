@@ -8,11 +8,14 @@ export class GlobalService {
 
   constructor(private farmService: FarmService) { }
 
-  default = {
-      brand: this.farmService.activeFarm.brand,
-      breeder: this.farmService.activeFarm.name,
-      property: this.farmService.activeFarm.uid,
+  get default() {
+    const af = this.farmService.activeFarm;
+    return {
+      brand: af?.brand ?? '',
+      breeder: af?.name ?? '',
+      property: af?.uid ?? ''
     }
+  }
 
   sexOptions = [
     {value: 'M'},

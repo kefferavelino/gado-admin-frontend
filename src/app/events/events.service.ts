@@ -22,10 +22,7 @@ export class EventsService extends PaginatorService{
     super(http, farmService)
   }
 
-  private _initialData: any =
-  {
-    property: this.farmService.activeFarm.uid,
-  }
+  private _initialData: any = {}
 
   //fetch paginated data from server - to be used for lists
   init(path: string, field: string, opts?: any){
@@ -45,7 +42,7 @@ export class EventsService extends PaginatorService{
   }
 
   getEvent(eventList: string, id: string): Observable<any>{
-    if(id === 'new') return of(this._initialData)
+    if(id === 'new') return of({ ...this._initialData, property: this.farmService.activeFarm?.uid })
     return this.http.get(`${API_URI}${eventList}/${id}?populate=calving&populate=mount`)
   }
 
