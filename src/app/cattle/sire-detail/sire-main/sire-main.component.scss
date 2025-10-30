@@ -1,4 +1,4 @@
-@import 'variables';
+@use 'variables' as *;
 
 .main{
 
@@ -11,10 +11,7 @@
     grid-template-columns: 1fr;
     grid-gap: 3rem;
   }
-
-  &__img-container{
-
-  }
+  
 
   &__img{
     width: 100%;
@@ -55,10 +52,7 @@
     height: 3.5rem;
     width: 3.5rem;
   }
-
-  &__nav-icon{
-
-  }
+  
 
 }
 

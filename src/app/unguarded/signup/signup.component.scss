@@ -1,8 +1,10 @@
-@import 'variables';
-@import 'mixins';
+@use 'variables' as *;
+@use 'mixins' as *;
 
 // Reuse login styles to maintain consistent design
-@import '../login/login.component.scss';
+// Note: keep cross-component stylesheet import using @import to avoid variable namespace collisions
+// Reuse shared login styles without deprecated @import
+@use 'login-shared' as *;
 
 // Overrides for signup: keep panel fixed and make inner content scrollable
 :host {

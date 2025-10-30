@@ -1,11 +1,8 @@
-@import 'variables';
+@use 'variables' as *;
 
 .dashboard {
   padding: 2rem;
   display: grid;
   grid-gap: 1rem;
 
-  &__info{
-
-  }
 }

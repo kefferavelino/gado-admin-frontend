@@ -1,4 +1,4 @@
-@import 'variables';
+@use 'variables' as *;
 
 .data {
   padding: 3rem;
@@ -15,16 +15,6 @@
     height: 1.3rem;
   }
 
-  &--date{
-  }
-
-  &--calf{
-
-  }
-
-
-  &--dam{
-  }
 
   &--obs{
     grid-column: 1/3

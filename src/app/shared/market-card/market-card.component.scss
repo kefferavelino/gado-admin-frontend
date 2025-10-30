@@ -1,4 +1,5 @@
-@import 'variables';
+@use 'sass:color';
+@use 'variables' as *;
 
 .card {
   display: grid;
@@ -15,32 +16,32 @@
   &.color0 {
     background-color: $color-0;
     .card__icon {
-      background-color: darken($color-0,5);
+      background-color: color.adjust($color-0, $lightness: -5%);
     }
   }
   &.color1 {
     background-color: $color-1;
     .card__icon {
-      background-color: darken($color-1,5);
+      background-color: color.adjust($color-1, $lightness: -5%);
     }
   }
   &.color2 {
     background-color: $color-2;
     .card__icon {
-      background-color: darken($color-2,5);
+      background-color: color.adjust($color-2, $lightness: -5%);
     }
   }
   &.color3 {
     background-color: $color-3;
     .card__icon {
-      background-color: darken($color-3,5);
+      background-color: color.adjust($color-3, $lightness: -5%);
     }
   }
 
   &.color4 {
     background-color: $color-4;
     .card__icon {
-      background-color: darken($color-4, 5);
+      background-color: color.adjust($color-4, $lightness: -5%);
     }
   }
 

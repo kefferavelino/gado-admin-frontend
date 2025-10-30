@@ -1,4 +1,4 @@
-@import 'variables';
+@use 'variables' as *;
 
 .market-info {
   display: grid;
@@ -10,8 +10,6 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  &__card {
-  }
 }
 
 

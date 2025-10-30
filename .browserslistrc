@@ -1,9 +1,21 @@
-# This file is currently used by autoprefixer to adjust CSS to support the below specified browsers
-# For additional information regarding the format and rule options, please see:
-# https://github.com/browserslist/browserslist#queries
-# For IE 9-11 support, please uncomment the last line of the file and adjust as needed
-> 0.5%
-last 2 versions
+## Angular-supported browsers (evergreen)
+# See: https://angular.dev/guide/browser-support
+# Keep list tight to avoid unsupported/ES5-only targets and CLI warnings.
+
+last 1 Chrome version
+last 1 Firefox version
+last 2 Edge major versions
+last 2 Safari major versions
+last 2 iOS major versions
 Firefox ESR
-not dead
-# IE 9-11
+
+# Explicitly exclude unsupported/legacy targets that can be pulled in by broad queries
+not op_mini all
+not kaios 2.5
+not kaios 3.0-3.1
+not and_qq <= 14.9
+not and_uc <= 15.5
+not samsung <= 28
+not opera <= 122
+not op_mob <= 80
+not ie <= 11

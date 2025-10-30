@@ -1,13 +1,10 @@
-@import 'variables';
+@use 'variables' as *;
 
 .footer {
 
   display: flex;
   padding: .5rem 1.5rem;
-
-  &__brand {
-
-  }
+  
 
   &__copy {
     margin-right: auto;

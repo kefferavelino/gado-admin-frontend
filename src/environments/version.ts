@@ -2,9 +2,9 @@
 /* tslint:disable */
 export const VERSION = {
     "dirty": true,
-    "raw": "v2.7.0-5-gb6c1320-dirty",
-    "hash": "gb6c1320",
-    "distance": 5,
+    "raw": "v2.7.0-6-g264f698-dirty",
+    "hash": "g264f698",
+    "distance": 6,
     "tag": "v2.7.0",
     "semver": {
         "options": {
@@ -20,8 +20,8 @@ export const VERSION = {
         "build": [],
         "version": "2.7.0"
     },
-    "suffix": "5-gb6c1320-dirty",
-    "semverString": "2.7.0+5.gb6c1320",
+    "suffix": "6-g264f698-dirty",
+    "semverString": "2.7.0+6.g264f698",
     "version": "2.7.0"
 };
 /* tslint:enable */

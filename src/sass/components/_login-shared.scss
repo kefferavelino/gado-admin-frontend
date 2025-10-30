@@ -1,0 +1,117 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.login{
+
+  &__container {
+    background-color: $color-grey-light-1;
+    height: 100vh;
+    width: 100vw;
+    display: relative;
+    padding: 3rem;
+
+    @media only screen and (max-width: $bp-3){
+      padding: 0;
+    }
+
+  }
+
+  &__background {
+    // Use absolute /assets path so it resolves regardless of including file location
+    background-image: linear-gradient(to right bottom, rgba($color-1,.7), rgba($color-1,.6)), url('/assets/img/bg-5.jpg');
+    background-origin: content-box;
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+  }
+
+  &__form-bg {
+    position: absolute;
+    height: 70vh;
+    max-height: 48rem;
+    min-height: 40rem;
+    width: 40vw;
+    min-width: 40rem;
+    top: 20%;
+    right: 10%;
+    background-color: $color-grey-light-2;
+    border-radius: 3px;
+
+    @media only screen and (max-width: $bp-5){
+      //filter: opacity(.8);
+      background-color: transparent;
+      max-height: 100%;
+      height: 90vh;
+      width: 70%;
+
+      @include center-horizontal-vertical;
+    }
+
+
+  }
+
+  &__form {
+    width: 90%;
+    @include center-horizontal-vertical;
+  }
+
+  &__logo {
+    font-family: $font-display;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    margin-bottom: 5rem;
+  }
+
+  &__logo-img {
+    height: 5rem;
+    fill: $color-black;
+    width: 9rem;
+    margin-right: 1rem;
+    @media only screen and (max-width: $bp-5){
+      height: 7rem;
+      width: 13rem;
+      fill: $color-white;
+    }
+  }
+
+  &__logo-text {
+    font-size: 3rem;
+    font-weight: 500;
+    color: $color-black;
+
+    @media only screen and (max-width: $bp-5){
+      color: $color-white;
+      font-size: 4rem;
+    }
+
+  }
+
+  &__btn{
+    background-color: $color-1;
+    color: $color-white;
+    width: 50%;
+    font-family: $font-display;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    padding: 1.8rem 3rem;
+
+    @media only screen and (max-width: $bp-5){
+      color: $color-white;
+      margin: 0 auto;
+      display: block;
+
+    }
+  }
+
+  &__copyright {
+    position: absolute;
+    bottom: 3rem;
+    font-size: 1.3rem;
+    width: 100%;
+    text-align: center;
+    color: $color-white;
+
+  }
+}

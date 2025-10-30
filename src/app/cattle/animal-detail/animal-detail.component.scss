@@ -1,19 +1,9 @@
-@import 'variables';
+@use 'variables' as *;
 
 .animal {
 
   // TABS ITEMS
-  &__tab-group{
-
-  }
-
-  &__tab{
-
-  }
-
-  &__tab-label{
-
-  }
+  
 
   &__tab-icon{
     height: 2rem;

@@ -1,4 +1,4 @@
-@import 'variables';
+@use 'variables' as *;
 
 .cattle-info {
   display: grid;
@@ -25,9 +25,6 @@
     }
   }
 
-  &__charts-container{
-
-  }
 
   &__charts-title{
     margin-left: 1.5rem;

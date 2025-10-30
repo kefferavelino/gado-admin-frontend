@@ -1,5 +1,5 @@
-@import 'variables';
-@import 'mixins';
+@use 'variables' as *;
+@use 'mixins' as *;
 
 .add-options {
 
@@ -24,9 +24,7 @@
     // }
   }
 
-  &__options {
-
-  }
+  
 
   &__option {
     display: flex;

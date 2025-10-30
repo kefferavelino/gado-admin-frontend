@@ -1,4 +1,5 @@
-@import 'variables';
+@use 'sass:color';
+@use 'variables' as *;
 
 .frame {
   padding: 2rem;
@@ -27,10 +28,6 @@
     border-bottom: $border-light
   }
 
-  &__id{
-
-  }
-
   &__inactive{
     color: $color-grey-light-3;
     //margin-left: auto;
@@ -42,14 +39,14 @@
   }
 
   &__nav-btn{
-    background-color: lighten($color-5, 10);
+    background-color: color.adjust($color-5, $lightness: 10%);
     padding: .5rem;
     height: 3.5rem;
     width: 3.5rem;
   }
 
   &__del-btn{
-    background-color: lighten($color-5, 10);
+    background-color: color.adjust($color-5, $lightness: 10%);
     padding: .5rem;
     height: 3.5rem;
     width: 3.5rem;
@@ -66,17 +63,7 @@
 
 
   // TABS ITEMS
-  &__tab-group{
-
-  }
-
-  &__tab{
-
-  }
-
-  &__tab-label{
-
-  }
+  
 
   &__tab-icon{
     height: 2rem;
