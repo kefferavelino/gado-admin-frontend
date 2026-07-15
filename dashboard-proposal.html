@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gado Admin — Proposta de Melhoria do Dashboard</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green-900: #1b4332;
+    --green-800: #2d6a4f;
+    --green-700: #40916c;
+    --green-500: #52b788;
+    --green-300: #74c69d;
+    --green-100: #d8f3dc;
+    --green-50:  #f0faf3;
+    --gold:      #d4a017;
+    --gold-light:#fef3c7;
+    --brown:     #6b4226;
+    --brown-light:#f5ebe0;
+    --danger:    #e63946;
+    --danger-light:#fde8ea;
+    --warning:   #f4a261;
+    --warning-light:#fef0e6;
+    --info:      #4895ef;
+    --info-light:#e8f4ff;
+    --gray-900:  #1a1a2e;
+    --gray-700:  #374151;
+    --gray-500:  #6b7280;
+    --gray-300:  #d1d5db;
+    --gray-100:  #f3f4f6;
+    --gray-50:   #f9fafb;
+    --white:     #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+    --shadow:    0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.05);
+    --shadow-md: 0 10px 20px rgba(0,0,0,.08), 0 4px 8px rgba(0,0,0,.05);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,.10), 0 8px 16px rgba(0,0,0,.06);
+    --radius-sm: 6px;
+    --radius:    10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--gray-700);
+    background: var(--gray-50);
+  }
+  h1,h2,h3,h4,h5 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--green-900);
+    line-height: 1.25;
+  }
+  a { color: var(--green-700); text-decoration: none; }
+  p { margin-bottom: .75rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: .75rem; }
+  li { margin-bottom: .3rem; }
+  code {
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: .82em;
+    background: var(--gray-100);
+    padding: .15em .45em;
+    border-radius: 4px;
+    color: var(--brown);
+  }
+
+  /* ===== LAYOUT ===== */
+  .page-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: linear-gradient(135deg, var(--green-900) 0%, var(--green-700) 55%, var(--green-500) 100%);
+    color: var(--white);
+    padding: 72px 48px 64px;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    margin-bottom: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cover-logo {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .cover-logo-icon { font-size: 1.4rem; }
+  .cover h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .cover-subtitle {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,.82);
+    max-width: 620px;
+    margin-bottom: 36px;
+  }
+  .cover-meta {
+    display: flex; flex-wrap: wrap; gap: 20px;
+    font-size: .87rem;
+    color: rgba(255,255,255,.75);
+  }
+  .cover-meta-item { display: flex; align-items: center; gap: 6px; }
+  .cover-meta-icon { font-size: 1rem; }
+  .cover-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--gray-900);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-left: 8px;
+  }
+
+  /* ===== EXECUTIVE SUMMARY ===== */
+  .exec-summary {
+    background: var(--white);
+    border-left: 5px solid var(--green-700);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+    box-shadow: var(--shadow);
+  }
+  .exec-summary h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .08em; color: var(--green-700); margin-bottom: 10px; }
+  .exec-summary p { font-size: 1.05rem; color: var(--gray-700); margin-bottom: .5rem; }
+
+  /* ===== TOC ===== */
+  .toc {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 32px 36px;
+    box-shadow: var(--shadow);
+    margin-bottom: 56px;
+  }
+  .toc h2 { font-size: 1.2rem; margin-bottom: 20px; color: var(--green-800); }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .toc-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    font-size: .9rem;
+    transition: background .15s;
+  }
+  .toc-item:hover { background: var(--green-50); }
+  .toc-num {
+    min-width: 26px; height: 26px;
+    background: var(--green-700);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section { margin-bottom: 64px; }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--green-100);
+  }
+  .section-num {
+    min-width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--green-800), var(--green-600, #52b788));
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 1.1rem; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(45,106,79,.35);
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 1.6rem; margin: 0; }
+  .section-header p { font-size: .92rem; color: var(--gray-500); margin: 0; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .card-title { font-size: 1rem; font-weight: 600; color: var(--gray-900); display: flex; align-items: center; gap: 8px; }
+  .card-body { padding: 20px 24px; }
+
+  /* ===== STATUS GRID ===== */
+  .status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .status-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-100);
+  }
+  .status-card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .status-card .label { font-size: .8rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .status-card .value { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); }
+  .status-ok   { border-top: 3px solid var(--green-500); }
+  .status-warn { border-top: 3px solid var(--warning); }
+  .status-bad  { border-top: 3px solid var(--danger); }
+  .status-info { border-top: 3px solid var(--info); }
+
+  /* ===== BADGES ===== */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 50px;
+  }
+  .badge-alta    { background: var(--danger-light); color: var(--danger); }
+  .badge-media   { background: var(--warning-light); color: #b45309; }
+  .badge-baixa   { background: var(--green-100); color: var(--green-800); }
+  .badge-alto    { background: #fce7f3; color: #9d174d; }
+  .badge-medio   { background: var(--warning-light); color: #b45309; }
+  .badge-baixo   { background: var(--green-100); color: var(--green-800); }
+  .badge-done    { background: var(--green-100); color: var(--green-800); }
+  .badge-pending { background: var(--info-light); color: #1e40af; }
+  .badge-new     { background: var(--gold-light); color: #92400e; }
+
+  /* ===== IMPROVEMENT CARDS ===== */
+  .improvement {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 40px;
+    overflow: hidden;
+    border: 1px solid var(--gray-100);
+  }
+  .improvement-header {
+    padding: 28px 32px 22px;
+    background: linear-gradient(to right, var(--green-50), var(--white));
+    border-bottom: 1px solid var(--green-100);
+    display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap;
+  }
+  .improvement-letter {
+    min-width: 52px; height: 52px;
+    background: var(--green-800);
+    color: var(--white);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 1.4rem; font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(45,106,79,.3);
+  }
+  .improvement-meta { flex: 1; min-width: 200px; }
+  .improvement-meta h3 { font-size: 1.3rem; margin-bottom: 6px; }
+  .improvement-meta p { font-size: .92rem; color: var(--gray-500); margin: 0; }
+  .improvement-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .improvement-body { padding: 28px 32px; }
+  .improvement-body > * + * { margin-top: 24px; }
+
+  .mockup-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mockup-label::before, .mockup-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--gray-200);
+  }
+
+  /* ===== WIDGET MOCKUPS ===== */
+  .widget {
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    border: 2px dashed var(--gray-300);
+    padding: 20px;
+  }
+  .widget-title {
+    font-size: .85rem; font-weight: 700; color: var(--gray-700);
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .widget-title-left { display: flex; align-items: center; gap: 7px; }
+
+  /* Alert list */
+  .alert-list { display: flex; flex-direction: column; gap: 8px; }
+  .alert-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    font-size: .85rem;
+  }
+  .alert-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .dot-red    { background: var(--danger); }
+  .dot-orange { background: var(--warning); }
+  .dot-green  { background: var(--green-500); }
+  .dot-yellow { background: var(--gold); }
+  .alert-text { flex: 1; }
+  .alert-count {
+    font-size: .75rem; font-weight: 700;
+    background: var(--gray-100); color: var(--gray-600, #4b5563);
+    padding: 2px 8px; border-radius: 50px;
+  }
+
+  /* Bar chart mockup */
+  .bar-chart { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: .8rem; }
+  .bar-label { min-width: 90px; color: var(--gray-600, #4b5563); text-align: right; }
+  .bar-track { flex: 1; height: 22px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: .75rem; font-weight: 700; color: var(--white); }
+  .bar-green  { background: linear-gradient(90deg, var(--green-700), var(--green-500)); }
+  .bar-gold   { background: linear-gradient(90deg, #b7791f, var(--gold)); }
+  .bar-blue   { background: linear-gradient(90deg, #1e40af, var(--info)); }
+  .bar-red    { background: linear-gradient(90deg, #b91c1c, var(--danger)); }
+  .bar-orange { background: linear-gradient(90deg, #b45309, var(--warning)); }
+  .bar-value { min-width: 50px; font-size: .8rem; font-weight: 600; color: var(--gray-700); }
+
+  /* Donut mockup */
+  .donut-wrap { display: flex; align-items: center; gap: 20px; }
+  .donut-svg-wrap { position: relative; width: 110px; height: 110px; flex-shrink: 0; }
+  .donut-center-text {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: .75rem; text-align: center; line-height: 1.2;
+  }
+  .donut-center-text .big { font-size: 1.4rem; font-weight: 700; color: var(--gray-900); }
+  .donut-legend { display: flex; flex-direction: column; gap: 7px; }
+  .donut-legend-item { display: flex; align-items: center; gap: 8px; font-size: .82rem; }
+  .donut-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* KPI row */
+  .kpi-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kpi-box {
+    flex: 1; min-width: 90px;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    border: 1px solid var(--gray-100);
+    text-align: center;
+  }
+  .kpi-box .kpi-val { font-size: 1.3rem; font-weight: 700; color: var(--green-800); }
+  .kpi-box .kpi-lbl { font-size: .72rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+  .kpi-box .kpi-delta { font-size: .78rem; font-weight: 600; margin-top: 4px; }
+  .kpi-delta-up   { color: var(--green-700); }
+  .kpi-delta-down { color: var(--danger); }
+
+  /* Financial mini chart */
+  .fin-bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; }
+  .fin-bar-group { flex: 1; display: flex; gap: 3px; align-items: flex-end; }
+  .fin-bar { flex: 1; border-radius: 3px 3px 0 0; min-width: 12px; }
+  .fin-labels { display: flex; gap: 6px; margin-top: 6px; }
+  .fin-lbl { flex: 1; font-size: .68rem; color: var(--gray-500); text-align: center; }
+
+  /* Calendar mockup */
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-header-cell { font-size: .68rem; font-weight: 700; text-align: center; color: var(--gray-500); padding: 4px 0; text-transform: uppercase; }
+  .cal-cell {
+    aspect-ratio: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-radius: 6px;
+    font-size: .75rem;
+    position: relative;
+    cursor: default;
+  }
+  .cal-cell.other-month { color: var(--gray-300); }
+  .cal-cell.today { background: var(--green-800); color: var(--white); font-weight: 700; }
+  .cal-cell.has-calving { background: var(--danger-light); color: var(--danger); font-weight: 600; }
+  .cal-cell.has-vacc { background: var(--gold-light); color: #92400e; font-weight: 600; }
+  .cal-cell.has-weigh { background: var(--info-light); color: #1e40af; font-weight: 600; }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; position: absolute; bottom: 2px; }
+
+  /* Pyramid chart */
+  .pyramid { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+  .pyramid-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .pyramid-label { font-size: .75rem; color: var(--gray-600, #4b5563); min-width: 72px; text-align: right; }
+  .pyramid-bars { flex: 1; display: flex; gap: 2px; }
+  .pyramid-bar-left, .pyramid-bar-right { height: 20px; border-radius: 2px; min-width: 2px; }
+  .pyramid-bar-left  { margin-left: auto; background: var(--green-700); }
+  .pyramid-bar-right { background: var(--gold); }
+  .pyramid-count { font-size: .72rem; font-weight: 600; color: var(--gray-500); min-width: 28px; }
+
+  /* Weather card */
+  .weather-card {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2d6a8f 100%);
+    border-radius: var(--radius-lg);
+    color: var(--white);
+    padding: 20px;
+  }
+  .weather-main { display: flex; align-items: center; gap: 20px; margin-bottom: 16px; }
+  .weather-temp { font-size: 3rem; font-weight: 300; }
+  .weather-info .city { font-size: 1rem; font-weight: 600; margin-bottom: 2px; }
+  .weather-info .desc { font-size: .85rem; opacity: .8; }
+  .weather-stats { display: flex; gap: 20px; font-size: .8rem; opacity: .9; margin-bottom: 16px; }
+  .weather-forecast { display: flex; gap: 8px; }
+  .forecast-day {
+    flex: 1;
+    background: rgba(255,255,255,.12);
+    border-radius: 8px;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: .75rem;
+  }
+  .forecast-day .fday { font-weight: 600; margin-bottom: 4px; }
+  .forecast-day .ftemp { opacity: .9; }
+  .forecast-icon { font-size: 1.2rem; margin: 4px 0; }
+
+  /* Vaccination widget */
+  .vacc-list { display: flex; flex-direction: column; gap: 8px; }
+  .vacc-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--white); border-radius: var(--radius-sm);
+    padding: 10px 14px; border: 1px solid var(--gray-100);
+    font-size: .83rem;
+  }
+  .vacc-status {
+    font-size: .7rem; font-weight: 700; padding: 2px 8px;
+    border-radius: 50px; flex-shrink: 0;
+  }
+  .vacc-vencida   { background: var(--danger-light); color: var(--danger); }
+  .vacc-pendente  { background: var(--warning-light); color: #b45309; }
+  .vacc-em-dia    { background: var(--green-100); color: var(--green-800); }
+
+  /* Weight gain table */
+  .weight-table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+  .weight-table th {
+    text-align: left; padding: 8px 10px;
+    background: var(--gray-50); color: var(--gray-500);
+    font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .weight-table td { padding: 9px 10px; border-bottom: 1px solid var(--gray-100); }
+  .weight-table tr:last-child td { border-bottom: none; }
+  .progress-bar { height: 8px; border-radius: 4px; background: var(--gray-100); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; }
+  .prog-green  { background: var(--green-500); }
+  .prog-yellow { background: var(--gold); }
+  .prog-red    { background: var(--danger); }
+
+  /* How-to implement */
+  .how-to {
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    padding: 18px 22px;
+  }
+  .how-to h5 {
+    font-size: .85rem; font-family: system-ui, sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .07em; color: var(--green-700);
+    margin-bottom: 10px;
+  }
+  .how-to ul { margin: 0; }
+  .how-to li { font-size: .85rem; margin-bottom: 5px; }
+
+  /* ===== ROADMAP ===== */
+  .phase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .phase-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .phase-header { padding: 18px 22px 14px; color: var(--white); }
+  .phase-1 .phase-header { background: linear-gradient(135deg, var(--green-700), var(--green-500)); }
+  .phase-2 .phase-header { background: linear-gradient(135deg, #1e40af, var(--info)); }
+  .phase-3 .phase-header { background: linear-gradient(135deg, var(--brown), #b45309); }
+  .phase-header h3 { font-size: 1.1rem; color: var(--white); margin-bottom: 4px; }
+  .phase-header .timeline { font-size: .8rem; opacity: .85; }
+  .phase-body { padding: 18px 22px; }
+  .phase-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: .88rem;
+  }
+  .phase-item:last-child { border-bottom: none; }
+  .phase-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem; flex-shrink: 0; margin-top: 1px;
+    font-weight: 700;
+  }
+  .phase-1 .phase-check { background: var(--green-100); color: var(--green-700); }
+  .phase-2 .phase-check { background: var(--info-light); color: #1e40af; }
+  .phase-3 .phase-check { background: var(--brown-light); color: var(--brown); }
+
+  /* ===== IMPACT TABLE ===== */
+  .impact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .impact-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-100);
+    border-top: 3px solid var(--green-500);
+  }
+  .impact-card h4 { font-size: .92rem; margin-bottom: 8px; color: var(--green-800); }
+  .impact-card p { font-size: .83rem; color: var(--gray-600, #4b5563); margin: 0; }
+  .impact-number { font-size: 1.8rem; font-weight: 700; color: var(--green-700); margin-bottom: 4px; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    margin-top: 72px;
+    padding: 36px;
+    background: var(--green-900);
+    color: rgba(255,255,255,.7);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    font-size: .85rem;
+  }
+  .footer strong { color: var(--white); }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { background: var(--white); font-size: 12px; }
+    .cover { border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .improvement, .card, .phase-card { page-break-inside: avoid; }
+    .section { page-break-before: auto; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .cover { padding: 40px 24px; }
+    .improvement-header, .improvement-body { padding: 20px; }
+    .kpi-row { gap: 8px; }
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider { height: 1px; background: var(--gray-200); margin: 24px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .three-col { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .three-col { grid-template-columns: 1fr; } }
+
+  .tag {
+    display: inline-block;
+    font-size: .73rem; font-weight: 600;
+    padding: 3px 9px; border-radius: 50px;
+    background: var(--green-100); color: var(--green-800);
+  }
+  .tag-blue { background: var(--info-light); color: #1e40af; }
+  .tag-gold { background: var(--gold-light); color: #92400e; }
+  .tag-red  { background: var(--danger-light); color: #b91c1c; }
+
+  .info-box {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: .875rem;
+  }
+  .info-box-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .info-box-green { background: var(--green-50); border: 1px solid var(--green-300); color: var(--green-900); }
+  .info-box-gold  { background: var(--gold-light); border: 1px solid #fcd34d; color: #78350f; }
+  .info-box-red   { background: var(--danger-light); border: 1px solid #fca5a5; color: #7f1d1d; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div class="cover">
+  <div class="page-wrap" style="padding-top:0;padding-bottom:0;">
+    <div class="cover-logo">
+      <span class="cover-logo-icon">🐄</span>
+      Gado Admin — Documento Interno
+    </div>
+    <h1>Proposta de Melhorias<br>para o Dashboard</h1>
+    <p class="cover-subtitle">
+      Análise do estado atual e 8 melhorias priorizadas para transformar o painel de controle
+      em uma ferramenta de gestão pecuária de alto valor para o produtor.
+    </p>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><span class="cover-meta-icon">📅</span> 15 de Julho de 2026</div>
+      <div class="cover-meta-item"><span class="cover-meta-icon">📌</span> Versão 1.0</div>
+      <div class="cover-meta-item"><span class="cover-meta-icon">🛠</span> Angular 20 · Firebase · Angular Material</div>
+      <div class="cover-meta-item"><span class="cover-meta-icon">🗂</span> Dashboard Improvement Proposal <span class="cover-badge">8 melhorias</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<!-- ==================== EXECUTIVE SUMMARY ==================== -->
+<div class="exec-summary">
+  <h2>Sumário Executivo</h2>
+  <p>
+    O <strong>Gado Admin</strong> já possui uma base sólida: preços de mercado em tempo real (CEPEA/ESALQ),
+    KPIs de plantel, matrizes, bezerros e inseminações com gráficos interativos. Contudo, dados críticos
+    para a tomada de decisão diária — alertas de partos iminentes, mortalidade, ganho de peso por lote,
+    eficiência reprodutiva e clima — ou não aparecem no dashboard, ou estão desativados.
+  </p>
+  <p>
+    Este documento propõe <strong>8 melhorias específicas</strong>, organizadas em 3 fases de implementação,
+    capazes de transformar o dashboard em um painel de controle operacional completo — reduzindo tempo de
+    análise, prevenindo perdas e melhorando indicadores produtivos da propriedade.
+  </p>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="toc">
+  <h2>Índice</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><span class="toc-num">1</span><span>Análise do Estado Atual</span></div>
+    <div class="toc-item"><span class="toc-num">A</span><span>Widget: Alertas Inteligentes</span></div>
+    <div class="toc-item"><span class="toc-num">B</span><span>Resumo Financeiro no Dashboard</span></div>
+    <div class="toc-item"><span class="toc-num">C</span><span>Clima Integrado</span></div>
+    <div class="toc-item"><span class="toc-num">D</span><span>Eficiência Reprodutiva Avançada</span></div>
+    <div class="toc-item"><span class="toc-num">E</span><span>Ganho de Peso por Lote</span></div>
+    <div class="toc-item"><span class="toc-num">F</span><span>Calendário de Próximos Eventos</span></div>
+    <div class="toc-item"><span class="toc-num">G</span><span>Composição do Plantel Visual</span></div>
+    <div class="toc-item"><span class="toc-num">H</span><span>Ativar Módulo de Vacinações</span></div>
+    <div class="toc-item"><span class="toc-num">2</span><span>Roadmap de Implementação</span></div>
+    <div class="toc-item"><span class="toc-num">3</span><span>Impacto Esperado</span></div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1: ESTADO ATUAL ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <h2>Análise do Estado Atual</h2>
+      <p>O que existe, o que funciona e o que está faltando no dashboard atual</p>
+    </div>
+  </div>
+
+  <div class="status-grid">
+    <div class="status-card status-ok">
+      <div class="icon">📊</div>
+      <div class="label">Preços de Mercado</div>
+      <div class="value">Funcionando</div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:6px;margin-bottom:0;">Boi Gordo, Bezerro-SP, Açúcar via CEPEA/ESALQ com gráficos de barras</p>
+    </div>
+    <div class="status-card status-ok">
+      <div class="icon">🐄</div>
+      <div class="label">KPIs do Plantel</div>
+      <div class="value">Funcionando</div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:6px;margin-bottom:0;">4 seções colapsáveis: Plantel, Matrizes, Bezerros, Inseminações com line/bar charts</p>
+    </div>
+    <div class="status-card status-warn">
+      <div class="icon">🌤</div>
+      <div class="label">Card de Clima</div>
+      <div class="value">Desconectado</div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:6px;margin-bottom:0;">Componente existe no código mas exibe traços (—). API não está integrada.</p>
+    </div>
+    <div class="status-card status-bad">
+      <div class="icon">💉</div>
+      <div class="label">Módulo Vacinações</div>
+      <div class="value">Desativado</div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:6px;margin-bottom:0;">Módulo codificado mas removido da navegação. Dados existem mas são inacessíveis.</p>
+    </div>
+    <div class="status-card status-warn">
+      <div class="icon">⚖️</div>
+      <div class="label">Ganho de Peso</div>
+      <div class="value">Invisível</div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:6px;margin-bottom:0;"><code>weightHistory[]</code> existe nos animais mas não é exibido no dashboard.</p>
+    </div>
+    <div class="status-card status-bad">
+      <div class="icon">🚨</div>
+      <div class="label">Sistema de Alertas</div>
+      <div class="value">Inexistente</div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:6px;margin-bottom:0;">Nenhum alerta proativo: partos iminentes, vacinações vencidas, mortalidade, etc.</p>
+    </div>
+    <div class="status-card status-bad">
+      <div class="icon">📅</div>
+      <div class="label">Calendário de Eventos</div>
+      <div class="value">Inexistente</div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:6px;margin-bottom:0;">Nenhuma visão temporal de partos esperados, pesagens e vacinas programadas.</p>
+    </div>
+    <div class="status-card status-warn">
+      <div class="icon">💰</div>
+      <div class="label">Resumo Financeiro</div>
+      <div class="value">Enterrado</div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:6px;margin-bottom:0;">Transações existem mas estão apenas em <code>/transactions</code>. Zero visibilidade no dashboard.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-size:1rem;margin-bottom:12px;">✅ Entidades Disponíveis no Firestore</h3>
+      <ul style="font-size:.88rem;">
+        <li><strong>Animals</strong> — dados completos com <code>weightHistory[]</code>, categoria, raça, idade</li>
+        <li><strong>Sires (Touros)</strong> — registro completo para cálculo de ranking</li>
+        <li><strong>Calvings (Partos)</strong> — data, mãe, bezerro, resultados</li>
+        <li><strong>Mounts (Coberturas)</strong> — data de cobertura → base para prever partos (+283 dias)</li>
+        <li><strong>Deaths (Mortes)</strong> — histórico para taxa de mortalidade</li>
+        <li><strong>Weanings (Desmames)</strong> — data e peso ao desmame</li>
+        <li><strong>Vaccinations</strong> — vacinas aplicadas e agendadas (módulo desativado)</li>
+        <li><strong>Transactions</strong> — compras e vendas de animais e insumos</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:1rem;margin-bottom:12px;">❌ Lacunas Críticas Identificadas</h3>
+      <ul style="font-size:.88rem;">
+        <li>Nenhum <strong>alerta proativo</strong> para o produtor</li>
+        <li><strong>Clima</strong> codificado mas não conectado (crítico no Brasil)</li>
+        <li><strong>Dias vazios</strong> e eficiência reprodutiva não calculados</li>
+        <li><strong>Ganho médio diário (GMD)</strong> por lote não exibido</li>
+        <li>Nenhum <strong>calendário visual</strong> de eventos futuros</li>
+        <li><strong>Resultado financeiro</strong> não aparece no dashboard</li>
+        <li>Composição do plantel mostrada como texto, sem <strong>visualização</strong></li>
+        <li><strong>Vacinações</strong> — módulo pronto mas desativado</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: MELHORIAS ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div>
+      <h2>Melhorias Propostas</h2>
+      <p>8 widgets e funcionalidades priorizadas com mockups visuais e guia de implementação</p>
+    </div>
+  </div>
+
+  <!-- ===== A: ALERTAS INTELIGENTES ===== -->
+  <div class="improvement" id="alerta">
+    <div class="improvement-header">
+      <div class="improvement-letter">A</div>
+      <div class="improvement-meta">
+        <h3>Widget: Alertas Inteligentes</h3>
+        <p>Painel de prioridade com alertas proativos gerados a partir dos dados já existentes no Firestore</p>
+        <div class="improvement-badges">
+          <span class="badge badge-alta">⬆ Prioridade Alta</span>
+          <span class="badge badge-medio">⚙ Esforço Médio</span>
+          <span class="badge badge-pending">Fase 2</span>
+        </div>
+      </div>
+    </div>
+    <div class="improvement-body">
+      <div class="info-box info-box-red">
+        <span class="info-box-icon">🚨</span>
+        <div><strong>Problema atual:</strong> O produtor não recebe nenhuma notificação proativa. Partos iminentes, vacinas vencidas e animais doentes só são percebidos quando já é tarde — resultando em perdas evitáveis.</div>
+      </div>
+
+      <div>
+        <div class="mockup-label">Mockup do Widget</div>
+        <div class="widget">
+          <div class="widget-title">
+            <div class="widget-title-left">🚨 <strong>Alertas do Sistema</strong></div>
+            <span class="badge badge-alta">5 alertas</span>
+          </div>
+          <div class="alert-list">
+            <div class="alert-item">
+              <div class="alert-dot dot-red"></div>
+              <div class="alert-text"><strong>Partos Iminentes (≤ 7 dias)</strong> — 3 matrizes com parto previsto esta semana</div>
+              <span class="alert-count">3</span>
+            </div>
+            <div class="alert-item">
+              <div class="alert-dot dot-red"></div>
+              <div class="alert-text"><strong>Vacinações Vencidas</strong> — 12 animais com vacina Febre Aftosa em atraso</div>
+              <span class="alert-count">12</span>
+            </div>
+            <div class="alert-item">
+              <div class="alert-dot dot-orange"></div>
+              <div class="alert-text"><strong>Partos Próximos (8–30 dias)</strong> — 7 matrizes com parto previsto no mês</div>
+              <span class="alert-count">7</span>
+            </div>
+            <div class="alert-item">
+              <div class="alert-dot dot-orange"></div>
+              <div class="alert-text"><strong>Animais Sem Pesagem (&gt; 60 dias)</strong> — 18 animais sem registro de peso</div>
+              <span class="alert-count">18</span>
+            </div>
+            <div class="alert-item">
+              <div class="alert-dot dot-yellow"></div>
+              <div class="alert-text"><strong>Taxa de Mortalidade Elevada</strong> — 2,4% no mês (acima de 2% — atenção)</div>
+              <span class="alert-count">!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size:.95rem;margin-bottom:10px;">Lógica de Cada Alerta</h4>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span class="bar-label">Partos iminentes</span>
+            <div class="bar-track"><div class="bar-fill bar-red" style="width:95%">Data cobertura + 283 dias ≤ hoje + 7</div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Vacinações</span>
+            <div class="bar-track"><div class="bar-fill bar-orange" style="width:88%">proximaData &lt; hoje</div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Sem pesagem</span>
+            <div class="bar-track"><div class="bar-fill bar-gold" style="width:72%">último peso &gt; 60 dias atrás</div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Mortalidade</span>
+            <div class="bar-track"><div class="bar-fill bar-red" style="width:55%">mortes/mês ÷ plantel &gt; 2%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-to">
+        <h5>Como Implementar</h5>
+        <ul>
+          <li>Criar <code>AlertsService</code> no Angular que consulta Firestore em paralelo: <code>mounts</code>, <code>vaccinations</code>, <code>animals</code>, <code>deaths</code></li>
+          <li>Calcular data prevista de parto: <code>mountDate.toDate().getTime() + 283 * 86400000</code></li>
+          <li>Usar <code>combineLatest()</code> do RxJS para agregar todos os alertas em um único Observable</li>
+          <li>Novo componente <code>AlertsWidgetComponent</code> exibido no topo do dashboard, antes dos KPIs</li>
+          <li>Ordenar por severidade (vermelho → laranja → amarelo) e limitar exibição a 10 itens</li>
+          <li>Badge com contador total no ícone de sino do toolbar do Angular Material</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== B: RESUMO FINANCEIRO ===== -->
+  <div class="improvement" id="financeiro">
+    <div class="improvement-header">
+      <div class="improvement-letter">B</div>
+      <div class="improvement-meta">
+        <h3>Resumo Financeiro no Dashboard</h3>
+        <p>Mini-painel com receita vs. despesa mensal, ticket médio de venda e resultado líquido</p>
+        <div class="improvement-badges">
+          <span class="badge badge-alta">⬆ Prioridade Alta</span>
+          <span class="badge badge-baixo">⚙ Esforço Baixo</span>
+          <span class="badge badge-pending">Fase 2</span>
+        </div>
+      </div>
+    </div>
+    <div class="improvement-body">
+      <div class="info-box info-box-gold">
+        <span class="info-box-icon">💰</span>
+        <div><strong>Problema atual:</strong> Os dados de transações financeiras (compras e vendas de animais e insumos) existem no Firestore mas só são acessíveis via <code>/transactions</code>. O produtor não consegue ver no dashboard se o mês está positivo ou negativo.</div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="mockup-label">KPIs Financeiros</div>
+          <div class="widget">
+            <div class="widget-title"><div class="widget-title-left">💰 <strong>Resultado Financeiro — Julho 2026</strong></div></div>
+            <div class="kpi-row" style="margin-bottom:16px;">
+              <div class="kpi-box">
+                <div class="kpi-val" style="color:var(--green-700);">R$ 48.200</div>
+                <div class="kpi-lbl">Receita</div>
+                <div class="kpi-delta kpi-delta-up">↑ 12% vs. Jun</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" style="color:var(--danger);">R$ 31.500</div>
+                <div class="kpi-lbl">Despesas</div>
+                <div class="kpi-delta kpi-delta-down">↑ 4% vs. Jun</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" style="color:var(--green-800);">R$ 16.700</div>
+                <div class="kpi-lbl">Resultado</div>
+                <div class="kpi-delta kpi-delta-up">↑ 28% vs. Jun</div>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-box">
+                <div class="kpi-val">R$ 242</div>
+                <div class="kpi-lbl">Preço médio/@</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">12</div>
+                <div class="kpi-lbl">Animais vendidos</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">34.6%</div>
+                <div class="kpi-lbl">Margem</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="mockup-label">Gráfico Receita vs. Despesa (6 meses)</div>
+          <div class="widget">
+            <div class="widget-title"><div class="widget-title-left">📈 <strong>Evolução Financeira</strong></div></div>
+            <div class="fin-bars">
+              <div class="fin-bar-group">
+                <div class="fin-bar bar-fill bar-green" style="width:100%;height:38px;border-radius:3px 3px 0 0;"></div>
+                <div class="fin-bar" style="background:var(--danger);height:52px;border-radius:3px 3px 0 0;"></div>
+              </div>
+              <div class="fin-bar-group">
+                <div class="fin-bar bar-fill bar-green" style="width:100%;height:44px;border-radius:3px 3px 0 0;"></div>
+                <div class="fin-bar" style="background:var(--danger);height:34px;border-radius:3px 3px 0 0;"></div>
+              </div>
+              <div class="fin-bar-group">
+                <div class="fin-bar bar-fill bar-green" style="width:100%;height:30px;border-radius:3px 3px 0 0;"></div>
+                <div class="fin-bar" style="background:var(--danger);height:40px;border-radius:3px 3px 0 0;"></div>
+              </div>
+              <div class="fin-bar-group">
+                <div class="fin-bar bar-fill bar-green" style="width:100%;height:50px;border-radius:3px 3px 0 0;"></div>
+                <div class="fin-bar" style="background:var(--danger);height:38px;border-radius:3px 3px 0 0;"></div>
+              </div>
+              <div class="fin-bar-group">
+                <div class="fin-bar bar-fill bar-green" style="width:100%;height:42px;border-radius:3px 3px 0 0;"></div>
+                <div class="fin-bar" style="background:var(--danger);height:30px;border-radius:3px 3px 0 0;"></div>
+              </div>
+              <div class="fin-bar-group">
+                <div class="fin-bar bar-fill bar-green" style="width:100%;height:58px;border-radius:3px 3px 0 0;"></div>
+                <div class="fin-bar" style="background:var(--danger);height:38px;border-radius:3px 3px 0 0;"></div>
+              </div>
+            </div>
+            <div class="fin-labels">
+              <span class="fin-lbl">Fev</span>
+              <span class="fin-lbl">Mar</span>
+              <span class="fin-lbl">Abr</span>
+              <span class="fin-lbl">Mai</span>
+              <span class="fin-lbl">Jun</span>
+              <span class="fin-lbl">Jul</span>
+            </div>
+            <div style="display:flex;gap:16px;margin-top:10px;font-size:.75rem;">
+              <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:var(--green-600,#52b788);border-radius:2px;display:inline-block;"></span>Receita</span>
+              <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:var(--danger);border-radius:2px;display:inline-block;"></span>Despesa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-to">
+        <h5>Como Implementar</h5>
+        <ul>
+          <li>Criar <code>FinancialSummaryService</code> que agrega documentos da coleção <code>transactions</code> filtrados por <code>propertyId</code> e mês atual</li>
+          <li>Agrupar por tipo (<code>sale</code> / <code>purchase</code>) e somar <code>totalValue</code></li>
+          <li>Calcular <code>precoMedioArroba = totalVendas / totalArrobasVendidas</code></li>
+          <li>Reutilizar <code>ng2-charts</code> já instalado para o gráfico de barras agrupadas (6 meses)</li>
+          <li>Novo componente <code>FinancialSummaryWidgetComponent</code> — posicionar abaixo dos preços de mercado</li>
+          <li>Filtros rápidos no header do card: Mês / Trimestre / Ano (usando <code>mat-button-toggle-group</code>)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== C: CLIMA INTEGRADO ===== -->
+  <div class="improvement" id="clima">
+    <div class="improvement-header">
+      <div class="improvement-letter">C</div>
+      <div class="improvement-meta">
+        <h3>Clima Integrado</h3>
+        <p>Conectar o card de clima já existente no código com dados reais de temperatura, chuva e previsão</p>
+        <div class="improvement-badges">
+          <span class="badge badge-alta">⬆ Prioridade Alta</span>
+          <span class="badge badge-baixo">⚙ Esforço Baixo</span>
+          <span class="badge badge-done">Fase 1 — Quick Win</span>
+        </div>
+      </div>
+    </div>
+    <div class="improvement-body">
+      <div class="info-box info-box-gold">
+        <span class="info-box-icon">🌤</span>
+        <div><strong>Problema atual:</strong> O componente de clima já está no código mas exibe apenas traços (—) porque a chamada de API nunca foi conectada. No Brasil, clima é fundamental para decisões de pastejo, vacinação (não vacinar com chuva) e manejo de bezerros.</div>
+      </div>
+
+      <div class="mockup-label">Mockup do Widget de Clima</div>
+      <div class="weather-card">
+        <div class="weather-main">
+          <div class="weather-temp">28°C</div>
+          <div class="weather-info">
+            <div class="city">Ribeirão Preto, SP</div>
+            <div class="desc">Parcialmente nublado · Umidade 72%</div>
+          </div>
+        </div>
+        <div class="weather-stats">
+          <span>💧 Chuva hoje: 0 mm</span>
+          <span>🌬 Vento: 12 km/h</span>
+          <span>☀️ UV: 8 (Alto)</span>
+          <span>🌡 Sensação: 31°C</span>
+        </div>
+        <div style="font-size:.78rem;opacity:.7;margin-bottom:10px;">Previsão para os próximos 5 dias:</div>
+        <div class="weather-forecast">
+          <div class="forecast-day">
+            <div class="fday">Qua</div>
+            <div class="forecast-icon">⛅</div>
+            <div class="ftemp">26–31°C</div>
+            <div style="font-size:.65rem;opacity:.8;margin-top:2px;">2mm</div>
+          </div>
+          <div class="forecast-day">
+            <div class="fday">Qui</div>
+            <div class="forecast-icon">🌧</div>
+            <div class="ftemp">22–27°C</div>
+            <div style="font-size:.65rem;opacity:.8;margin-top:2px;">18mm</div>
+          </div>
+          <div class="forecast-day">
+            <div class="fday">Sex</div>
+            <div class="forecast-icon">🌧</div>
+            <div class="ftemp">21–25°C</div>
+            <div style="font-size:.65rem;opacity:.8;margin-top:2px;">24mm</div>
+          </div>
+          <div class="forecast-day">
+            <div class="fday">Sáb</div>
+            <div class="forecast-icon">⛅</div>
+            <div class="ftemp">24–30°C</div>
+            <div style="font-size:.65rem;opacity:.8;margin-top:2px;">5mm</div>
+          </div>
+          <div class="forecast-day">
+            <div class="fday">Dom</div>
+            <div class="forecast-icon">☀️</div>
+            <div class="ftemp">26–33°C</div>
+            <div style="font-size:.65rem;opacity:.8;margin-top:2px;">0mm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-to">
+        <h5>Como Implementar</h5>
+        <ul>
+          <li>Usar a API <strong>Open-Meteo</strong> (gratuita, sem key) ou <strong>OpenWeatherMap</strong> (free tier 1.000 calls/dia)</li>
+          <li>Armazenar <code>latitude</code> e <code>longitude</code> na coleção <code>properties</code> no Firestore — o produtor cadastra uma vez</li>
+          <li>Criar <code>WeatherService</code> com <code>HttpClient</code> — chamada REST simples, resposta JSON</li>
+          <li>Cache local com <code>localStorage</code> (TTL 30 minutos) para evitar chamadas excessivas</li>
+          <li>O componente já existe — apenas conectar o serviço e mapear os campos da resposta para os bindings Angular</li>
+          <li>Adicionar aviso contextual: "⚠️ Chuva prevista quinta e sexta — considere antecipar vacinação"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== D: EFICIÊNCIA REPRODUTIVA ===== -->
+  <div class="improvement" id="reprodutiva">
+    <div class="improvement-header">
+      <div class="improvement-letter">D</div>
+      <div class="improvement-meta">
+        <h3>Eficiência Reprodutiva Avançada</h3>
+        <p>Métricas além das existentes: dias vazios, taxa de concepção, ranking de touros, projeção de partos</p>
+        <div class="improvement-badges">
+          <span class="badge badge-media">↔ Prioridade Média</span>
+          <span class="badge badge-alto">⚙ Esforço Alto</span>
+          <span class="badge badge-new">Fase 3</span>
+        </div>
+      </div>
+    </div>
+    <div class="improvement-body">
+      <div class="info-box info-box-green">
+        <span class="info-box-icon">🐄</span>
+        <div><strong>Situação atual:</strong> A seção "Matrizes" já existe com gráficos de linha e barra básicos. Porém, métricas-chave de eficiência reprodutiva como dias vazios, taxa de detecção de cio e ranking de touros por taxa de concepção não são calculadas.</div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="mockup-label">KPIs Reprodutivos Avançados</div>
+          <div class="widget">
+            <div class="kpi-row" style="margin-bottom:12px;">
+              <div class="kpi-box">
+                <div class="kpi-val">127</div>
+                <div class="kpi-lbl">Dias Vazios (média)</div>
+                <div class="kpi-delta kpi-delta-down">↑ meta: ≤ 90</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">68%</div>
+                <div class="kpi-lbl">Taxa Concepção</div>
+                <div class="kpi-delta kpi-delta-up">↑ meta: ≥ 75%</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">84%</div>
+                <div class="kpi-lbl">Detecção Cio</div>
+                <div class="kpi-delta kpi-delta-up">↑ +3% Jun</div>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-box">
+                <div class="kpi-val">3.2</div>
+                <div class="kpi-lbl">Cobertas/Touro</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">11</div>
+                <div class="kpi-lbl">Partos em 30 dias</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">78%</div>
+                <div class="kpi-lbl">Taxa Natalidade</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="mockup-label">Ranking de Touros por Concepção</div>
+          <div class="widget">
+            <div class="bar-chart">
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Touro #A42</span>
+                <div class="bar-track"><div class="bar-fill bar-green" style="width:88%">88%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Touro #B17</span>
+                <div class="bar-track"><div class="bar-fill bar-green" style="width:76%">76%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Touro #C09</span>
+                <div class="bar-track"><div class="bar-fill bar-gold" style="width:62%">62%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Touro #D31</span>
+                <div class="bar-track"><div class="bar-fill bar-orange" style="width:48%">48%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Touro #E55</span>
+                <div class="bar-track"><div class="bar-fill bar-red" style="width:34%">34%</div></div>
+              </div>
+            </div>
+            <p style="font-size:.73rem;color:var(--gray-500);margin-top:10px;margin-bottom:0;">⚠️ Touros abaixo de 50% — considere descarte ou revisão andrológica</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mockup-label">Projeção de Partos — Próximos 90 dias</div>
+        <div class="widget">
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-label">Julho 2026</span>
+              <div class="bar-track"><div class="bar-fill bar-red" style="width:30%">3 partos</div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Agosto 2026</span>
+              <div class="bar-track"><div class="bar-fill bar-orange" style="width:65%">7 partos</div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Setembro 2026</span>
+              <div class="bar-track"><div class="bar-fill bar-green" style="width:95%">11 partos</div></div>
+            </div>
+          </div>
+          <p style="font-size:.75rem;color:var(--gray-500);margin-top:12px;margin-bottom:0;">Calculado via: data de cobertura (coleção <code>mounts</code>) + 283 dias de gestação bovina</p>
+        </div>
+      </div>
+
+      <div class="how-to">
+        <h5>Como Implementar</h5>
+        <ul>
+          <li><strong>Dias vazios:</strong> <code>diasVazios = dataPróximaCobertura - dataParto</code> — requer relacionamento entre <code>calvings</code> e <code>mounts</code> pelo ID da fêmea</li>
+          <li><strong>Taxa de concepção por touro:</strong> <code>coberturas[touroId].filter(c => c.resultedInCalving)</code> — cruzar <code>mounts</code> com <code>calvings</code></li>
+          <li><strong>Projeção de partos:</strong> query em <code>mounts</code> onde <code>mountDate + 283 dias</code> cai no range desejado</li>
+          <li>Criar <code>ReproductiveEfficiencyService</code> com computações client-side usando dados já disponíveis</li>
+          <li>Adicionar campo <code>touros</code> na coleção <code>sires</code>: estatísticas calculadas e salvas mensalmente via Cloud Function para performance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== E: GANHO DE PESO ===== -->
+  <div class="improvement" id="peso">
+    <div class="improvement-header">
+      <div class="improvement-letter">E</div>
+      <div class="improvement-meta">
+        <h3>Ganho de Peso por Lote (GMD)</h3>
+        <p>Surfaçar o histório de pesagens já registrado para calcular Ganho Médio Diário e alertar sobre lotes abaixo da meta</p>
+        <div class="improvement-badges">
+          <span class="badge badge-alta">⬆ Prioridade Alta</span>
+          <span class="badge badge-baixo">⚙ Esforço Baixo</span>
+          <span class="badge badge-done">Fase 1 — Quick Win</span>
+        </div>
+      </div>
+    </div>
+    <div class="improvement-body">
+      <div class="info-box info-box-gold">
+        <span class="info-box-icon">⚖️</span>
+        <div><strong>Problema atual:</strong> Cada animal possui um array <code>weightHistory[]</code> com pesagens históricas. Esses dados existem mas nunca aparecem no dashboard. O produtor não sabe qual lote está crescendo bem ou qual precisa de suplementação.</div>
+      </div>
+
+      <div class="mockup-label">Tabela de Ganho de Peso por Lote</div>
+      <div class="widget">
+        <div class="widget-title"><div class="widget-title-left">⚖️ <strong>Ganho de Peso por Lote — Julho 2026</strong></div></div>
+        <table class="weight-table">
+          <thead>
+            <tr>
+              <th>Lote / Categoria</th>
+              <th>Nº Animais</th>
+              <th>Peso Médio</th>
+              <th>GMD (kg/dia)</th>
+              <th>Meta GMD</th>
+              <th>Progresso</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bezerros Desmamados</strong></td>
+              <td>24</td>
+              <td>185 kg</td>
+              <td style="font-weight:700;color:var(--green-700);">0.82</td>
+              <td>0.70</td>
+              <td><div class="progress-bar"><div class="progress-fill prog-green" style="width:100%;"></div></div></td>
+              <td><span class="badge badge-baixa">✓ Acima</span></td>
+            </tr>
+            <tr>
+              <td><strong>Novilhos Pastagem</strong></td>
+              <td>38</td>
+              <td>312 kg</td>
+              <td style="font-weight:700;color:var(--gold);">0.61</td>
+              <td>0.80</td>
+              <td><div class="progress-bar"><div class="progress-fill prog-yellow" style="width:76%;"></div></div></td>
+              <td><span class="badge badge-media">↓ Abaixo</span></td>
+            </tr>
+            <tr>
+              <td><strong>Garrotes Confinamento</strong></td>
+              <td>15</td>
+              <td>398 kg</td>
+              <td style="font-weight:700;color:var(--green-700);">1.24</td>
+              <td>1.00</td>
+              <td><div class="progress-bar"><div class="progress-fill prog-green" style="width:100%;"></div></div></td>
+              <td><span class="badge badge-baixa">✓ Excelente</span></td>
+            </tr>
+            <tr>
+              <td><strong>Novilhas Reposição</strong></td>
+              <td>21</td>
+              <td>268 kg</td>
+              <td style="font-weight:700;color:var(--danger);">0.38</td>
+              <td>0.65</td>
+              <td><div class="progress-bar"><div class="progress-fill prog-red" style="width:58%;"></div></div></td>
+              <td><span class="badge badge-alta">⚠ Atenção</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="how-to">
+        <h5>Como Implementar</h5>
+        <ul>
+          <li>Query em <code>animals</code> por <code>propertyId</code> — para cada animal, pegar os 2 últimos registros de <code>weightHistory[]</code></li>
+          <li>Calcular GMD: <code>(pesoAtual - pesoAnterior) / diasEntreRegistros</code></li>
+          <li>Agrupar animais por <code>lotId</code> ou <code>category</code> e calcular média de GMD do lote</li>
+          <li>Criar <code>WeightGainService</code> — toda a lógica é client-side com dados já disponíveis</li>
+          <li>Alerta automático: animais com GMD &lt; 50% da meta entram no widget de Alertas Inteligentes (melhoria A)</li>
+          <li>Reutilizar <code>mat-table</code> do Angular Material para a tabela com ordenação por coluna</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== F: CALENDÁRIO DE EVENTOS ===== -->
+  <div class="improvement" id="calendario">
+    <div class="improvement-header">
+      <div class="improvement-letter">F</div>
+      <div class="improvement-meta">
+        <h3>Calendário de Próximos Eventos</h3>
+        <p>Mini-calendário visual mostrando partos esperados, vacinações e pesagens programadas</p>
+        <div class="improvement-badges">
+          <span class="badge badge-media">↔ Prioridade Média</span>
+          <span class="badge badge-medio">⚙ Esforço Médio</span>
+          <span class="badge badge-pending">Fase 2</span>
+        </div>
+      </div>
+    </div>
+    <div class="improvement-body">
+      <div class="info-box info-box-green">
+        <span class="info-box-icon">📅</span>
+        <div><strong>Oportunidade:</strong> Com os dados de coberturas (partos previstos), vacinações agendadas e datas de pesagem, é possível construir um mini-calendário de eventos no dashboard sem nenhum dado extra — apenas processando o que já existe.</div>
+      </div>
+
+      <div class="mockup-label">Mini-Calendário — Julho 2026</div>
+      <div class="widget">
+        <div class="widget-title">
+          <div class="widget-title-left">📅 <strong>Calendário de Eventos — Julho 2026</strong></div>
+          <div style="display:flex;gap:8px;font-size:.72rem;">
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;background:var(--danger);border-radius:2px;display:inline-block;"></span>Parto</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;background:var(--gold);border-radius:2px;display:inline-block;"></span>Vacina</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;background:var(--info);border-radius:2px;display:inline-block;"></span>Pesagem</span>
+          </div>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-header-cell">Dom</div>
+          <div class="cal-header-cell">Seg</div>
+          <div class="cal-header-cell">Ter</div>
+          <div class="cal-header-cell">Qua</div>
+          <div class="cal-header-cell">Qui</div>
+          <div class="cal-header-cell">Sex</div>
+          <div class="cal-header-cell">Sáb</div>
+          <!-- Week 1 -->
+          <div class="cal-cell other-month">29</div>
+          <div class="cal-cell other-month">30</div>
+          <div class="cal-cell">1</div>
+          <div class="cal-cell">2</div>
+          <div class="cal-cell has-vacc">3 <div class="cal-dot" style="background:var(--gold);"></div></div>
+          <div class="cal-cell">4</div>
+          <div class="cal-cell">5</div>
+          <!-- Week 2 -->
+          <div class="cal-cell">6</div>
+          <div class="cal-cell has-calving">7 <div class="cal-dot" style="background:var(--danger);"></div></div>
+          <div class="cal-cell">8</div>
+          <div class="cal-cell has-weigh">9 <div class="cal-dot" style="background:var(--info);"></div></div>
+          <div class="cal-cell has-calving">10 <div class="cal-dot" style="background:var(--danger);"></div></div>
+          <div class="cal-cell">11</div>
+          <div class="cal-cell">12</div>
+          <!-- Week 3 -->
+          <div class="cal-cell">13</div>
+          <div class="cal-cell">14</div>
+          <div class="cal-cell today">15</div>
+          <div class="cal-cell has-calving">16 <div class="cal-dot" style="background:var(--danger);"></div></div>
+          <div class="cal-cell">17</div>
+          <div class="cal-cell has-vacc">18 <div class="cal-dot" style="background:var(--gold);"></div></div>
+          <div class="cal-cell">19</div>
+          <!-- Week 4 -->
+          <div class="cal-cell">20</div>
+          <div class="cal-cell">21</div>
+          <div class="cal-cell has-weigh">22 <div class="cal-dot" style="background:var(--info);"></div></div>
+          <div class="cal-cell">23</div>
+          <div class="cal-cell has-calving">24 <div class="cal-dot" style="background:var(--danger);"></div></div>
+          <div class="cal-cell has-vacc">25 <div class="cal-dot" style="background:var(--gold);"></div></div>
+          <div class="cal-cell">26</div>
+          <!-- Week 5 -->
+          <div class="cal-cell">27</div>
+          <div class="cal-cell has-calving">28 <div class="cal-dot" style="background:var(--danger);"></div></div>
+          <div class="cal-cell">29</div>
+          <div class="cal-cell">30</div>
+          <div class="cal-cell has-weigh">31 <div class="cal-dot" style="background:var(--info);"></div></div>
+          <div class="cal-cell other-month">1</div>
+          <div class="cal-cell other-month">2</div>
+        </div>
+      </div>
+
+      <div class="how-to">
+        <h5>Como Implementar</h5>
+        <ul>
+          <li>Criar <code>CalendarEventsService</code> que combina 3 fontes: <code>mounts</code> (partos previstos), <code>vaccinations</code> (vacinas agendadas), e lógica de pesagem programada</li>
+          <li>Gerar array de eventos: <code>{ date: Date, type: 'calving'|'vaccination'|'weigh', label: string }</code></li>
+          <li>Componente de calendário custom em Angular puro — sem dependência externa (grid 7×5 ou 7×6 com CSS Grid)</li>
+          <li>Tooltip ao hover em cada dia exibindo lista de eventos usando <code>MatTooltip</code></li>
+          <li>Clicar no dia navega para a entidade correspondente (<code>/animals</code>, <code>/vaccinations</code>)</li>
+          <li>Adicionar botão "Ver calendário completo" que abre uma página dedicada com visão mensal expandida</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== G: COMPOSIÇÃO DO PLANTEL ===== -->
+  <div class="improvement" id="plantel">
+    <div class="improvement-header">
+      <div class="improvement-letter">G</div>
+      <div class="improvement-meta">
+        <h3>Composição do Plantel Visual</h3>
+        <p>Pirâmide etária por sexo, distribuição por raça, ratio sexual e breakdown por categoria — tudo visual</p>
+        <div class="improvement-badges">
+          <span class="badge badge-media">↔ Prioridade Média</span>
+          <span class="badge badge-medio">⚙ Esforço Médio</span>
+          <span class="badge badge-new">Fase 3</span>
+        </div>
+      </div>
+    </div>
+    <div class="improvement-body">
+      <div class="info-box info-box-green">
+        <span class="info-box-icon">🐄</span>
+        <div><strong>Situação atual:</strong> A seção "Plantel" existe com métricas numéricas de texto. Porém, a composição visual do rebanho — distribuição etária, raças, categorias — não é visualizada graficamente, dificultando análise rápida da estrutura do plantel.</div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="mockup-label">Pirâmide Etária (Fêmeas × Machos)</div>
+          <div class="widget">
+            <div style="display:flex;justify-content:center;gap:20px;font-size:.73rem;margin-bottom:12px;">
+              <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:var(--green-700);border-radius:2px;display:inline-block;"></span>Fêmeas</span>
+              <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:var(--gold);border-radius:2px;display:inline-block;"></span>Machos</span>
+            </div>
+            <div class="pyramid">
+              <div class="pyramid-row">
+                <span class="pyramid-label">&gt; 5 anos</span>
+                <div class="pyramid-bars">
+                  <div style="display:flex;flex:1;justify-content:flex-end;"><div class="pyramid-bar-left" style="width:60%;"></div></div>
+                  <div style="width:1px;background:var(--gray-300);"></div>
+                  <div style="display:flex;flex:1;"><div class="pyramid-bar-right" style="width:20%;"></div></div>
+                </div>
+                <span class="pyramid-count">42+8</span>
+              </div>
+              <div class="pyramid-row">
+                <span class="pyramid-label">3–5 anos</span>
+                <div class="pyramid-bars">
+                  <div style="display:flex;flex:1;justify-content:flex-end;"><div class="pyramid-bar-left" style="width:75%;"></div></div>
+                  <div style="width:1px;background:var(--gray-300);"></div>
+                  <div style="display:flex;flex:1;"><div class="pyramid-bar-right" style="width:35%;"></div></div>
+                </div>
+                <span class="pyramid-count">52+14</span>
+              </div>
+              <div class="pyramid-row">
+                <span class="pyramid-label">2–3 anos</span>
+                <div class="pyramid-bars">
+                  <div style="display:flex;flex:1;justify-content:flex-end;"><div class="pyramid-bar-left" style="width:55%;"></div></div>
+                  <div style="width:1px;background:var(--gray-300);"></div>
+                  <div style="display:flex;flex:1;"><div class="pyramid-bar-right" style="width:50%;"></div></div>
+                </div>
+                <span class="pyramid-count">38+22</span>
+              </div>
+              <div class="pyramid-row">
+                <span class="pyramid-label">1–2 anos</span>
+                <div class="pyramid-bars">
+                  <div style="display:flex;flex:1;justify-content:flex-end;"><div class="pyramid-bar-left" style="width:40%;"></div></div>
+                  <div style="width:1px;background:var(--gray-300);"></div>
+                  <div style="display:flex;flex:1;"><div class="pyramid-bar-right" style="width:65%;"></div></div>
+                </div>
+                <span class="pyramid-count">28+30</span>
+              </div>
+              <div class="pyramid-row">
+                <span class="pyramid-label">&lt; 1 ano</span>
+                <div class="pyramid-bars">
+                  <div style="display:flex;flex:1;justify-content:flex-end;"><div class="pyramid-bar-left" style="width:35%;"></div></div>
+                  <div style="width:1px;background:var(--gray-300);"></div>
+                  <div style="display:flex;flex:1;"><div class="pyramid-bar-right" style="width:38%;"></div></div>
+                </div>
+                <span class="pyramid-count">24+26</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="mockup-label">Breakdown por Categoria</div>
+          <div class="widget">
+            <div class="donut-wrap">
+              <div class="donut-svg-wrap">
+                <svg viewBox="0 0 36 36" style="width:110px;height:110px;transform:rotate(-90deg)">
+                  <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#e5e7eb" stroke-width="3.5"/>
+                  <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#2d6a4f" stroke-width="3.5" stroke-dasharray="38 62" stroke-dashoffset="0"/>
+                  <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#d4a017" stroke-width="3.5" stroke-dasharray="22 78" stroke-dashoffset="-38"/>
+                  <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#4895ef" stroke-width="3.5" stroke-dasharray="18 82" stroke-dashoffset="-60"/>
+                  <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#e63946" stroke-width="3.5" stroke-dasharray="12 88" stroke-dashoffset="-78"/>
+                  <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#74c69d" stroke-width="3.5" stroke-dasharray="10 90" stroke-dashoffset="-90"/>
+                </svg>
+                <div class="donut-center-text">
+                  <div class="big">284</div>
+                  <div style="font-size:.7rem;color:var(--gray-500);">animais</div>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="donut-legend-item"><div class="donut-dot" style="background:#2d6a4f;"></div><span>Vacas (38%) — 108</span></div>
+                <div class="donut-legend-item"><div class="donut-dot" style="background:#d4a017;"></div><span>Novilhas (22%) — 62</span></div>
+                <div class="donut-legend-item"><div class="donut-dot" style="background:#4895ef;"></div><span>Bezerros (18%) — 51</span></div>
+                <div class="donut-legend-item"><div class="donut-dot" style="background:#e63946;"></div><span>Garrotes (12%) — 34</span></div>
+                <div class="donut-legend-item"><div class="donut-dot" style="background:#74c69d;"></div><span>Touros (10%) — 29</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="mockup-label">Distribuição por Raça</div>
+            <div class="widget">
+              <div class="bar-chart">
+                <div class="bar-row">
+                  <span class="bar-label">Nelore</span>
+                  <div class="bar-track"><div class="bar-fill bar-green" style="width:62%">62%</div></div>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Angus</span>
+                  <div class="bar-track"><div class="bar-fill bar-blue" style="width:20%">20%</div></div>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Brahman</span>
+                  <div class="bar-track"><div class="bar-fill bar-gold" style="width:12%">12%</div></div>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Cruzado</span>
+                  <div class="bar-track"><div class="bar-fill bar-orange" style="width:6%">6%</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-to">
+        <h5>Como Implementar</h5>
+        <ul>
+          <li>Agrupar animais por <code>birthDate</code> (faixa etária) e <code>sex</code> para a pirâmide — cálculo 100% client-side</li>
+          <li>O donut pode usar <code>ng2-charts</code> (<code>DoughnutChartComponent</code>) já instalado no projeto</li>
+          <li>Pirâmide etária: componente custom com CSS Grid — duas colunas que crescem a partir do centro</li>
+          <li>Agrupar por <code>breed</code> (campo já existente em <code>animals</code>) para o gráfico de raças</li>
+          <li>Calcular ratio sexual em tempo real: <code>machos.length / fêmeas.length * 100</code></li>
+          <li>Substituir a seção "Plantel" atual por este componente mais rico — mesma data, mais visualização</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== H: VACINAÇÕES ===== -->
+  <div class="improvement" id="vacinacao">
+    <div class="improvement-header">
+      <div class="improvement-letter">H</div>
+      <div class="improvement-meta">
+        <h3>Ativar Módulo de Vacinações</h3>
+        <p>O módulo está codificado e desativado na navegação. Ativar e adicionar widget de vacinações no dashboard</p>
+        <div class="improvement-badges">
+          <span class="badge badge-alta">⬆ Prioridade Alta</span>
+          <span class="badge badge-baixo">⚙ Esforço Muito Baixo</span>
+          <span class="badge badge-done">Fase 1 — Quick Win</span>
+        </div>
+      </div>
+    </div>
+    <div class="improvement-body">
+      <div class="info-box info-box-red">
+        <span class="info-box-icon">💉</span>
+        <div><strong>Problema crítico:</strong> O módulo de vacinações está completamente codificado mas removido da navegação. Os dados existem no Firestore. Um produtor que não consegue ver suas vacinações está exposto a multas sanitárias (Febre Aftosa, Brucelose — obrigatórias por lei no Brasil) e doenças evitáveis.</div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="mockup-label">Widget de Vacinações no Dashboard</div>
+          <div class="widget">
+            <div class="widget-title">
+              <div class="widget-title-left">💉 <strong>Status de Vacinações</strong></div>
+              <span class="badge badge-alta">2 vencidas</span>
+            </div>
+            <div class="vacc-list">
+              <div class="vacc-item">
+                <span class="vacc-status vacc-vencida">Vencida</span>
+                <div style="flex:1;">
+                  <div style="font-weight:600;">Febre Aftosa — Dose 2</div>
+                  <div style="font-size:.75rem;color:var(--gray-500);">42 animais · Venceu 01/Jul/2026</div>
+                </div>
+                <span style="font-size:.75rem;color:var(--danger);font-weight:600;">-14 dias</span>
+              </div>
+              <div class="vacc-item">
+                <span class="vacc-status vacc-vencida">Vencida</span>
+                <div style="flex:1;">
+                  <div style="font-weight:600;">Brucelose — Novilhas</div>
+                  <div style="font-size:.75rem;color:var(--gray-500);">12 novilhas · Venceu 10/Jul/2026</div>
+                </div>
+                <span style="font-size:.75rem;color:var(--danger);font-weight:600;">-5 dias</span>
+              </div>
+              <div class="vacc-item">
+                <span class="vacc-status vacc-pendente">Pendente</span>
+                <div style="flex:1;">
+                  <div style="font-weight:600;">Clostridiose — Bezerros</div>
+                  <div style="font-size:.75rem;color:var(--gray-500);">24 bezerros · Vence 28/Jul/2026</div>
+                </div>
+                <span style="font-size:.75rem;color:var(--warning);font-weight:600;">+13 dias</span>
+              </div>
+              <div class="vacc-item">
+                <span class="vacc-status vacc-em-dia">Em dia</span>
+                <div style="flex:1;">
+                  <div style="font-weight:600;">Raiva — Plantel Geral</div>
+                  <div style="font-size:.75rem;color:var(--gray-500);">Todos os animais · Válida até Nov/2026</div>
+                </div>
+                <span style="font-size:.75rem;color:var(--green-700);font-weight:600;">+115 dias</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="mockup-label">Cobertura Vacinal por Tipo</div>
+          <div class="widget">
+            <div class="bar-chart">
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Febre Aftosa</span>
+                <div class="bar-track"><div class="bar-fill bar-orange" style="width:68%">68%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Brucelose</span>
+                <div class="bar-track"><div class="bar-fill bar-orange" style="width:55%">55%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Clostridiose</span>
+                <div class="bar-track"><div class="bar-fill bar-green" style="width:82%">82%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">Raiva</span>
+                <div class="bar-track"><div class="bar-fill bar-green" style="width:100%">100%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" style="font-size:.75rem;">IBR/BVD</span>
+                <div class="bar-track"><div class="bar-fill bar-green" style="width:91%">91%</div></div>
+              </div>
+            </div>
+            <p style="font-size:.73rem;color:var(--gray-500);margin-top:10px;margin-bottom:0;">⚠️ Cobertura abaixo de 80% exige ação imediata — risco sanitário e multa MAPA</p>
+          </div>
+
+          <div style="margin-top:14px;" class="info-box info-box-green">
+            <span class="info-box-icon">⚡</span>
+            <div style="font-size:.83rem;"><strong>Esta é a melhoria de maior ROI:</strong> Custo de implementação quase zero (módulo já existe), mas o valor para o produtor é altíssimo — conformidade sanitária obrigatória, prevenção de doenças e rastreabilidade exigida para exportação.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-to">
+        <h5>Como Implementar</h5>
+        <ul>
+          <li><strong>Passo 1 (30 minutos):</strong> Localizar o item de menu comentado/desativado no <code>app.component</code> ou arquivo de rotas e descomentar/reabilitar</li>
+          <li><strong>Passo 2 (2 horas):</strong> Criar <code>VaccinationWidgetComponent</code> que lê a coleção <code>vaccinations</code> filtrada por <code>propertyId</code></li>
+          <li>Calcular status: se <code>nextDueDate &lt; hoje</code> → Vencida; se <code>nextDueDate &lt; hoje + 14 dias</code> → Pendente; senão → Em dia</li>
+          <li>Cobertura vacinal: <code>animaisVacinados / totalAnimais * 100</code> por tipo de vacina</li>
+          <li>Integrar alertas de vacinações vencidas no widget de Alertas Inteligentes (melhoria A)</li>
+          <li>O módulo completo de gerenciamento já está codificado — apenas reativar na navegação</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 3: ROADMAP ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div>
+      <h2>Roadmap de Implementação</h2>
+      <p>3 fases organizadas por complexidade, impacto e dependências entre as melhorias</p>
+    </div>
+  </div>
+
+  <div class="phase-grid">
+    <div class="phase-card phase-1">
+      <div class="phase-header">
+        <h3>Fase 1 — Quick Wins</h3>
+        <div class="timeline">⏱ 1 a 2 semanas · Esforço baixo · Alto impacto imediato</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-item">
+          <div class="phase-check">H</div>
+          <div>
+            <strong>Ativar Módulo de Vacinações</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Módulo pronto — apenas reativar na nav + widget básico</div>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-check">C</div>
+          <div>
+            <strong>Clima Integrado</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Card já existe — conectar Open-Meteo API (grátis, sem key)</div>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-check">E</div>
+          <div>
+            <strong>Ganho de Peso por Lote</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Dados em <code>weightHistory[]</code> — só cálculo e exibição</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;padding:12px;background:var(--green-50);border-radius:var(--radius-sm);font-size:.8rem;color:var(--green-800);">
+          <strong>Resultado esperado:</strong> 3 funcionalidades de alto valor com menos de 2 semanas de desenvolvimento. Produtores percebem valor imediato.
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card phase-2">
+      <div class="phase-header">
+        <h3>Fase 2 — Médio Prazo</h3>
+        <div class="timeline">⏱ 3 a 4 semanas · Esforço médio · Alto impacto operacional</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-item">
+          <div class="phase-check">A</div>
+          <div>
+            <strong>Alertas Inteligentes</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Novo serviço + widget — requer integrar múltiplas coleções</div>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-check">F</div>
+          <div>
+            <strong>Calendário de Eventos</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Componente custom de calendário com eventos de múltiplas fontes</div>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-check">B</div>
+          <div>
+            <strong>Resumo Financeiro</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Agregar transações mensais + mini gráfico 6 meses</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;padding:12px;background:var(--info-light);border-radius:var(--radius-sm);font-size:.8rem;color:#1e3a8a;">
+          <strong>Resultado esperado:</strong> Dashboard transforma-se em ferramenta de gestão diária ativa — não apenas visualização, mas tomada de decisão proativa.
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card phase-3">
+      <div class="phase-header">
+        <h3>Fase 3 — Longo Prazo</h3>
+        <div class="timeline">⏱ 6 a 8 semanas · Esforço alto · Diferencial competitivo</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-item">
+          <div class="phase-check">D</div>
+          <div>
+            <strong>Eficiência Reprodutiva Avançada</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Dias vazios, ranking touros, análise cruzada de dados históricos</div>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-check">G</div>
+          <div>
+            <strong>Composição do Plantel Visual</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Pirâmide etária, donut de categorias, distribuição de raças</div>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-check">+</div>
+          <div>
+            <strong>Relatórios Exportáveis (PDF/Excel)</strong>
+            <div style="font-size:.78rem;color:var(--gray-500);">Relatório mensal do rebanho exportável para banco/cooperativa</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;padding:12px;background:var(--brown-light);border-radius:var(--radius-sm);font-size:.8rem;color:var(--brown);">
+          <strong>Resultado esperado:</strong> Sistema diferenciado no mercado — análises avançadas que a maioria dos softwares de pecuária não oferece.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline visual -->
+  <div style="margin-top:32px;background:var(--white);border-radius:var(--radius-lg);padding:28px 32px;box-shadow:var(--shadow);">
+    <h3 style="font-size:1rem;margin-bottom:20px;">Linha do Tempo</h3>
+    <div style="position:relative;padding-top:8px;">
+      <div style="position:absolute;top:24px;left:0;right:0;height:3px;background:linear-gradient(to right, var(--green-500), var(--info), var(--brown));border-radius:2px;"></div>
+      <div style="display:flex;justify-content:space-between;position:relative;">
+        <div style="text-align:center;width:30%;">
+          <div style="width:18px;height:18px;background:var(--green-700);border-radius:50%;margin:0 auto 12px;border:3px solid var(--white);box-shadow:0 0 0 2px var(--green-500);"></div>
+          <div style="font-size:.8rem;font-weight:700;color:var(--green-700);">Semana 1–2</div>
+          <div style="font-size:.75rem;color:var(--gray-500);margin-top:4px;">Fase 1: Clima, Vacinações, GMD</div>
+        </div>
+        <div style="text-align:center;width:30%;">
+          <div style="width:18px;height:18px;background:var(--info);border-radius:50%;margin:0 auto 12px;border:3px solid var(--white);box-shadow:0 0 0 2px rgba(72,149,239,.4);"></div>
+          <div style="font-size:.8rem;font-weight:700;color:var(--info);">Semana 3–6</div>
+          <div style="font-size:.75rem;color:var(--gray-500);margin-top:4px;">Fase 2: Alertas, Calendário, Financeiro</div>
+        </div>
+        <div style="text-align:center;width:30%;">
+          <div style="width:18px;height:18px;background:var(--brown);border-radius:50%;margin:0 auto 12px;border:3px solid var(--white);box-shadow:0 0 0 2px rgba(107,66,38,.4);"></div>
+          <div style="font-size:.8rem;font-weight:700;color:var(--brown);">Semana 7–14</div>
+          <div style="font-size:.75rem;color:var(--gray-500);margin-top:4px;">Fase 3: Reprodutivo, Plantel Visual</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 4: IMPACTO ESPERADO ==================== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div>
+      <h2>Impacto Esperado</h2>
+      <p>Benefícios concretos de cada melhoria para o produtor e para a operação da fazenda</p>
+    </div>
+  </div>
+
+  <div class="impact-grid">
+    <div class="impact-card" style="border-top-color:var(--danger);">
+      <div class="impact-number" style="color:var(--danger);">-30%</div>
+      <h4>Mortalidade Neonatal</h4>
+      <p>Alertas de partos iminentes permitem supervisão prévia, reduzindo mortes de bezerros nas primeiras 24h — a principal causa de mortalidade.</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-number">100%</div>
+      <h4>Conformidade Sanitária</h4>
+      <p>Vacinações ativas com alertas de vencimento garantem conformidade com exigências do MAPA — essencial para evitar interdição e para certificações de exportação.</p>
+    </div>
+    <div class="impact-card" style="border-top-color:var(--gold);">
+      <div class="impact-number" style="color:var(--gold);">+15%</div>
+      <h4>Ganho de Peso Médio</h4>
+      <p>Monitorar GMD por lote permite identificar precocemente grupos abaixo do target e ajustar suplementação antes que o atraso de crescimento se consolide.</p>
+    </div>
+    <div class="impact-card" style="border-top-color:var(--info);">
+      <div class="impact-number" style="color:var(--info);">-40 dias</div>
+      <h4>Dias Vazios</h4>
+      <p>Identificar fêmeas com alto intervalo entre partos e touros com baixa concepção permite intervenção reprodutiva no momento certo, aumentando taxa de natalidade.</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-number">1 tela</div>
+      <h4>Visão Operacional Completa</h4>
+      <p>Todos os alertas críticos (partos, vacinas, peso, financeiro) em uma única tela. Reduz o tempo de análise diária de 30 minutos para menos de 5 minutos.</p>
+    </div>
+    <div class="impact-card" style="border-top-color:var(--warning);">
+      <div class="impact-number" style="color:var(--warning);">R$ ??</div>
+      <h4>Decisões Financeiras Melhores</h4>
+      <p>Ver receita vs. despesa mensal e preço médio/@  em tempo real permite ao produtor decidir o melhor momento de venda, maximizando margem.</p>
+    </div>
+    <div class="impact-card" style="border-top-color:#1e40af;">
+      <div class="impact-number" style="color:#1e40af;">0 APIs Pagas</div>
+      <h4>Clima Sem Custo Adicional</h4>
+      <p>Open-Meteo é gratuito, sem limite de chamadas, sem necessidade de key. Nenhum custo adicional para conectar o card de clima já implementado.</p>
+    </div>
+    <div class="impact-card" style="border-top-color:var(--green-700);">
+      <div class="impact-number">Fase 1</div>
+      <h4>Valor em 2 Semanas</h4>
+      <p>As 3 melhorias da Fase 1 (clima, vacinações, GMD) exigem esforço mínimo e entregam valor imediato — o produtor percebe a melhoria já na primeira semana.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;" class="info-box info-box-green">
+    <span class="info-box-icon">💡</span>
+    <div>
+      <strong>Recomendação principal:</strong> Começar pela Fase 1 — especialmente a reativação do módulo de vacinações (Melhoria H) que tem custo de implementação próximo de zero (módulo pronto) e impacto legal e sanitário imediato. Na sequência, conectar o clima (Melhoria C) que também é trivial tecnicamente. Essas duas ações juntas podem ser entregues em um único dia de desenvolvimento e transformam a percepção de valor do sistema para o produtor.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+  <div style="font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:8px;">🐄 Gado Admin</div>
+  <p style="margin-bottom:4px;">Documento de Proposta Interna · <strong>15 de Julho de 2026</strong></p>
+  <p style="margin-bottom:16px;">Stack: Angular 20 · Firebase/Firestore · Angular Material · ng2-charts · REST API</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-size:.8rem;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;">
+    <span>8 melhorias propostas</span>
+    <span>·</span>
+    <span>3 fases de implementação</span>
+    <span>·</span>
+    <span>Fase 1: 1–2 semanas</span>
+    <span>·</span>
+    <span>Prioridade #1: Reativar Vacinações</span>
+  </div>
+</div>
+
+</div><!-- end .page-wrap -->
+</body>
+</html>
